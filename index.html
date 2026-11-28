@@ -275,7 +275,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
     <div class="pills" id="evPills"></div><div id="evList" style="margin-top:16px"></div>
   </section>
   <section class="scr" id="s-search">
-    <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="sQ" placeholder="Search" autocomplete="off"></label>
+    <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="sQ" placeholder="Search communities, hosts, events" autocomplete="off"></label>
     <div class="pills" id="sPills"></div><div id="sRes" style="margin-top:6px"></div>
   </section>
   <section class="scr" id="s-chats"><div id="dmList"></div></section>
@@ -577,7 +577,7 @@ function confirmTap(b){if(b.dataset.a)return true;b.dataset.a=1;toast('Tap again
 const Search={f:'all',q:'',hosts:null,comms:null,
  async show(){if(!CU())return;$('#sRes').innerHTML=this.hosts?'':'<div class="skel" style="height:200px;margin-top:12px"></div>';
   await Promise.all([loadEvents(),loadGraph(),feedAll.length?0:Cloud.feed(60).then(l=>feedAll=l).catch(()=>{})]);if(!this.hosts)this.hosts=await Cloud.hosts().catch(()=>[]);if(!this.comms)this.comms=await loadComms();await loadMyComms();this.paint();},
- paint(){const P=[['all','All'],['comms','Communities'],['hosts','Hosts'],['events','Events'],['photos','Photos'],['reels','Reels']];
+ paint(){const P=[['all','All'],['comms','Communities'],['hosts','Hosts'],['events','Events']];
   $('#sPills').innerHTML=P.map(([k,n])=>`<button class="pill ${this.f===k?'on':''}" data-f="${k}">${n}</button>`).join('');
   $$('#sPills .pill').forEach(b=>b.onclick=()=>{this.f=b.dataset.f;buzz(6);this.paint();});
   const q=this.q.toLowerCase(),m=s=>!q||String(s).toLowerCase().includes(q);
@@ -588,7 +588,7 @@ const Search={f:'all',q:'',hosts:null,comms:null,
   const hr=h=>`<div class="prow" data-u="${h.uid}">${av(h.org||h.name,h.photo)}<div><b>${esc(h.org||h.name)} <span class="vbadge">✓</span></b><small>${esc([h.city,(h.acts||[]).slice(0,3).join(', ')].filter(Boolean).join(' · '))}</small></div>${followBtn(h.uid,h.org||h.name)}</div>`;
   let html='';
   if(this.f==='all'){html=(cs.length?`<div class="sec"><h3>Communities</h3><a data-go="comms">See all</a></div>${cs.slice(0,3).map(cr).join('')}`:'')+(hs.length?`<div class="sec"><h3>Hosts</h3><a data-go="hosts">See all</a></div>${hs.slice(0,3).map(hr).join('')}`:'')+(ev.length?`<div class="sec"><h3>Events</h3><a data-go="events">See all</a></div><div class="hrow">${ev.slice(0,6).map(evCard).join('')}</div>`:'')+
-   (ph.length?`<div class="sec"><h3>Photos</h3><a data-go="photos">See all</a></div><div class="grid2">${ph.slice(0,4).map(pc).join('')}</div>`:'')+(rl.length?`<div class="sec"><h3>Reels</h3><a data-go="reels">See all</a></div><div class="grid2">${rl.slice(0,4).map(pc).join('')}</div>`:'');}
+   '';}
   if(this.f==='events')html=ev.map(evCard).join('');if(this.f==='photos')html=`<div class="grid2" style="margin-top:12px">${ph.map(pc).join('')}</div>`;if(this.f==='reels')html=`<div class="grid2" style="margin-top:12px">${rl.map(pc).join('')}</div>`;if(this.f==='hosts')html=hs.map(hr).join('');if(this.f==='comms')html=cs.map(cr).join('');
   $('#sRes').innerHTML=html&&html.replace(/<[^>]+>/g,'').trim()||/pcard|prow|ev /.test(html)?html:`<div class="empty" style="margin-top:16px"><b>Nothing found</b>Try another word.</div>`;
   if(this.f==='events')$('#sRes').style.marginTop='16px';
@@ -849,7 +849,7 @@ const Admin={tab:'over',
  tabs(){const T=[['over','Overview'],['apps','Host apps'],['hosts','Hosts'],['comms','Communities'],['venues','Venues'],['reqs','Venue requests'],['events','Events'],['mod','Moderation'],['users','Users'],['test','Test']];
   $('#admTabs').innerHTML=T.map(([k,n])=>`<button class="pill ${this.tab===k?'on':''}" data-a="${k}">${n}</button>`).join('');$$('#admTabs .pill').forEach(b=>b.onclick=()=>{this.tab=b.dataset.a;this.tabs();this.paint();});},
  async paint(){const B=$('#admBody'),k=this.tab;B.innerHTML='<div class="skel" style="height:120px"></div>';const A=Cloud.admin;
-  const err=e=>B.innerHTML=`<div class="empty">Error: ${esc(e.code||e.message)}</div>`;
+  const err=e=>B.innerHTML=`<div class="empty">Error: ${esc(e.code||e.message)}${e.code==='permission-denied'?'<br><br>The Firestore rules in Firebase are older than this version of the app. Publish the latest rules file, then reopen this tab.':''}</div>`;
   const act=async(fn,msg)=>{try{await fn();toast(msg||'Done');this.paint();}catch(e){toast(e.code||e.message);}};
   try{
   if(k==='over'){const s=await A.stats(),c=await Cloud.config().catch(()=>({}));
@@ -977,11 +977,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129m';
+const APP_V='20261129n';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating AroundMe…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129m"></script>
+<script type="module" src="cloud.js?v=20261129n"></script>
 </body>
 </html>
