@@ -1,6 +1,7 @@
 rules_version = '2';
 // AroundMe — Firestore security rules (full file). Firebase project: provn-96604
-// Users discover and register; hosts (approved by the admin) post and create events; venues are added by the admin.
+// Users discover, register, join communities; hosts (approved by the admin) post, post stories and create events;
+// venues and communities are run by the admin.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -53,6 +54,15 @@ service cloud.firestore {
         && (!('photo' in request.resource.data) || str(request.resource.data.photo, 400))
         && request.resource.data.updatedAt == request.time;
       allow delete: if signedIn() && me() == uid;
+
+      // communities this person joined (mirror of communities/{id}/members/{uid})
+      match /comms/{cid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && me() == uid
+          && request.resource.data.keys().hasOnly(['name','photo','at'])
+          && str(request.resource.data.name, 60) && str(request.resource.data.photo, 400) && request.resource.data.at == request.time;
+        allow delete: if signedIn() && (me() == uid || isAdmin());
+      }
 
       // events this person registered for (mirror of events/{id}/regs/{uid})
       match /going/{eid} {
@@ -154,9 +164,12 @@ service cloud.firestore {
     // ---------- posts and reels (hosts only); everyone can like, comment, repost and report ----------
     match /posts/{pid} {
       allow read: if signedIn();
-      allow create: if isHost() && notBanned()
-        && request.resource.data.keys().hasOnly(['uid','name','photo','text','media','reel','event','tags','likes','comments','reposts','flags','at'])
-        && request.resource.data.uid == me()
+      allow create: if signedIn() && notBanned()
+        && request.resource.data.keys().hasOnly(['uid','name','photo','text','media','reel','event','comm','tags','likes','comments','reposts','flags','at'])
+        && request.resource.data.uid == me() && str(request.resource.data.comm, 40)
+        && ((request.resource.data.comm == '' && isHost())
+            || (request.resource.data.comm != '' && isAdmin()
+                && exists(/databases/$(database)/documents/communities/$(request.resource.data.comm))))
         && str(request.resource.data.name, 60) && str(request.resource.data.photo, 400) && str(request.resource.data.text, 2000)
         && mediaOk(request.resource.data.media) && (request.resource.data.text.size() > 0 || request.resource.data.media.size() > 0)
         && request.resource.data.reel is bool && str(request.resource.data.event, 40)
@@ -190,6 +203,38 @@ service cloud.firestore {
           && request.resource.data.at == request.time;
         allow delete: if signedIn() && (resource.data.uid == me() || isAdmin()
           || get(/databases/$(database)/documents/posts/$(pid)).data.uid == me());
+      }
+    }
+
+    // ---------- stories: last 24 hours; hosts post their own, the admin posts for communities ----------
+    match /stories/{sid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && notBanned()
+        && request.resource.data.keys().hasOnly(['uid','name','photo','comm','media','at'])
+        && request.resource.data.uid == me()
+        && str(request.resource.data.name, 60) && str(request.resource.data.photo, 400) && str(request.resource.data.comm, 40)
+        && request.resource.data.media.keys().hasOnly(['type','url'])
+        && request.resource.data.media.type in ['image', 'video'] && okMedia(request.resource.data.media.url)
+        && ((request.resource.data.comm == '' && isHost())
+            || (request.resource.data.comm != '' && isAdmin()
+                && exists(/databases/$(database)/documents/communities/$(request.resource.data.comm))))
+        && request.resource.data.at == request.time;
+      allow delete: if signedIn() && (resource.data.uid == me() || isAdmin());
+    }
+
+    // ---------- communities: the admin creates them and posts for them; anyone can join ----------
+    match /communities/{cid} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && notBanned()
+        && markMoved(/databases/$(database)/documents/communities/$(cid)/members/$(me()), 'members'));
+      match /members/{uid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && notBanned() && me() == uid
+          && request.resource.data.keys().hasOnly(['name','photo','at'])
+          && str(request.resource.data.name, 40) && str(request.resource.data.photo, 400)
+          && request.resource.data.at == request.time;
+        allow delete: if signedIn() && (me() == uid || isAdmin());
       }
     }
 

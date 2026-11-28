@@ -51,7 +51,26 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .sec{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
 .sec h3{margin:0;font-size:18px;font-weight:600}.sec a{font-size:13px;color:var(--lime);font-weight:600;cursor:pointer}
 .av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--p3);display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--text)}
-.av.s{width:30px;height:30px;font-size:12px}.av.l{width:84px;height:84px;font-size:32px}
+.av.s{width:30px;height:30px;font-size:12px}.av.l{width:84px;height:84px;font-size:32px}.av.xl{width:88px;height:88px;font-size:34px}
+.strip{display:flex;gap:14px;overflow-x:auto;margin:0 -18px 14px;padding:2px 18px 6px;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.st{flex:none;width:70px;display:flex;flex-direction:column;align-items:center;gap:6px}.st small{font-size:11.5px;color:var(--t2);max-width:70px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:relative;width:68px;height:68px;border-radius:50%;padding:3px;background:var(--p3)}.sr.on{background:conic-gradient(from 210deg,var(--lime),var(--warm),var(--lime))}
+.sr .av{width:62px;height:62px;border:3px solid var(--bg);font-size:22px}
+.sadd{position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--ink);border:2px solid var(--bg);font-style:normal;font-weight:900;font-size:15px;line-height:17px;text-align:center}
+.sv{position:absolute;inset:0;z-index:160;background:#000;display:flex;align-items:center;justify-content:center}
+.sv img,.sv video{max-width:100%;max-height:100%;width:100%;object-fit:contain}
+.sv-bars{position:absolute;top:calc(var(--safe-t) + 10px);left:10px;right:10px;display:flex;gap:4px;z-index:2}.sv-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.sv-bars b{display:block;height:100%;background:#fff}
+.sv-hd{position:absolute;top:calc(var(--safe-t) + 22px);left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:3}.sv-hd .who{flex:1;display:flex;align-items:center;gap:8px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}.sv-hd b{font-size:14px}.sv-hd small{opacity:.75;font-size:12px}
+.sv-l,.sv-r{position:absolute;top:80px;bottom:0;z-index:1}.sv-l{left:0;width:35%}.sv-r{right:0;width:65%}
+.ig{padding-top:4px}.ig-top{display:flex;align-items:center;gap:20px}.ig-r{flex:1;min-width:0}
+.ig-n{display:block;font-size:19px;font-weight:700;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ig-st{display:flex;justify-content:space-between}.ig-st button{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}.ig-st b{font-size:18px;font-weight:700}.ig-st small{font-size:13px;color:var(--t2)}
+.ig-bio{margin-top:12px;font-size:14px;line-height:1.45}.ig-bio small{display:block;color:var(--t3);font-size:12.5px}.ig-bio p{margin:3px 0 0;white-space:pre-wrap}.ig-bio .tagbox{margin-top:8px}
+.ig-btns{display:flex;gap:8px;margin-top:14px}.ig-btns .btn{flex:1;height:40px;font-size:14px;border-radius:12px;padding:0 10px}
+.ig-tabs{display:flex;margin:18px -18px 2px;border-bottom:1px solid var(--line)}.ig-tabs button{flex:1;height:46px;display:grid;place-items:center;color:var(--t3);border-bottom:2px solid transparent;margin-bottom:-1px}.ig-tabs button.on{color:var(--text);border-color:var(--text)}
+.grid3.ig-grid{margin:0 -18px;border-radius:0;gap:2px}.ig-grid .g{aspect-ratio:4/5}.ig-grid .g i{background:none;right:6px;top:6px;padding:0}.ig-grid .g i svg{width:18px;height:18px;fill:#fff;stroke:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.g .gt{display:block;padding:10px;font-size:12px;line-height:1.35;color:var(--t2)}
+.hl{display:flex;gap:16px;overflow-x:auto;margin:16px -18px 0;padding:0 18px;scrollbar-width:none}.hl::-webkit-scrollbar{display:none}.hl button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}.hl span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--p1);border:1px solid var(--line)}.hl small{font-size:12px;color:var(--t2)}
 .glass{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);color:#fff}
 .fbtn{height:32px;padding:0 14px;border-radius:16px;font-size:13px;font-weight:600}
 .fbtn.on{background:var(--lime);color:var(--ink);border-color:transparent}
@@ -70,7 +89,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 /* post card */
 .post{margin-bottom:22px}
 .ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.ph .who{flex:1;min-width:0;cursor:pointer}.ph b{display:block;font-size:14.5px;font-weight:600}.ph small{font-size:12px;color:var(--t3)}
+.ph .who{flex:1;min-width:0;cursor:pointer}.ph .whoa{flex:none}.ph b{display:block;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph small{font-size:12px;color:var(--t3)}
 .media{position:relative;border-radius:var(--r);overflow:hidden;background:var(--p1);aspect-ratio:4/5}
 .media .track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.media .track::-webkit-scrollbar{display:none}
 .media .it{flex:none;width:100%;height:100%;scroll-snap-align:start;position:relative}
@@ -79,7 +98,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .media .snd{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%}
 .media .reel{position:absolute;left:12px;top:12px}
 .cap{margin:12px 2px 0;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.cap .tg{color:var(--lime)}
-.acts{display:flex;align-items:center;gap:4px;margin-top:10px}
+.acts{display:flex;align-items:center;gap:8px;margin-top:10px}.act{white-space:nowrap;flex:none}
 .act{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;background:var(--p1);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--t2)}
 .act svg.i{width:18px;height:18px}.act.on{color:var(--lime);border-color:rgba(214,242,140,.4)}.act.on svg{fill:currentColor}
 .evlink{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:18px;background:var(--p1);border:1px solid var(--line);font-size:13.5px}
@@ -114,7 +133,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 /* pages (stack, slide in from the right) */
 .page{position:absolute;inset:0;z-index:40;background:var(--bg);overflow-y:auto;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);padding:calc(var(--safe-t) + 70px) 18px calc(var(--safe-b) + 110px)}
 .page.on{transform:none}.page::-webkit-scrollbar{display:none}
-.page .phd{position:fixed;z-index:3;display:flex;align-items:center;gap:10px;width:calc(min(100vw,480px) - 36px);top:calc(var(--safe-t) + 14px)}
+.page .phd{position:fixed;z-index:3;padding:6px 0;margin-top:-6px;background:linear-gradient(var(--bg) 75%,transparent);display:flex;align-items:center;gap:10px;width:calc(min(100vw,480px) - 36px);top:calc(var(--safe-t) + 14px)}
 .page .phd h2{flex:1;margin:0;font-size:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .page.hero{padding-top:0}
 .page .foot{position:fixed;z-index:3;bottom:calc(var(--safe-b) + 14px);width:calc(min(100vw,480px) - 36px);display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:34px;background:rgba(20,20,22,.9);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -246,7 +265,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
     <button class="ib press" id="bBell" aria-label="Notifications"><svg class="i"><use href="#i-bell"/></svg><i class="bdg" hidden></i></button>
   </header>
 
-  <section class="scr" id="s-home"><div id="ann"></div><div id="homeEv"></div><div id="feed"></div></section>
+  <section class="scr" id="s-home"><div id="stories"></div><div id="ann"></div><div id="homeEv"></div><div id="feed"></div></section>
   <section class="scr" id="s-events">
     <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="evQ" placeholder="Search events" autocomplete="off"></label>
     <div class="pills" id="evPills"></div><div id="evList" style="margin-top:16px"></div>
@@ -294,6 +313,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 </div>
 
 <svg width="0" height="0" style="position:absolute">
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
@@ -367,12 +387,17 @@ function openPage(html,{cls='',title='',onClose,right=''}={}){const p=document.c
  p.innerHTML=(cls.includes('hero')?'':`<div class="phd"><button class="ib press pb">${I('back')}</button><h2>${esc(title)}</h2>${right}</div>`)+html;
  $('#pages').appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('on')));pages.push({el:p,onClose});history.pushState({pg:pages.length},'');
  const b=p.querySelector('.pb');if(b)b.onclick=()=>history.back();return p;}
+function closeAll(){const n=pages.length;if(!n)return;while(pages.length)closeTop();skipPop++;history.go(-n);}
 function closeTop(){const pg=pages.pop();if(!pg)return false;pg.el.classList.remove('on');pg.onClose&&pg.onClose();setTimeout(()=>pg.el.remove(),320);return true;}
 let sheetOpen=false,skipPop=0;
 function sheet(html){$('#shBody').innerHTML=html;$('#sheet').classList.add('on');$('#scrim').classList.add('on');if(!sheetOpen){sheetOpen=true;history.pushState({sh:1},'');}$('#sheet').scrollTop=0;}
 function hideSheet(fromPop){if(!sheetOpen)return;sheetOpen=false;$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');if(!fromPop){skipPop++;history.back();}}
 $('#scrim').onclick=()=>hideSheet();
-addEventListener('popstate',()=>{if(skipPop){skipPop--;return;}if(!$('#viewer').hidden){$('#viewer').hidden=true;return;}if($('.reels')){$('.reels').remove();$('.rx')&&$('.rx').remove();return;}if(sheetOpen){hideSheet(true);return;}if(!closeTop()&&!$('#adm').hidden)$('#adm').hidden=true;});
+(()=>{const S=$('#sheet');let y0=null,dy=0,drag=false;
+ S.addEventListener('touchstart',e=>{if(e.target.closest('input,textarea,select,.mpick,.pills'))return;y0=e.touches[0].clientY;dy=0;drag=S.scrollTop<=0||!!e.target.closest('.hdl');},{passive:true});
+ S.addEventListener('touchmove',e=>{if(y0==null||!drag)return;dy=e.touches[0].clientY-y0;if(dy>0){S.style.transition='none';S.style.transform=`translateY(${dy}px)`;if(e.cancelable)e.preventDefault();}},{passive:false});
+ S.addEventListener('touchend',()=>{if(y0==null)return;S.style.transition='';S.style.transform='';if(drag&&dy>90)hideSheet();y0=null;drag=false;});})();
+addEventListener('popstate',()=>{if(skipPop){skipPop--;return;}if($('.sv')){$('.sv').close();return;}if(!$('#viewer').hidden){$('#viewer').hidden=true;return;}if($('.reels')){$('.reels').remove();$('.rx')&&$('.rx').remove();return;}if(sheetOpen){hideSheet(true);return;}if(!closeTop()&&!$('#adm').hidden)$('#adm').hidden=true;});
 $('#viewer').onclick=()=>history.back();
 function viewImg(u){$('#viewer img').src=u;$('#viewer').hidden=false;history.pushState({v:1},'');}
 
@@ -388,15 +413,16 @@ let vio=null;function wireMedia(root){$$('.media',root).forEach(m=>{const tr=m.q
 let feedAll=[];
 function postHTML(p){const mine=CU()&&p.uid===Cloud.user.uid,ev=p.event&&evCache.find(e=>e.id===p.event);
  return `<article class="post up" data-id="${p.id}">${p.repBy?`<div class="rp">${I('rep')} ${esc(p.repBy)} reposted</div>`:''}
-  <div class="ph"><span class="who" data-u="${p.uid}">${av(p.name,p.photo)}</span><div class="who" data-u="${p.uid}"><b>${esc(p.name)} <span class="vbadge">✓</span></b><small>${ago(p.t)}</small></div>
-   ${mine?'':followBtn(p.uid,p.name)}<button class="ib press more" style="width:36px;height:36px" aria-label="More">${I('more')}</button></div>
+  <div class="ph"><span class="whoa who">${av(p.name,p.photo)}</span><div class="who"><b>${esc(p.name)} <span class="vbadge">✓</span></b><small>${p.comm?'Community · ':''}${ago(p.t)}</small></div>
+   ${p.comm?(inComm(p.comm)?'':`<button class="fbtn glass on" data-cj="${esc(p.comm)}">Join</button>`):mine?'':followBtn(p.uid,p.name)}<button class="ib press more" style="width:36px;height:36px" aria-label="More">${I('more')}</button></div>
   ${mediaHTML(p.media,{reel:p.reel})}${p.text?`<p class="cap">${linkify(p.text)}</p>`:''}
   ${p.event?`<div class="evlink" data-ev="${esc(p.event)}">${I('ticket')}<b>${ev?esc(ev.title):'See event'}</b><span class="chip lime">View</span></div>`:''}
   <div class="acts"><button class="act like ${p.liked?'on':''}">${I('heart')}<span>${p.likes||0}</span></button><button class="act cmt">${I('cmt')}<span>${p.comments||0}</span></button>
    <button class="act rep ${p.reposted?'on':''}" ${mine?'disabled style="opacity:.4"':''}>${I('rep')}<span>${p.reposts||0}</span></button><span style="flex:1"></span><button class="act shr">${I('share')}</button></div></article>`;}
 function wirePosts(root,list,after){wireMedia(root);wireFollow(root);
  $$('.post',root).forEach(el=>{const p=list.find(x=>x.id===el.dataset.id);if(!p)return;
-  $$('.who',el).forEach(w=>w.onclick=()=>openProfile(p.uid));
+  $$('.who',el).forEach(w=>w.onclick=()=>p.comm?openComm(p.comm):openProfile(p.uid));
+  const cj=el.querySelector('[data-cj]');if(cj)cj.onclick=async()=>{const c=await Cloud.comm(p.comm).catch(()=>null);if(!c)return;try{await Cloud.joinComm(c,true);await loadMyComms(true);$$(`[data-cj="${p.comm}"]`).forEach(x=>x.remove());toast(`Joined ${c.name}`);}catch(e){toast(e.code||e.message);}};
   el.querySelector('.like').onclick=async b=>{b=el.querySelector('.like');const on=!p.liked;p.liked=on;p.likes=(p.likes||0)+(on?1:-1);b.classList.toggle('on',on);b.querySelector('span').textContent=p.likes;buzz(on?12:6);
    try{await Cloud.toggle('likes',p.id,on);if(on)Cloud.notify(p.uid,'like',{ref:p.id,col:'posts',text:(p.text||'').slice(0,80)});else Cloud.unnotify('like',p.id);}catch(e){p.liked=!on;p.likes+=on?-1:1;b.classList.toggle('on',!on);b.querySelector('span').textContent=p.likes;toast('Could not save: '+(e.code||e.message));}};
   el.querySelector('.cmt').onclick=()=>openComments(p,()=>{el.querySelector('.cmt span').textContent=p.comments;});
@@ -501,40 +527,77 @@ async function openRegs(e){const p=openPage('<div id="rgBody"><div class="skel" 
   $$('[data-rf]',p).forEach(b=>b.onclick=ev=>{ev.stopPropagation();set(b.dataset.rf,'refunded',`Your payment for ${e.title} was refunded.`);});
   $$('.prow',p).forEach(r=>r.onclick=()=>openProfile(r.dataset.u));};paint();}
 
-/* ================= HOME ================= */
-let annTxt=null;
+/* ================= HOME: stories + feed ================= */
+let annTxt=null,storyAll=[],myComms=null;
+async function loadMyComms(force){if(!CU())return [];if(myComms&&!force)return myComms;try{myComms=await Cloud.myComms(Cloud.user.uid);}catch(e){myComms=[];}return myComms;}
+const inComm=id=>!!(myComms&&myComms.some(c=>c.id===id));
+const seenSt=new Set(store.get('seenSt',[]));
 const Home={last:0,
  async show(){if(Date.now()-this.last<20000&&feedAll.length){this.paint();return;}this.last=Date.now();
   if(!feedAll.length)$('#feed').innerHTML='<div class="skel" style="height:420px"></div>';
-  if(!CU())return;await Promise.all([loadEvents(),loadGraph()]);
-  try{feedAll=await Cloud.feed(40);}catch(e){console.warn(e);toast('Feed: '+(e.code||e.message));}
+  if(!CU())return;await Promise.all([loadGraph(),loadMyComms(),loadEvents()]);
+  try{feedAll=await Cloud.feed(60);}catch(e){console.warn(e);toast('Feed: '+(e.code||e.message));}
+  try{storyAll=await Cloud.stories();}catch(e){storyAll=[];}
   if(annTxt===null)try{annTxt=(await Cloud.config()).announce||'';}catch(e){annTxt='';}this.paint();},
- paint(){$('#ann').innerHTML=annTxt?`<div class="evlink" style="margin:0 0 6px">${I('bell')}<b style="white-space:normal">${esc(annTxt)}</b></div>`:'';
-  const up=evCache.slice(0,8);$('#homeEv').innerHTML=up.length?`<div class="sec" style="margin-top:4px"><h3>Happening soon</h3><a id="hmAll">See all</a></div><div class="hrow">${up.map(evCard).join('')}</div>`:'';
-  wireEvCards($('#homeEv'));const a=$('#hmAll');if(a)a.onclick=()=>go('events');
-  $('#feed').innerHTML=(feedAll.length?`<div class="sec"><h3>From hosts</h3></div>`+feedAll.map(postHTML).join(''):`<div class="empty" style="margin-top:20px"><b>Nothing here yet</b>When hosts share photos, reels and events, they show up here.</div>`);
-  wirePosts($('#feed'),feedAll,()=>{this.last=0;this.show();});}};
+ list(){return feedAll.filter(p=>!p.comm||inComm(p.comm)||(Cloud.isAdmin()&&Cloud.as==='admin'));},
+ paint(){$('#ann').innerHTML=annTxt?`<div class="evlink" style="margin:0 0 12px">${I('bell')}<b style="white-space:normal">${esc(annTxt)}</b></div>`:'';
+  paintStories();$('#homeEv').innerHTML='';const l=this.list();
+  $('#feed').innerHTML=l.length?l.map(postHTML).join(''):`<div class="empty" style="margin-top:12px"><b>Your feed is empty</b>Follow hosts and join communities from Search to fill it with photos and reels.</div>`;
+  wirePosts($('#feed'),l,()=>{this.last=0;this.show();});}};
+function storyGroups(){const g={};storyAll.forEach(s=>{const k=s.comm?'c:'+s.comm:s.uid;(g[k]=g[k]||{key:k,name:s.name,photo:s.photo,uid:s.uid,comm:s.comm,items:[]}).items.push(s);});
+ const vis=Object.values(g).filter(x=>!x.comm||inComm(x.comm)||(Cloud.isAdmin()&&Cloud.as==='admin'));
+ vis.forEach(x=>x.unseen=x.items.some(s=>!seenSt.has(s.id)));return vis.sort((a,b)=>(b.unseen-a.unseen)||(b.items.at(-1).t-a.items.at(-1).t));}
+function paintStories(){const me=Cloud.user.uid,gs=storyGroups(),mine=gs.find(x=>x.key===me),others=gs.filter(x=>x!==mine);
+ const ring=(x,lbl,extra='')=>`<button class="st" data-k="${esc(x.key)}"><span class="sr ${x.unseen?'on':''}">${av(x.name,x.photo)}${extra}</span><small>${esc(lbl)}</small></button>`;
+ const own=isHost()?(mine?ring(mine,'Your story','<i class="sadd">+</i>'):`<button class="st" id="stAdd"><span class="sr">${av(Cloud.host.org||Cloud.user.name,Cloud.host.photo||Cloud.user.photo)}<i class="sadd">+</i></span><small>Your story</small></button>`):'';
+ const html=own+others.map(x=>ring(x,(x.name||'').split(' ')[0])).join('');
+ $('#stories').innerHTML=html?`<div class="strip">${html}</div>`:'';
+ const a=$('#stAdd');if(a)a.onclick=()=>openComposer({mode:'story'});
+ $$('#stories .st[data-k]').forEach(b=>{let t;b.onpointerdown=()=>{if(b.dataset.k===me)t=setTimeout(()=>{t=null;openComposer({mode:'story'});},550);};b.onpointerup=b.onpointerleave=()=>clearTimeout(t);
+  b.onclick=()=>{const i=gs.findIndex(x=>x.key===b.dataset.k);openStories(gs,i);};});
+ const sa=$$('#stories .sadd');sa.forEach(x=>x.onclick=e=>{e.stopPropagation();openComposer({mode:'story'});});}
+function openStories(gs,gi){let si=0,timer=null,raf=null;const V=document.createElement('div');V.className='sv';$('#app').appendChild(V);history.pushState({st:1},'');
+ const close=()=>{clearTimeout(timer);cancelAnimationFrame(raf);V.remove();store.set('seenSt',[...seenSt].slice(-400));paintStories();};
+ V.close=close;
+ const show=()=>{const g=gs[gi];if(!g){history.back();return;}const s=g.items[si];seenSt.add(s.id);clearTimeout(timer);cancelAnimationFrame(raf);
+  const own=s.uid===Cloud.user.uid&&!s.comm||(s.comm&&Cloud.isAdmin());
+  V.innerHTML=`<div class="sv-bars">${g.items.map((_,i)=>`<i><b style="width:${i<si?100:0}%"></b></i>`).join('')}</div>
+   <div class="sv-hd"><span class="who">${av(g.name,g.photo,'s')}<b>${esc(g.name)}</b><small>${ago(s.t)}</small></span>${own?`<button class="ib glass" id="svDel" style="width:36px;height:36px">${I('more')}</button>`:''}<button class="ib glass" id="svX" style="width:36px;height:36px">${I('x')}</button></div>
+   ${s.media.type==='video'?`<video src="${esc(s.media.url)}" playsinline autoplay></video>`:`<img src="${esc(img(s.media.url))}" alt="">`}
+   <button class="sv-l" aria-label="Previous"></button><button class="sv-r" aria-label="Next"></button>`;
+  const bar=V.querySelectorAll('.sv-bars b')[si],v=V.querySelector('video');let dur=5000,t0=performance.now(),paused=0;
+  const tick=()=>{const el=v?(v.currentTime/(v.duration||1)):(performance.now()-t0)/dur;bar.style.width=Math.min(100,el*100)+'%';if(el>=1){next();return;}raf=requestAnimationFrame(tick);};
+  if(v){v.onended=next;v.onloadedmetadata=()=>{raf=requestAnimationFrame(tick);};v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});}else raf=requestAnimationFrame(tick);
+  V.querySelector('#svX').onclick=()=>history.back();
+  V.querySelector('.who').onclick=()=>{history.back();setTimeout(()=>g.comm?openComm(g.comm):openProfile(g.uid),200);};
+  V.querySelector('.sv-l').onclick=()=>{if(si>0)si--;else if(gi>0){gi--;si=0;}show();};V.querySelector('.sv-r').onclick=next;
+  const d=V.querySelector('#svDel');if(d)d.onclick=async()=>{cancelAnimationFrame(raf);v&&v.pause();if(!confirmTap(d))return;try{await Cloud.deleteStory(s.id,s.comm);storyAll=storyAll.filter(x=>x.id!==s.id);g.items.splice(si,1);toast('Story deleted');if(!g.items.length){history.back();return;}si=Math.min(si,g.items.length-1);show();}catch(e){toast(e.code||e.message);}};};
+ const next=()=>{const g=gs[gi];if(si<g.items.length-1)si++;else{gi++;si=0;}if(!gs[gi]){history.back();return;}show();};
+ let y0=null;V.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;},{passive:true});V.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>90)history.back();y0=null;});
+ show();}
+function confirmTap(b){if(b.dataset.a)return true;b.dataset.a=1;toast('Tap again to delete');setTimeout(()=>delete b.dataset.a,3000);return false;}
 
 /* ================= SEARCH ================= */
-const Search={f:'all',q:'',hosts:null,
+const Search={f:'all',q:'',hosts:null,comms:null,
  async show(){if(!CU())return;$('#sRes').innerHTML=this.hosts?'':'<div class="skel" style="height:200px;margin-top:12px"></div>';
-  await Promise.all([loadEvents(),loadGraph(),feedAll.length?0:Cloud.feed(60).then(l=>feedAll=l).catch(()=>{})]);if(!this.hosts)this.hosts=await Cloud.hosts().catch(()=>[]);this.paint();},
- paint(){const P=[['all','All'],['events','Events'],['photos','Photos'],['reels','Reels'],['hosts','Hosts']];
+  await Promise.all([loadEvents(),loadGraph(),feedAll.length?0:Cloud.feed(60).then(l=>feedAll=l).catch(()=>{})]);if(!this.hosts)this.hosts=await Cloud.hosts().catch(()=>[]);if(!this.comms)this.comms=await loadComms();await loadMyComms();this.paint();},
+ paint(){const P=[['all','All'],['comms','Communities'],['hosts','Hosts'],['events','Events'],['photos','Photos'],['reels','Reels']];
   $('#sPills').innerHTML=P.map(([k,n])=>`<button class="pill ${this.f===k?'on':''}" data-f="${k}">${n}</button>`).join('');
   $$('#sPills .pill').forEach(b=>b.onclick=()=>{this.f=b.dataset.f;buzz(6);this.paint();});
   const q=this.q.toLowerCase(),m=s=>!q||String(s).toLowerCase().includes(q);
   const ev=evCache.filter(e=>m(e.title+' '+e.act+' '+e.hostName+' '+(e.venueName||e.place))),ph=feedAll.filter(p=>!p.reel&&(p.media||[]).some(x=>x.type==='image')&&m(p.text+' '+p.name)),
    rl=feedAll.filter(p=>(p.reel||(p.media||[]).some(x=>x.type==='video'))&&m(p.text+' '+p.name)),hs=(this.hosts||[]).filter(h=>m((h.org||'')+' '+h.name+' '+(h.city||'')+' '+(h.acts||[]).join(' ')));
   const pc=p=>{const x=(p.media||[])[0];const u=x?(x.type==='video'?Cloud.thumb(x.url):img(x.url,600)):'';return `<div class="pcard press" data-p="${p.id}" style="background-image:url('${esc(u)}')">${x&&x.type==='video'?`<span class="chip glass" style="position:absolute;right:10px;top:10px">${I('play')}</span>`:''}<div class="lbl">${esc(p.name)}<small>${esc((p.text||'').slice(0,40))}</small></div></div>`;};
+  const cs=(this.comms||[]).filter(c=>m(c.name+' '+(c.about||'')+' '+(c.act||'')+' '+(c.city||''))),cr=c=>`<div class="prow" data-c="${c.id}">${av(c.name,c.photo)}<div><b>${esc(c.name)}</b><small>${esc([c.act,(c.members||0)+' members'].filter(Boolean).join(' · '))}</small></div>${inComm(c.id)?'<span class="chip">Joined</span>':'<span class="chip lime">Join</span>'}</div>`;
   const hr=h=>`<div class="prow" data-u="${h.uid}">${av(h.org||h.name,h.photo)}<div><b>${esc(h.org||h.name)} <span class="vbadge">✓</span></b><small>${esc([h.city,(h.acts||[]).slice(0,3).join(', ')].filter(Boolean).join(' · '))}</small></div>${followBtn(h.uid,h.org||h.name)}</div>`;
   let html='';
-  if(this.f==='all'){html=(hs.length?`<div class="sec"><h3>Hosts</h3><a data-go="hosts">See all</a></div>${hs.slice(0,3).map(hr).join('')}`:'')+(ev.length?`<div class="sec"><h3>Events</h3><a data-go="events">See all</a></div><div class="hrow">${ev.slice(0,6).map(evCard).join('')}</div>`:'')+
+  if(this.f==='all'){html=(cs.length?`<div class="sec"><h3>Communities</h3><a data-go="comms">See all</a></div>${cs.slice(0,3).map(cr).join('')}`:'')+(hs.length?`<div class="sec"><h3>Hosts</h3><a data-go="hosts">See all</a></div>${hs.slice(0,3).map(hr).join('')}`:'')+(ev.length?`<div class="sec"><h3>Events</h3><a data-go="events">See all</a></div><div class="hrow">${ev.slice(0,6).map(evCard).join('')}</div>`:'')+
    (ph.length?`<div class="sec"><h3>Photos</h3><a data-go="photos">See all</a></div><div class="grid2">${ph.slice(0,4).map(pc).join('')}</div>`:'')+(rl.length?`<div class="sec"><h3>Reels</h3><a data-go="reels">See all</a></div><div class="grid2">${rl.slice(0,4).map(pc).join('')}</div>`:'');}
-  if(this.f==='events')html=ev.map(evCard).join('');if(this.f==='photos')html=`<div class="grid2" style="margin-top:12px">${ph.map(pc).join('')}</div>`;if(this.f==='reels')html=`<div class="grid2" style="margin-top:12px">${rl.map(pc).join('')}</div>`;if(this.f==='hosts')html=hs.map(hr).join('');
+  if(this.f==='events')html=ev.map(evCard).join('');if(this.f==='photos')html=`<div class="grid2" style="margin-top:12px">${ph.map(pc).join('')}</div>`;if(this.f==='reels')html=`<div class="grid2" style="margin-top:12px">${rl.map(pc).join('')}</div>`;if(this.f==='hosts')html=hs.map(hr).join('');if(this.f==='comms')html=cs.map(cr).join('');
   $('#sRes').innerHTML=html&&html.replace(/<[^>]+>/g,'').trim()||/pcard|prow|ev /.test(html)?html:`<div class="empty" style="margin-top:16px"><b>Nothing found</b>Try another word.</div>`;
   if(this.f==='events')$('#sRes').style.marginTop='16px';
   wireEvCards($('#sRes'));wireFollow($('#sRes'));$$('#sRes [data-go]').forEach(a=>a.onclick=()=>{this.f=a.dataset.go;this.paint();});
-  $$('#sRes .prow').forEach(r=>r.onclick=e=>{if(e.target.closest('[data-fu]'))return;openProfile(r.dataset.u);});
+  $$('#sRes .prow').forEach(r=>r.onclick=e=>{if(e.target.closest('[data-fu]'))return;if(r.dataset.c)openComm(r.dataset.c);else openProfile(r.dataset.u);});
   $$('#sRes .pcard').forEach(c=>c.onclick=()=>{const p=feedAll.find(x=>x.id===c.dataset.p);if(!p)return;if(p.reel||(p.media||[])[0]?.type==='video')openReels(rl,rl.indexOf(p));else openPostPage(p);});}};
 $('#sQ').addEventListener('input',e=>{Search.q=e.target.value.trim();Search.paint();});
 function openPostPage(p){const pg=openPage(`<div id="ppB">${postHTML(p)}</div>`,{title:p.name});wirePosts(pg.querySelector('#ppB'),[p],()=>history.back());}
@@ -555,56 +618,85 @@ function openReels(list,start){if(!list.length)return;const R=document.createEle
   el.querySelector('.who b').onclick=()=>{history.back();setTimeout(()=>openProfile(p.uid),200);};});
  requestAnimationFrame(()=>R.scrollTop=Math.max(0,start)*R.clientHeight);}
 
-/* ================= PROFILES ================= */
-function peopleList(title,list){const p=openPage(`<div>${list.length?list.map(x=>`<div class="prow" data-u="${x.uid}">${av(x.name,x.photo)}<div><b>${esc(x.name||'Someone')}</b></div></div>`).join(''):'<div class="empty">Nobody yet.</div>'}</div>`,{title});$$('.prow',p).forEach(r=>r.onclick=()=>openProfile(r.dataset.u));}
-async function profileHTML(uid,own){const [u,h,g]=await Promise.all([Cloud.loadProfile(uid).catch(()=>null),Cloud.loadHost(uid).catch(()=>null),Cloud.graph(uid).catch(()=>({followers:[],following:[]}))]);
+/* ================= PROFILES (Instagram-style) ================= */
+function peopleList(title,list){const p=openPage(`<div>${list.length?list.map(x=>`<div class="prow" data-u="${x.uid}">${av(x.name,x.photo)}<div><b>${esc(x.name||'Someone')}</b></div>${followBtn(x.uid,x.name)}</div>`).join(''):'<div class="empty">Nobody yet.</div>'}</div>`,{title});wireFollow(p);$$('.prow',p).forEach(r=>r.onclick=e=>{if(e.target.closest('[data-fu]'))return;openProfile(r.dataset.u);});}
+async function profileData(uid,own){const [u,h,g]=await Promise.all([Cloud.loadProfile(uid).catch(()=>null),Cloud.loadHost(uid).catch(()=>null),Cloud.graph(uid).catch(()=>({followers:[],following:[]}))]);
  const host=h&&!h.revoked?h:null,name=host?(host.org||host.name):(u&&u.name)||'Someone',photo=(host&&host.photo)||(u&&u.photo)||(own&&Cloud.user.photo)||'';
- const [posts,evs,going,reps]=await Promise.all([host?Cloud.hostPosts(uid).catch(()=>[]):[],host?Cloud.hostEvents(uid).catch(()=>[]):[],Cloud.myGoing(uid).catch(()=>[]),Cloud.reposts(uid).catch(()=>[])]);
- return {u,host,g,name,photo,posts,evs,going,reps};}
-function profileTop(d,own){const {u,host,g,name,photo}=d;
- return `<div class="prof">${av(name,photo,'l')}<h2>${esc(name)}${host?'<span class="vbadge">✓</span>':''}</h2><div class="dim" style="font-size:13.5px">${esc([host?'Host':'Member',(host&&host.city)||(u&&u.city)].filter(Boolean).join(' · '))}</div>
-  ${(host&&host.bio)||(u&&u.bio)?`<div class="bio">${esc((host&&host.bio)||u.bio)}</div>`:''}
-  ${host&&(host.acts||[]).length?`<div class="tagbox" style="justify-content:center">${host.acts.map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div>`:''}
-  <div class="stats">${host?`<div><b>${d.posts.length}</b><small>Posts</small></div><button data-l="followers"><b>${g.followers.length}</b><small>Followers</small></button><div><b>${d.evs.filter(e=>e.status!=='cancelled').length}</b><small>Events</small></div>`
-   :`<button data-l="following"><b>${g.following.length}</b><small>Following</small></button><div><b>${d.going.length}</b><small>Events</small></div><div><b>${d.reps.length}</b><small>Reposts</small></div>`}</div></div>`;}
-function profileTabs(d,root,tabs){const box=document.createElement('div');box.innerHTML=`<div class="ptabs pills" style="margin:20px 0 12px;padding:0">${tabs.map((t,i)=>`<button class="pill ${i?'':'on'}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div class="ptc"></div>`;root.appendChild(box);
- const paint=k=>{$$('.ptabs .pill',box).forEach(b=>b.classList.toggle('on',b.dataset.t===k));const c=box.querySelector('.ptc');
-  if(k==='posts'||k==='reels'){const l=d.posts.filter(p=>k==='reels'?(p.reel||(p.media||[]).some(x=>x.type==='video')):!(p.reel||(p.media||[]).some(x=>x.type==='video')));
-   c.innerHTML=l.length?`<div class="grid3">${l.map(p=>{const x=(p.media||[])[0];const u=x?(x.type==='video'?Cloud.thumb(x.url):img(x.url,400)):'';return `<div class="g" data-p="${p.id}" style="background-image:url('${esc(u)}')">${x&&x.type==='video'?`<i>▶</i>`:''}${!x?`<span style="padding:8px;display:block;font-size:12px">${esc((p.text||'').slice(0,60))}</span>`:''}</div>`;}).join('')}</div>`:`<div class="empty">No ${k} yet.</div>`;
-   $$('.g',c).forEach(g=>g.onclick=()=>{const p=l.find(x=>x.id===g.dataset.p);if(k==='reels')openReels(l,l.indexOf(p));else openPostPage(p);});}
-  if(k==='events'){const l=d.evs;c.innerHTML=l.length?l.map(e=>evCard(e).replace('</h4>',`</h4>${e.status!=='live'?`<span class="chip ${e.status==='pending'?'warn':'bad'}" style="margin-top:6px">${({pending:'Waiting for venue',declined:'Venue declined',cancelled:'Cancelled'})[e.status]||e.status}</span>`:''}`)).join(''):'<div class="empty">No events yet.</div>';wireEvCards(c);}
-  if(k==='going'){const l=d.going;c.innerHTML=l.length?l.map(x=>`<div class="prow" data-ev="${x.id}"><span class="av" style="border-radius:14px;background-image:url('${esc(img(x.cover,200))}');background-size:cover"></span><div><b>${esc(x.title)}</b><small>${fmtD(x.date).full} · ${fmtT(x.time)} · ${esc(x.place||'')}</small></div></div>`).join(''):'<div class="empty">No events yet. Find something in Events.</div>';wireEvCards(c);}
-  if(k==='reposts'){const l=d.reps;c.innerHTML=l.length?l.map(postHTML).join(''):'<div class="empty">No reposts yet. Tap the repost button on a host’s post to share it here.</div>';wirePosts(c,l);}};
- $$('.ptabs .pill',box).forEach(b=>b.onclick=()=>{buzz(6);paint(b.dataset.t);});paint(tabs[0][0]);}
-async function openProfile(uid){if(!uid)return;if(CU()&&uid===Cloud.user.uid){while(pages.length)history.back();go('me');return;}
+ const [posts,evs,going,reps]=await Promise.all([host?Cloud.hostPosts(uid).then(l=>l.filter(p=>!p.comm)).catch(()=>[]):[],host?Cloud.hostEvents(uid).catch(()=>[]):[],Cloud.myGoing(uid).catch(()=>[]),Cloud.reposts(uid).catch(()=>[])]);
+ return {uid,u,host,g,name,photo,posts,evs,going,reps};}
+const isVid=p=>p.reel||(p.media||[]).some(x=>x.type==='video');
+function gridHTML(l,empty){return l.length?`<div class="grid3 ig-grid">${l.map(p=>{const x=(p.media||[])[0];const u=x?(x.type==='video'?Cloud.thumb(x.url):img(x.url,400)):'';return `<div class="g" data-p="${p.id}" style="background-image:url('${esc(u)}')">${x&&x.type==='video'?`<i>${I('play')}</i>`:(p.media||[]).length>1?`<i>${I('dash')}</i>`:''}${!x?`<span class="gt">${esc((p.text||'').slice(0,80))}</span>`:''}</div>`;}).join('')}</div>`:`<div class="empty" style="margin-top:6px">${empty}</div>`;}
+function wireGrid(c,l,reels){$$('.g',c).forEach(g=>g.onclick=()=>{const p=l.find(x=>x.id===g.dataset.p);if(!p)return;if(reels||isVid(p)){const v=l.filter(isVid);openReels(v,v.indexOf(p));}else openPostList(l,p);});}
+/* tap a grid tile: scroll through all of them, Instagram-style */
+function openPostList(l,p){const pg=openPage(`<div id="plB">${l.map(postHTML).join('')}</div>`,{title:'Posts'});wirePosts(pg.querySelector('#plB'),l,()=>history.back());
+ const el=pg.querySelector(`.post[data-id="${p.id}"]`);if(el)requestAnimationFrame(()=>pg.scrollTop=el.offsetTop-70);}
+function igHead(d,{stats,btns,sub,bio,acts}){
+ return `<div class="ig"><div class="ig-top">${av(d.name,d.photo,'xl')}<div class="ig-r"><b class="ig-n">${esc(d.name)}${d.host||d.comm?'<span class="vbadge">✓</span>':''}</b>
+   <div class="ig-st">${stats.map(s=>`<button ${s.l?`data-l="${s.l}"`:''}><b>${s.n}</b><small>${s.t}</small></button>`).join('')}</div></div></div>
+  <div class="ig-bio">${sub?`<small>${esc(sub)}</small>`:''}${bio?`<p>${linkify(bio)}</p>`:''}${acts&&acts.length?`<div class="tagbox">${acts.map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div>`:''}</div>
+  <div class="ig-btns">${btns}</div></div>`;}
+function igTabs(root,tabs){const box=document.createElement('div');box.innerHTML=`<div class="ig-tabs">${tabs.map((t,i)=>`<button class="${i?'':'on'}" data-t="${t.k}" aria-label="${t.k}">${I(t.i)}</button>`).join('')}</div><div class="ptc"></div>`;root.appendChild(box);
+ const paint=k=>{$$('.ig-tabs button',box).forEach(b=>b.classList.toggle('on',b.dataset.t===k));const t=tabs.find(x=>x.k===k),c=box.querySelector('.ptc');t.paint(c);};
+ $$('.ig-tabs button',box).forEach(b=>b.onclick=()=>{buzz(6);paint(b.dataset.t);});paint(tabs[0].k);}
+function profileTabs(d,root){const T=[];
+ if(d.host){T.push({k:'posts',i:'grid',paint:c=>{const l=d.posts.filter(p=>!isVid(p));c.innerHTML=gridHTML(l,'No posts yet.');wireGrid(c,l);}});
+  T.push({k:'reels',i:'play',paint:c=>{const l=d.posts.filter(isVid);c.innerHTML=gridHTML(l,'No reels yet.');wireGrid(c,l,true);}});}
+ T.push({k:'reposts',i:'rep',paint:c=>{const l=d.reps;c.innerHTML=gridHTML(l,'No reposts yet.');wireGrid(c,l);}});
+ if(d.host)T.push({k:'events',i:'cal',paint:c=>{const l=d.evs;c.innerHTML=l.length?l.map(e=>evCard(e).replace('</h4>',`</h4>${e.status!=='live'?`<span class="chip ${e.status==='pending'?'warn':'bad'}" style="margin-top:6px">${({pending:'Waiting for venue',declined:'Venue declined',cancelled:'Cancelled'})[e.status]||e.status}</span>`:''}`)).join(''):'<div class="empty">No events yet.</div>';wireEvCards(c);}});
+ T.push({k:'going',i:'ticket',paint:c=>{const l=d.going;c.innerHTML=l.length?l.map(x=>`<div class="prow" data-ev="${x.id}"><span class="av" style="border-radius:14px;background:var(--p2) url('${esc(img(x.cover,200))}') center/cover"></span><div><b>${esc(x.title)}</b><small>${fmtD(x.date).full} · ${fmtT(x.time)} · ${esc(x.place||'')}</small></div></div>`).join(''):'<div class="empty">No events yet.</div>';wireEvCards(c);}});
+ igTabs(root,T);}
+function profStats(d){return [{n:d.host?d.posts.length:d.reps.length,t:d.host?'posts':'reposts'},{n:d.g.followers.length,t:'followers',l:'followers'},{n:d.g.following.length,t:'following',l:'following'}];}
+async function openProfile(uid){if(!uid)return;if(CU()&&uid===Cloud.user.uid){closeAll();go('me');return;}
  const p=openPage('<div id="prB"><div class="skel" style="height:200px"></div></div>',{title:''});
- try{await loadGraph();const d=await profileHTML(uid);const B=p.querySelector('#prB');p.querySelector('.phd h2').textContent=d.name;
-  B.innerHTML=profileTop(d)+`<div class="prow2">${d.host?followBtn(uid,d.name).replace('fbtn glass','btn').replace(/class="btn ([^"]*)"/,(m,c)=>`class="btn ${c.includes('on')?'lime':''}"`):''}<button class="btn" id="prMsg">${I('chat')} Message</button></div>`;
-  wireFollow(B,()=>{});B.querySelector('#prMsg').onclick=()=>openChat({uid,name:d.name,photo:d.photo});
+ try{await loadGraph();const d=await profileData(uid);const B=p.querySelector('#prB');p.querySelector('.phd h2').textContent=d.name;const f=iFollow(uid);
+  B.innerHTML=igHead(d,{stats:profStats(d),sub:[d.host?'Host':'',(d.host&&d.host.city)||(d.u&&d.u.city)].filter(Boolean).join(' · '),bio:(d.host&&d.host.bio)||(d.u&&d.u.bio),acts:d.host&&d.host.acts,
+   btns:`<button class="btn ${f?'':'lime'}" data-fu="${uid}" data-fn="${esc(d.name)}">${f?'Following':'Follow'}</button><button class="btn" id="prMsg">Message</button>`});
+  wireFollow(B,()=>{const b=B.querySelector('[data-fu]');b.classList.toggle('lime',!iFollow(uid));});B.querySelector('#prMsg').onclick=()=>openChat({uid,name:d.name,photo:d.photo});
   $$('[data-l]',B).forEach(b=>b.onclick=()=>peopleList(b.dataset.l==='followers'?'Followers':'Following',d.g[b.dataset.l]));
-  profileTabs(d,B,d.host?[['posts','Posts'],['reels','Reels'],['events','Events']]:[['reposts','Reposts'],['going','Events']]);}
+  profileTabs(d,B);}
  catch(e){p.querySelector('#prB').innerHTML=`<div class="empty">Could not load (${esc(e.code||e.message)})</div>`;}}
 const Me={async render(){const B=$('#meBody');if(!CU()){B.innerHTML='';return;}if(!B.children.length)B.innerHTML='<div class="skel" style="height:220px"></div>';
-  const uid=Cloud.user.uid;let d;try{d=await profileHTML(uid,true);}catch(e){B.innerHTML=`<div class="empty">Could not load (${esc(e.code||e.message)})</div>`;return;}
+  const uid=Cloud.user.uid;let d;try{d=await profileData(uid,true);}catch(e){B.innerHTML=`<div class="empty">Could not load (${esc(e.code||e.message)})</div>`;return;}
   const app=d.host?null:await Cloud.myHostApp().catch(()=>null);
-  B.innerHTML=profileTop(d,true)+`<div class="prow2"><button class="btn" id="meEdit">${I('edit')} Edit profile</button>${d.host?`<button class="btn lime" id="meCreate">${I('plus')} Create</button>`:''}</div>`+
-   (d.host?`<div class="tools"><button class="tool" id="tPost"><span class="ic">${I('img')}</span>New post or reel</button><button class="tool" id="tEvent"><span class="ic">${I('cal')}</span>New event</button><button class="tool" id="tVen"><span class="ic">${I('build')}</span>Explore venues</button><button class="tool" id="tDash"><span class="ic">${I('dash')}</span>My events</button></div>`
+  B.innerHTML=igHead(d,{stats:profStats(d),sub:[d.host?'Host':'',(d.host&&d.host.city)||(d.u&&d.u.city)].filter(Boolean).join(' · '),bio:(d.host&&d.host.bio)||(d.u&&d.u.bio),acts:d.host&&d.host.acts,
+   btns:`<button class="btn" id="meEdit">Edit profile</button><button class="btn" id="meShare">Share profile</button>`})+
+   (!d.photo||!((d.host&&d.host.bio)||(d.u&&d.u.bio))?`<button class="evlink" id="meNudge" style="width:100%;text-align:left">${I('edit')}<b style="white-space:normal">Add a profile picture and a short bio so people know who you are</b></button>`:'')+
+   (d.host?`<div class="hl">${[['tPost','img','Post'],['tStory','plus','Story'],['tEvent','cal','Event'],['tVen','build','Venues'],['tDash','dash','My events']].map(([id,i,t])=>`<button id="${id}"><span>${I(i)}</span><small>${t}</small></button>`).join('')}</div>`
     :`<div class="hcard"><b>${app&&app.status==='new'?'Your host application is under review':app&&app.status==='rejected'?'Your host application wasn’t approved':'Host events on AroundMe'}</b><p>${app&&app.status==='new'?'We’ll notify you once it’s approved.':'Run meetups, workshops, games or tours. Post photos and reels, sell tickets and book venues across the city.'}</p>${app&&app.status==='new'?'':`<button class="btn lime sm" id="meHost">${app?'Apply again':'Become a host'}</button>`}</div>`);
-  const tb=document.createElement('div');B.appendChild(tb);
-  profileTabs(d,tb,d.host?[['posts','Posts'],['reels','Reels'],['events','Events'],['going','Going']]:[['going','Going'],['reposts','Reposts']]);
+  const tb=document.createElement('div');B.appendChild(tb);profileTabs(d,tb);
   const m=document.createElement('div');m.className='menu';m.innerHTML=`${Cloud.isAdmin()?`<button id="meAdm">${I('shield')}<span>Admin console</span></button>`:''}<button id="meOut">${I('out')}<span>${Cloud.as!=='admin'?'Back to your account':'Sign out'}</span><small>${esc(Cloud.user.email||'')}</small></button><button disabled>${I('dash')}<span>Version</span><small>${APP_V}</small></button>`;B.appendChild(m);
-  $('#meEdit').onclick=()=>d.host?openHostEdit(d.host):openProfileEdit(d.u);
-  const c=$('#meCreate');if(c)c.onclick=createMenu;const hh=$('#meHost');if(hh)hh.onclick=openHostApply;
-  if(d.host){$('#tPost').onclick=()=>openComposer();$('#tEvent').onclick=()=>openEventForm();$('#tVen').onclick=()=>openVenues();$('#tDash').onclick=()=>openDash();}
+  const edit=()=>d.host?openHostEdit(d.host):openProfileEdit(d.u);$('#meEdit').onclick=edit;const nu=$('#meNudge');if(nu)nu.onclick=edit;
+  $('#meShare').onclick=()=>share(d.name,'Find me on AroundMe','#user-'+uid);
+  const hh=$('#meHost');if(hh)hh.onclick=openHostApply;
+  if(d.host){$('#tPost').onclick=()=>openComposer();$('#tStory').onclick=()=>openComposer({mode:'story'});$('#tEvent').onclick=()=>openEventForm();$('#tVen').onclick=()=>openVenues();$('#tDash').onclick=()=>openDash();}
   $$('#meBody [data-l]').forEach(b=>b.onclick=()=>peopleList(b.dataset.l==='followers'?'Followers':'Following',d.g[b.dataset.l]));
   const a=$('#meAdm');if(a)a.onclick=()=>Admin.open();
   $('#meOut').onclick=async()=>{const o=$('#meOut');if(!o.dataset.a){o.dataset.a=1;o.querySelector('span').textContent='Tap again to confirm';return;}try{await Cloud.signOut();}catch(e){toast(e.message);}};}};
-function openProfileEdit(u){u=u||{};const p=openPage(`<div style="text-align:center"><span id="peAv">${av(u.name||Cloud.user.name,u.photo||Cloud.user.photo,'l')}</span><br><button class="btn sm" id="pePh" style="margin-top:10px">Change photo</button><input type="file" id="peF" accept="image/*" hidden></div>
- <label class="f">Name<input id="peN" maxlength="40" value="${esc(u.name||Cloud.user.name||'')}"></label><label class="f">City<input id="peC" maxlength="40" value="${esc(u.city||'')}"></label><label class="f">About you<textarea id="peB" maxlength="200">${esc(u.bio||'')}</textarea></label>
- <button class="btn lime w" style="margin-top:18px" id="peGo">Save</button>`,{title:'Edit profile'});let photo=u.photo||'';
- p.querySelector('#pePh').onclick=()=>p.querySelector('#peF').click();
- p.querySelector('#peF').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('Uploading…');try{const m=await Cloud.uploadMedia(f);photo=m.url.replace('/upload/','/upload/w_400,h_400,c_fill,g_face,q_auto,f_auto/');p.querySelector('#peAv').innerHTML=av('',photo,'l');}catch(er){toast(er.message);}};
+function photoPicker(root,initName,initPhoto,onPhoto){const box=root.querySelector('.pp');box.innerHTML=`<span class="ppav">${av(initName,initPhoto,'xl')}</span><br><button class="btn sm" style="margin-top:10px">${initPhoto?'Change photo':'Upload photo'}</button><input type="file" accept="image/*" hidden>`;
+ const inp=box.querySelector('input');box.querySelector('.btn').onclick=()=>inp.click();box.querySelector('.ppav').onclick=()=>inp.click();
+ inp.onchange=async e=>{const f=e.target.files[0];if(!f)return;box.querySelector('.ppav').innerHTML=`<img class="av xl" src="${URL.createObjectURL(f)}" style="opacity:.5">`;toast('Uploading…');
+  try{const m=await Cloud.uploadMedia(f);const u=m.url.replace('/upload/','/upload/w_400,h_400,c_fill,g_face,q_auto,f_auto/');box.querySelector('.ppav').innerHTML=av('',u,'xl');onPhoto(u);toast('Photo ready, tap Save');}catch(er){toast(er.message);}};}
+function openProfileEdit(u){u=u||{};let photo=u.photo||Cloud.user.photo||'';const p=openPage(`<div class="pp" style="text-align:center"></div>
+ <label class="f">Name<input id="peN" maxlength="40" value="${esc(u.name||Cloud.user.name||'')}"></label><label class="f">City<input id="peC" maxlength="40" value="${esc(u.city||'')}"></label><label class="f">Bio<textarea id="peB" maxlength="200" placeholder="A line or two about you">${esc(u.bio||'')}</textarea></label>
+ <button class="btn lime w" style="margin-top:18px" id="peGo">Save</button>`,{title:'Edit profile'});photoPicker(p,u.name||Cloud.user.name,photo,x=>photo=x);
  p.querySelector('#peGo').onclick=async()=>{const n=p.querySelector('#peN').value.trim();if(!n){toast('Add your name');return;}try{await Cloud.saveProfile({name:n,city:p.querySelector('#peC').value.trim(),bio:p.querySelector('#peB').value.trim(),photo});Cloud.user.name=n;if(photo)Cloud.user.photo=photo;paintTabAv();toast('Saved');history.back();Me.render();}catch(e){toast(e.code||e.message);}};}
+
+/* ================= COMMUNITIES ================= */
+let commCache=null;async function loadComms(force){if(!commCache||force)commCache=await Cloud.comms().catch(()=>[]);return commCache;}
+async function openComm(id){const p=openPage('<div id="cmB"><div class="skel" style="height:200px"></div></div>',{title:''});
+ try{const [c,posts,members]=await Promise.all([Cloud.comm(id),Cloud.commPosts(id).catch(()=>[]),Cloud.commMembers(id).catch(()=>[]),loadMyComms()]);
+  if(!c){p.querySelector('#cmB').innerHTML='<div class="empty">Community not found.</div>';return;}
+  const B=p.querySelector('#cmB');p.querySelector('.phd h2').textContent=c.name;B.innerHTML='';let joined=inComm(id);const adm=Cloud.isAdmin()&&Cloud.as==='admin';
+  const paintTop=()=>{B.querySelector('.ig')&&B.querySelector('.ig').remove();B.insertAdjacentHTML('afterbegin',igHead({name:c.name,photo:c.photo,comm:1},{stats:[{n:posts.length,t:'posts'},{n:Math.max(c.members||0,members.length),t:'members',l:'members'},{n:posts.filter(isVid).length,t:'reels'}],
+   sub:['Community',c.act,c.city].filter(Boolean).join(' · '),bio:c.about,btns:`<button class="btn ${joined?'':'lime'}" id="cmJoin">${joined?'Joined ✓':'Join'}</button>${adm?`<button class="btn" id="cmPost">${I('plus')} Post</button><button class="btn" id="cmStory">Story</button>`:`<button class="btn" id="cmShare">Share</button>`}`}));
+   B.querySelector('#cmJoin').onclick=async()=>{const on=!joined;try{await Cloud.joinComm(c,on);joined=on;c.members=(c.members||0)+(on?1:-1);if(on)members.unshift({uid:Cloud.user.uid,name:Cloud.user.name,photo:Cloud.user.photo});else members.splice(members.findIndex(m=>m.uid===Cloud.user.uid),1);await loadMyComms(true);Home.last=0;toast(on?`Joined ${c.name}. Its posts now show in your feed.`:'Left community');buzz(on?[10,30,10]:6);paintTop();}catch(e){toast('Could not '+(on?'join':'leave')+': '+(e.code||e.message));}};
+   const sp=B.querySelector('#cmPost');if(sp)sp.onclick=()=>openComposer({comm:c});const ss=B.querySelector('#cmStory');if(ss)ss.onclick=()=>openComposer({comm:c,mode:'story'});
+   const sh=B.querySelector('#cmShare');if(sh)sh.onclick=()=>share(c.name,c.about||'Join on AroundMe','#comm-'+c.id);
+   $$('[data-l="members"]',B).forEach(b=>b.onclick=()=>peopleList('Members',members));};
+  paintTop();
+  igTabs(B,[{k:'posts',i:'grid',paint:x=>{const l=posts.filter(q=>!isVid(q));x.innerHTML=gridHTML(l,'No posts yet.');wireGrid(x,l);}},{k:'reels',i:'play',paint:x=>{const l=posts.filter(isVid);x.innerHTML=gridHTML(l,'No reels yet.');wireGrid(x,l,true);}},
+   {k:'members',i:'users',paint:x=>{x.innerHTML=members.length?members.map(m=>`<div class="prow" data-u="${m.uid}">${av(m.name,m.photo)}<div><b>${esc(m.name||'Member')}</b></div>${followBtn(m.uid,m.name)}</div>`).join(''):'<div class="empty">No members yet. Be the first to join.</div>';wireFollow(x);$$('.prow',x).forEach(r=>r.onclick=e=>{if(e.target.closest('[data-fu]'))return;openProfile(r.dataset.u);});}}]);}
+ catch(e){p.querySelector('#cmB').innerHTML=`<div class="empty">Could not load (${esc(e.code||e.message)})</div>`;}}
 
 /* ================= HOST: apply, edit, create ================= */
 function chipsInput(root,id,init,opts){const box=root.querySelector('#'+id);let l=[...(init||[])];
@@ -632,31 +724,41 @@ function openHostEdit(h){const p=openPage(`<div style="text-align:center"><span 
  p.querySelector('#heF').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('Uploading…');try{const m=await Cloud.uploadMedia(f);photo=m.url.replace('/upload/','/upload/w_400,h_400,c_fill,g_face,q_auto,f_auto/');p.querySelector('#heAv').innerHTML=av('',photo,'l');}catch(er){toast(er.message);}};
  p.querySelector('#heGo').onclick=async()=>{const u=p.querySelector('#heU').value.trim();if(u&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(u)){toast('That doesn’t look like a UPI ID (name@bank)');return;}
   try{await Cloud.saveHost({org:p.querySelector('#heO').value.trim(),name:p.querySelector('#heN').value.trim(),city:p.querySelector('#heC').value.trim(),acts:acts(),bio:p.querySelector('#heB').value.trim(),upi:u,photo});await Cloud.refreshHost();toast('Saved');history.back();Me.render();}catch(e){toast(e.code||e.message);}};}
-function createMenu(){sheet(`<h3>Create</h3><div class="tools" style="margin-top:8px"><button class="tool" id="cmP"><span class="ic">${I('img')}</span>Photo post</button><button class="tool" id="cmR"><span class="ic">${I('video')}</span>Reel</button><button class="tool" id="cmE"><span class="ic">${I('cal')}</span>Event</button><button class="tool" id="cmV"><span class="ic">${I('build')}</span>Find a venue</button></div>`);
- $('#cmP').onclick=()=>{hideSheet();setTimeout(()=>openComposer(),250);};$('#cmR').onclick=()=>{hideSheet();setTimeout(()=>openComposer({reel:true}),250);};$('#cmE').onclick=()=>{hideSheet();setTimeout(()=>openEventForm(),250);};$('#cmV').onclick=()=>{hideSheet();setTimeout(()=>openVenues(),250);};}
+function createMenu(){sheet(`<h3>Create</h3><div class="tools" style="margin-top:8px"><button class="tool" id="cmP"><span class="ic">${I('img')}</span>Photo post</button><button class="tool" id="cmR"><span class="ic">${I('video')}</span>Reel</button><button class="tool" id="cmS"><span class="ic">${I('plus')}</span>Story</button><button class="tool" id="cmE"><span class="ic">${I('cal')}</span>Event</button></div>`);
+ const go2=f=>()=>{hideSheet();setTimeout(f,250);};$('#cmP').onclick=go2(()=>openComposer());$('#cmR').onclick=go2(()=>openComposer({mode:'reel'}));$('#cmS').onclick=go2(()=>openComposer({mode:'story'}));$('#cmE').onclick=go2(()=>openEventForm());}
 $('#bPlus').onclick=()=>{buzz(8);createMenu();};
-/* composer: photos (up to 10) or one reel video */
-async function openComposer(o={}){let files=[],reel=!!o.reel;const mine=(await Cloud.hostEvents(Cloud.user.uid).catch(()=>[])).filter(e=>e.status!=='cancelled');
- const p=openPage(`<div class="seg"><button data-m="0" class="${reel?'':'on'}">${I('img')} Photos</button><button data-m="1" class="${reel?'on':''}">${I('video')} Reel</button></div>
+/* composer: photos (up to 10), one reel video, or a 24-hour story; for a host, or for a community (admin) */
+async function openComposer(o={}){let files=[],mode=o.mode||(o.reel?'reel':'photos');const comm=o.comm||null;
+ const mine=comm?[]:(await Cloud.hostEvents(Cloud.user.uid).catch(()=>[])).filter(e=>e.status!=='cancelled');
+ const p=openPage(`${comm?`<div class="evlink" style="margin:0 0 4px">${av(comm.name,comm.photo,'s')}<b>Posting as ${esc(comm.name)}</b></div>`:''}
+  <div class="seg"><button data-m="photos">${I('img')} Photos</button><button data-m="reel">${I('video')} Reel</button><button data-m="story">${I('plus')} Story</button></div>
   <div class="mpick" id="cpM"></div><input type="file" id="cpF" hidden><input type="file" id="cpC" hidden>
-  <label class="f">Caption<textarea id="cpT" maxlength="2000" placeholder="Say something about it. #hashtags work"></textarea></label>
-  <label class="f">Link to an event (optional)<select id="cpE"><option value="">No event</option>${mine.map(e=>`<option value="${e.id}" ${o.event===e.id?'selected':''}>${esc(e.title)} · ${fmtD(e.date).full}</option>`).join('')}</select></label>
+  <div id="cpX"><label class="f">Caption<textarea id="cpT" maxlength="2000" placeholder="Say something about it. #hashtags work"></textarea></label>
+  ${comm?'':`<label class="f">Link to an event (optional)<select id="cpE"><option value="">No event</option>${mine.map(e=>`<option value="${e.id}" ${o.event===e.id?'selected':''}>${esc(e.title)} · ${fmtD(e.date).full}</option>`).join('')}</select></label>`}</div>
+  <p class="dim" id="cpSt" style="font-size:13px" hidden>Stories show at the top of the feed for 24 hours.</p>
   <button class="btn lime w" style="margin-top:18px" id="cpGo">Share</button>`,{title:'New post'});
- const paint=()=>{const box=p.querySelector('#cpM');box.innerHTML=files.map((f,i)=>`<div class="t" style="${f.type.startsWith('image')?`background-image:url('${f.url}')`:''}">${f.type.startsWith('video')?`<video src="${f.url}" muted playsinline></video>`:''}<button data-i="${i}">×</button></div>`).join('')+
-  ((reel?files.length<1:files.length<10)?`<button class="add" id="cpAdd">${I(reel?'video':'img')}<span>${reel?'Choose video':'Add photos'}</span></button><button class="add" id="cpCam">${I('plus')}<span>${reel?'Record':'Camera'}</span></button>`:'');
+ const one=()=>mode!=='photos',acc=()=>mode==='reel'?'video/*':mode==='story'?'image/*,video/*':'image/*';
+ const paint=()=>{$$('.seg button',p).forEach(x=>x.classList.toggle('on',x.dataset.m===mode));p.querySelector('#cpX').hidden=mode==='story';p.querySelector('#cpSt').hidden=mode!=='story';
+  p.querySelector('.phd h2').textContent=mode==='story'?'New story':mode==='reel'?'New reel':'New post';
+  const box=p.querySelector('#cpM');box.innerHTML=files.map((f,i)=>`<div class="t" style="${f.type.startsWith('image')?`background-image:url('${f.url}')`:''}">${f.type.startsWith('video')?`<video src="${f.url}" muted playsinline></video>`:''}<button data-i="${i}">×</button></div>`).join('')+
+  ((one()?files.length<1:files.length<10)?`<button class="add" id="cpAdd">${I(mode==='reel'?'video':'img')}<span>${mode==='reel'?'Choose video':mode==='story'?'Photo or video':'Add photos'}</span></button><button class="add" id="cpCam">${I('plus')}<span>${mode==='reel'?'Record':'Camera'}</span></button>`:'');
   $$('[data-i]',box).forEach(b=>b.onclick=()=>{files.splice(+b.dataset.i,1);paint();});
-  const a=box.querySelector('#cpAdd');if(a)a.onclick=()=>{const f=p.querySelector('#cpF');f.accept=reel?'video/*':'image/*';f.multiple=!reel;f.click();};
-  const c=box.querySelector('#cpCam');if(c)c.onclick=()=>{const f=p.querySelector('#cpC');f.accept=reel?'video/*':'image/*';f.setAttribute('capture','environment');f.click();};};
- const take=e=>{for(const f of [...e.target.files]){if(reel?files.length>=1:files.length>=10)break;if(f.size>(reel?95:20)*1048576){toast(reel?'Video too big (max ~95 MB)':'Photo too big (max 20 MB)');continue;}files.push({file:f,type:f.type||(reel?'video/mp4':'image/jpeg'),url:URL.createObjectURL(f)});}e.target.value='';paint();};
+  const a=box.querySelector('#cpAdd');if(a)a.onclick=()=>{const f=p.querySelector('#cpF');f.accept=acc();f.multiple=!one();f.click();};
+  const c=box.querySelector('#cpCam');if(c)c.onclick=()=>{const f=p.querySelector('#cpC');f.accept=mode==='reel'?'video/*':'image/*';f.setAttribute('capture','environment');f.click();};};
+ const take=e=>{for(const f of [...e.target.files]){if(one()?files.length>=1:files.length>=10)break;const vid=(f.type||'').startsWith('video');if(f.size>(vid?95:20)*1048576){toast(vid?'Video too big (max ~95 MB)':'Photo too big (max 20 MB)');continue;}files.push({file:f,type:f.type||(mode==='reel'?'video/mp4':'image/jpeg'),url:URL.createObjectURL(f)});}e.target.value='';paint();};
  p.querySelector('#cpF').onchange=take;p.querySelector('#cpC').onchange=take;
- $$('.seg button',p).forEach(b=>b.onclick=()=>{reel=b.dataset.m==='1';files=[];$$('.seg button',p).forEach(x=>x.classList.toggle('on',x===b));paint();});paint();
- p.querySelector('#cpGo').onclick=async()=>{const btn=p.querySelector('#cpGo'),text=p.querySelector('#cpT').value.trim();if(!files.length&&!text){toast('Add a photo, a video or a caption');return;}if(reel&&!files.length){toast('Choose a video for your reel');return;}
+ $$('.seg button',p).forEach(b=>b.onclick=()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;files=[];paint();});paint();
+ p.querySelector('#cpGo').onclick=async()=>{const btn=p.querySelector('#cpGo'),text=mode==='story'?'':p.querySelector('#cpT').value.trim();
+  if(mode==='story'&&!files.length){toast('Choose a photo or video for your story');return;}if(!files.length&&!text){toast('Add a photo, a video or a caption');return;}if(mode==='reel'&&!files.length){toast('Choose a video for your reel');return;}
   btn.disabled=true;try{const media=[];for(let i=0;i<files.length;i++)media.push(await Cloud.uploadMedia(files[i].file,x=>btn.textContent=`Uploading ${files.length>1?(i+1)+'/'+files.length+' · ':''}${Math.round(x*100)}%`));
-   btn.textContent='Posting…';const tags=[...new Set([...text.matchAll(/#([\p{L}\p{N}_]{2,40})/gu)].map(m=>m[1]))];
-   await Cloud.createPost({text,media,reel,event:p.querySelector('#cpE').value,tags});confetti();toast('Shared!');history.back();Home.last=0;feedAll=[];go('home');Home.show();}
+   btn.textContent='Posting…';
+   if(mode==='story'){await Cloud.createStory(media[0],comm);toast('Story shared');}
+   else{const tags=[...new Set([...text.matchAll(/#([\p{L}\p{N}_]{2,40})/gu)].map(m=>m[1]))];const ev=p.querySelector('#cpE');
+    await Cloud.createPost({text,media,reel:mode==='reel',event:ev?ev.value:'',tags,comm});confetti();toast('Shared!');}
+   closeAll();Home.last=0;feedAll=[];go('home');Home.show();}
   catch(e){toast('Could not post: '+(e.code||e.message));btn.disabled=false;btn.textContent='Share';}};}
 /* event form (create or edit) */
-async function openEventForm(o={}){const e=o.edit||{},edit=!!o.edit;let venue=o.venue||null,cover=e.cover||'',coverFile=null,loc=e.lat?{lat:e.lat,lng:e.lng}:null,mode=venue||e.venue?'venue':'place';
+async function openEventForm(o={}){const e=o.edit||{},edit=!!o.edit;let venue=o.venue||null,cover=e.cover||'',coverFile=null,loc=e.lat?{lat:e.lat,lng:e.lng}:null,mode='venue';
  const t=new Date(Date.now()+3*864e5).toISOString().slice(0,10);
  const p=openPage(`<div class="mpick" style="margin-top:0"><div class="t" id="efCv" style="width:100%;height:190px;border-radius:22px;${cover?`background-image:url('${esc(img(cover,900))}')`:''}">${cover?'':`<button class="add" style="width:100%;height:100%;border:0;border-radius:22px;background:none">${I('img')}<span>Add a cover photo</span></button>`}</div></div><input type="file" id="efF" accept="image/*" hidden>
   <label class="f">Headline<input id="efT" maxlength="90" value="${esc(e.title||'')}" placeholder="e.g. Sunrise trek to Polo Forest"></label>
@@ -666,8 +768,7 @@ async function openEventForm(o={}){const e=o.edit||{},edit=!!o.edit;let venue=o.
   <div class="two"><label class="f">Spaces<input id="efN" inputmode="numeric" maxlength="5" value="${e.spots||''}" placeholder="No limit"></label><label class="f">Registration fee (₹)<input id="efP" inputmode="numeric" maxlength="6" value="${e.fee||''}" placeholder="Free"></label></div>
   <div class="f" id="efI">What's included<input placeholder="e.g. Breakfast, guide, transport · press enter" style="margin-top:7px"><div class="tagbox"></div></div>
   <label class="f">About the event<textarea id="efB" maxlength="1500" placeholder="What happens, who it’s for, what to bring">${esc(e.about||'')}</textarea></label>
-  ${edit?`<p class="dim" style="font-size:13px">Venue and date can’t be changed once published. Cancel and create a new event if they change.</p>`:`<div class="f">Where<div class="seg"><button data-w="venue" class="${mode==='venue'?'on':''}">${I('build')} Listed venue</button><button data-w="place" class="${mode==='place'?'on':''}">${I('pin')} Other place</button></div></div>
-  <div id="efWhere"></div>`}
+  ${edit?`<p class="dim" style="font-size:13px">Venue and date can’t be changed once published. Cancel and create a new event if they change.</p>`:`<div class="f">Venue</div><div id="efWhere"></div>`}
   <button class="btn lime w" style="margin-top:20px" id="efGo">${edit?'Save changes':'Publish event'}</button>`,{title:edit?'Edit event':'New event'});
  const incl=chipsInput(p,'efI',e.incl||[]);
  const cv=p.querySelector('#efCv');cv.onclick=()=>p.querySelector('#efF').click();
@@ -684,7 +785,7 @@ async function openEventForm(o={}){const e=o.edit||{},edit=!!o.edit;let venue=o.
  p.querySelector('#efGo').onclick=async()=>{const btn=p.querySelector('#efGo'),v=id=>{const x=p.querySelector('#'+id);return x?x.value.trim():'';};
   const d={title:v('efT'),act:v('efA'),date:v('efD'),time:v('efS'),end:v('efE'),spots:parseInt(v('efN'))||0,fee:parseInt(v('efP'))||0,incl:incl(),about:v('efB')};
   if(!d.title){toast('Add a headline');return;}if(!edit&&!d.date){toast('Pick a date');return;}
-  if(!edit){if(mode==='venue'){if(!venue){toast('Choose a venue, or switch to Other place');return;}Object.assign(d,{venue:venue.id,venueName:venue.name,city:venue.city,place:venue.addr,lat:venue.lat||undefined,lng:venue.lng||undefined,note:v('efNote')});}
+  if(!edit){if(mode==='venue'){if(!venue){toast('Choose a venue');return;}Object.assign(d,{venue:venue.id,venueName:venue.name,city:venue.city,place:venue.addr,lat:venue.lat||undefined,lng:venue.lng||undefined,note:v('efNote')});}
    else{d.place=v('efPl');d.city=v('efC');if(!d.place){toast('Add the place');return;}const L=loc||parseLoc(v('efL'));if(L){d.lat=L.lat;d.lng=L.lng;}}}
   btn.disabled=true;try{if(coverFile){btn.textContent='Uploading cover…';const m=await Cloud.uploadMedia(coverFile);cover=m.url;}d.cover=cover;
    if(edit){await Cloud.updateEvent(e.id,d);toast('Saved');}else{btn.textContent='Publishing…';const id=await Cloud.createEvent(d);confetti();toast(d.venue?'Sent! It goes live when the venue accepts.':'Your event is live!');}
@@ -729,7 +830,7 @@ function badges(){const a=ntfs.filter(n=>!n.read).length,b=unread();const x=$('#
 $('#bBell').onclick=()=>{if(!CU())return;buzz(6);const fresh=new Set(ntfs.filter(n=>!n.read).map(n=>n.id));
  const p=openPage(`<div>${ntfs.length?ntfs.map(n=>`<div class="prow" data-n="${n.id}" style="${fresh.has(n.id)?'background:rgba(214,242,140,.06);border-radius:14px;padding-left:8px':''}">${av(n.fromName,n.fromPhoto)}<div><b>${esc(n.fromName)} <span class="dim" style="font-weight:500">${esc(NT[n.kind]||'')}</span></b><small>${esc(n.text||'')} · ${ago(n.t)}</small></div></div>`).join(''):'<div class="empty"><b>No notifications yet</b>Likes, comments, registrations and approvals show up here.</div>'}</div>`,{title:'Notifications'});
  if(fresh.size)setTimeout(()=>Cloud.markRead([...fresh]),800);
- $$('[data-n]',p).forEach(r=>r.onclick=()=>{const n=ntfs.find(x=>x.id===r.dataset.n);if(!n)return;if(n.col==='posts')Cloud.post(n.ref).then(x=>x&&openPostPage(x));else if(n.col==='events')openEvent(n.ref);else if(n.kind==='host'){while(pages.length)history.back();go('me');}else openProfile(n.from);});};
+ $$('[data-n]',p).forEach(r=>r.onclick=()=>{const n=ntfs.find(x=>x.id===r.dataset.n);if(!n)return;if(n.col==='posts')Cloud.post(n.ref).then(x=>x&&openPostPage(x));else if(n.col==='events')openEvent(n.ref);else if(n.kind==='host'){closeAll();go('me');}else openProfile(n.from);});};
 function chatOther(c){const me=Cloud.user.uid,o=c.members.find(x=>x!==me)||me;return {uid:o,name:(c.names||{})[o]||'Someone',photo:(c.photos||{})[o]||''};}
 function paintDMs(){if(!CU())return;const me=Cloud.user.uid;
  $('#dmList').innerHTML=chats.length?chats.map(c=>{const o=chatOther(c),un=c.lastFrom!==me&&(c.seenMs[me]||0)<c.t-1;return `<div class="prow" data-c="${c.id}">${av(o.name,o.photo)}<div><b>${esc(o.name)}</b><small style="${un?'color:var(--text);font-weight:600':''}">${c.lastFrom===me?'You: ':''}${esc(c.last||'')}</small></div><small class="dim">${ago(c.t)}</small>${un?'<i style="width:9px;height:9px;border-radius:50%;background:var(--lime)"></i>':''}</div>`;}).join('')
@@ -749,14 +850,14 @@ function openChat(o){if(!CU()||o.uid===Cloud.user.uid)return;chatWith=o;const ci
 const Admin={tab:'over',
  open(){if(!Cloud.isAdmin())return;$('#adm').hidden=false;history.pushState({adm:1},'');this.tabs();this.paint();},
  close(){$('#adm').hidden=true;},
- tabs(){const T=[['over','Overview'],['apps','Host apps'],['hosts','Hosts'],['venues','Venues'],['reqs','Venue requests'],['events','Events'],['mod','Moderation'],['users','Users'],['test','Test']];
+ tabs(){const T=[['over','Overview'],['apps','Host apps'],['hosts','Hosts'],['comms','Communities'],['venues','Venues'],['reqs','Venue requests'],['events','Events'],['mod','Moderation'],['users','Users'],['test','Test']];
   $('#admTabs').innerHTML=T.map(([k,n])=>`<button class="pill ${this.tab===k?'on':''}" data-a="${k}">${n}</button>`).join('');$$('#admTabs .pill').forEach(b=>b.onclick=()=>{this.tab=b.dataset.a;this.tabs();this.paint();});},
  async paint(){const B=$('#admBody'),k=this.tab;B.innerHTML='<div class="skel" style="height:120px"></div>';const A=Cloud.admin;
   const err=e=>B.innerHTML=`<div class="empty">Error: ${esc(e.code||e.message)}</div>`;
   const act=async(fn,msg)=>{try{await fn();toast(msg||'Done');this.paint();}catch(e){toast(e.code||e.message);}};
   try{
   if(k==='over'){const s=await A.stats(),c=await Cloud.config().catch(()=>({}));
-   B.innerHTML=`<div class="stg"><div><b>${s.users}</b><small>Users</small></div><div><b>${s.hosts}</b><small>Hosts</small></div><div><b>${s.venues}</b><small>Venues</small></div><div><b>${s.events}</b><small>Events</small></div><div><b>${s.posts}</b><small>Posts</small></div><div><b>${s.apps}</b><small>New host apps</small></div><div style="grid-column:span 3"><b>${s.reqs}</b><small>Venue requests waiting</small></div></div>
+   B.innerHTML=`<div class="stg"><div><b>${s.users}</b><small>Users</small></div><div><b>${s.hosts}</b><small>Hosts</small></div><div><b>${s.venues}</b><small>Venues</small></div><div><b>${s.events}</b><small>Events</small></div><div><b>${s.posts}</b><small>Posts</small></div><div><b>${s.apps}</b><small>New host apps</small></div><div><b>${s.comms}</b><small>Communities</small></div><div style="grid-column:span 2"><b>${s.reqs}</b><small>Venue requests waiting</small></div></div>
     <div class="ah">Announcement on Home</div><label class="f" style="margin-top:0"><textarea id="aAnn" maxlength="280" placeholder="Leave empty for none">${esc(c.announce||'')}</textarea></label><button class="btn lime sm" style="margin-top:10px" id="aAnnGo">Save announcement</button>`;
    $('#aAnnGo').onclick=()=>act(()=>A.setConfig({announce:$('#aAnn').value.trim()}).then(()=>annTxt=null),'Saved');}
   if(k==='apps'){const l=await A.hostApps(),ST={new:'warn',approved:'ok',rejected:'bad'};
@@ -775,6 +876,12 @@ const Admin={tab:'over',
    $('#aVImp').onclick=async()=>{const bt=$('#aVImp');bt.disabled=true;try{const r=await fetch('data/ahmedabad.json');const j=await r.json();const arr=Array.isArray(j)?j:(j.venues||j.places||[]);const have=new Set(l.map(v=>v.name.toLowerCase()));let n=0;
     for(const x of arr){const name=x.name||x.title;if(!name||have.has(name.toLowerCase()))continue;await A.saveVenue({name,addr:x.addr||x.address||x.area||'',city:x.city||'Ahmedabad',acts:x.acts||x.activities||(x.tags||[]).concat(x.cat?[x.cat]:[]),capacity:x.capacity||0,info:x.info||x.desc||'',price:x.price||'',photos:[],lat:x.lat||0,lng:x.lng||x.lon||0,hidden:true});n++;bt.textContent=`Imported ${n}…`;}
     toast(`Imported ${n} venues as hidden. Check each one, add photos and unhide.`);this.paint();}catch(e){toast(e.code||e.message);bt.disabled=false;}};}
+  if(k==='comms'){const l=await Cloud.comms();
+   B.innerHTML=`<button class="btn lime sm" id="aCNew" style="margin-bottom:12px">${I('plus')} New community</button>`+(l.length?l.map(c=>`<div class="ar"><div style="display:flex;gap:10px;align-items:center">${av(c.name,c.photo)}<div style="flex:1"><b>${esc(c.name)}</b><small>${esc([c.act,c.city,(c.members||0)+' members'].filter(Boolean).join(' · '))}</small></div></div><div class="row"><button class="ab lime" data-p="${c.id}">Post</button><button class="ab" data-s="${c.id}">Story</button><button class="ab" data-o="${c.id}">Open</button><button class="ab" data-e="${c.id}">Edit</button><button class="ab red" data-d="${c.id}">Delete</button></div></div>`).join(''):'<div class="empty">No communities yet. Create one for each activity or group, like Ahmedabad Runners or Weekend Trekkers.</div>');
+   const f=id=>l.find(c=>c.id===id);$('#aCNew').onclick=()=>this.commForm();$$('[data-e]',B).forEach(b=>b.onclick=()=>this.commForm(f(b.dataset.e)));
+   $$('[data-p]',B).forEach(b=>b.onclick=()=>{this.close();openComposer({comm:f(b.dataset.p)});});$$('[data-s]',B).forEach(b=>b.onclick=()=>{this.close();openComposer({comm:f(b.dataset.s),mode:'story'});});
+   $$('[data-o]',B).forEach(b=>b.onclick=()=>{this.close();openComm(b.dataset.o);});
+   $$('[data-d]',B).forEach(b=>b.onclick=()=>{if(!b.dataset.a){b.dataset.a=1;b.textContent='Tap again';return;}act(()=>A.deleteComm(b.dataset.d).then(()=>commCache=null),'Deleted');});}
   if(k==='reqs'){const l=await A.venueReqs();
    B.innerHTML=l.length?l.map(r=>`<div class="ar"><b>${esc(r.venueName)}</b><small>${esc(r.eventTitle)} by ${esc(r.hostName)}<br>${fmtD(r.date).full} · ${fmtT(r.time)}${r.end?'–'+fmtT(r.end):''} · ${r.spots||'open'} spots${r.note?`<br>Note: ${esc(r.note)}`:''}</small><div class="row"><span class="chip ${r.status==='accepted'?'ok':r.status==='declined'?'bad':'warn'}">${esc(r.status)}</span>${r.status==='new'?`<button class="ab lime" data-ok="${r.id}">Accept</button><button class="ab red" data-no="${r.id}">Decline</button>`:''}<button class="ab" data-ev="${esc(r.event)}">Event</button></div></div>`).join(''):'<div class="empty">No venue requests yet.</div>';
    const dec=(id,ok)=>act(async()=>{const r=l.find(x=>x.id===id);await A.decideVenue(r,ok);Cloud.notify(r.host,'venue',{ref:r.event,col:'events',text:`${r.venueName} ${ok?'accepted':'declined'} “${r.eventTitle}”.${ok?' Your event is live!':''}`});evCache=[];},ok?'Accepted · event is live':'Declined');
@@ -803,6 +910,12 @@ const Admin={tab:'over',
    $$('[data-mh]',B).forEach(b=>b.onclick=()=>act(()=>A.makeHost({uid:b.dataset.mh,name:b.dataset.n.replace(' (bot)',''),city:'Ahmedabad'}),'Now a host'));
    $('#aPurge').onclick=async()=>{const b=$('#aPurge');if(!b.dataset.a){b.dataset.a=1;b.textContent='Tap again to delete';return;}b.disabled=true;b.textContent='Cleaning…';try{const n=await A.purgeOld();toast(`Removed ${n} old items`);}catch(e){toast(e.code||e.message);}b.disabled=false;b.textContent='Clean up';};}
   }catch(e){err(e);}},
+ commForm(c){c=c||{};let photo=c.photo||'';
+  sheet(`<h3>${c.id?'Edit community':'New community'}</h3><div class="pp" style="text-align:center"></div><label class="f">Name<input id="cfN" maxlength="60" value="${esc(c.name||'')}" placeholder="e.g. Ahmedabad Runners"></label>
+   <div class="two"><label class="f">Activity<input id="cfA" maxlength="30" list="actList2" value="${esc(c.act||'')}"><datalist id="actList2">${ACTS.map(a=>`<option value="${esc(a)}">`).join('')}</datalist></label><label class="f">City<input id="cfC" maxlength="40" value="${esc(c.city||'Ahmedabad')}"></label></div>
+   <label class="f">About<textarea id="cfB" maxlength="400" placeholder="Who it’s for and what members get">${esc(c.about||'')}</textarea></label><button class="btn lime w" style="margin-top:16px" id="cfGo">Save</button>`);
+  photoPicker($('#shBody'),c.name||'C',photo,x=>photo=x);
+  $('#cfGo').onclick=async()=>{const name=$('#cfN').value.trim();if(!name){toast('Add a name');return;}try{await Cloud.admin.saveComm({name,act:$('#cfA').value.trim(),city:$('#cfC').value.trim(),about:$('#cfB').value.trim(),photo},c.id);commCache=null;hideSheet();toast('Saved');this.paint();}catch(e){toast(e.code||e.message);}};},
  venueForm(v){v=v||{};let photos=[...(v.photos||[])];const isNew=!v.id;
   sheet(`<h3>${isNew?'Add venue':'Edit venue'}</h3><label class="f">Name<input id="vfN" maxlength="80" value="${esc(v.name||'')}"></label><label class="f">Address<input id="vfA" maxlength="160" value="${esc(v.addr||'')}"></label>
    <div class="two"><label class="f">City<input id="vfC" maxlength="40" value="${esc(v.city||'Ahmedabad')}"></label><label class="f">Capacity<input id="vfK" inputmode="numeric" value="${v.capacity||''}"></label></div>
@@ -835,11 +948,14 @@ $('#asCon').onclick=()=>{$('#asPop').hidden=true;if(Cloud.as!=='admin'){toast('S
 function paintTabAv(){const u=CU()?Cloud.user:null,h=Cloud&&Cloud.host,ph=(h&&h.photo)||(u&&u.photo),n=(h&&(h.org||h.name))||(u&&u.name)||'?';
  const t=$('#tabAv');t.outerHTML=ph?`<img class="av" id="tabAv" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">`:`<span class="av" id="tabAv">${esc(n[0].toUpperCase())}</span>`;}
 $('#gIn').onclick=async()=>{if(!window.Cloud){toast('Still loading…');return;}$('#gTxt').textContent='Signing in…';try{await Cloud.signIn();}catch(e){$('#gTxt').textContent='Continue with Google';toast(e.code==='auth/popup-closed-by-user'?'Sign-in cancelled':'Sign-in failed: '+(e.code||e.message));}};
-function onboard(u){const o=$('#onb');o.hidden=false;
- o.innerHTML=`<div class="gwm" style="margin-bottom:28px">around<b>me</b><i class="wd"></i></div><h2>Welcome! Let’s set you up.</h2><p class="muted">Hosts and other members see this on your profile.</p>
+function onboard(u){const o=$('#onb');o.hidden=false;let photo=u.photo||'';
+ o.innerHTML=`<div class="gwm" style="margin-bottom:24px">around<b>me</b><i class="wd"></i></div><h2>Welcome! Let’s set up your profile.</h2><p class="muted">Add a picture and a line about you. Hosts and other members see this.</p>
+  <div class="pp" style="text-align:center;margin-top:18px"></div>
   <label class="f">Your name<input id="obN" maxlength="40" value="${esc(u.name||'')}"></label><label class="f">City<input id="obC" maxlength="40" value="Ahmedabad"></label>
+  <label class="f">Bio<textarea id="obB" maxlength="200" placeholder="e.g. Weekend trekker, chai lover, always up for pickleball"></textarea></label>
   <button class="btn lime w" style="margin-top:22px" id="obGo">Start exploring</button><p class="dim" style="font-size:13px;margin-top:16px;line-height:1.5">Want to run events? After this, open your profile and tap <b>Become a host</b>.</p>`;
- $('#obGo').onclick=async()=>{const n=$('#obN').value.trim();if(!n){toast('Add your name');return;}try{await Cloud.saveProfile({name:n,city:$('#obC').value.trim(),photo:u.photo||''});Cloud.user.name=n;o.hidden=true;confetti();boot2();}catch(e){toast(e.code||e.message);}};}
+ photoPicker(o,u.name,photo,x=>photo=x);
+ $('#obGo').onclick=async()=>{const n=$('#obN').value.trim();if(!n){toast('Add your name');return;}try{await Cloud.saveProfile({name:n,city:$('#obC').value.trim(),bio:$('#obB').value.trim(),photo});Cloud.user.name=n;if(photo)Cloud.user.photo=photo;o.hidden=true;confetti();boot2();}catch(e){toast(e.code||e.message);}};}
 let booted=false;
 async function onAuth(){const u=CU()?Cloud.user:null;paintAs();
  if(!u){$('#gate').hidden=false;$('#gTxt').textContent='Continue with Google';startLive();return;}
@@ -849,20 +965,20 @@ async function onAuth(){const u=CU()?Cloud.user:null;paintAs();
  if(!prof||!prof.name){onboard(u);return;}
  if(prof.name)u.name=prof.name;if(prof.photo&&!u.photo)u.photo=prof.photo;boot2();}
 function boot2(){$('#onb').hidden=true;paintTabAv();$('#bPlus').hidden=!isHost();
- myGraph=null;feedAll=[];evCache=[];venCache=null;Search.hosts=null;Home.last=0;annTxt=null;while(pages.length)closeTop();
+ myGraph=null;feedAll=[];evCache=[];venCache=null;Search.hosts=null;Search.comms=null;myComms=null;storyAll=[];commCache=null;Home.last=0;annTxt=null;while(pages.length)closeTop();
  startLive();const t=cur||store.get('tab','home');cur=null;go(TABS[t]?t:'home');booted=true;deepLink();}
-function deepLink(){const h=location.hash;if(!h)return;const m=h.match(/^#(event|post)-(.+)$/);history.replaceState(null,'',location.pathname+location.search);if(!m)return;
- if(m[1]==='event')openEvent(m[2]);else Cloud.post(m[2]).then(p=>p?openPostPage(p):toast('Post not found')).catch(()=>{});}
+function deepLink(){const h=location.hash;if(!h)return;const m=h.match(/^#(event|post|user|comm)-(.+)$/);history.replaceState(null,'',location.pathname+location.search);if(!m)return;
+ if(m[1]==='event')openEvent(m[2]);else if(m[1]==='user')openProfile(m[2]);else if(m[1]==='comm')openComm(m[2]);else Cloud.post(m[2]).then(p=>p?openPostPage(p):toast('Post not found')).catch(()=>{});}
 window.addEventListener('cloud-auth',onAuth);
 if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129e';
+const APP_V='20261129f';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating AroundMe…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129e"></script>
+<script type="module" src="cloud.js?v=20261129f"></script>
 </body>
 </html>
