@@ -201,8 +201,8 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .gate{position:absolute;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--safe-t) + 26px) 24px calc(var(--safe-b) + 26px);overflow:hidden}
 .gate::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 55% at 100% 70%,rgba(255,122,26,.45),transparent 70%),radial-gradient(60% 40% at 0% 20%,rgba(214,242,140,.12),transparent 70%)}
 .gate>*{position:relative}
-.wd{display:inline-block;width:.26em;height:.26em;margin-left:.14em;border-radius:50%;background:var(--warm);box-shadow:0 0 10px rgba(255,122,26,.8);vertical-align:.13em;animation:blink 1.4s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 12px rgba(255,122,26,.9)}50%{opacity:.25;box-shadow:0 0 2px rgba(255,122,26,.2)}}
+.wd{display:inline-block;width:.32em;height:.32em;margin-left:.2em;border-radius:50%;background:var(--warm);box-shadow:0 0 12px rgba(255,122,26,.9);vertical-align:.09em;transition:opacity .6s ease,box-shadow .6s ease}
+.wd.off{opacity:.15;box-shadow:0 0 0 rgba(255,122,26,0)}
 .gwm{font-size:26px;font-weight:700;letter-spacing:-.02em}.gwm b{color:var(--lime)}
 .gcards{position:relative;flex:1;min-height:250px;margin:18px 0}
 .gc{position:absolute;width:46%;aspect-ratio:3/4;border-radius:26px;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:flex-end;padding:14px;overflow:hidden}
@@ -856,12 +856,13 @@ function deepLink(){const h=location.hash;if(!h)return;const m=h.match(/^#(event
 window.addEventListener('cloud-auth',onAuth);
 if(window.Cloud&&Cloud.ready)onAuth();
 
+setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129d';
+const APP_V='20261129e';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating AroundMe…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129d"></script>
+<script type="module" src="cloud.js?v=20261129e"></script>
 </body>
 </html>
