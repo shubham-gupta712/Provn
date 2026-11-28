@@ -217,9 +217,11 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .toast{position:absolute;z-index:200;left:50%;bottom:calc(var(--safe-b) + 92px);transform:translate(-50%,20px);max-width:88%;padding:11px 18px;border-radius:22px;background:#F5F5F4;color:var(--ink);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .viewer{position:absolute;inset:0;z-index:150;background:rgba(0,0,0,.95);display:grid;place-items:center}.viewer img{max-width:100%;max-height:100%}
-.gate{position:absolute;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--safe-t) + 26px) 24px calc(var(--safe-b) + 26px);overflow:hidden}
-.gate::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 55% at 100% 70%,rgba(255,122,26,.45),transparent 70%),radial-gradient(60% 40% at 0% 20%,rgba(214,242,140,.12),transparent 70%)}
-.gate>*{position:relative}
+.gate{position:absolute;inset:0;z-index:100;background:linear-gradient(#0b2824,#0d2724 60%,#0d2724);overflow:hidden}
+.gfade{position:absolute;left:0;right:0;height:90px;z-index:1;background:linear-gradient(#0c2824 15%,rgba(12,40,36,0));pointer-events:none}
+.gimg{position:absolute;inset:0;background:url('login.jpg?v=1') center bottom/100% auto no-repeat}
+#gIn{position:absolute;z-index:2;padding:0;gap:3%;font-size:17px;box-shadow:none;border-radius:999px;background:#D6F38A}#gIn .g-ic{width:auto;height:72%;aspect-ratio:1;background:#fff}#gIn .g-ic svg{width:55%;height:55%}
+
 .wd{display:inline-block;width:.32em;height:.32em;margin-left:.2em;border-radius:50%;background:var(--warm);box-shadow:0 0 12px rgba(255,122,26,.9);vertical-align:.09em;transition:opacity .6s ease,box-shadow .6s ease}
 .wd.off{opacity:.15;box-shadow:0 0 0 rgba(255,122,26,0)}
 .gwm{font-size:26px;font-weight:700;letter-spacing:-.02em}.gwm b{color:var(--lime)}
@@ -292,16 +294,8 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
   <div class="asw" id="asPop" hidden><small>Use the app as</small><button data-as="admin">👑 <b>You (admin)</b></button><button data-as="bot1">🅰️ <b>Aarav (bot)</b></button><button data-as="bot2">Ⓜ️ <b>Meera (bot)</b></button><button id="asCon">🛡️ <b>Admin console</b></button></div>
 
   <div class="gate" id="gate">
-    <div class="gwm">around<b>me</b><i class="wd"></i></div>
-    <div class="gcards">
-      <div class="gc" style="left:2%;top:6%;transform:rotate(-8deg);background:linear-gradient(160deg,#FF8A3D,#B33A00)"><span class="e">🎸</span><b>Open mic night</b><small>Fri · 8 pm · ₹199</small></div>
-      <div class="gc" style="left:30%;top:0;z-index:2;transform:rotate(3deg);background:linear-gradient(160deg,#C9F07A,#4D7A12)"><span class="e">🥾</span><b>Sunrise trek</b><small>Sun · 5 am · 12 spots</small></div>
-      <div class="gc" style="right:0;top:12%;transform:rotate(10deg);background:linear-gradient(160deg,#7A8CFF,#2B2F8F)"><span class="e">☕</span><b>Café crawl</b><small>Sat · 4 pm · Free</small></div>
-    </div>
-    <h1 class="gh">Find what moves you,<br><span>around you.</span></h1>
-    <p class="gs">Events, hosts and places near you. Register in a tap, follow hosts you love and never miss what's happening.</p>
-    <button class="btn lime w" id="gIn"><span class="g-ic"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></span><span id="gTxt">Continue with Google</span></button>
-    <p class="gfine">By continuing you agree to be kind and to meet people safely.</p>
+    <div class="gfade"></div><div class="gimg" role="img" aria-label="AroundMe: Your people are out there. Go find your kind of fun."></div>
+    <button class="btn lime" id="gIn"><span class="g-ic"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></span><span id="gTxt">Continue with Google</span></button>
   </div>
   <div class="onb" id="onb" hidden></div>
   <div class="adm" id="adm" hidden>
@@ -947,6 +941,9 @@ $('#asCon').onclick=()=>{$('#asPop').hidden=true;if(Cloud.as!=='admin'){toast('S
 /* ================= sign-in, onboarding, boot ================= */
 function paintTabAv(){const u=CU()?Cloud.user:null,h=Cloud&&Cloud.host,ph=(h&&h.photo)||(u&&u.photo),n=(h&&(h.org||h.name))||(u&&u.name)||'?';
  const t=$('#tabAv');t.outerHTML=ph?`<img class="av" id="tabAv" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">`:`<span class="av" id="tabAv">${esc(n[0].toUpperCase())}</span>`;}
+function placeGate(){const g=$('#gate'),W=g.clientWidth,H=g.clientHeight;if(!W)return;const sc=W/941,ox=0,oy=H-1672*sc,b=$('#gIn'),f=$('.gfade');f.style.top=oy+'px';f.style.height=Math.round(55*sc)+'px';f.hidden=oy<=2;
+ b.style.left=ox+135*sc+'px';b.style.top=oy+1491*sc+'px';b.style.width=671*sc+'px';b.style.height=116*sc+'px';b.style.fontSize=Math.round(30*sc)+'px';}
+addEventListener('resize',placeGate);placeGate();
 $('#gIn').onclick=async()=>{if(!window.Cloud){toast('Still loading…');return;}$('#gTxt').textContent='Signing in…';try{await Cloud.signIn();}catch(e){$('#gTxt').textContent='Continue with Google';toast(e.code==='auth/popup-closed-by-user'?'Sign-in cancelled':'Sign-in failed: '+(e.code||e.message));}};
 function onboard(u){const o=$('#onb');o.hidden=false;let photo=u.photo||'';
  o.innerHTML=`<div class="gwm" style="margin-bottom:24px">around<b>me</b><i class="wd"></i></div><h2>Welcome! Let’s set up your profile.</h2><p class="muted">Add a picture and a line about you. Hosts and other members see this.</p>
@@ -974,11 +971,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129f';
+const APP_V='20261129g';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating AroundMe…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129f"></script>
+<script type="module" src="cloud.js?v=20261129g"></script>
 </body>
 </html>
