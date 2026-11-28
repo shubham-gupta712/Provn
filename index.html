@@ -217,12 +217,12 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .toast{position:absolute;z-index:200;left:50%;bottom:calc(var(--safe-b) + 92px);transform:translate(-50%,20px);max-width:88%;padding:11px 18px;border-radius:22px;background:#F5F5F4;color:var(--ink);font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .viewer{position:absolute;inset:0;z-index:150;background:rgba(0,0,0,.95);display:grid;place-items:center}.viewer img{max-width:100%;max-height:100%}
-.gate{position:absolute;inset:0;z-index:100;overflow:hidden;background:linear-gradient(#0c2824 0%,#0c2824 50%,#24230a 85%,#232305 100%)}
-.gimg{position:absolute;display:block;-webkit-mask-image:linear-gradient(#000 92%,transparent);mask-image:linear-gradient(#000 92%,transparent)}
-.gmask{position:absolute;border-radius:50%;background:#0f2a26;filter:blur(1px)}
-.gdot{position:absolute;border-radius:50%;background:#FF7A1A;box-shadow:0 0 12px rgba(255,122,26,.9);transition:opacity .6s ease,box-shadow .6s ease}.gdot.off{opacity:.15;box-shadow:none}
+.gate{position:absolute;inset:0;z-index:100;overflow:hidden;background:#082b26 url('login.jpg?v=4') center 35%/cover no-repeat}
+.gwm2{position:absolute;left:26px;top:calc(var(--safe-t) + 4.5vh);font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}.gwm2 b{color:var(--lime);font-weight:700}
+@media (min-aspect-ratio:1/2){.gate{background-position:center 36%}.gwm2{font-size:28px;top:calc(var(--safe-t) + 10px)}#gIn{bottom:calc(var(--safe-b) + 18px)}}
 
-#gIn{position:absolute;z-index:2;padding:0;gap:3%;border-radius:999px;background:#D6F38A;box-shadow:none}#gIn .g-ic{width:auto;height:72%;aspect-ratio:1;background:#fff}#gIn .g-ic svg{width:55%;height:55%}
+
+#gIn{position:absolute;z-index:2;left:24px;right:24px;bottom:calc(var(--safe-b) + 6vh);height:58px;gap:12px;font-size:17px;border-radius:999px;background:#D6F38A;box-shadow:0 10px 34px rgba(0,0,0,.35)}#gIn .g-ic{width:36px;height:36px;background:#fff}#gIn .g-ic svg{width:20px;height:20px}
 
 .wd{display:inline-block;width:.32em;height:.32em;margin-left:.2em;border-radius:50%;background:var(--warm);box-shadow:0 0 12px rgba(255,122,26,.9);vertical-align:.09em;transition:opacity .6s ease,box-shadow .6s ease}
 .wd.off{opacity:.15;box-shadow:0 0 0 rgba(255,122,26,0)}
@@ -296,8 +296,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
   <div class="asw" id="asPop" hidden><small>Use the app as</small><button data-as="admin">👑 <b>You (admin)</b></button><button data-as="bot1">🅰️ <b>Aarav (bot)</b></button><button data-as="bot2">Ⓜ️ <b>Meera (bot)</b></button><button id="asCon">🛡️ <b>Admin console</b></button></div>
 
   <div class="gate" id="gate">
-    <img class="gimg" src="login.jpg?v=3" alt="aroundme. Your people are out there. Go find your kind of fun. Less about who you are online, more about what you love doing in real life.">
-    <i class="gmask"></i><i class="gdot"></i>
+    <div class="gwm2">around<b>me</b><i class="wd"></i></div>
     <button class="btn lime" id="gIn"><span class="g-ic"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></span><span id="gTxt">Continue with Google</span></button>
   </div>
   <div class="onb" id="onb" hidden></div>
@@ -974,11 +973,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129i';
+const APP_V='20261129j';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating AroundMe…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129i"></script>
+<script type="module" src="cloud.js?v=20261129j"></script>
 </body>
 </html>
