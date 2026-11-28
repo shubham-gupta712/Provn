@@ -8,7 +8,7 @@
 <meta name="description" content="AroundMe: events, hosts and places around you.">
 <meta name="apple-mobile-web-app-title" content="AroundMe">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0A0A0B;--p1:#141416;--p2:#1C1C1F;--p3:#26262B;--line:#26262A;--text:#F5F5F4;--t2:#B4B4BB;--t3:#7C7C85;--lime:#D6F28C;--lime2:#C4EA6A;--ink:#0A0A0B;--warm:#FF7A1A;--red:#FF5D5D;
  --r:26px;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
@@ -218,8 +218,8 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .viewer{position:absolute;inset:0;z-index:150;background:rgba(0,0,0,.95);display:grid;place-items:center}.viewer img{max-width:100%;max-height:100%}
 .gate{position:absolute;inset:0;z-index:100;overflow:hidden;background:#082b26 url('login.jpg?v=4') center 35%/cover no-repeat}
-.gwm2{position:absolute;left:24px;top:calc(var(--safe-t) + 4vh);font-size:54px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}.gwm2 b{color:var(--lime);font-weight:700}
-@media (min-aspect-ratio:1/2){.gate{background-position:center 36%}.gwm2{font-size:28px;top:calc(var(--safe-t) + 10px)}}
+.gwm2{position:absolute;left:22px;white-space:nowrap;top:calc(var(--safe-t) + 5vh);font-family:Fredoka,Inter,system-ui,sans-serif;font-size:56px;font-weight:700;letter-spacing:-.01em;line-height:1;color:#FFFDF6;text-shadow:0 1px 0 #f1efe6,0 2px 0 #dcd9cc,0 3px 0 #c6c2b2,0 4px 0 #aaa592,0 6px 2px rgba(0,0,0,.25),0 10px 18px rgba(0,0,0,.45)}.gwm2 b{color:#D6F38A;font-weight:700;text-shadow:0 1px 0 #c8ea72,0 2px 0 #b5d95e,0 3px 0 #9fc24a,0 4px 0 #84a536,0 6px 2px rgba(0,0,0,.25),0 10px 18px rgba(0,0,0,.45)}.gwm2 .wd{width:.24em;height:.24em;margin-left:.1em;vertical-align:.12em}
+@media (min-aspect-ratio:1/2){.gate{background-position:center 36%}}
 
 
 #gIn{position:absolute;z-index:2;left:50%;transform:translate(-50%,-50%);width:min(320px,calc(100% - 64px));height:56px;gap:12px;font-size:16.5px;border-radius:999px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);box-shadow:0 8px 30px rgba(0,0,0,.25)}#gIn:active{background:rgba(255,255,255,.24)}#gIn .g-ic{width:36px;height:36px;background:#fff}#gIn .g-ic svg{width:20px;height:20px}
@@ -947,7 +947,8 @@ function placeGate(){const g=$('#gate'),W=g.clientWidth,H=g.clientHeight;if(!W)r
  P($('.gimg'),0,0,941,1672);P($('.gmask'),361,86,23,23);P($('.gdot'),363,88,19,19);const b=$('#gIn');P(b,135,1491,671,116);b.style.fontSize=Math.round(30*sc)+'px';}
 addEventListener('resize',placeGate);placeGate();setInterval(()=>$('.gdot').classList.toggle('off'),700);
 function placeGate(){const g=$('#gate'),W=g.clientWidth,H=g.clientHeight;if(!W)return;const sc=Math.max(W/841,H/1870),short=W/H>=.5,oy=(H-1870*sc)*(short?.36:.35);
- $('#gIn').style.top=Math.min(H-60,oy+1228*sc)+'px';}
+ $('#gIn').style.top=Math.min(H-60,oy+1228*sc)+'px';
+ const free=Math.max(40,oy+235*sc),f=Math.max(34,Math.min(64,free*.62,W/5.3)),L=$('.gwm2');L.style.fontSize=f+'px';L.style.top=Math.max(8,(free-f)*.55)+'px';}
 addEventListener('resize',placeGate);placeGate();
 $('#gIn').onclick=async()=>{if(!window.Cloud){toast('Still loading…');return;}$('#gTxt').textContent='Signing in…';try{await Cloud.signIn();}catch(e){$('#gTxt').textContent='Continue with Google';toast(e.code==='auth/popup-closed-by-user'?'Sign-in cancelled':'Sign-in failed: '+(e.code||e.message));}};
 function onboard(u){const o=$('#onb');o.hidden=false;let photo=u.photo||'';
@@ -976,11 +977,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129k';
+const APP_V='20261129l';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating AroundMe…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129k"></script>
+<script type="module" src="cloud.js?v=20261129l"></script>
 </body>
 </html>
