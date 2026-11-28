@@ -1,8 +1,9 @@
-/* Provn cloud: Firebase (provn-96604) sign-in + Firestore, and Cloudinary proof-video uploads.
-   If this module fails to load (offline, blocked), the app keeps working on-device. */
+/* AroundMe cloud: Firebase (provn-96604) sign-in + Firestore, Cloudinary uploads.
+   Three sides: users (discover, register, like, comment, repost), hosts (post photos/reels, create events,
+   request venues) and venues (added by the admin). */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, collection, query, where, orderBy, limit, getDocs, serverTimestamp, increment, writeBatch, addDoc, deleteDoc, updateDoc, getCountFromServer, onSnapshot, arrayUnion, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, collection, query, where, orderBy, limit, getDocs, serverTimestamp, increment, writeBatch, addDoc, deleteDoc, updateDoc, getCountFromServer, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g',
@@ -26,13 +27,15 @@ provider.setCustomParameters({ prompt: 'select_account' });
 const bots = {};
 function botApp(id) { if (!bots[id]) { const a = initializeApp(firebaseConfig, 'provn-' + id); bots[id] = { app: a, auth: getAuth(a), db: getFirestore(a) }; } return bots[id]; }
 const userOf = u => u ? { uid: u.uid, name: u.displayName || '', email: u.email || '', photo: u.photoURL || '', verified: !!u.emailVerified } : null;
-const skillKey = s => s.replace(/[^A-Za-z0-9]+/g, '_');
-const cleanMedia = m => (m || []).slice(0, 4).map(x => { const o = { type: x.type === 'video' ? 'video' : 'image', url: String(x.url) }; if (x.w) o.w = Math.round(x.w); if (x.h) o.h = Math.round(x.h); return o; });
 const tsMs = t => (t && t.toMillis) ? t.toMillis() : Date.now();
+const S = (v, n) => String(v || '').slice(0, n);
+const media = m => (m || []).slice(0, 10).map(x => { const o = { type: x.type === 'video' ? 'video' : 'image', url: String(x.url) }; if (x.w) o.w = Math.round(x.w); if (x.h) o.h = Math.round(x.h); return o; });
+const rows = s => s.docs.map(d => { const x = d.data({ serverTimestamps: 'estimate' }); return { id: d.id, ...x, t: tsMs(x.at || x.createdAt || x.updatedAt) }; });
+const me = () => Cloud.user;
 
 const Cloud = {
-  user: null,
-  ready: false,
+  user: null, ready: false, host: null,
+
   async signIn() {
     try { await signInWithPopup(auth, provider); }
     catch (e) {
@@ -42,195 +45,180 @@ const Cloud = {
   },
   signOut: () => Cloud.as !== 'admin' ? Cloud.actAs('admin') : fbSignOut(auth),
 
-  async loadProfile() { const s = await getDoc(doc(db, 'users', Cloud.user.uid)); return s.exists() ? s.data() : null; },
+  /* ---------- profiles ---------- */
+  async loadProfile(uid) { const s = await getDoc(doc(db, 'users', uid || me().uid)); return s.exists() ? { uid: s.id, ...s.data() } : null; },
   saveProfile(p) {
-    if (!Cloud.user) return Promise.resolve();
-    const clean = {};
-    if (typeof p.sexAt === 'number') clean.sexAt = Math.round(p.sexAt);
-    if (Array.isArray(p.interests)) clean.interests = p.interests.slice(0, 20).map(x => String(x).slice(0, 60));
-    ['name', 'sex', 'city', 'char', 'theme'].forEach(k => { if (typeof p[k] === 'string') clean[k] = p[k].slice(0, 40); });
-    if (typeof p.photo === 'string' && p.photo.startsWith('https://')) clean.photo = p.photo.slice(0, 400);
-    if (p.age) clean.age = Math.round(p.age);
-    if (typeof p.bw === 'number' && isFinite(p.bw)) clean.bw = p.bw;
-    clean.updatedAt = serverTimestamp();
-    return setDoc(doc(db, 'users', Cloud.user.uid), clean, { merge: true });
+    const d = { updatedAt: serverTimestamp() };
+    ['name', 'city'].forEach(k => { if (typeof p[k] === 'string') d[k] = S(p[k], 40); });
+    if (typeof p.bio === 'string') d.bio = S(p.bio, 200);
+    if (typeof p.photo === 'string' && (!p.photo || p.photo.startsWith('https://'))) d.photo = S(p.photo, 400);
+    return setDoc(doc(db, 'users', me().uid), d, { merge: true });
+  },
+  async people() { const s = await getDocs(query(collection(db, 'users'), limit(500))); return s.docs.map(d => ({ uid: d.id, ...d.data() })).filter(x => x.name); },
+
+  /* ---------- hosts: users apply, the admin approves ---------- */
+  async loadHost(uid) { const s = await getDoc(doc(db, 'hosts', uid || me().uid)); return s.exists() ? { uid: s.id, ...s.data() } : null; },
+  async hosts() { const s = await getDocs(query(collection(db, 'hosts'), limit(500))); return s.docs.map(d => ({ uid: d.id, ...d.data() })).filter(h => !h.revoked); },
+  saveHost(h) {
+    const d = { updatedAt: serverTimestamp() };
+    ['name', 'org'].forEach(k => { if (typeof h[k] === 'string') d[k] = S(h[k], 60); });
+    if (typeof h.bio === 'string') d.bio = S(h.bio, 300);
+    if (typeof h.upi === 'string') d.upi = S(h.upi.trim(), 60);
+    if (typeof h.photo === 'string') d.photo = S(h.photo, 400);
+    if (typeof h.city === 'string') d.city = S(h.city, 40);
+    if (Array.isArray(h.acts)) d.acts = h.acts.slice(0, 12).map(x => S(x, 30));
+    return updateDoc(doc(db, 'hosts', me().uid), d);
+  },
+  async myHostApp() { const s = await getDoc(doc(db, 'hostApps', me().uid)); return s.exists() ? s.data() : null; },
+  applyHost(a) {
+    return setDoc(doc(db, 'hostApps', me().uid), { uid: me().uid, name: S(a.name, 60), org: S(a.org, 60), phone: S(a.phone, 20), city: S(a.city, 40),
+      acts: (a.acts || []).slice(0, 12).map(x => S(x, 30)), about: S(a.about, 400), links: S(a.links, 200), status: 'new', at: serverTimestamp() });
   },
 
-  /* Pulse: scored results and general posts, newest first */
-  async feed(n = 30) {
-    const [r, p] = await Promise.all(['results', 'posts'].map(c => getDocs(query(collection(db, c), orderBy('createdAt', 'desc'), limit(n))).catch(() => ({ docs: [] }))));
-    const list = [...r.docs.map(d => ({ id: d.id, col: 'results', ...d.data() })), ...p.docs.map(d => ({ id: d.id, col: 'posts', ...d.data() }))]
-      .map(x => ({ ...x, t: tsMs(x.createdAt) })).sort((a, b) => b.t - a.t).slice(0, n);
-    if (Cloud.user) await Promise.all(list.map(async x => {
-      const kinds = x.col === 'results' ? ['likes', 'legit', 'flags'] : ['likes', 'flags'];
-      const got = await Promise.all(kinds.map(k => getDoc(doc(db, x.col, x.id, k, Cloud.user.uid))));
-      x.mine = Object.fromEntries(kinds.map((k, i) => [k, got[i].exists()])); x.mine.e = got[0].exists() ? (got[0].data().e || '❤️') : '';
+  /* ---------- venues (admin adds) and venue requests (hosts ask, admin decides) ---------- */
+  async venues() { const s = await getDocs(query(collection(db, 'venues'), limit(500))); return s.docs.map(d => ({ id: d.id, ...d.data() })).filter(v => !v.hidden); },
+  async venue(id) { const s = await getDoc(doc(db, 'venues', id)); return s.exists() ? { id, ...s.data() } : null; },
+  async myVenueReqs() { const s = await getDocs(query(collection(db, 'venueReqs'), where('host', '==', me().uid), limit(200))); return rows(s).sort((a, b) => b.t - a.t); },
+
+  /* ---------- events ---------- */
+  async createEvent(e) {
+    const u = me(), h = Cloud.host || {}, b = writeBatch(db), ref = doc(collection(db, 'events'));
+    const d = { host: u.uid, hostName: S(h.org || h.name || u.name, 60), hostPhoto: S(h.photo || u.photo, 400), title: S(e.title, 90), act: S(e.act, 30), about: S(e.about, 1500),
+      incl: (e.incl || []).slice(0, 12).map(x => S(x, 80)), date: e.date, time: S(e.time, 10), end: S(e.end, 10), spots: Math.max(0, Math.min(5000, Math.round(e.spots) || 0)),
+      fee: Math.max(0, Math.min(100000, Math.round(e.fee) || 0)), cover: S(e.cover, 400), media: media(e.media), city: S(e.city, 40), place: S(e.place, 120),
+      venue: S(e.venue, 40), venueName: S(e.venueName, 80), status: e.venue ? 'pending' : 'live', at: serverTimestamp() };
+    if (typeof e.lat === 'number' && typeof e.lng === 'number') { d.lat = e.lat; d.lng = e.lng; }
+    b.set(ref, d);
+    if (e.venue) b.set(doc(collection(db, 'venueReqs')), { event: ref.id, eventTitle: d.title, host: u.uid, hostName: d.hostName, venue: d.venue, venueName: d.venueName,
+      date: d.date, time: d.time, end: d.end, spots: d.spots, note: S(e.note, 300), status: 'new', at: serverTimestamp() });
+    await b.commit(); return ref.id;
+  },
+  updateEvent(id, e) {
+    const d = {};
+    ['title', 'about', 'place'].forEach(k => { if (typeof e[k] === 'string') d[k] = S(e[k], k === 'about' ? 1500 : 120); });
+    if (Array.isArray(e.incl)) d.incl = e.incl.slice(0, 12).map(x => S(x, 80));
+    ['spots', 'fee'].forEach(k => { if (typeof e[k] === 'number') d[k] = Math.max(0, Math.round(e[k])); });
+    ['time', 'end'].forEach(k => { if (typeof e[k] === 'string') d[k] = S(e[k], 10); });
+    if (typeof e.cover === 'string') d.cover = S(e.cover, 400);
+    if (e.cancel) d.status = 'cancelled';
+    return updateDoc(doc(db, 'events', id), d);
+  },
+  async events() {
+    const today = new Date().toISOString().slice(0, 10);
+    const s = await getDocs(query(collection(db, 'events'), where('date', '>=', today), limit(300)));
+    return rows(s).filter(e => e.status === 'live').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  },
+  async event(id) {
+    const s = await getDoc(doc(db, 'events', id)); if (!s.exists()) return null;
+    const e = { id, ...s.data() };
+    const [c, m] = await Promise.all([getCountFromServer(collection(db, 'events', id, 'regs')).catch(() => null), me() ? getDoc(doc(db, 'events', id, 'regs', me().uid)) : null]);
+    e.going = c ? c.data().count : 0; e.mine = m && m.exists() ? m.data() : null; return e;
+  },
+  async hostEvents(uid) { const s = await getDocs(query(collection(db, 'events'), where('host', '==', uid), limit(200))); return rows(s).sort((a, b) => (b.date || '').localeCompare(a.date || '')); },
+  async goingCount(id) { try { return (await getCountFromServer(collection(db, 'events', id, 'regs'))).data().count; } catch (e) { return 0; } },
+  async register(e, pay) {
+    const u = me(), b = writeBatch(db), r = { uid: u.uid, name: S(u.name, 40), photo: S(u.photo, 400), at: serverTimestamp(), pay: e.fee ? 'pending' : 'free' };
+    if (e.fee) { r.ref = S(pay.ref, 40); r.amt = e.fee; }
+    b.set(doc(db, 'events', e.id, 'regs', u.uid), r);
+    b.set(doc(db, 'users', u.uid, 'going', e.id), { title: S(e.title, 90), date: e.date, time: S(e.time, 10), place: S(e.venueName || e.place, 120), cover: S(e.cover, 400), host: e.host, at: serverTimestamp() });
+    return b.commit();
+  },
+  unregister(id) { const b = writeBatch(db); b.delete(doc(db, 'events', id, 'regs', me().uid)); b.delete(doc(db, 'users', me().uid, 'going', id)); return b.commit(); },
+  async regs(id) { const s = await getDocs(query(collection(db, 'events', id, 'regs'), limit(1000))); return rows(s).sort((a, b) => a.t - b.t); },
+  setPay(eid, uid, pay) { return updateDoc(doc(db, 'events', eid, 'regs', uid), { pay }); },
+  async myGoing(uid) { const s = await getDocs(query(collection(db, 'users', uid || me().uid, 'going'), limit(200))); return rows(s).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)); },
+
+  /* ---------- posts and reels (hosts only) ---------- */
+  async createPost(p) {
+    const u = me(), h = Cloud.host || {};
+    return (await addDoc(collection(db, 'posts'), { uid: u.uid, name: S(h.org || h.name || u.name, 60), photo: S(h.photo || u.photo, 400), text: S(p.text, 2000),
+      media: media(p.media), reel: !!p.reel, event: S(p.event, 40), tags: (p.tags || []).slice(0, 20).map(t => S(t, 40)), likes: 0, comments: 0, reposts: 0, flags: 0, at: serverTimestamp() })).id;
+  },
+  async feed(n = 40) {
+    const s = await getDocs(query(collection(db, 'posts'), orderBy('at', 'desc'), limit(n)));
+    const list = rows(s);
+    if (me()) await Promise.all(list.map(async p => {
+      const [l, r, f] = await Promise.all([getDoc(doc(db, 'posts', p.id, 'likes', me().uid)), getDoc(doc(db, 'reposts', me().uid + '__' + p.id)), getDoc(doc(db, 'posts', p.id, 'flags', me().uid))]);
+      p.liked = l.exists(); p.reposted = r.exists(); p.flagged = f.exists();
     }));
     return list;
   },
-  async savePost(p) {
-    const u = Cloud.user, data = { uid: u.uid, name: (p.name || 'Player').slice(0, 40), city: (p.city || '').slice(0, 40), photo: (p.photo || '').slice(0, 400),
-      text: (p.text || '').slice(0, 1000), tags: (p.tags || []).slice(0, 20).map(t => String(t).slice(0, 40)), mentions: (p.mentions || []).slice(0, 20).map(m => ({ uid: String(m.uid).slice(0, 64), name: String(m.name).slice(0, 40) })),
-      skill: (p.skill || '').slice(0, 60), media: cleanMedia(p.media), createdAt: serverTimestamp(), likes: 0, comments: 0, flags: 0 };
-    if (p.repost) { const r = p.repost; data.repost = { id: String(r.id).slice(0, 64), col: r.col === 'results' ? 'results' : 'posts', uid: String(r.uid).slice(0, 64), name: String(r.name || 'Player').slice(0, 40),
-      photo: String(r.photo || '').slice(0, 400), city: String(r.city || '').slice(0, 40), text: String(r.text || '').slice(0, 1000), skill: String(r.skill || '').slice(0, 60), media: cleanMedia(r.media),
-      v: typeof r.v === 'number' ? r.v : 0, pts: typeof r.pts === 'number' ? Math.round(r.pts) : 0, t: Math.round(r.t || 0) }; }
-    return (await addDoc(collection(db, 'posts'), data)).id;
+  async post(id) { const s = await getDoc(doc(db, 'posts', id)); return s.exists() ? { id, ...s.data(), t: tsMs(s.data().at) } : null; },
+  async hostPosts(uid) { const s = await getDocs(query(collection(db, 'posts'), where('uid', '==', uid), limit(120))); return rows(s).sort((a, b) => b.t - a.t); },
+  deletePost(id) { return deleteDoc(doc(db, 'posts', id)); },
+  async toggle(kind, id, on) {   // likes / flags: the mark and the counter change together
+    const b = writeBatch(db), mark = doc(db, 'posts', id, kind, me().uid);
+    if (on) b.set(mark, { at: serverTimestamp() }); else b.delete(mark);
+    b.update(doc(db, 'posts', id), { [kind]: increment(on ? 1 : -1) });
+    return b.commit();
   },
-  /* ---------- follows: friends = people who follow each other ---------- */
-  async follow(uid, name, on) {
-    const me = Cloud.user, ref = doc(db, 'follows', me.uid + '__' + uid);
-    return on ? setDoc(ref, { from: me.uid, to: uid, fromName: (me.name || 'Player').slice(0, 40), toName: (name || 'Player').slice(0, 40), at: serverTimestamp() }) : deleteDoc(ref);
+  async repost(p, on) {
+    const b = writeBatch(db), r = doc(db, 'reposts', me().uid + '__' + p.id);
+    if (on) b.set(r, { uid: me().uid, name: S(me().name, 40), post: p.id, postBy: p.uid, at: serverTimestamp() }); else b.delete(r);
+    b.update(doc(db, 'posts', p.id), { reposts: increment(on ? 1 : -1) });
+    return b.commit();
+  },
+  async reposts(uid) {
+    const s = await getDocs(query(collection(db, 'reposts'), where('uid', '==', uid), limit(100)));
+    const rs = rows(s).sort((a, b) => b.t - a.t), posts = await Promise.all(rs.map(r => Cloud.post(r.post).catch(() => null)));
+    return posts.filter(Boolean);
+  },
+  async comments(id) { const s = await getDocs(query(collection(db, 'posts', id, 'comments'), orderBy('at', 'asc'), limit(200))); return rows(s); },
+  async addComment(id, text) {
+    const b = writeBatch(db), c = doc(collection(db, 'posts', id, 'comments'));
+    b.set(c, { uid: me().uid, name: S(me().name, 40), photo: S(me().photo, 400), text: S(text, 500), at: serverTimestamp() });
+    b.update(doc(db, 'posts', id), { comments: increment(1) });
+    return b.commit();
+  },
+  async deleteComment(pid, cid) { const b = writeBatch(db); b.delete(doc(db, 'posts', pid, 'comments', cid)); b.update(doc(db, 'posts', pid), { comments: increment(-1) }); return b.commit(); },
+
+  /* ---------- follows (anyone can follow a host) ---------- */
+  follow(uid, name, on) {
+    const ref = doc(db, 'follows', me().uid + '__' + uid);
+    return on ? setDoc(ref, { from: me().uid, to: uid, fromName: S(me().name, 40), toName: S(name, 60), at: serverTimestamp() }) : deleteDoc(ref);
   },
   async graph(uid) {
-    const [a, b] = await Promise.all([getDocs(query(collection(db, 'follows'), where('to', '==', uid), limit(1000))), getDocs(query(collection(db, 'follows'), where('from', '==', uid), limit(1000)))]);
-    const followers = a.docs.map(d => ({ uid: d.data().from, name: d.data().fromName })), following = b.docs.map(d => ({ uid: d.data().to, name: d.data().toName }));
-    const fs = new Set(following.map(x => x.uid)), friends = followers.filter(x => fs.has(x.uid));
-    return { followers, following, friends };
+    const [a, b] = await Promise.all([getDocs(query(collection(db, 'follows'), where('to', '==', uid), limit(2000))), getDocs(query(collection(db, 'follows'), where('from', '==', uid), limit(2000)))]);
+    return { followers: a.docs.map(d => ({ uid: d.data().from, name: d.data().fromName })), following: b.docs.map(d => ({ uid: d.data().to, name: d.data().toName })) };
   },
-  async userInfo(uid) {
-    const [u, best, posts, res] = await Promise.all([getDoc(doc(db, 'users', uid)), getDocs(query(collection(db, 'best'), where('uid', '==', uid), limit(200))),
-      getDocs(query(collection(db, 'posts'), where('uid', '==', uid), limit(40))), getDocs(query(collection(db, 'results'), where('uid', '==', uid), limit(40)))]);
-    const items = [...posts.docs.map(d => ({ id: d.id, col: 'posts', ...d.data() })), ...res.docs.map(d => ({ id: d.id, col: 'results', ...d.data() }))].map(x => ({ ...x, t: tsMs(x.createdAt) })).sort((a, b) => b.t - a.t);
-    return { profile: u.exists() ? { uid, ...u.data() } : { uid }, best: best.docs.map(d => d.data()).sort((a, b) => b.pts - a.pts), items };
-  },
-  /* ---------- notifications (likes, legit, comments, mentions, reposts, follows) ---------- */
-  async notify(to, kind, n = {}) {
-    const me = Cloud.user; if (!me || !to || to === me.uid) return;
-    const data = { to, from: me.uid, fromName: (n.name || me.name || 'Player').slice(0, 40), fromPhoto: (me.photo || '').slice(0, 400), kind, ref: String(n.ref || '').slice(0, 64), col: String(n.col || '').slice(0, 10),
-      text: String(n.text || '').slice(0, 140), at: serverTimestamp(), read: false };
-    const fixed = ['like', 'legit', 'follow'].includes(kind);   // one per person per thing, removed again on unlike / unfollow
-    return (fixed ? setDoc(doc(db, 'notifs', `${kind}__${me.uid}__${data.ref}`), data) : addDoc(collection(db, 'notifs'), data)).catch(e => console.warn('notify', e.code));
-  },
-  unnotify(kind, ref) { return deleteDoc(doc(db, 'notifs', `${kind}__${Cloud.user.uid}__${ref}`)).catch(() => {}); },
-  listenNotifs(cb) {
-    return onSnapshot(query(collection(db, 'notifs'), where('to', '==', Cloud.user.uid), limit(100)),
-      s => cb(s.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: 'estimate' }), t: tsMs(d.data({ serverTimestamps: 'estimate' }).at) })).sort((a, b) => b.t - a.t)), e => console.warn('notifs', e.code));
-  },
-  markRead(ids) { if (!ids.length) return; const b = writeBatch(db); ids.slice(0, 400).forEach(id => b.update(doc(db, 'notifs', id), { read: true })); return b.commit().catch(e => console.warn('read', e.code)); },
 
-  /* ---------- direct messages: chats/{uidA__uidB}/msgs ---------- */
+  /* ---------- notifications ---------- */
+  notify(to, kind, n = {}) {
+    if (!me() || !to || to === me().uid) return;
+    const data = { to, from: me().uid, fromName: S(n.name || me().name, 60), fromPhoto: S(me().photo, 400), kind, ref: S(n.ref, 64), col: S(n.col, 12), text: S(n.text, 140), at: serverTimestamp(), read: false };
+    const fixed = ['like', 'follow', 'repost'].includes(kind);
+    return (fixed ? setDoc(doc(db, 'notifs', `${kind}__${me().uid}__${data.ref}`), data) : addDoc(collection(db, 'notifs'), data)).catch(e => console.warn('notify', e.code));
+  },
+  unnotify(kind, ref) { return deleteDoc(doc(db, 'notifs', `${kind}__${me().uid}__${ref}`)).catch(() => {}); },
+  listenNotifs(cb) { return onSnapshot(query(collection(db, 'notifs'), where('to', '==', me().uid), limit(100)), s => cb(rows(s).sort((a, b) => b.t - a.t)), e => console.warn('notifs', e.code)); },
+  markRead(ids) { if (!ids.length) return; const b = writeBatch(db); ids.slice(0, 400).forEach(id => b.update(doc(db, 'notifs', id), { read: true })); return b.commit().catch(() => {}); },
+
+  /* ---------- direct messages ---------- */
   chatId: (a, b) => [a, b].sort().join('__'),
   listenChats(cb) {
-    return onSnapshot(query(collection(db, 'chats'), where('members', 'array-contains', Cloud.user.uid), limit(100)),
-      s => cb(s.docs.map(d => { const x = d.data({ serverTimestamps: 'estimate' }); return { id: d.id, ...x, t: tsMs(x.lastAt), seenMs: Object.fromEntries(Object.entries(x.seen || {}).map(([k, v]) => [k, tsMs(v)])) }; }).sort((a, b) => b.t - a.t)),
-      e => console.warn('chats', e.code));
+    return onSnapshot(query(collection(db, 'chats'), where('members', 'array-contains', me().uid), limit(100)),
+      s => cb(s.docs.map(d => { const x = d.data({ serverTimestamps: 'estimate' }); return { id: d.id, ...x, t: tsMs(x.lastAt), seenMs: Object.fromEntries(Object.entries(x.seen || {}).map(([k, v]) => [k, tsMs(v)])) }; }).sort((a, b) => b.t - a.t)), e => console.warn('chats', e.code));
   },
   listenMsgs(cid, cb) {
     return onSnapshot(query(collection(db, 'chats', cid, 'msgs'), orderBy('at', 'desc'), limit(150)),
       s => cb(s.docs.map(d => { const x = d.data({ serverTimestamps: 'estimate' }); return { id: d.id, ...x, t: tsMs(x.at), pending: d.metadata.hasPendingWrites }; }).reverse()), e => cb(null, e));
   },
-  async sendMsg(other, text) {
-    const me = Cloud.user, cid = Cloud.chatId(me.uid, other.uid), members = [me.uid, other.uid].sort(), b = writeBatch(db);
-    b.set(doc(db, 'chats', cid), { members, names: { [me.uid]: (me.name || 'Player').slice(0, 40), [other.uid]: (other.name || 'Player').slice(0, 40) },
-      photos: { [me.uid]: (me.photo || '').slice(0, 400), [other.uid]: (other.photo || '').slice(0, 400) },
-      last: text.slice(0, 200), lastFrom: me.uid, lastAt: serverTimestamp(), seen: { [me.uid]: serverTimestamp() } }, { merge: true });
-    b.set(doc(collection(db, 'chats', cid, 'msgs')), { uid: me.uid, text: text.slice(0, 1000), at: serverTimestamp() });
+  sendMsg(other, text) {
+    const u = me(), cid = Cloud.chatId(u.uid, other.uid), members = [u.uid, other.uid].sort(), b = writeBatch(db);
+    b.set(doc(db, 'chats', cid), { members, names: { [u.uid]: S(u.name, 40), [other.uid]: S(other.name, 40) }, photos: { [u.uid]: S(u.photo, 400), [other.uid]: S(other.photo, 400) },
+      last: S(text, 200), lastFrom: u.uid, lastAt: serverTimestamp(), seen: { [u.uid]: serverTimestamp() } }, { merge: true });
+    b.set(doc(collection(db, 'chats', cid, 'msgs')), { uid: u.uid, text: S(text, 1000), at: serverTimestamp() });
     return b.commit();
   },
-  seen(cid) { return updateDoc(doc(db, 'chats', cid), { ['seen.' + Cloud.user.uid]: serverTimestamp() }).catch(() => {}); },
-  deleteMsg(cid, id) { return deleteDoc(doc(db, 'chats', cid, 'msgs', id)); },
+  seen(cid) { return updateDoc(doc(db, 'chats', cid), { ['seen.' + me().uid]: serverTimestamp() }).catch(() => {}); },
 
-  /* ---------- meetups: anyone can host; people join by adding themselves ---------- */
-  async meetups() {
-    const s = await getDocs(query(collection(db, 'meetups'), where('when', '>=', Date.now() - 3 * 36e5), orderBy('when', 'asc'), limit(200)));
-    return s.docs.map(d => ({ id: d.id, ...d.data() })).filter(m => !m.cancelled);
-  },
-  async myMeetups() { const s = await getDocs(query(collection(db, 'meetups'), where('members', 'array-contains', Cloud.user.uid), limit(300))); return s.docs.map(d => ({ id: d.id, ...d.data() })).filter(m => !m.cancelled); },
-  createMeetup(m) {
-    const u = Cloud.user, name = (u.name || 'Player').slice(0, 40);
-    return addDoc(collection(db, 'meetups'), { uid: u.uid, name, photo: (u.photo || '').slice(0, 400), hobby: m.hobby.slice(0, 40), title: m.title.slice(0, 80), place: m.place.slice(0, 100), city: (m.city || '').slice(0, 40),
-      when: Math.round(m.when), spots: Math.max(0, Math.min(500, Math.round(m.spots) || 0)), note: (m.note || '').slice(0, 300), members: [u.uid], names: { [u.uid]: name }, cancelled: false, at: serverTimestamp() });
-  },
-  joinMeetup(id, on) { const u = Cloud.user; return updateDoc(doc(db, 'meetups', id), on ? { members: arrayUnion(u.uid), ['names.' + u.uid]: (u.name || 'Player').slice(0, 40) } : { members: arrayRemove(u.uid) }); },
-  cancelMeetup(id) { return updateDoc(doc(db, 'meetups', id), { cancelled: true }); },
-
-  async people() { const s = await getDocs(query(collection(db, 'users'), limit(500))); return s.docs.map(d => ({ uid: d.id, name: d.data().name || '', city: d.data().city || '', photo: d.data().photo || '', interests: d.data().interests || [] })).filter(x => x.name); },
-  /* like / legit / flag: the mark and the counter change together, and the rules check they match */
-  async toggle(kind, id, on, col = 'results', e = '') {
-    const b = writeBatch(db), mark = doc(db, col, id, kind, Cloud.user.uid);
-    if (on) b.set(mark, e && kind === 'likes' ? { at: serverTimestamp(), e } : { at: serverTimestamp() }); else b.delete(mark);
-    b.update(doc(db, col, id), { [kind]: increment(on ? 1 : -1) });
-    return b.commit();
-  },
-  async comments(id, col = 'results') {
-    const s = await getDocs(query(collection(db, col, id, 'comments'), orderBy('at', 'asc'), limit(100)));
-    return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().at) }));
-  },
-  async addComment(id, text, name, col = 'results') {
-    const b = writeBatch(db), c = doc(collection(db, col, id, 'comments'));
-    b.set(c, { uid: Cloud.user.uid, name: (name || 'Player').slice(0, 40), text: text.slice(0, 300), at: serverTimestamp() });
-    b.update(doc(db, col, id), { comments: increment(1) });
-    return b.commit();
-  },
-  async deletePost(id) { return deleteDoc(doc(db, 'posts', id)); },
-  /* scores now come only from Provn events: every event result for one skill */
-  async eventResults(skill) {
-    const s = await getDocs(query(collection(db, 'eventResults'), where('skill', '==', skill), limit(2000)));
-    return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().at) }));
-  },
-  async myEventResults(uid) {
-    const s = await getDocs(query(collection(db, 'eventResults'), where('uid', '==', uid || Cloud.user.uid), limit(500)));
-    return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().at) }));
-  },
-  /* delete one of my results; its ranking entry goes too (the next-best result is re-ranked on the next sync) */
-  async deleteResult(id) {
-    const r = await getDoc(doc(db, 'results', id)); if (!r.exists()) return;
-    const d = r.data(), bref = doc(db, 'best', d.uid + '__' + skillKey(d.skill)), b = await getDoc(bref);
-    if (b.exists() && b.data().result === id) await deleteDoc(bref);
-    await deleteDoc(doc(db, 'results', id));
-  },
-
-  /* ---------- events (created by the admin, shown in Arena) ---------- */
-  async events() {
-    const s = await getDocs(query(collection(db, 'events'), limit(100)));
-    const today = new Date().toISOString().slice(0, 10);
-    const list = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    await Promise.all(list.map(async e => {
-      const [c, m] = await Promise.all([getCountFromServer(collection(db, 'events', e.id, 'going')), getDoc(doc(db, 'events', e.id, 'going', Cloud.user.uid))]);
-      e.going = c.data().count; e.mine = m.exists(); e.pay = m.exists() ? (m.data().pay || '') : ''; e.past = (e.date || '') < today;
-    }));
-    return list;
-  },
-  /* paid events: the player pays by UPI and sends the reference; the admin confirms it (a payment gateway can replace this later) */
-  payEvent(id, name, ref, amt) { return setDoc(doc(db, 'events', id, 'going', Cloud.user.uid), { at: serverTimestamp(), name: (name || 'Player').slice(0, 40), pay: 'pending', ref: String(ref).slice(0, 40), amt: Math.round(amt) }); },
-
-  /* ---------- venues: owners apply, players request bookings, taps are counted as leads ---------- */
-  applyVenue(a) {
-    const d = { uid: Cloud.user.uid, by: (Cloud.user.name || '').slice(0, 40), name: String(a.name).slice(0, 60), contact: String(a.contact || '').slice(0, 40), phone: String(a.phone || '').slice(0, 20),
-      addr: String(a.addr || '').slice(0, 120), city: String(a.city || '').slice(0, 40), acts: (a.acts || []).slice(0, 12), plan: a.plan === 'partner' ? 'partner' : 'free', info: String(a.info || '').slice(0, 300), status: 'new', at: serverTimestamp() };
-    if (typeof a.lat === 'number') { d.lat = a.lat; d.lng = a.lng; }
-    return addDoc(collection(db, 'venueApps'), d);
-  },
-  async myVenueApps() { const s = await getDocs(query(collection(db, 'venueApps'), where('uid', '==', Cloud.user.uid), limit(20))); return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().at) })); },
-  async myVenues() { const s = await getDocs(query(collection(db, 'venues'), where('owner', '==', Cloud.user.uid), limit(20))); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
-  lead(v, kind) { if (!Cloud.user || !v) return; return addDoc(collection(db, 'venueLeads'), { venue: v.id, owner: v.owner || '', kind, uid: Cloud.user.uid, at: serverTimestamp() }).catch(() => {}); },
-  async venueLeads(vid) { const s = await getDocs(query(collection(db, 'venueLeads'), where('venue', '==', vid), where('owner', '==', Cloud.user.uid), limit(5000))); return s.docs.map(d => ({ ...d.data(), t: tsMs(d.data().at) })); },
-  requestBooking(v, b) {
-    return addDoc(collection(db, 'bookings'), { venue: v.id, venueName: String(v.name).slice(0, 60), owner: v.owner || '', uid: Cloud.user.uid, name: (b.name || Cloud.user.name || 'Player').slice(0, 40), phone: String(b.phone || '').slice(0, 20),
-      date: b.date, time: String(b.time || '').slice(0, 20), people: Math.max(1, Math.min(50, Math.round(b.people) || 1)), act: String(b.act || '').slice(0, 30), note: String(b.note || '').slice(0, 200), status: 'new', at: serverTimestamp() });
-  },
-  async myBookings() { const s = await getDocs(query(collection(db, 'bookings'), where('uid', '==', Cloud.user.uid), limit(50))); return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().at) })).sort((a, b) => b.t - a.t); },
-  async venueBookings(vid) { const s = await getDocs(query(collection(db, 'bookings'), where('venue', '==', vid), where('owner', '==', Cloud.user.uid), limit(200))); return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().at) })).sort((a, b) => b.t - a.t); },
-  setBooking(id, status) { return updateDoc(doc(db, 'bookings', id), { status }); },
-
-  /* ---------- store: products from vendors, opened on the vendor's own site ---------- */
-  async products(all) { const s = await getDocs(query(collection(db, 'products'), limit(300))); return s.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => all || p.active !== false); },
-  click(p) { if (Cloud.user) addDoc(collection(db, 'productClicks'), { product: p.id, vendor: (p.vendor || '').slice(0, 60), uid: Cloud.user.uid, at: serverTimestamp() }).catch(() => {}); },
-
-  setGoing(id, on, name) { const r = doc(db, 'events', id, 'going', Cloud.user.uid); return on ? setDoc(r, { at: serverTimestamp(), name: (name || 'Player').slice(0, 40) }) : deleteDoc(r); },
-  async venues() { const s = await getDocs(query(collection(db, 'venues'), limit(1000))); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
-  async records(skill) { const s = await getDocs(query(collection(db, 'records'), where('skill', '==', skill), limit(60))); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
   async config() { const s = await getDoc(doc(db, 'config', 'app')); return s.exists() ? s.data() : {}; },
-  async banned() { return (await getDoc(doc(db, 'bans', Cloud.user.uid))).exists(); },
+  async banned() { return (await getDoc(doc(db, 'bans', me().uid))).exists(); },
 
-  /* ---------- admin only (the rules enforce this too) ---------- */
+  /* ---------- admin ---------- */
   isAdmin() { const u = Cloud.adminUser; return !!(u && u.email === ADMIN_EMAIL && u.verified); },
-
-  /* ---------- test bots: two real accounts the admin can act as ---------- */
   as: 'admin', adminUser: null,
-  BOTS: { bot1: { name: 'Aarav (bot)', sex: 'm', age: 27, city: 'Ahmedabad', char: 'Barbarian', interests: ['5k run', 'Pickleball', 'Push-ups'] },
-          bot2: { name: 'Meera (bot)', sex: 'f', age: 24, city: 'Ahmedabad', char: 'Mage', interests: ['Chess', 'Badminton', "Rubik's cube"] } },
+  BOTS: { bot1: { name: 'Aarav (bot)', city: 'Ahmedabad' }, bot2: { name: 'Meera (bot)', city: 'Ahmedabad' } },
   async botCreds() { const s = await getDoc(doc(adb, 'private', 'bots')); return s.exists() ? s.data() : {}; },
   async setupBots() {
     if (!Cloud.isAdmin()) throw new Error('Admin only');
@@ -243,7 +231,7 @@ const Cloud = {
       await updateProfile(c.user, { displayName: B.name });
       creds[id] = { email, pw, uid: c.user.uid, name: B.name };
       await setDoc(doc(adb, 'private', 'bots'), creds);
-      await setDoc(doc(b.db, 'users', c.user.uid), { name: B.name, sex: B.sex, age: B.age, city: B.city, char: B.char, theme: 'dusk', interests: B.interests, updatedAt: serverTimestamp() }, { merge: true });
+      await setDoc(doc(b.db, 'users', c.user.uid), { name: B.name, city: B.city, updatedAt: serverTimestamp() }, { merge: true });
     }
     return creds;
   },
@@ -256,118 +244,76 @@ const Cloud = {
       db = b.db; Cloud.as = id; Cloud.user = { ...userOf(b.auth.currentUser), name: creds[id].name, bot: id };
     }
     localStorage.setItem('provn_as', id);
+    await Cloud.refreshHost();
     window.dispatchEvent(new CustomEvent('cloud-auth', { detail: Cloud.user }));
   },
+  async refreshHost() { try { Cloud.host = Cloud.user ? await Cloud.loadHost(Cloud.user.uid) : null; if (Cloud.host && Cloud.host.revoked) Cloud.host = null; } catch (e) { Cloud.host = null; } return Cloud.host; },
   admin: {
     async stats() {
       const c = q => getCountFromServer(q).then(r => r.data().count).catch(() => '–');
-      const [users, results, flagged, events, bans] = await Promise.all([c(collection(adb, 'users')), c(collection(adb, 'results')),
-        c(query(collection(adb, 'results'), where('flags', '>', 0))), c(collection(adb, 'events')), c(collection(adb, 'bans'))]);
-      return { users, results, flagged, events, bans };
+      const [users, hosts, events, posts, venues, apps, reqs] = await Promise.all([c(collection(adb, 'users')), c(collection(adb, 'hosts')), c(collection(adb, 'events')), c(collection(adb, 'posts')),
+        c(collection(adb, 'venues')), c(query(collection(adb, 'hostApps'), where('status', '==', 'new'))), c(query(collection(adb, 'venueReqs'), where('status', '==', 'new')))]);
+      return { users, hosts, events, posts, venues, apps, reqs };
     },
-    async flagged() {
-      const got = await Promise.all(['results', 'posts'].map(c => getDocs(query(collection(adb, c), where('flags', '>', 0), limit(100))).then(s => s.docs.map(d => ({ id: d.id, col: c, ...d.data(), t: tsMs(d.data().createdAt) }))).catch(() => [])));
-      return got.flat().sort((a, b) => b.flags - a.flags);
-    },
-    async users() {
-      const [u, b] = await Promise.all([getDocs(query(collection(adb, 'users'), limit(500))), getDocs(collection(adb, 'bans'))]);
-      const banned = new Set(b.docs.map(d => d.id));
-      return u.docs.map(d => ({ uid: d.id, ...d.data(), t: tsMs(d.data().updatedAt), banned: banned.has(d.id) })).sort((a, b) => b.t - a.t);
-    },
-    /* clean-up: old self-logged results (scores now come only from events) */
-    async purgeOld() {
-      const s = await getDocs(query(collection(adb, 'results'), limit(500)));
-      for (const d of s.docs) await Cloud.admin.removeResult({ id: d.id, col: 'results', ...d.data() });
-      const b = await getDocs(query(collection(adb, 'best'), limit(500)));
-      for (const d of b.docs) await deleteDoc(d.ref);
-      return s.size;
-    },
-    /* clean-up: everything the two test bots made */
-    async purgeBots() {
-      const ids = Object.values(await Cloud.botCreds()).map(c => c.uid).filter(Boolean); let n = 0;
-      for (const uid of ids) {
-        for (const [col, f] of [['posts', 'uid'], ['results', 'uid'], ['meetups', 'uid'], ['follows', 'from'], ['follows', 'to']]) {
-          const s = await getDocs(query(collection(adb, col), where(f, '==', uid), limit(500)));
-          for (const d of s.docs) { if (col === 'results') await Cloud.admin.removeResult({ id: d.id, col, ...d.data() }); else await deleteDoc(d.ref); n++; }
-        }
-      }
-      return n;
-    },
-    async results(uid) {
-      const s = await getDocs(query(collection(adb, 'results'), where('uid', '==', uid), limit(500)));
-      return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().createdAt) })).sort((a, b) => b.t - a.t);
-    },
-    async removeResult(r) {
-      if (r.col === 'posts') return deleteDoc(doc(adb, 'posts', r.id));
-      const bref = doc(adb, 'best', r.uid + '__' + skillKey(r.skill)), b = await getDoc(bref);
-      if (b.exists() && b.data().result === r.id) await deleteDoc(bref);
-      await deleteDoc(doc(adb, 'results', r.id));
-    },
-    async clearFlags(id, col = 'results') {
-      const s = await getDocs(collection(adb, col, id, 'flags')), b = writeBatch(adb);
-      s.docs.forEach(d => b.delete(d.ref)); b.update(doc(adb, col, id), { flags: 0 });
+    async hostApps() { const s = await getDocs(query(collection(adb, 'hostApps'), limit(300))); return rows(s).sort((a, b) => b.t - a.t); },
+    async approveHost(a) {
+      const b = writeBatch(adb);
+      b.set(doc(adb, 'hosts', a.uid), { name: S(a.name, 60), org: S(a.org, 60), bio: S(a.about, 300), city: S(a.city, 40), acts: (a.acts || []).slice(0, 12), photo: S(a.photo, 400), upi: '', verified: true, revoked: false, at: serverTimestamp(), updatedAt: serverTimestamp() }, { merge: true });
+      b.update(doc(adb, 'hostApps', a.uid), { status: 'approved' });
       return b.commit();
     },
-    async comments(id, col) { return Cloud.comments(id, col); },
-    async removeComment(rid, cid, col = 'results') {
-      const b = writeBatch(adb); b.delete(doc(adb, col, rid, 'comments', cid)); b.update(doc(adb, col, rid), { comments: increment(-1) });
-      return b.commit();
-    },
-    ban(uid, on) { const r = doc(adb, 'bans', uid); return on ? setDoc(r, { at: serverTimestamp(), by: Cloud.user.email }) : deleteDoc(r); },
-    saveEvent(e, id) {
-      const data = { title: e.title, skill: e.skill || '', date: e.date, time: e.time || '', place: e.place || '', city: e.city || '', spots: e.spots || 0, fee: Math.max(0, Math.round(e.fee) || 0), info: e.info || '', updatedAt: serverTimestamp() };
-      if (typeof e.lat === 'number' && typeof e.lng === 'number') { data.lat = e.lat; data.lng = e.lng; }
-      return id ? setDoc(doc(adb, 'events', id), data) : addDoc(collection(adb, 'events'), data);
-    },
+    rejectHost(uid) { return updateDoc(doc(adb, 'hostApps', uid), { status: 'rejected' }); },
+    async makeHost(u) { return setDoc(doc(adb, 'hosts', u.uid), { name: S(u.name, 60), org: S(u.name, 60), bio: '', city: S(u.city, 40), acts: [], photo: S(u.photo, 400), upi: '', verified: true, revoked: false, at: serverTimestamp(), updatedAt: serverTimestamp() }, { merge: true }); },
+    revokeHost(uid, on) { return updateDoc(doc(adb, 'hosts', uid), { revoked: !!on }); },
+    async allHosts() { const s = await getDocs(query(collection(adb, 'hosts'), limit(500))); return s.docs.map(d => ({ uid: d.id, ...d.data() })); },
     saveVenue(v, id) {
-      const data = { name: v.name, kind: v.kind, acts: v.acts.slice(0, 12), addr: v.addr || '', phone: v.phone || '', web: v.web || '', info: v.info || '', lat: v.lat, lng: v.lng, city: v.city || '', updatedAt: serverTimestamp() };
-      if (v.tier !== undefined) data.tier = v.tier; if (v.owner !== undefined) data.owner = v.owner; if (v.hours !== undefined) data.hours = v.hours;
-      return id ? setDoc(doc(adb, 'venues', id), data, { merge: true }) : addDoc(collection(adb, 'venues'), data);
+      const d = { name: S(v.name, 80), addr: S(v.addr, 160), city: S(v.city, 40), acts: (v.acts || []).slice(0, 15).map(x => S(x, 30)), capacity: Math.max(0, Math.round(v.capacity) || 0),
+        phone: S(v.phone, 20), info: S(v.info, 600), price: S(v.price, 80), photos: (v.photos || []).slice(0, 8).map(x => S(x, 400)), lat: +v.lat || 0, lng: +v.lng || 0, hidden: !!v.hidden, updatedAt: serverTimestamp() };
+      return id ? setDoc(doc(adb, 'venues', id), d) : addDoc(collection(adb, 'venues'), d);
     },
-    async allRecords() { const s = await getDocs(query(collection(adb, 'records'), limit(1000))); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
-    saveRecord(r) {
-      const id = [r.level, r.region, r.sex, skillKey(r.skill)].join('__').replace(/[^A-Za-z0-9_]/g, '_');
-      return setDoc(doc(adb, 'records', id), { level: r.level, region: r.region, sex: r.sex, skill: r.skill, v: r.v, holder: r.holder, date: r.date || '', meet: r.meet || '', place: r.place || '', updatedAt: serverTimestamp() });
-    },
-    deleteRecord(id) { return deleteDoc(doc(adb, 'records', id)); },
     deleteVenue(id) { return deleteDoc(doc(adb, 'venues', id)); },
+    async allVenues() { const s = await getDocs(query(collection(adb, 'venues'), limit(1000))); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
+    async venueReqs() { const s = await getDocs(query(collection(adb, 'venueReqs'), limit(500))); return rows(s).sort((a, b) => b.t - a.t); },
+    decideVenue(r, ok) {
+      const b = writeBatch(adb);
+      b.update(doc(adb, 'venueReqs', r.id), { status: ok ? 'accepted' : 'declined' });
+      b.update(doc(adb, 'events', r.event), { status: ok ? 'live' : 'declined' });
+      return b.commit();
+    },
+    async allEvents() { const s = await getDocs(query(collection(adb, 'events'), limit(500))); return rows(s).sort((a, b) => (b.date || '').localeCompare(a.date || '')); },
+    setEventStatus(id, status) { return updateDoc(doc(adb, 'events', id), { status }); },
     deleteEvent(id) { return deleteDoc(doc(adb, 'events', id)); },
-    /* results entered by the admin after a Provn event; points are worked out on the admin's phone */
-    async eventResults(eid) { const s = await getDocs(query(collection(adb, 'eventResults'), where('event', '==', eid), limit(1000))); return s.docs.map(d => ({ id: d.id, ...d.data() })); },
-    saveEventResult(ev, p, v, pts) {
-      return setDoc(doc(adb, 'eventResults', ev.id + '__' + p.uid), { event: ev.id, eventTitle: (ev.title || '').slice(0, 60), date: ev.date || '', place: (ev.place || '').slice(0, 60),
-        evCity: (ev.city || '').slice(0, 40), uid: p.uid, name: (p.name || 'Player').slice(0, 40), city: (p.city || '').slice(0, 40), photo: (p.photo || '').slice(0, 400),
-        sex: ['m', 'f'].includes(p.sex) ? p.sex : '', age: Math.round(p.age || 0), skill: ev.skill, v, pts: Math.max(0, Math.min(1400, Math.round(pts))), at: serverTimestamp() });
+    async users() {
+      const [u, b, h] = await Promise.all([getDocs(query(collection(adb, 'users'), limit(1000))), getDocs(collection(adb, 'bans')), getDocs(collection(adb, 'hosts'))]);
+      const banned = new Set(b.docs.map(d => d.id)), hosts = new Set(h.docs.filter(d => !d.data().revoked).map(d => d.id));
+      return u.docs.map(d => ({ uid: d.id, ...d.data(), t: tsMs(d.data().updatedAt), banned: banned.has(d.id), host: hosts.has(d.id) })).sort((a, b) => b.t - a.t);
     },
-    deleteEventResult(id) { return deleteDoc(doc(adb, 'eventResults', id)); },
-    setPay(eid, uid, pay) { return updateDoc(doc(adb, 'events', eid, 'going', uid), { pay }); },
-    async venueApps() { const s = await getDocs(query(collection(adb, 'venueApps'), limit(300))); return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().at) })).sort((a, b) => b.t - a.t); },
-    setApp(id, status) { return updateDoc(doc(adb, 'venueApps', id), { status }); },
-    setVenueTier(id, d) { const u = {}; if ('tier' in d) u.tier = d.tier; if ('owner' in d) u.owner = d.owner; if ('hours' in d) u.hours = d.hours; return updateDoc(doc(adb, 'venues', id), u); },
-    async leads() { const s = await getDocs(query(collection(adb, 'venueLeads'), limit(10000))); return s.docs.map(d => ({ ...d.data(), t: tsMs(d.data().at) })); },
-    async bookings() { const s = await getDocs(query(collection(adb, 'bookings'), limit(500))); return s.docs.map(d => ({ id: d.id, ...d.data(), t: tsMs(d.data().at) })).sort((a, b) => b.t - a.t); },
-    setBooking(id, status) { return updateDoc(doc(adb, 'bookings', id), { status }); },
-    saveProduct(p, id) {
-      const d = { name: p.name, price: Math.round(p.price) || 0, mrp: Math.round(p.mrp) || 0, img: p.img || '', url: p.url, vendor: p.vendor || '', skills: (p.skills || []).slice(0, 10), info: p.info || '', active: p.active !== false, updatedAt: serverTimestamp() };
-      return id ? setDoc(doc(adb, 'products', id), d) : addDoc(collection(adb, 'products'), d);
-    },
-    deleteProduct(id) { return deleteDoc(doc(adb, 'products', id)); },
-    async clicks() { const s = await getDocs(query(collection(adb, 'productClicks'), limit(10000))); return s.docs.map(d => ({ ...d.data(), t: tsMs(d.data().at) })); },
-    async going(id) { const s = await getDocs(collection(adb, 'events', id, 'going')); return s.docs.map(d => ({ uid: d.id, ...d.data() })); },
-    setConfig(c) {
-      const d = { updatedAt: serverTimestamp() };
-      if ('announce' in c) d.announce = (c.announce || '').slice(0, 280);
-      if ('maptiler' in c) d.maptiler = (c.maptiler || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 64);
-      if ('upi' in c) d.upi = (c.upi || '').trim().slice(0, 60);
-      if ('payee' in c) d.payee = (c.payee || '').trim().slice(0, 60);
-      return setDoc(doc(adb, 'config', 'app'), d, { merge: true });
+    ban(uid, on) { const r = doc(adb, 'bans', uid); return on ? setDoc(r, { at: serverTimestamp(), by: Cloud.adminUser.email }) : deleteDoc(r); },
+    async flagged() { const s = await getDocs(query(collection(adb, 'posts'), where('flags', '>', 0), limit(100))); return rows(s).sort((a, b) => b.flags - a.flags); },
+    async clearFlags(id) { const s = await getDocs(collection(adb, 'posts', id, 'flags')), b = writeBatch(adb); s.docs.forEach(d => b.delete(d.ref)); b.update(doc(adb, 'posts', id), { flags: 0 }); return b.commit(); },
+    deletePost(id) { return deleteDoc(doc(adb, 'posts', id)); },
+    async recentPosts() { const s = await getDocs(query(collection(adb, 'posts'), orderBy('at', 'desc'), limit(40))); return rows(s); },
+    setConfig(c) { const d = { updatedAt: serverTimestamp() }; if ('announce' in c) d.announce = S(c.announce, 280); return setDoc(doc(adb, 'config', 'app'), d, { merge: true }); },
+    /* remove everything from the old version of the app (results, meetups, products, …) */
+    async purgeOld() {
+      let n = 0;
+      for (const c of ['results', 'best', 'meetups', 'products', 'productClicks', 'venueApps', 'venueLeads', 'bookings', 'eventResults', 'records']) {
+        const s = await getDocs(query(collection(adb, c), limit(500)));
+        for (const d of s.docs) { await deleteDoc(d.ref).catch(() => {}); n++; }
+      }
+      const p = await getDocs(query(collection(adb, 'posts'), limit(500)));
+      const hosts = new Set((await getDocs(collection(adb, 'hosts'))).docs.map(d => d.id));
+      for (const d of p.docs) if (!hosts.has(d.data().uid) || !('reposts' in d.data())) { await deleteDoc(d.ref).catch(() => {}); n++; }
+      const e = await getDocs(query(collection(adb, 'events'), limit(500)));
+      for (const d of e.docs) if (!d.data().host) { await deleteDoc(d.ref).catch(() => {}); n++; }
+      return n;
     }
   },
 
-  /* photo or video for a post: Cloudinary picks the type */
+  /* photo or video upload straight to Cloudinary (unsigned preset) */
   uploadMedia(file, onProgress) {
     return new Promise((res, rej) => {
-      const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', CLOUDINARY.preset); fd.append('folder', 'provn/posts');
+      const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', CLOUDINARY.preset); fd.append('folder', 'aroundme');
       const x = new XMLHttpRequest(); x.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY.cloud}/auto/upload`);
       x.upload.onprogress = e => e.lengthComputable && onProgress && onProgress(e.loaded / e.total);
       x.onload = () => { try { const j = JSON.parse(x.responseText); j.secure_url ? res({ url: j.secure_url, type: j.resource_type === 'video' ? 'video' : 'image', w: j.width || 0, h: j.height || 0 }) : rej(new Error(j.error?.message || 'Upload failed')); } catch (e) { rej(e); } };
@@ -375,7 +321,8 @@ const Cloud = {
       x.send(fd);
     });
   },
-  thumb: url => url ? url.replace('/upload/', '/upload/so_1,w_640,c_limit/').replace(/\.[a-z0-9]+$/i, '.jpg') : ''
+  thumb: url => url ? url.replace('/upload/', '/upload/so_1,w_720,c_limit/').replace(/\.[a-z0-9]+$/i, '.jpg') : '',
+  img: (url, w = 1080) => url ? url.replace('/upload/', `/upload/w_${w},c_limit,q_auto,f_auto/`) : ''
 };
 
 getRedirectResult(auth).catch(() => {});
@@ -384,6 +331,7 @@ onAuthStateChanged(auth, async u => {
   const want = localStorage.getItem('provn_as');
   if (u && want && want !== 'admin' && Cloud.isAdmin()) { try { await Cloud.actAs(want); return; } catch (e) { console.warn('bot', e); } }
   db = adb; Cloud.as = 'admin'; Cloud.user = Cloud.adminUser; if (!u) localStorage.removeItem('provn_as');
+  await Cloud.refreshHost();
   window.dispatchEvent(new CustomEvent('cloud-auth', { detail: Cloud.user }));
 });
 window.Cloud = Cloud;
