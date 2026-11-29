@@ -169,7 +169,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .mpick .t button{position:absolute;right:5px;top:5px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);font-size:15px}
 .mpick .add{flex:none;width:96px;height:120px;border-radius:16px;border:1.5px dashed var(--p3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--t2)}
 .seg{display:flex;padding:4px;border-radius:24px;background:var(--p1);border:1px solid var(--line);margin-top:10px}
-.seg button{flex:1;height:38px;border-radius:19px;font-size:13.5px;font-weight:600;color:var(--t2)}.seg button.on{background:var(--lime);color:var(--ink)}
+.seg{gap:2px;overflow:hidden}.seg button{flex:1 1 0;min-width:0;height:38px;border-radius:19px;font-size:13.5px;font-weight:600;color:var(--t2);display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:0 6px;line-height:1}.seg button svg.i{width:17px;height:17px;margin-top:-2px}.seg button.on{background:var(--lime);color:var(--ink)}
 
 /* sheets */
 .scrim{position:absolute;inset:0;z-index:130;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}.scrim.on{opacity:1;pointer-events:auto}
@@ -977,11 +977,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129n';
+const APP_V='20261129o';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating AroundMe…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129n"></script>
+<script type="module" src="cloud.js?v=20261129o"></script>
 </body>
 </html>
