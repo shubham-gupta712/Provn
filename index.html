@@ -6,11 +6,9 @@
 <meta name="theme-color" content="#0A0A0B">
 <title>GoIRL</title>
 <meta name="description" content="GoIRL: go find your kind of fun, in real life. Events, communities and hosts near you.">
-<link rel="canonical" href="https://go-irl.in/">
 <meta property="og:title" content="GoIRL">
 <meta property="og:description" content="Your people are out there. Go find your kind of fun.">
-<meta property="og:url" content="https://go-irl.in/">
-<meta property="og:image" content="https://go-irl.in/login.jpg">
+<meta property="og:image" content="login.jpg">
 <meta name="apple-mobile-web-app-title" content="GoIRL">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -982,11 +980,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129p';
+const APP_V='20261129q';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129p"></script>
+<script type="module" src="cloud.js?v=20261129q"></script>
 </body>
 </html>
