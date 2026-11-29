@@ -2,7 +2,7 @@
    Three sides: users (discover, register, like, comment, repost), hosts (post photos/reels, create events,
    request venues) and venues (added by the admin). */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, collection, query, where, orderBy, limit, getDocs, serverTimestamp, increment, writeBatch, addDoc, deleteDoc, updateDoc, getCountFromServer, onSnapshot, collectionGroup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
@@ -54,6 +54,40 @@ const Cloud = {
     if (typeof p.photo === 'string' && (!p.photo || p.photo.startsWith('https://'))) d.photo = S(p.photo, 400);
     if (p.joinedAt) d.joinedAt = p.joinedAt === true ? serverTimestamp() : p.joinedAt;
     return setDoc(doc(db, 'users', me().uid), d, { merge: true });
+  },
+  acceptTerms() { return setDoc(doc(db, 'users', me().uid), { termsAt: serverTimestamp(), updatedAt: serverTimestamp() }, { merge: true }); },
+  /* ---------- block and report ---------- */
+  async blocks() { const s = await getDocs(collection(db, 'users', me().uid, 'blocks')); return s.docs.map(d => ({ uid: d.id, ...d.data() })); },
+  block(uid, name, on) { const r = doc(db, 'users', me().uid, 'blocks', uid); return on ? setDoc(r, { name: S(name, 60), at: serverTimestamp() }) : deleteDoc(r); },
+  report(r) {
+    return addDoc(collection(db, 'reports'), { from: me().uid, fromName: S(me().name, 40), kind: r.kind === 'post' ? 'post' : 'user', target: S(r.target, 64), targetName: S(r.targetName, 60),
+      ref: S(r.ref, 64), reason: S(r.reason, 300), status: 'new', at: serverTimestamp() });
+  },
+  /* ---------- delete my account (Settings) ---------- */
+  async deleteAccount(onStep) {
+    const u = me(), step = t => onStep && onStep(t);
+    if (Cloud.as !== 'admin') throw new Error('Switch back to your own account first');
+    if (Cloud.isAdmin()) throw new Error('The admin account can’t be deleted from the app');
+    step('Removing your posts…');
+    for (const p of await Cloud.hostPosts(u.uid).catch(() => [])) await deleteDoc(doc(db, 'posts', p.id)).catch(() => {});
+    for (const s of (await getDocs(query(collection(db, 'stories'), where('uid', '==', u.uid))).catch(() => ({ docs: [] }))).docs) await deleteDoc(s.ref).catch(() => {});
+    step('Removing reposts and follows…');
+    for (const r of (await getDocs(query(collection(db, 'reposts'), where('uid', '==', u.uid))).catch(() => ({ docs: [] }))).docs) await Cloud.repost({ id: r.data().post }, false).catch(() => deleteDoc(r.ref).catch(() => {}));
+    for (const f of (await getDocs(query(collection(db, 'follows'), where('from', '==', u.uid))).catch(() => ({ docs: [] }))).docs) await deleteDoc(f.ref).catch(() => {});
+    step('Leaving communities…');
+    for (const c of await Cloud.myComms(u.uid).catch(() => [])) await Cloud.joinComm(c, false).catch(() => {});
+    step('Cancelling registrations…');
+    for (const g of (await getDocs(collection(db, 'users', u.uid, 'going')).catch(() => ({ docs: [] }))).docs) {
+      const r = await getDoc(doc(db, 'events', g.id, 'regs', u.uid)).catch(() => null);
+      if (r && r.exists() && r.data().pay !== 'paid') await deleteDoc(r.ref).catch(() => {});
+      await deleteDoc(g.ref).catch(() => {});
+    }
+    for (const b of (await getDocs(collection(db, 'users', u.uid, 'blocks')).catch(() => ({ docs: [] }))).docs) await deleteDoc(b.ref).catch(() => {});
+    await deleteDoc(doc(db, 'users', u.uid)).catch(() => {});
+    step('Deleting your sign-in…');
+    try { await deleteUser(auth.currentUser); }
+    catch (e) { if (e.code !== 'auth/requires-recent-login') throw e; await reauthenticateWithPopup(auth.currentUser, provider); await deleteUser(auth.currentUser); }
+    try { localStorage.clear(); } catch (e) {}
   },
   /* once a day per person: counts daily/weekly/monthly active users for the admin's analytics */
   async ping(prof) {
@@ -330,6 +364,8 @@ const Cloud = {
     async flagged() { const s = await getDocs(query(collection(adb, 'posts'), where('flags', '>', 0), limit(100))); return rows(s).sort((a, b) => b.flags - a.flags); },
     async clearFlags(id) { const s = await getDocs(collection(adb, 'posts', id, 'flags')), b = writeBatch(adb); s.docs.forEach(d => b.delete(d.ref)); b.update(doc(adb, 'posts', id), { flags: 0 }); return b.commit(); },
     deletePost(id) { return deleteDoc(doc(adb, 'posts', id)); },
+    async reports() { const s = await getDocs(query(collection(adb, 'reports'), limit(200))); return rows(s).sort((a, b) => b.t - a.t); },
+    closeReport(id) { return deleteDoc(doc(adb, 'reports', id)); },
     async recentPosts() { const s = await getDocs(query(collection(adb, 'posts'), orderBy('at', 'desc'), limit(40))); return rows(s); },
     setConfig(c) { const d = { updatedAt: serverTimestamp() }; if ('announce' in c) d.announce = S(c.announce, 280); return setDoc(doc(adb, 'config', 'app'), d, { merge: true }); },
     /* everything the analytics screen needs, in one go (reads count toward the daily free quota) */

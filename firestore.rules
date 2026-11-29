@@ -12,6 +12,8 @@ service cloud.firestore {
       return signedIn() && request.auth.token.email == 'shubhamgupta1414@gmail.com'
         && request.auth.token.email_verified == true;
     }
+    // the other person in a chat id "uidA__uidB"
+    function otherOf(cid) { return cid.split('__')[0] == me() ? cid.split('__')[1] : cid.split('__')[0]; }
     function notBanned() { return !exists(/databases/$(database)/documents/bans/$(me())); }
     function isHost() {
       return signedIn() && exists(/databases/$(database)/documents/hosts/$(me()))
@@ -47,16 +49,25 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create, update: if signedIn() && me() == uid
         // older app versions stored extra fields; they are allowed to stay
-        && request.resource.data.keys().hasOnly(['name','city','bio','photo','updatedAt','joinedAt','sex','sexAt','age','bw','char','theme','interests'])
+        && request.resource.data.keys().hasOnly(['name','city','bio','photo','updatedAt','joinedAt','termsAt','sex','sexAt','age','bw','char','theme','interests'])
         // when someone joined: set once, never changed afterwards
         && (!('joinedAt' in request.resource.data) || (request.resource.data.joinedAt is timestamp && request.resource.data.joinedAt <= request.time))
         && (resource == null || !('joinedAt' in resource.data) || request.resource.data.joinedAt == resource.data.joinedAt)
+        && (!('termsAt' in request.resource.data) || request.resource.data.termsAt is timestamp)
         && (!('name' in request.resource.data) || str(request.resource.data.name, 40))
         && (!('city' in request.resource.data) || str(request.resource.data.city, 40))
         && (!('bio' in request.resource.data) || str(request.resource.data.bio, 200))
         && (!('photo' in request.resource.data) || str(request.resource.data.photo, 400))
         && request.resource.data.updatedAt == request.time;
       allow delete: if signedIn() && me() == uid;
+
+      // people this person has blocked (only they can see the list)
+      match /blocks/{bid} {
+        allow read, delete: if signedIn() && me() == uid;
+        allow create: if signedIn() && me() == uid && bid != uid
+          && request.resource.data.keys().hasOnly(['name','at'])
+          && str(request.resource.data.name, 60) && request.resource.data.at == request.time;
+      }
 
       // communities this person joined (mirror of communities/{id}/members/{uid})
       match /comms/{cid} {
@@ -300,6 +311,8 @@ service cloud.firestore {
       match /msgs/{mid} {
         allow read: if signedIn() && me() in cid.split('__');
         allow create: if signedIn() && notBanned() && me() in cid.split('__')
+          // nobody can message someone who has blocked them
+          && !exists(/databases/$(database)/documents/users/$(otherOf(cid))/blocks/$(me()))
           && request.resource.data.keys().hasOnly(['uid','text','at'])
           && request.resource.data.uid == me()
           && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
@@ -324,6 +337,17 @@ service cloud.firestore {
     match /{path=**}/likes/{lid} { allow read: if isAdmin(); }
     match /{path=**}/comments/{cid} { allow read: if isAdmin(); }
     match /{path=**}/members/{mid} { allow read: if isAdmin(); }
+
+    // ---------- reports about people and posts: anyone can file, only the admin reads them ----------
+    match /reports/{rid} {
+      allow read, delete: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['from','fromName','kind','target','targetName','ref','reason','status','at'])
+        && request.resource.data.from == me() && request.resource.data.kind in ['user', 'post']
+        && request.resource.data.status == 'new' && str(request.resource.data.target, 64)
+        && str(request.resource.data.targetName, 60) && str(request.resource.data.ref, 64)
+        && str(request.resource.data.reason, 300) && request.resource.data.at == request.time;
+    }
 
     // ---------- app settings (announcement) ----------
     match /config/{id} {
