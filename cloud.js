@@ -1,4 +1,4 @@
-/* AroundMe cloud: Firebase (provn-96604) sign-in + Firestore, Cloudinary uploads.
+/* GoIRL cloud: Firebase (provn-96604) sign-in + Firestore, Cloudinary uploads.
    Three sides: users (discover, register, like, comment, repost), hosts (post photos/reels, create events,
    request venues) and venues (added by the admin). */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -339,7 +339,7 @@ const Cloud = {
   /* photo or video upload straight to Cloudinary (unsigned preset) */
   uploadMedia(file, onProgress) {
     return new Promise((res, rej) => {
-      const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', CLOUDINARY.preset); fd.append('folder', 'aroundme');
+      const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', CLOUDINARY.preset); fd.append('folder', 'goirl');
       const x = new XMLHttpRequest(); x.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY.cloud}/auto/upload`);
       x.upload.onprogress = e => e.lengthComputable && onProgress && onProgress(e.loaded / e.total);
       x.onload = () => { try { const j = JSON.parse(x.responseText); j.secure_url ? res({ url: j.secure_url, type: j.resource_type === 'video' ? 'video' : 'image', w: j.width || 0, h: j.height || 0 }) : rej(new Error(j.error?.message || 'Upload failed')); } catch (e) { rej(e); } };

@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0A0A0B">
-<title>AroundMe</title>
-<meta name="description" content="AroundMe: events, hosts and places around you.">
-<meta name="apple-mobile-web-app-title" content="AroundMe">
+<title>GoIRL</title>
+<meta name="description" content="GoIRL: go find your kind of fun, in real life. Events, communities and hosts near you.">
+<link rel="canonical" href="https://go-irl.in/">
+<meta property="og:title" content="GoIRL">
+<meta property="og:description" content="Your people are out there. Go find your kind of fun.">
+<meta property="og:url" content="https://go-irl.in/">
+<meta property="og:image" content="https://go-irl.in/login.jpg">
+<meta name="apple-mobile-web-app-title" content="GoIRL">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -296,7 +301,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
   <div class="asw" id="asPop" hidden><small>Use the app as</small><button data-as="admin">👑 <b>You (admin)</b></button><button data-as="bot1">🅰️ <b>Aarav (bot)</b></button><button data-as="bot2">Ⓜ️ <b>Meera (bot)</b></button><button id="asCon">🛡️ <b>Admin console</b></button></div>
 
   <div class="gate" id="gate">
-    <div class="gwm2">around<b>me</b><i class="wd"></i></div>
+    <div class="gwm2">go<b>IRL</b><i class="wd"></i></div>
     <button class="btn lime" id="gIn"><span class="g-ic"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></span><span id="gTxt">Continue with Google</span></button>
   </div>
   <div class="onb" id="onb" hidden></div>
@@ -375,7 +380,7 @@ const TABS={home:'Home',events:'Events',search:'Search',chats:'Chats',me:'Profil
 let cur=null;
 function go(t){if(t===cur){$('#s-'+t).scrollTo({top:0,behavior:'smooth'});return;}cur=t;
  $$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
- $('#ttl').innerHTML=t==='home'?'<span class="wm">around<b>me</b><i class="wd"></i></span>':TABS[t];store.set('tab',t);
+ $('#ttl').innerHTML=t==='home'?'<span class="wm">go<b>IRL</b><i class="wd"></i></span>':TABS[t];store.set('tab',t);
  if(t==='home')Home.show();if(t==='events')Events.show();if(t==='search')Search.show();if(t==='chats')paintDMs();if(t==='me')Me.render();}
 $$('.tab').forEach(b=>b.onclick=()=>{buzz(6);go(b.dataset.t);});
 const pages=[];
@@ -424,7 +429,7 @@ function wirePosts(root,list,after){wireMedia(root);wireFollow(root);
   el.querySelector('.cmt').onclick=()=>openComments(p,()=>{el.querySelector('.cmt span').textContent=p.comments;});
   const rb=el.querySelector('.rep');if(!rb.disabled)rb.onclick=async()=>{const on=!p.reposted;p.reposted=on;p.reposts=(p.reposts||0)+(on?1:-1);rb.classList.toggle('on',on);rb.querySelector('span').textContent=p.reposts;buzz(on?[10,30,10]:6);
    try{await Cloud.repost(p,on);if(on){Cloud.notify(p.uid,'repost',{ref:p.id,col:'posts',text:(p.text||'').slice(0,80)});toast('Reposted to your profile');}else Cloud.unnotify('repost',p.id);}catch(e){p.reposted=!on;p.reposts+=on?-1:1;rb.classList.toggle('on',!on);rb.querySelector('span').textContent=p.reposts;toast('Could not repost: '+(e.code||e.message));}};
-  el.querySelector('.shr').onclick=()=>share(p.name,p.text||'On AroundMe','#post-'+p.id);
+  el.querySelector('.shr').onclick=()=>share(p.name,p.text||'On GoIRL','#post-'+p.id);
   const evl=el.querySelector('.evlink');if(evl)evl.onclick=()=>openEvent(evl.dataset.ev);
   el.querySelector('.more').onclick=()=>postMenu(p,after);});}
 function postMenu(p,after){const mine=p.uid===Cloud.user.uid;
@@ -658,11 +663,11 @@ const Me={async render(){const B=$('#meBody');if(!CU()){B.innerHTML='';return;}i
    btns:`<button class="btn" id="meEdit">Edit profile</button><button class="btn" id="meShare">Share profile</button>`})+
    (!d.photo||!((d.host&&d.host.bio)||(d.u&&d.u.bio))?`<button class="evlink" id="meNudge" style="width:100%;text-align:left">${I('edit')}<b style="white-space:normal">Add a profile picture and a short bio so people know who you are</b></button>`:'')+
    (d.host?`<div class="hl">${[['tPost','img','Post'],['tStory','plus','Story'],['tEvent','cal','Event'],['tVen','build','Venues'],['tDash','dash','My events']].map(([id,i,t])=>`<button id="${id}"><span>${I(i)}</span><small>${t}</small></button>`).join('')}</div>`
-    :`<div class="hcard"><b>${app&&app.status==='new'?'Your host application is under review':app&&app.status==='rejected'?'Your host application wasn’t approved':'Host events on AroundMe'}</b><p>${app&&app.status==='new'?'We’ll notify you once it’s approved.':'Run meetups, workshops, games or tours. Post photos and reels, sell tickets and book venues across the city.'}</p>${app&&app.status==='new'?'':`<button class="btn lime sm" id="meHost">${app?'Apply again':'Become a host'}</button>`}</div>`);
+    :`<div class="hcard"><b>${app&&app.status==='new'?'Your host application is under review':app&&app.status==='rejected'?'Your host application wasn’t approved':'Host events on GoIRL'}</b><p>${app&&app.status==='new'?'We’ll notify you once it’s approved.':'Run meetups, workshops, games or tours. Post photos and reels, sell tickets and book venues across the city.'}</p>${app&&app.status==='new'?'':`<button class="btn lime sm" id="meHost">${app?'Apply again':'Become a host'}</button>`}</div>`);
   const tb=document.createElement('div');B.appendChild(tb);profileTabs(d,tb);
   const m=document.createElement('div');m.className='menu';m.innerHTML=`${Cloud.isAdmin()?`<button id="meAdm">${I('shield')}<span>Admin console</span></button>`:''}<button id="meOut">${I('out')}<span>${Cloud.as!=='admin'?'Back to your account':'Sign out'}</span><small>${esc(Cloud.user.email||'')}</small></button><button disabled>${I('dash')}<span>Version</span><small>${APP_V}</small></button>`;B.appendChild(m);
   const edit=()=>d.host?openHostEdit(d.host):openProfileEdit(d.u);$('#meEdit').onclick=edit;const nu=$('#meNudge');if(nu)nu.onclick=edit;
-  $('#meShare').onclick=()=>share(d.name,'Find me on AroundMe','#user-'+uid);
+  $('#meShare').onclick=()=>share(d.name,'Find me on GoIRL','#user-'+uid);
   const hh=$('#meHost');if(hh)hh.onclick=openHostApply;
   if(d.host){$('#tPost').onclick=()=>openComposer();$('#tStory').onclick=()=>openComposer({mode:'story'});$('#tEvent').onclick=()=>openEventForm();$('#tVen').onclick=()=>openVenues();$('#tDash').onclick=()=>openDash();}
   $$('#meBody [data-l]').forEach(b=>b.onclick=()=>peopleList(b.dataset.l==='followers'?'Followers':'Following',d.g[b.dataset.l]));
@@ -687,7 +692,7 @@ async function openComm(id){const p=openPage('<div id="cmB"><div class="skel" st
    sub:['Community',c.act,c.city].filter(Boolean).join(' · '),bio:c.about,btns:`<button class="btn ${joined?'':'lime'}" id="cmJoin">${joined?'Joined ✓':'Join'}</button>${adm?`<button class="btn" id="cmPost">${I('plus')} Post</button><button class="btn" id="cmStory">Story</button>`:`<button class="btn" id="cmShare">Share</button>`}`}));
    B.querySelector('#cmJoin').onclick=async()=>{const on=!joined;try{await Cloud.joinComm(c,on);joined=on;c.members=(c.members||0)+(on?1:-1);if(on)members.unshift({uid:Cloud.user.uid,name:Cloud.user.name,photo:Cloud.user.photo});else members.splice(members.findIndex(m=>m.uid===Cloud.user.uid),1);await loadMyComms(true);Home.last=0;toast(on?`Joined ${c.name}. Its posts now show in your feed.`:'Left community');buzz(on?[10,30,10]:6);paintTop();}catch(e){toast('Could not '+(on?'join':'leave')+': '+(e.code||e.message));}};
    const sp=B.querySelector('#cmPost');if(sp)sp.onclick=()=>openComposer({comm:c});const ss=B.querySelector('#cmStory');if(ss)ss.onclick=()=>openComposer({comm:c,mode:'story'});
-   const sh=B.querySelector('#cmShare');if(sh)sh.onclick=()=>share(c.name,c.about||'Join on AroundMe','#comm-'+c.id);
+   const sh=B.querySelector('#cmShare');if(sh)sh.onclick=()=>share(c.name,c.about||'Join on GoIRL','#comm-'+c.id);
    $$('[data-l="members"]',B).forEach(b=>b.onclick=()=>peopleList('Members',members));};
   paintTop();
   igTabs(B,[{k:'posts',i:'grid',paint:x=>{const l=posts.filter(q=>!isVid(q));x.innerHTML=gridHTML(l,'No posts yet.');wireGrid(x,l);}},{k:'reels',i:'play',paint:x=>{const l=posts.filter(isVid);x.innerHTML=gridHTML(l,'No reels yet.');wireGrid(x,l,true);}},
@@ -795,7 +800,7 @@ async function openVenues(o={}){const p=openPage(`<label class="search">${I('sea
   $$('#vP .pill',p).forEach(b=>b.onclick=()=>{f=b.dataset.f;paint();});
   const l=venCache.filter(v=>(f==='all'||(v.acts||[]).includes(f))&&(!q||(v.name+' '+v.addr+' '+v.city+' '+(v.acts||[]).join(' ')).toLowerCase().includes(q)));
   p.querySelector('#vL').innerHTML=l.length?l.map(v=>`<div class="ev press" data-v="${v.id}"><div class="cv" style="aspect-ratio:16/9;${(v.photos||[])[0]?`background-image:url('${esc(img(v.photos[0],900))}')`:''}">${v.capacity?`<div class="pr glass">${I('users')}&nbsp;${v.capacity}</div>`:''}</div><div class="bd"><h4>${esc(v.name)}</h4><div class="meta"><span>${I('pin')}${esc(v.addr||v.city||'')}</span>${v.price?`<span>${I('rupee')}${esc(v.price)}</span>`:''}</div><div class="tagbox">${(v.acts||[]).slice(0,5).map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div></div></div>`).join('')
-   :`<div class="empty"><b>No venues yet</b>${venCache.length?'Try another filter.':'Venues are added by the AroundMe team after they’re confirmed.'}</div>`;
+   :`<div class="empty"><b>No venues yet</b>${venCache.length?'Try another filter.':'Venues are added by the GoIRL team after they’re confirmed.'}</div>`;
   $$('[data-v]',p).forEach(c=>c.onclick=()=>openVenue(venCache.find(v=>v.id===c.dataset.v),o));};
  p.querySelector('#vQ').oninput=paint;paint();}
 function openVenue(v,o={}){const p=openPage(`${(v.photos||[]).length?mediaHTML(v.photos.map(u=>({type:'image',url:u}))).replace('class="media"','class="media" style="aspect-ratio:4/3"'):''}
@@ -804,7 +809,7 @@ function openVenue(v,o={}){const p=openPage(`${(v.photos||[]).length?mediaHTML(v
  ${v.info?`<div class="sec"><h3>About</h3></div><p class="txt" style="margin:0">${esc(v.info)}</p>`:''}
  ${v.lat?`<div class="sec"><h3>Map</h3></div><div class="mapbox"><iframe loading="lazy" src="${mapEmbed(v.lat,v.lng)}" title="Map"></iframe></div>`:''}
  <a class="btn w" style="margin-top:10px" target="_blank" rel="noopener" href="${dirUrl(v.lat,v.lng,v.name+' '+(v.city||''))}">${I('pin')} Directions</a><div style="height:30px"></div>
- <div class="foot"><div class="pr"><b>${esc(v.name)}</b><small>Booking requests go to the AroundMe team</small></div><button class="btn lime" id="vGo">${o.pick?'Choose':'Plan an event here'}</button></div>`,{title:v.name});
+ <div class="foot"><div class="pr"><b>${esc(v.name)}</b><small>Booking requests go to the GoIRL team</small></div><button class="btn lime" id="vGo">${o.pick?'Choose':'Plan an event here'}</button></div>`,{title:v.name});
  wireMedia(p);p.querySelector('#vGo').onclick=()=>{if(o.pick){o.pick(v);history.back();history.back();}else openEventForm({venue:v});};}
 /* host dashboard */
 async function openDash(){const p=openPage('<div id="dsB"><div class="skel" style="height:140px"></div></div>',{title:'My events'});
@@ -952,7 +957,7 @@ function placeGate(){const g=$('#gate'),W=g.clientWidth,H=g.clientHeight;if(!W)r
 addEventListener('resize',placeGate);placeGate();
 $('#gIn').onclick=async()=>{if(!window.Cloud){toast('Still loading…');return;}$('#gTxt').textContent='Signing in…';try{await Cloud.signIn();}catch(e){$('#gTxt').textContent='Continue with Google';toast(e.code==='auth/popup-closed-by-user'?'Sign-in cancelled':'Sign-in failed: '+(e.code||e.message));}};
 function onboard(u){const o=$('#onb');o.hidden=false;let photo=u.photo||'';
- o.innerHTML=`<div class="gwm" style="margin-bottom:24px">around<b>me</b><i class="wd"></i></div><h2>Welcome! Let’s set up your profile.</h2><p class="muted">Add a picture and a line about you. Hosts and other members see this.</p>
+ o.innerHTML=`<div class="gwm" style="margin-bottom:24px">go<b>IRL</b><i class="wd"></i></div><h2>Welcome! Let’s set up your profile.</h2><p class="muted">Add a picture and a line about you. Hosts and other members see this.</p>
   <div class="pp" style="text-align:center;margin-top:18px"></div>
   <label class="f">Your name<input id="obN" maxlength="40" value="${esc(u.name||'')}"></label><label class="f">City<input id="obC" maxlength="40" value="Ahmedabad"></label>
   <label class="f">Bio<textarea id="obB" maxlength="200" placeholder="e.g. Weekend trekker, chai lover, always up for pickleball"></textarea></label>
@@ -963,7 +968,7 @@ let booted=false;
 async function onAuth(){const u=CU()?Cloud.user:null;paintAs();
  if(!u){$('#gate').hidden=false;$('#gTxt').textContent='Continue with Google';startLive();return;}
  $('#gate').hidden=true;
- if(await Cloud.banned().catch(()=>false)){$('#onb').hidden=false;$('#onb').innerHTML='<h2>Account suspended</h2><p class="muted">This account can’t use AroundMe right now. Contact support if you think this is a mistake.</p>';return;}
+ if(await Cloud.banned().catch(()=>false)){$('#onb').hidden=false;$('#onb').innerHTML='<h2>Account suspended</h2><p class="muted">This account can’t use GoIRL right now. Contact support if you think this is a mistake.</p>';return;}
  const prof=await Cloud.loadProfile(u.uid).catch(()=>null);
  if(!prof||!prof.name){onboard(u);return;}
  if(prof.name)u.name=prof.name;if(prof.photo&&!u.photo)u.photo=prof.photo;boot2();}
@@ -977,11 +982,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129o';
+const APP_V='20261129p';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
- if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating AroundMe…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
+ if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129o"></script>
+<script type="module" src="cloud.js?v=20261129p"></script>
 </body>
 </html>

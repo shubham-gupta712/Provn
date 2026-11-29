@@ -1,5 +1,5 @@
 rules_version = '2';
-// AroundMe — Firestore security rules (full file). Firebase project: provn-96604
+// GoIRL — Firestore security rules (full file). Firebase project: provn-96604
 // Users discover, register, join communities; hosts (approved by the admin) post, post stories and create events;
 // venues and communities are run by the admin.
 service cloud.firestore {
