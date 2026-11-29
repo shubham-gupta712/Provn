@@ -416,7 +416,7 @@ function postHTML(p){const mine=CU()&&p.uid===Cloud.user.uid,ev=p.event&&evCache
    ${p.comm?(inComm(p.comm)?'':`<button class="fbtn glass on" data-cj="${esc(p.comm)}">Join</button>`):mine?'':followBtn(p.uid,p.name)}<button class="ib press more" style="width:36px;height:36px" aria-label="More">${I('more')}</button></div>
   ${mediaHTML(p.media,{reel:p.reel})}${p.text?`<p class="cap">${linkify(p.text)}</p>`:''}
   ${p.event?`<div class="evlink" data-ev="${esc(p.event)}">${I('ticket')}<b>${ev?esc(ev.title):'See event'}</b><span class="chip lime">View</span></div>`:''}
-  <div class="acts"><button class="act like ${p.liked?'on':''}">${I('heart')}<span>${p.likes||0}</span></button><button class="act cmt">${I('cmt')}<span>${p.comments||0}</span></button>
+  <div class="acts"><button class="act like ${p.liked?'on':''}">${I('heart')}<span>${p.likes||0}</span></button><button class="act cmb">${I('cmt')}<span>${p.comments||0}</span></button>
    <button class="act rep ${p.reposted?'on':''}" ${mine?'disabled style="opacity:.4"':''}>${I('rep')}<span>${p.reposts||0}</span></button><span style="flex:1"></span><button class="act shr">${I('share')}</button></div></article>`;}
 function wirePosts(root,list,after){wireMedia(root);wireFollow(root);
  $$('.post',root).forEach(el=>{const p=list.find(x=>x.id===el.dataset.id);if(!p)return;
@@ -424,7 +424,7 @@ function wirePosts(root,list,after){wireMedia(root);wireFollow(root);
   const cj=el.querySelector('[data-cj]');if(cj)cj.onclick=async()=>{const c=await Cloud.comm(p.comm).catch(()=>null);if(!c)return;try{await Cloud.joinComm(c,true);await loadMyComms(true);$$(`[data-cj="${p.comm}"]`).forEach(x=>x.remove());toast(`Joined ${c.name}`);}catch(e){toast(e.code||e.message);}};
   el.querySelector('.like').onclick=async b=>{b=el.querySelector('.like');const on=!p.liked;p.liked=on;p.likes=(p.likes||0)+(on?1:-1);b.classList.toggle('on',on);b.querySelector('span').textContent=p.likes;buzz(on?12:6);
    try{await Cloud.toggle('likes',p.id,on);if(on)Cloud.notify(p.uid,'like',{ref:p.id,col:'posts',text:(p.text||'').slice(0,80)});else Cloud.unnotify('like',p.id);}catch(e){p.liked=!on;p.likes+=on?-1:1;b.classList.toggle('on',!on);b.querySelector('span').textContent=p.likes;toast('Could not save: '+(e.code||e.message));}};
-  el.querySelector('.cmt').onclick=()=>openComments(p,()=>{el.querySelector('.cmt span').textContent=p.comments;});
+  el.querySelector('.cmb').onclick=()=>openComments(p,()=>{el.querySelector('.cmb span').textContent=p.comments;});
   const rb=el.querySelector('.rep');if(!rb.disabled)rb.onclick=async()=>{const on=!p.reposted;p.reposted=on;p.reposts=(p.reposts||0)+(on?1:-1);rb.classList.toggle('on',on);rb.querySelector('span').textContent=p.reposts;buzz(on?[10,30,10]:6);
    try{await Cloud.repost(p,on);if(on){Cloud.notify(p.uid,'repost',{ref:p.id,col:'posts',text:(p.text||'').slice(0,80)});toast('Reposted to your profile');}else Cloud.unnotify('repost',p.id);}catch(e){p.reposted=!on;p.reposts+=on?-1:1;rb.classList.toggle('on',!on);rb.querySelector('span').textContent=p.reposts;toast('Could not repost: '+(e.code||e.message));}};
   el.querySelector('.shr').onclick=()=>share(p.name,p.text||'On GoIRL','#post-'+p.id);
@@ -548,13 +548,13 @@ function storyGroups(){const g={};storyAll.forEach(s=>{const k=s.comm?'c:'+s.com
  vis.forEach(x=>x.unseen=x.items.some(s=>!seenSt.has(s.id)));return vis.sort((a,b)=>(b.unseen-a.unseen)||(b.items.at(-1).t-a.items.at(-1).t));}
 function paintStories(){const me=Cloud.user.uid,gs=storyGroups(),mine=gs.find(x=>x.key===me),others=gs.filter(x=>x!==mine);
  const ring=(x,lbl,extra='')=>`<button class="st" data-k="${esc(x.key)}"><span class="sr ${x.unseen?'on':''}">${av(x.name,x.photo)}${extra}</span><small>${esc(lbl)}</small></button>`;
- const own=isHost()?(mine?ring(mine,'Your story','<i class="sadd">+</i>'):`<button class="st" id="stAdd"><span class="sr">${av(Cloud.host.org||Cloud.user.name,Cloud.host.photo||Cloud.user.photo)}<i class="sadd">+</i></span><small>Your story</small></button>`):'';
+ const own=isHost()?(mine?ring(mine,'Add post','<i class="sadd">+</i>'):`<button class="st" id="stAdd"><span class="sr">${av(Cloud.host.org||Cloud.user.name,Cloud.host.photo||Cloud.user.photo)}<i class="sadd">+</i></span><small>Add post</small></button>`):'';
  const html=own+others.map(x=>ring(x,(x.name||'').split(' ')[0])).join('');
  $('#stories').innerHTML=html?`<div class="strip">${html}</div>`:'';
- const a=$('#stAdd');if(a)a.onclick=()=>openComposer({mode:'story'});
+ const a=$('#stAdd');if(a)a.onclick=()=>createMenu();
  $$('#stories .st[data-k]').forEach(b=>{let t;b.onpointerdown=()=>{if(b.dataset.k===me)t=setTimeout(()=>{t=null;openComposer({mode:'story'});},550);};b.onpointerup=b.onpointerleave=()=>clearTimeout(t);
   b.onclick=()=>{const i=gs.findIndex(x=>x.key===b.dataset.k);openStories(gs,i);};});
- const sa=$$('#stories .sadd');sa.forEach(x=>x.onclick=e=>{e.stopPropagation();openComposer({mode:'story'});});}
+ const sa=$$('#stories .sadd');sa.forEach(x=>x.onclick=e=>{e.stopPropagation();createMenu();});}
 function openStories(gs,gi){let si=0,timer=null,raf=null;const V=document.createElement('div');V.className='sv';$('#app').appendChild(V);history.pushState({st:1},'');
  const close=()=>{clearTimeout(timer);cancelAnimationFrame(raf);V.remove();store.set('seenSt',[...seenSt].slice(-400));paintStories();};
  V.close=close;
@@ -660,14 +660,14 @@ const Me={async render(){const B=$('#meBody');if(!CU()){B.innerHTML='';return;}i
   B.innerHTML=igHead(d,{stats:profStats(d),sub:[d.host?'Host':'',(d.host&&d.host.city)||(d.u&&d.u.city)].filter(Boolean).join(' · '),bio:(d.host&&d.host.bio)||(d.u&&d.u.bio),acts:d.host&&d.host.acts,
    btns:`<button class="btn" id="meEdit">Edit profile</button><button class="btn" id="meShare">Share profile</button>`})+
    (!d.photo||!((d.host&&d.host.bio)||(d.u&&d.u.bio))?`<button class="evlink" id="meNudge" style="width:100%;text-align:left">${I('edit')}<b style="white-space:normal">Add a profile picture and a short bio so people know who you are</b></button>`:'')+
-   (d.host?`<div class="hl">${[['tPost','img','Post'],['tStory','plus','Story'],['tEvent','cal','Event'],['tVen','build','Venues'],['tDash','dash','My events']].map(([id,i,t])=>`<button id="${id}"><span>${I(i)}</span><small>${t}</small></button>`).join('')}</div>`
+   (d.host?`<div class="hl">${[['tEvent','cal','Event'],['tVen','build','Venues'],['tDash','dash','My events']].map(([id,i,t])=>`<button id="${id}"><span>${I(i)}</span><small>${t}</small></button>`).join('')}</div>`
     :`<div class="hcard"><b>${app&&app.status==='new'?'Your host application is under review':app&&app.status==='rejected'?'Your host application wasn’t approved':'Host events on GoIRL'}</b><p>${app&&app.status==='new'?'We’ll notify you once it’s approved.':'Run meetups, workshops, games or tours. Post photos and reels, sell tickets and book venues across the city.'}</p>${app&&app.status==='new'?'':`<button class="btn lime sm" id="meHost">${app?'Apply again':'Become a host'}</button>`}</div>`);
   const tb=document.createElement('div');B.appendChild(tb);profileTabs(d,tb);
   const m=document.createElement('div');m.className='menu';m.innerHTML=`${Cloud.isAdmin()?`<button id="meAdm">${I('shield')}<span>Admin console</span></button>`:''}<button id="meOut">${I('out')}<span>${Cloud.as!=='admin'?'Back to your account':'Sign out'}</span><small>${esc(Cloud.user.email||'')}</small></button><button disabled>${I('dash')}<span>Version</span><small>${APP_V}</small></button>`;B.appendChild(m);
   const edit=()=>d.host?openHostEdit(d.host):openProfileEdit(d.u);$('#meEdit').onclick=edit;const nu=$('#meNudge');if(nu)nu.onclick=edit;
   $('#meShare').onclick=()=>share(d.name,'Find me on GoIRL','#user-'+uid);
   const hh=$('#meHost');if(hh)hh.onclick=openHostApply;
-  if(d.host){$('#tPost').onclick=()=>openComposer();$('#tStory').onclick=()=>openComposer({mode:'story'});$('#tEvent').onclick=()=>openEventForm();$('#tVen').onclick=()=>openVenues();$('#tDash').onclick=()=>openDash();}
+  if(d.host){$('#tEvent').onclick=()=>openEventForm();$('#tVen').onclick=()=>openVenues();$('#tDash').onclick=()=>openDash();}
   $$('#meBody [data-l]').forEach(b=>b.onclick=()=>peopleList(b.dataset.l==='followers'?'Followers':'Following',d.g[b.dataset.l]));
   const a=$('#meAdm');if(a)a.onclick=()=>Admin.open();
   $('#meOut').onclick=async()=>{const o=$('#meOut');if(!o.dataset.a){o.dataset.a=1;o.querySelector('span').textContent='Tap again to confirm';return;}try{await Cloud.signOut();}catch(e){toast(e.message);}};}};
@@ -980,11 +980,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129q';
+const APP_V='20261129r';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129q"></script>
+<script type="module" src="cloud.js?v=20261129r"></script>
 </body>
 </html>
