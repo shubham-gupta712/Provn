@@ -312,7 +312,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 </div>
 
 <svg width="0" height="0" style="position:absolute">
- <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="7.5" y="3.5" width="13" height="13" rx="3"/><path d="M4 8v9.5A2.5 2.5 0 0 0 6.5 20H16"/><circle cx="11.5" cy="8" r="1.4"/><path d="m8 14.5 3.2-3 2.3 2 1.8-1.5 4.7 4"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
@@ -402,7 +402,7 @@ function viewImg(u){$('#viewer img').src=u;$('#viewer').hidden=false;history.pus
 
 /* ================= media helpers ================= */
 function mediaHTML(list,{reel}={}){if(!list||!list.length)return '';
- return `<div class="media">${reel?`<span class="chip glass reel">${I('play')} Reel</span>`:''}<div class="track">${list.map(m=>`<div class="it">${m.type==='video'?`<video src="${esc(m.url)}" poster="${esc(Cloud.thumb(m.url))}" playsinline muted loop preload="metadata"></video><button class="snd glass" aria-label="Sound">${I('mute')}</button>`:`<img src="${esc(img(m.url))}" alt="" loading="lazy">`}</div>`).join('')}</div>${list.length>1?`<div class="dots">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`;}
+ return `<div class="media">${reel?`<span class="chip glass reel">${I('play')} Video</span>`:''}<div class="track">${list.map(m=>`<div class="it">${m.type==='video'?`<video src="${esc(m.url)}" poster="${esc(Cloud.thumb(m.url))}" playsinline muted loop preload="metadata"></video><button class="snd glass" aria-label="Sound">${I('mute')}</button>`:`<img src="${esc(img(m.url))}" alt="" loading="lazy">`}</div>`).join('')}</div>${list.length>1?`<div class="dots">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}</div>`;}
 let vio=null;function wireMedia(root){$$('.media',root).forEach(m=>{const tr=m.querySelector('.track'),dots=$$('.dots i',m);if(dots.length)tr.onscroll=()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===i));};
  $$('img',m).forEach(im=>im.onclick=()=>viewImg(im.src.replace(/\/upload\/[^/]*\//,'/upload/q_auto,f_auto/')));
  $$('video',m).forEach(v=>{const b=v.parentNode.querySelector('.snd');if(b)b.onclick=e=>{e.stopPropagation();v.muted=!v.muted;b.innerHTML=I(v.muted?'mute':'sound');if(!v.muted)v.play();};v.onclick=()=>v.paused?v.play():v.pause();
@@ -541,7 +541,7 @@ const Home={last:0,
  list(){return feedAll.filter(p=>!p.comm||inComm(p.comm)||(Cloud.isAdmin()&&Cloud.as==='admin'));},
  paint(){$('#ann').innerHTML=annTxt?`<div class="evlink" style="margin:0 0 12px">${I('bell')}<b style="white-space:normal">${esc(annTxt)}</b></div>`:'';
   paintStories();$('#homeEv').innerHTML='';const l=this.list();
-  $('#feed').innerHTML=l.length?l.map(postHTML).join(''):`<div class="empty" style="margin-top:12px"><b>Your feed is empty</b>Follow hosts and join communities from Search to fill it with photos and reels.</div>`;
+  $('#feed').innerHTML=l.length?l.map(postHTML).join(''):`<div class="empty" style="margin-top:12px"><b>Your feed is empty</b>Follow hosts and join communities from Search to fill it with photos and videos.</div>`;
   wirePosts($('#feed'),l,()=>{this.last=0;this.show();});}};
 function storyGroups(){const g={};storyAll.forEach(s=>{const k=s.comm?'c:'+s.comm:s.uid;(g[k]=g[k]||{key:k,name:s.name,photo:s.photo,uid:s.uid,comm:s.comm,items:[]}).items.push(s);});
  const vis=Object.values(g).filter(x=>!x.comm||inComm(x.comm)||(Cloud.isAdmin()&&Cloud.as==='admin'));
@@ -639,7 +639,7 @@ function igTabs(root,tabs){const box=document.createElement('div');box.innerHTML
  $$('.ig-tabs button',box).forEach(b=>b.onclick=()=>{buzz(6);paint(b.dataset.t);});paint(tabs[0].k);}
 function profileTabs(d,root){const T=[];
  if(d.host){T.push({k:'posts',i:'grid',paint:c=>{const l=d.posts.filter(p=>!isVid(p));c.innerHTML=gridHTML(l,'No posts yet.');wireGrid(c,l);}});
-  T.push({k:'reels',i:'play',paint:c=>{const l=d.posts.filter(isVid);c.innerHTML=gridHTML(l,'No reels yet.');wireGrid(c,l,true);}});}
+  T.push({k:'reels',i:'play',paint:c=>{const l=d.posts.filter(isVid);c.innerHTML=gridHTML(l,'No videos yet.');wireGrid(c,l,true);}});}
  T.push({k:'reposts',i:'rep',paint:c=>{const l=d.reps;c.innerHTML=gridHTML(l,'No reposts yet.');wireGrid(c,l);}});
  if(d.host)T.push({k:'events',i:'cal',paint:c=>{const l=d.evs;c.innerHTML=l.length?l.map(e=>evCard(e).replace('</h4>',`</h4>${e.status!=='live'?`<span class="chip ${e.status==='pending'?'warn':'bad'}" style="margin-top:6px">${({pending:'Waiting for venue',declined:'Venue declined',cancelled:'Cancelled'})[e.status]||e.status}</span>`:''}`)).join(''):'<div class="empty">No events yet.</div>';wireEvCards(c);}});
  T.push({k:'going',i:'ticket',paint:c=>{const l=d.going;c.innerHTML=l.length?l.map(x=>`<div class="prow" data-ev="${x.id}"><span class="av" style="border-radius:14px;background:var(--p2) url('${esc(img(x.cover,200))}') center/cover"></span><div><b>${esc(x.title)}</b><small>${fmtD(x.date).full} · ${fmtT(x.time)} · ${esc(x.place||'')}</small></div></div>`).join(''):'<div class="empty">No events yet.</div>';wireEvCards(c);}});
@@ -661,7 +661,7 @@ const Me={async render(){const B=$('#meBody');if(!CU()){B.innerHTML='';return;}i
    btns:`<button class="btn" id="meEdit">Edit profile</button><button class="btn" id="meShare">Share profile</button>`})+
    (!d.photo||!((d.host&&d.host.bio)||(d.u&&d.u.bio))?`<button class="evlink" id="meNudge" style="width:100%;text-align:left">${I('edit')}<b style="white-space:normal">Add a profile picture and a short bio so people know who you are</b></button>`:'')+
    (d.host?`<div class="hl">${[['tEvent','cal','Event'],['tVen','build','Venues'],['tDash','dash','My events']].map(([id,i,t])=>`<button id="${id}"><span>${I(i)}</span><small>${t}</small></button>`).join('')}</div>`
-    :`<div class="hcard"><b>${app&&app.status==='new'?'Your host application is under review':app&&app.status==='rejected'?'Your host application wasn’t approved':'Host events on GoIRL'}</b><p>${app&&app.status==='new'?'We’ll notify you once it’s approved.':'Run meetups, workshops, games or tours. Post photos and reels, sell tickets and book venues across the city.'}</p>${app&&app.status==='new'?'':`<button class="btn lime sm" id="meHost">${app?'Apply again':'Become a host'}</button>`}</div>`);
+    :`<div class="hcard"><b>${app&&app.status==='new'?'Your host application is under review':app&&app.status==='rejected'?'Your host application wasn’t approved':'Host events on GoIRL'}</b><p>${app&&app.status==='new'?'We’ll notify you once it’s approved.':'Run meetups, workshops, games or tours. Post photos and videos, sell tickets and book venues across the city.'}</p>${app&&app.status==='new'?'':`<button class="btn lime sm" id="meHost">${app?'Apply again':'Become a host'}</button>`}</div>`);
   const tb=document.createElement('div');B.appendChild(tb);profileTabs(d,tb);
   const m=document.createElement('div');m.className='menu';m.innerHTML=`${Cloud.isAdmin()?`<button id="meAdm">${I('shield')}<span>Admin console</span></button>`:''}<button id="meOut">${I('out')}<span>${Cloud.as!=='admin'?'Back to your account':'Sign out'}</span><small>${esc(Cloud.user.email||'')}</small></button><button disabled>${I('dash')}<span>Version</span><small>${APP_V}</small></button>`;B.appendChild(m);
   const edit=()=>d.host?openHostEdit(d.host):openProfileEdit(d.u);$('#meEdit').onclick=edit;const nu=$('#meNudge');if(nu)nu.onclick=edit;
@@ -686,14 +686,14 @@ async function openComm(id){const p=openPage('<div id="cmB"><div class="skel" st
  try{const [c,posts,members]=await Promise.all([Cloud.comm(id),Cloud.commPosts(id).catch(()=>[]),Cloud.commMembers(id).catch(()=>[]),loadMyComms()]);
   if(!c){p.querySelector('#cmB').innerHTML='<div class="empty">Community not found.</div>';return;}
   const B=p.querySelector('#cmB');p.querySelector('.phd h2').textContent=c.name;B.innerHTML='';let joined=inComm(id);const adm=Cloud.isAdmin()&&Cloud.as==='admin';
-  const paintTop=()=>{B.querySelector('.ig')&&B.querySelector('.ig').remove();B.insertAdjacentHTML('afterbegin',igHead({name:c.name,photo:c.photo,comm:1},{stats:[{n:posts.length,t:'posts'},{n:Math.max(c.members||0,members.length),t:'members',l:'members'},{n:posts.filter(isVid).length,t:'reels'}],
-   sub:['Community',c.act,c.city].filter(Boolean).join(' · '),bio:c.about,btns:`<button class="btn ${joined?'':'lime'}" id="cmJoin">${joined?'Joined ✓':'Join'}</button>${adm?`<button class="btn" id="cmPost">${I('plus')} Post</button><button class="btn" id="cmStory">Story</button>`:`<button class="btn" id="cmShare">Share</button>`}`}));
+  const paintTop=()=>{B.querySelector('.ig')&&B.querySelector('.ig').remove();B.insertAdjacentHTML('afterbegin',igHead({name:c.name,photo:c.photo,comm:1},{stats:[{n:posts.length,t:'posts'},{n:Math.max(c.members||0,members.length),t:'members',l:'members'},{n:posts.filter(isVid).length,t:'videos'}],
+   sub:['Community',c.act,c.city].filter(Boolean).join(' · '),bio:c.about,btns:`<button class="btn ${joined?'':'lime'}" id="cmJoin">${joined?'Joined ✓':'Join'}</button>${adm?`<button class="btn" id="cmPost">${I('plus')} Post</button>`:`<button class="btn" id="cmShare">Share</button>`}`}));
    B.querySelector('#cmJoin').onclick=async()=>{const on=!joined;try{await Cloud.joinComm(c,on);joined=on;c.members=(c.members||0)+(on?1:-1);if(on)members.unshift({uid:Cloud.user.uid,name:Cloud.user.name,photo:Cloud.user.photo});else members.splice(members.findIndex(m=>m.uid===Cloud.user.uid),1);await loadMyComms(true);Home.last=0;toast(on?`Joined ${c.name}. Its posts now show in your feed.`:'Left community');buzz(on?[10,30,10]:6);paintTop();}catch(e){toast('Could not '+(on?'join':'leave')+': '+(e.code||e.message));}};
-   const sp=B.querySelector('#cmPost');if(sp)sp.onclick=()=>openComposer({comm:c});const ss=B.querySelector('#cmStory');if(ss)ss.onclick=()=>openComposer({comm:c,mode:'story'});
+   const sp=B.querySelector('#cmPost');if(sp)sp.onclick=()=>openComposer({comm:c});
    const sh=B.querySelector('#cmShare');if(sh)sh.onclick=()=>share(c.name,c.about||'Join on GoIRL','#comm-'+c.id);
    $$('[data-l="members"]',B).forEach(b=>b.onclick=()=>peopleList('Members',members));};
   paintTop();
-  igTabs(B,[{k:'posts',i:'grid',paint:x=>{const l=posts.filter(q=>!isVid(q));x.innerHTML=gridHTML(l,'No posts yet.');wireGrid(x,l);}},{k:'reels',i:'play',paint:x=>{const l=posts.filter(isVid);x.innerHTML=gridHTML(l,'No reels yet.');wireGrid(x,l,true);}},
+  igTabs(B,[{k:'posts',i:'grid',paint:x=>{const l=posts.filter(q=>!isVid(q));x.innerHTML=gridHTML(l,'No posts yet.');wireGrid(x,l);}},{k:'reels',i:'play',paint:x=>{const l=posts.filter(isVid);x.innerHTML=gridHTML(l,'No videos yet.');wireGrid(x,l,true);}},
    {k:'members',i:'users',paint:x=>{x.innerHTML=members.length?members.map(m=>`<div class="prow" data-u="${m.uid}">${av(m.name,m.photo)}<div><b>${esc(m.name||'Member')}</b></div>${followBtn(m.uid,m.name)}</div>`).join(''):'<div class="empty">No members yet. Be the first to join.</div>';wireFollow(x);$$('.prow',x).forEach(r=>r.onclick=e=>{if(e.target.closest('[data-fu]'))return;openProfile(r.dataset.u);});}}]);}
  catch(e){p.querySelector('#cmB').innerHTML=`<div class="empty">Could not load (${esc(e.code||e.message)})</div>`;}}
 
@@ -723,14 +723,14 @@ function openHostEdit(h){const p=openPage(`<div style="text-align:center"><span 
  p.querySelector('#heF').onchange=async e=>{const f=e.target.files[0];if(!f)return;toast('Uploading…');try{const m=await Cloud.uploadMedia(f);photo=m.url.replace('/upload/','/upload/w_400,h_400,c_fill,g_face,q_auto,f_auto/');p.querySelector('#heAv').innerHTML=av('',photo,'l');}catch(er){toast(er.message);}};
  p.querySelector('#heGo').onclick=async()=>{const u=p.querySelector('#heU').value.trim();if(u&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(u)){toast('That doesn’t look like a UPI ID (name@bank)');return;}
   try{await Cloud.saveHost({org:p.querySelector('#heO').value.trim(),name:p.querySelector('#heN').value.trim(),city:p.querySelector('#heC').value.trim(),acts:acts(),bio:p.querySelector('#heB').value.trim(),upi:u,photo});await Cloud.refreshHost();toast('Saved');history.back();Me.render();}catch(e){toast(e.code||e.message);}};}
-function createMenu(){sheet(`<h3>Create</h3><div class="tools" style="margin-top:8px"><button class="tool" id="cmP"><span class="ic">${I('img')}</span>Photo post</button><button class="tool" id="cmR"><span class="ic">${I('video')}</span>Reel</button><button class="tool" id="cmS"><span class="ic">${I('plus')}</span>Story</button><button class="tool" id="cmE"><span class="ic">${I('cal')}</span>Event</button></div>`);
+function createMenu(){sheet(`<h3>Create</h3><div class="tools" style="margin-top:8px"><button class="tool" id="cmP"><span class="ic">${I('img')}</span>Photo post</button><button class="tool" id="cmR"><span class="ic">${I('video')}</span>Video</button><button class="tool" id="cmS"><span class="ic">${I('plus')}</span>Story</button><button class="tool" id="cmE"><span class="ic">${I('cal')}</span>Event</button></div>`);
  const go2=f=>()=>{hideSheet();setTimeout(f,250);};$('#cmP').onclick=go2(()=>openComposer());$('#cmR').onclick=go2(()=>openComposer({mode:'reel'}));$('#cmS').onclick=go2(()=>openComposer({mode:'story'}));$('#cmE').onclick=go2(()=>openEventForm());}
 $('#bPlus').onclick=()=>{buzz(8);createMenu();};
 /* composer: photos (up to 10), one reel video, or a 24-hour story; for a host, or for a community (admin) */
 async function openComposer(o={}){let files=[],mode=o.mode||(o.reel?'reel':'photos');const comm=o.comm||null;
  const mine=comm?[]:(await Cloud.hostEvents(Cloud.user.uid).catch(()=>[])).filter(e=>e.status!=='cancelled');
  const p=openPage(`${comm?`<div class="evlink" style="margin:0 0 4px">${av(comm.name,comm.photo,'s')}<b>Posting as ${esc(comm.name)}</b></div>`:''}
-  <div class="seg"><button data-m="photos">${I('img')} Photos</button><button data-m="reel">${I('video')} Reel</button><button data-m="story">${I('plus')} Story</button></div>
+  <div class="seg"><button data-m="photos">${I('img')} Photos</button><button data-m="reel">${I('video')} Video</button><button data-m="story">${I('plus')} Story</button></div>
   <div class="mpick" id="cpM"></div><input type="file" id="cpF" hidden><input type="file" id="cpC" hidden>
   <div id="cpX"><label class="f">Caption<textarea id="cpT" maxlength="2000" placeholder="Say something about it. #hashtags work"></textarea></label>
   ${comm?'':`<label class="f">Link to an event (optional)<select id="cpE"><option value="">No event</option>${mine.map(e=>`<option value="${e.id}" ${o.event===e.id?'selected':''}>${esc(e.title)} · ${fmtD(e.date).full}</option>`).join('')}</select></label>`}</div>
@@ -738,7 +738,7 @@ async function openComposer(o={}){let files=[],mode=o.mode||(o.reel?'reel':'phot
   <button class="btn lime w" style="margin-top:18px" id="cpGo">Share</button>`,{title:'New post'});
  const one=()=>mode!=='photos',acc=()=>mode==='reel'?'video/*':mode==='story'?'image/*,video/*':'image/*';
  const paint=()=>{$$('.seg button',p).forEach(x=>x.classList.toggle('on',x.dataset.m===mode));p.querySelector('#cpX').hidden=mode==='story';p.querySelector('#cpSt').hidden=mode!=='story';
-  p.querySelector('.phd h2').textContent=mode==='story'?'New story':mode==='reel'?'New reel':'New post';
+  p.querySelector('.phd h2').textContent=mode==='story'?'New story':mode==='reel'?'New video':'New post';
   const box=p.querySelector('#cpM');box.innerHTML=files.map((f,i)=>`<div class="t" style="${f.type.startsWith('image')?`background-image:url('${f.url}')`:''}">${f.type.startsWith('video')?`<video src="${f.url}" muted playsinline></video>`:''}<button data-i="${i}">×</button></div>`).join('')+
   ((one()?files.length<1:files.length<10)?`<button class="add" id="cpAdd">${I(mode==='reel'?'video':'img')}<span>${mode==='reel'?'Choose video':mode==='story'?'Photo or video':'Add photos'}</span></button><button class="add" id="cpCam">${I('plus')}<span>${mode==='reel'?'Record':'Camera'}</span></button>`:'');
   $$('[data-i]',box).forEach(b=>b.onclick=()=>{files.splice(+b.dataset.i,1);paint();});
@@ -748,7 +748,7 @@ async function openComposer(o={}){let files=[],mode=o.mode||(o.reel?'reel':'phot
  p.querySelector('#cpF').onchange=take;p.querySelector('#cpC').onchange=take;
  $$('.seg button',p).forEach(b=>b.onclick=()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;files=[];paint();});paint();
  p.querySelector('#cpGo').onclick=async()=>{const btn=p.querySelector('#cpGo'),text=mode==='story'?'':p.querySelector('#cpT').value.trim();
-  if(mode==='story'&&!files.length){toast('Choose a photo or video for your story');return;}if(!files.length&&!text){toast('Add a photo, a video or a caption');return;}if(mode==='reel'&&!files.length){toast('Choose a video for your reel');return;}
+  if(mode==='story'&&!files.length){toast('Choose a photo or video for your story');return;}if(!files.length&&!text){toast('Add a photo, a video or a caption');return;}if(mode==='reel'&&!files.length){toast('Choose a video to post');return;}
   btn.disabled=true;try{const media=[];for(let i=0;i<files.length;i++)media.push(await Cloud.uploadMedia(files[i].file,x=>btn.textContent=`Uploading ${files.length>1?(i+1)+'/'+files.length+' · ':''}${Math.round(x*100)}%`));
    btn.textContent='Posting…';
    if(mode==='story'){await Cloud.createStory(media[0],comm);toast('Story shared');}
@@ -876,9 +876,9 @@ const Admin={tab:'over',
     for(const x of arr){const name=x.name||x.title;if(!name||have.has(name.toLowerCase()))continue;await A.saveVenue({name,addr:x.addr||x.address||x.area||'',city:x.city||'Ahmedabad',acts:x.acts||x.activities||(x.tags||[]).concat(x.cat?[x.cat]:[]),capacity:x.capacity||0,info:x.info||x.desc||'',price:x.price||'',photos:[],lat:x.lat||0,lng:x.lng||x.lon||0,hidden:true});n++;bt.textContent=`Imported ${n}…`;}
     toast(`Imported ${n} venues as hidden. Check each one, add photos and unhide.`);this.paint();}catch(e){toast(e.code||e.message);bt.disabled=false;}};}
   if(k==='comms'){const l=await Cloud.comms();
-   B.innerHTML=`<button class="btn lime sm" id="aCNew" style="margin-bottom:12px">${I('plus')} New community</button>`+(l.length?l.map(c=>`<div class="ar"><div style="display:flex;gap:10px;align-items:center">${av(c.name,c.photo)}<div style="flex:1"><b>${esc(c.name)}</b><small>${esc([c.act,c.city,(c.members||0)+' members'].filter(Boolean).join(' · '))}</small></div></div><div class="row"><button class="ab lime" data-p="${c.id}">Post</button><button class="ab" data-s="${c.id}">Story</button><button class="ab" data-o="${c.id}">Open</button><button class="ab" data-e="${c.id}">Edit</button><button class="ab red" data-d="${c.id}">Delete</button></div></div>`).join(''):'<div class="empty">No communities yet. Create one for each activity or group, like Ahmedabad Runners or Weekend Trekkers.</div>');
+   B.innerHTML=`<button class="btn lime sm" id="aCNew" style="margin-bottom:12px">${I('plus')} New community</button>`+(l.length?l.map(c=>`<div class="ar"><div style="display:flex;gap:10px;align-items:center">${av(c.name,c.photo)}<div style="flex:1"><b>${esc(c.name)}</b><small>${esc([c.act,c.city,(c.members||0)+' members'].filter(Boolean).join(' · '))}</small></div></div><div class="row"><button class="ab lime" data-p="${c.id}">Post</button><button class="ab" data-o="${c.id}">Open</button><button class="ab" data-e="${c.id}">Edit</button><button class="ab red" data-d="${c.id}">Delete</button></div></div>`).join(''):'<div class="empty">No communities yet. Create one for each activity or group, like Ahmedabad Runners or Weekend Trekkers.</div>');
    const f=id=>l.find(c=>c.id===id);$('#aCNew').onclick=()=>this.commForm();$$('[data-e]',B).forEach(b=>b.onclick=()=>this.commForm(f(b.dataset.e)));
-   $$('[data-p]',B).forEach(b=>b.onclick=()=>{this.close();openComposer({comm:f(b.dataset.p)});});$$('[data-s]',B).forEach(b=>b.onclick=()=>{this.close();openComposer({comm:f(b.dataset.s),mode:'story'});});
+   $$('[data-p]',B).forEach(b=>b.onclick=()=>{this.close();openComposer({comm:f(b.dataset.p)});});
    $$('[data-o]',B).forEach(b=>b.onclick=()=>{this.close();openComm(b.dataset.o);});
    $$('[data-d]',B).forEach(b=>b.onclick=()=>{if(!b.dataset.a){b.dataset.a=1;b.textContent='Tap again';return;}act(()=>A.deleteComm(b.dataset.d).then(()=>commCache=null),'Deleted');});}
   if(k==='reqs'){const l=await A.venueReqs();
@@ -980,11 +980,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129r';
+const APP_V='20261129s';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129r"></script>
+<script type="module" src="cloud.js?v=20261129s"></script>
 </body>
 </html>
