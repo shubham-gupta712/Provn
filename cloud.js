@@ -3,7 +3,7 @@
    request venues) and venues (added by the admin). */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, collection, query, where, orderBy, limit, getDocs, serverTimestamp, increment, writeBatch, addDoc, deleteDoc, updateDoc, getCountFromServer, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, collection, query, where, orderBy, limit, getDocs, serverTimestamp, increment, writeBatch, addDoc, deleteDoc, updateDoc, getCountFromServer, onSnapshot, collectionGroup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g',
@@ -52,7 +52,19 @@ const Cloud = {
     ['name', 'city'].forEach(k => { if (typeof p[k] === 'string') d[k] = S(p[k], 40); });
     if (typeof p.bio === 'string') d.bio = S(p.bio, 200);
     if (typeof p.photo === 'string' && (!p.photo || p.photo.startsWith('https://'))) d.photo = S(p.photo, 400);
+    if (p.joinedAt) d.joinedAt = p.joinedAt === true ? serverTimestamp() : p.joinedAt;
     return setDoc(doc(db, 'users', me().uid), d, { merge: true });
+  },
+  /* once a day per person: counts daily/weekly/monthly active users for the admin's analytics */
+  async ping(prof) {
+    const u = me(); if (!u) return;
+    const day = new Date().toLocaleDateString('en-CA'), k = 'goirl_ping_' + u.uid;
+    try { if (localStorage.getItem(k) === day) return; } catch (e) {}
+    try {
+      if (prof && !prof.joinedAt) await setDoc(doc(db, 'users', u.uid), { joinedAt: prof.updatedAt || serverTimestamp(), updatedAt: serverTimestamp() }, { merge: true });
+      await setDoc(doc(db, 'active', day + '__' + u.uid), { uid: u.uid, day, city: S(prof && prof.city, 40), at: serverTimestamp() });
+    } catch (e) { if (e.code !== 'permission-denied') console.warn('ping', e.code); }
+    try { localStorage.setItem(k, day); } catch (e) {}
   },
   async people() { const s = await getDocs(query(collection(db, 'users'), limit(500))); return s.docs.map(d => ({ uid: d.id, ...d.data() })).filter(x => x.name); },
 
@@ -320,6 +332,20 @@ const Cloud = {
     deletePost(id) { return deleteDoc(doc(adb, 'posts', id)); },
     async recentPosts() { const s = await getDocs(query(collection(adb, 'posts'), orderBy('at', 'desc'), limit(40))); return rows(s); },
     setConfig(c) { const d = { updatedAt: serverTimestamp() }; if ('announce' in c) d.announce = S(c.announce, 280); return setDoc(doc(adb, 'config', 'app'), d, { merge: true }); },
+    /* everything the analytics screen needs, in one go (reads count toward the daily free quota) */
+    async analytics(sinceDays) {
+      const since = new Date(Date.now() - sinceDays * 864e5).toLocaleDateString('en-CA');
+      const all = (q, n = 5000) => getDocs(query(q, limit(n))).then(rows).catch(e => { console.warn('analytics', e.code); return []; });
+      const cg = (name, n = 5000) => getDocs(query(collectionGroup(adb, name), limit(n))).then(s => s.docs.map(d => { const x = d.data(); return { id: d.id, parent: d.ref.parent.parent ? d.ref.parent.parent.id : '', top: d.ref.parent.parent ? d.ref.parent.parent.parent.id : '', ...x, t: tsMs(x.at) }; })).catch(e => { console.warn('analytics', name, e.code); return []; });
+      const [users, hosts, events, posts, comms, venues, venueReqs, follows, stories, active, regs, likes, comments, members] = await Promise.all([
+        all(collection(adb, 'users')), getDocs(collection(adb, 'hosts')).then(s => s.docs.map(d => ({ uid: d.id, ...d.data() }))).catch(() => []), all(collection(adb, 'events')), all(collection(adb, 'posts')),
+        getDocs(collection(adb, 'communities')).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))).catch(() => []), getDocs(collection(adb, 'venues')).then(s => s.docs.map(d => ({ id: d.id, ...d.data() }))).catch(() => []),
+        all(collection(adb, 'venueReqs')), all(collection(adb, 'follows')), all(collection(adb, 'stories'), 2000),
+        all(query(collection(adb, 'active'), where('day', '>=', since)), 20000),
+        cg('regs'), cg('likes'), cg('comments'), cg('members')]);
+      users.forEach(u => { u.uid = u.id; u.joined = tsMs(u.joinedAt || u.updatedAt); });
+      return { users, hosts, events, posts, comms, venues, venueReqs, follows, stories, active, regs: regs.filter(r => r.top === 'events'), likes: likes.filter(r => r.top === 'posts'), comments: comments.filter(r => r.top === 'posts'), members: members.filter(r => r.top === 'communities'), at: Date.now() };
+    },
     /* remove everything from the old version of the app (results, meetups, products, …) */
     async purgeOld() {
       let n = 0;

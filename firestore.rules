@@ -47,7 +47,10 @@ service cloud.firestore {
       allow read: if signedIn();
       allow create, update: if signedIn() && me() == uid
         // older app versions stored extra fields; they are allowed to stay
-        && request.resource.data.keys().hasOnly(['name','city','bio','photo','updatedAt','sex','sexAt','age','bw','char','theme','interests'])
+        && request.resource.data.keys().hasOnly(['name','city','bio','photo','updatedAt','joinedAt','sex','sexAt','age','bw','char','theme','interests'])
+        // when someone joined: set once, never changed afterwards
+        && (!('joinedAt' in request.resource.data) || (request.resource.data.joinedAt is timestamp && request.resource.data.joinedAt <= request.time))
+        && (resource == null || !('joinedAt' in resource.data) || request.resource.data.joinedAt == resource.data.joinedAt)
         && (!('name' in request.resource.data) || str(request.resource.data.name, 40))
         && (!('city' in request.resource.data) || str(request.resource.data.city, 40))
         && (!('bio' in request.resource.data) || str(request.resource.data.bio, 200))
@@ -304,6 +307,23 @@ service cloud.firestore {
         allow delete: if signedIn() && resource.data.uid == me();
       }
     }
+
+    // ---------- daily activity: one tiny record per person per day, read only by the admin (analytics) ----------
+    match /active/{id} {
+      allow read: if isAdmin();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid','day','city','at'])
+        && request.resource.data.uid == me()
+        && request.resource.data.day is string && request.resource.data.day.size() == 10
+        && id == request.resource.data.day + '__' + me()
+        && str(request.resource.data.city, 40) && request.resource.data.at == request.time;
+    }
+
+    // ---------- analytics: the admin can read registrations, likes, comments and members across everything ----------
+    match /{path=**}/regs/{rid} { allow read: if isAdmin(); }
+    match /{path=**}/likes/{lid} { allow read: if isAdmin(); }
+    match /{path=**}/comments/{cid} { allow read: if isAdmin(); }
+    match /{path=**}/members/{mid} { allow read: if isAdmin(); }
 
     // ---------- app settings (announcement) ----------
     match /config/{id} {

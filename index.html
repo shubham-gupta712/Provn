@@ -175,6 +175,33 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .dd-l{max-height:0;opacity:0;overflow:hidden;margin-top:0;border-radius:16px;background:var(--p1);border:1px solid transparent;transition:max-height .28s ease,opacity .2s ease,margin-top .28s ease}
 .dd.open .dd-l{max-height:264px;opacity:1;overflow-y:auto;margin-top:6px;border-color:var(--line)}
 .dd-l button{display:block;width:100%;padding:12px 15px;font-size:14.5px;color:var(--t2);text-align:left}.dd-l button+button{border-top:1px solid var(--line)}.dd-l button.on{color:var(--lime);font-weight:600}
+.an-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.an-ks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.an-k{padding:12px;border-radius:18px;background:var(--p1);border:1px solid var(--line);min-width:0}.an-k small{display:block;font-size:11.5px;color:var(--t3);font-weight:600}
+.an-k b{display:block;font-size:24px;font-weight:700;margin-top:4px;letter-spacing:-.02em}.an-k i{display:block;font-style:normal;font-size:11.5px;color:var(--t2);margin-top:3px;line-height:1.35}
+.an-k i.up{color:#BDEB7E}.an-k i.dn{color:#FF9A9A}.an-k i span{color:var(--t3)}
+.an-c{margin-top:12px;padding:14px;border-radius:20px;background:var(--p1);border:1px solid var(--line)}
+.an-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}.an-h h4{margin:0;font-size:15px;font-weight:700}.an-h small{display:block;font-size:12px;color:var(--t3);margin-top:2px}
+.an-t{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--t3);border:1px solid var(--line);flex:none}.an-t svg.i{width:16px;height:16px}.an-t.on{color:var(--ink);background:var(--lime)}
+.an-svg{display:block;width:100%;height:auto;touch-action:pan-y}.an-ax{font-size:9.5px;fill:#7C7C85;font-family:inherit}
+.an-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--t2)}.an-lg span{display:inline-flex;align-items:center;gap:6px}.an-lg i{width:14px;height:3px;border-radius:2px}.an-lg b{color:var(--text)}.an-lg em{font-style:normal;color:var(--t3)}
+.an-tip{position:absolute;z-index:140;min-width:110px;padding:8px 10px;border-radius:12px;background:#26262B;border:1px solid #3a3a40;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:12px;pointer-events:none}
+.an-th{color:var(--t3);font-weight:600;margin-bottom:4px}.an-tr{display:flex;align-items:center;gap:7px;line-height:1.6}.an-tr i{width:12px;height:2px;border-radius:1px}.an-tr b{font-size:13px}.an-tr span{color:var(--t2)}
+.an-bars,.an-fn{display:grid;gap:7px}.an-br,.an-fr{display:grid;grid-template-columns:minmax(80px,36%) 1fr auto;align-items:center;gap:8px;font-size:12.5px}.an-fr{grid-template-columns:minmax(80px,36%) 1fr auto 34px}
+.an-bl{color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.an-bt{height:14px;border-radius:0 4px 4px 0;overflow:hidden}.an-bt i{display:block;height:100%;border-radius:0 4px 4px 0}
+.an-br b,.an-fr b{font-size:12.5px;min-width:28px;text-align:right}.an-fr em{font-style:normal;font-size:11.5px;color:var(--t3);text-align:right}
+.an-sp{display:flex;gap:2px;height:34px;border-radius:8px;overflow:hidden}.an-sp i{display:block;min-width:4px}
+.an-hm{display:grid;grid-template-columns:28px repeat(24,1fr);gap:2px;align-items:center}.an-hm i{display:block;aspect-ratio:1;border-radius:2px}.an-hd{font-size:9.5px;color:var(--t3)}.an-hh{font-size:9.5px;color:var(--t3);margin-top:2px}
+.an-scale{display:flex;align-items:center;gap:3px;margin-top:8px;font-size:11px;color:var(--t3)}.an-scale i{width:16px;height:8px;border-radius:2px}.an-scale small:first-child{margin-right:4px}.an-scale small:last-child{margin-left:4px}
+.an-list{display:grid}.an-li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}.an-li:last-child{border:0}.an-li>div{flex:1;min-width:0}
+.an-li b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.an-li small{display:block;font-size:11.5px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.an-li em{font-style:normal;font-size:12px;color:var(--t2);white-space:nowrap}
+.an-fill{width:56px;height:6px;border-radius:3px;background:var(--p3);overflow:hidden;flex:none}.an-fill i{display:block;height:100%;border-radius:3px}
+.an-map{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#1d2a2a}.an-map img{position:absolute;max-width:none;filter:invert(.92) hue-rotate(180deg) saturate(.5) brightness(.85)}
+.an-pt{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:rgba(51,140,237,.7);border:2px solid #141416}.an-pt.venue{background:#e76624}
+.an-mt{position:absolute;transform:translate(-50%,calc(-100% - 14px));padding:5px 9px;border-radius:9px;background:#26262B;font-size:11.5px;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.an-attr{position:absolute;right:4px;bottom:2px;font-size:9px;color:#ddd;text-shadow:0 1px 2px #000}
+.an-tab{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}.an-tab th{text-align:left;color:var(--t3);font-weight:600;padding:5px 4px;border-bottom:1px solid var(--line)}.an-tab td{padding:5px 4px;border-bottom:1px solid var(--line);color:var(--t2)}
+.an-tb{max-height:260px;overflow:auto}.an-e{font-size:13px;margin:4px 0}
 .tagbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tagbox .chip button{margin-left:2px;font-size:15px;line-height:1}
 .mpick{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
 .mpick .t{position:relative;flex:none;width:96px;height:120px;border-radius:16px;background:var(--p2) center/cover;overflow:hidden}
@@ -883,9 +910,9 @@ function openChat(o){if(!CU()||o.uid===Cloud.user.uid)return;chatWith=o;const ci
 const Admin={tab:'over',
  open(){if(!Cloud.isAdmin())return;$('#adm').hidden=false;history.pushState({adm:1},'');this.tabs();this.paint();},
  close(){$('#adm').hidden=true;},
- tabs(){const T=[['over','Overview'],['apps','Host apps'],['hosts','Hosts'],['comms','Communities'],['venues','Venues'],['reqs','Venue requests'],['events','Events'],['mod','Moderation'],['users','Users'],['test','Test']];
+ tabs(){const T=[['over','Overview'],['stats','Analytics'],['apps','Host apps'],['hosts','Hosts'],['comms','Communities'],['venues','Venues'],['reqs','Venue requests'],['events','Events'],['mod','Moderation'],['users','Users'],['test','Test']];
   $('#admTabs').innerHTML=T.map(([k,n])=>`<button class="pill ${this.tab===k?'on':''}" data-a="${k}">${n}</button>`).join('');$$('#admTabs .pill').forEach(b=>b.onclick=()=>{this.tab=b.dataset.a;this.tabs();this.paint();});},
- async paint(){const B=$('#admBody'),k=this.tab;B.innerHTML='<div class="skel" style="height:120px"></div>';const A=Cloud.admin;
+ async paint(){const B=$('#admBody'),k=this.tab;if(k==='stats'){AN.open(B);return;}B.innerHTML='<div class="skel" style="height:120px"></div>';const A=Cloud.admin;
   const err=e=>B.innerHTML=`<div class="empty">Error: ${esc(e.code||e.message)}${e.code==='permission-denied'?'<br><br>The Firestore rules in Firebase are older than this version of the app. Publish the latest rules file, then reopen this tab.':''}</div>`;
   const act=async(fn,msg)=>{try{await fn();toast(msg||'Done');this.paint();}catch(e){toast(e.code||e.message);}};
   try{
@@ -969,6 +996,157 @@ const Admin={tab:'over',
 $('#admX').onclick=()=>history.back();
 
 
+/* ================= ADMIN ANALYTICS ================= */
+const AN={days:30,data:null,loadedFor:0,
+ C:{s1:'#338ced',s2:'#e76624',s3:'#00a888',one:'#C4EA6A',grid:'#26262B',axis:'#7C7C85',seq:['#1c2a3d','#1757ac','#2370cd','#338ced','#6aabf1','#9dc8f7']},
+ async open(B){B.innerHTML=`<div class="an-top"><div class="pills" style="margin:0;padding:0">${[7,30,90].map(d=>`<button class="pill ${this.days===d?'on':''}" data-d="${d}">${d} days</button>`).join('')}</div><button class="ab" id="anR">Refresh</button></div><div id="anB"><div class="skel" style="height:160px;margin-top:12px"></div><div class="skel" style="height:220px;margin-top:12px"></div></div>`;
+  $$('[data-d]',B).forEach(b=>b.onclick=()=>{this.days=+b.dataset.d;$$('[data-d]',B).forEach(x=>x.classList.toggle('on',x===b));if(this.loadedFor<this.days)this.load(true);else this.paint();});
+  $('#anR').onclick=()=>this.load(true);
+  if(this.data&&Date.now()-this.data.at<600000&&this.loadedFor>=this.days)this.paint();else this.load(true);},
+ async load(){$('#anB').innerHTML='<div class="skel" style="height:160px;margin-top:12px"></div><div class="skel" style="height:220px;margin-top:12px"></div>';
+  try{const n=Math.max(this.days,90)*2;this.data=await Cloud.admin.analytics(n);this.loadedFor=n/2;this.paint();}catch(e){$('#anB').innerHTML=`<div class="empty">Could not load analytics (${esc(e.code||e.message)})</div>`;}},
+ /* ---------- helpers ---------- */
+ dayKey:t=>new Date(t).toLocaleDateString('en-CA'),
+ daysList(n,end=Date.now()){const l=[];for(let i=n-1;i>=0;i--)l.push(new Date(end-i*864e5).toLocaleDateString('en-CA'));return l;},
+ short:d=>{const x=new Date(d+'T00:00');return x.toLocaleDateString(undefined,{day:'numeric',month:'short'});},
+ fmt:n=>n>=1e5?(n/1e5).toFixed(1).replace(/\.0$/,'')+'L':n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':String(Math.round(n)),
+ pct:(a,b)=>b?Math.round(a/b*100)+'%':'–',
+ card(title,sub,body,table,id){return `<section class="an-c" ${id?`id="${id}"`:''}><div class="an-h"><div><h4>${esc(title)}</h4>${sub?`<small>${esc(sub)}</small>`:''}</div>${table?`<button class="an-t" aria-label="Show as a table">${I('dash')}</button>`:''}</div><div class="an-v">${body}</div>${table?`<div class="an-tb" hidden>${table}</div>`:''}</section>`;},
+ table(cols,rows){return `<table class="an-tab"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;},
+ kpi(label,val,prev,note){const d=prev==null?null:(prev?Math.round((val-prev)/prev*100):(val?100:0));
+  return `<div class="an-k"><small>${esc(label)}</small><b>${typeof val==='number'?this.fmt(val):esc(val)}</b>${d==null?(note?`<i>${esc(note)}</i>`:''):`<i class="${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':'•'} ${Math.abs(d)}% <span>vs previous ${this.days}d</span></i>`}</div>`;},
+ /* line chart: one axis; up to three series */
+ line(labels,series,{h=170,fmtY}={}){const W=340,H=h,L=30,Rr=8,T=12,Bt=22,max=Math.max(1,...series.flatMap(s=>s.values)),nice=this.nice(max),X=i=>L+(labels.length<2?0:i*(W-L-Rr)/(labels.length-1)),Y=v=>T+(H-T-Bt)*(1-v/nice);
+  const ticks=[0,nice/2,nice],step=Math.max(1,Math.ceil(labels.length/5));
+  const id='ln'+Math.random().toString(36).slice(2,7);this._tips[id]={labels,series,X,W,L,Rr};
+  return `<svg class="an-svg" viewBox="0 0 ${W} ${H}" data-tip="${id}" role="img" aria-label="${esc(series.map(s=>s.name).join(', '))} over time">
+   ${ticks.map(v=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${this.C.grid}" stroke-width="1"/><text x="${L-6}" y="${Y(v)+3.5}" text-anchor="end" class="an-ax">${fmtY?fmtY(v):this.fmt(v)}</text>`).join('')}
+   ${labels.map((d,i)=>i%step===0||i===labels.length-1?`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?'start':i===labels.length-1?'end':'middle'}" class="an-ax">${this.short(d)}</text>`:'').join('')}
+   ${series.map(s=>`<path d="${s.values.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}
+   ${series.map(s=>{const i=s.values.length-1;return `<circle cx="${X(i)}" cy="${Y(s.values[i])}" r="3.5" fill="${s.color}" stroke="#141416" stroke-width="2"/>`;}).join('')}
+   <line class="an-x" x1="0" x2="0" y1="${T}" y2="${H-Bt}" stroke="#B4B4BB" stroke-width="1" opacity="0"/><rect x="${L}" y="0" width="${W-L-Rr}" height="${H}" fill="transparent"/></svg>
+   ${series.length>1?`<div class="an-lg">${series.map(s=>`<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join('')}</div>`:''}`;},
+ nice(m){const p=Math.pow(10,Math.floor(Math.log10(m))),f=m/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p;},
+ /* horizontal ranked bars, one colour */
+ bars(items,{color,fmtV,max}={}){if(!items.length)return '<p class="dim an-e">No data yet.</p>';const m=max||Math.max(1,...items.map(x=>x.v));
+  return `<div class="an-bars">${items.map(x=>`<div class="an-br" title="${esc(x.l)}: ${esc(fmtV?fmtV(x.v):x.v)}"><span class="an-bl">${esc(x.l)}</span><span class="an-bt"><i style="width:${Math.max(1.5,x.v/m*100)}%;background:${x.c||color||this.C.one}"></i></span><b>${esc(fmtV?fmtV(x.v):this.fmt(x.v))}</b></div>`).join('')}</div>`;},
+ /* vertical columns over days */
+ cols(labels,vals,{color,h=130}={}){const W=340,H=h,L=26,T=8,Bt=20,n=labels.length,max=this.nice(Math.max(1,...vals)),bw=(W-L)/n,step=Math.max(1,Math.ceil(n/5));
+  const id='cl'+Math.random().toString(36).slice(2,7);this._tips[id]={labels,series:[{name:'',color:color||this.C.one,values:vals}],bars:1,X:i=>L+bw*(i+.5),W,L,Rr:0};
+  return `<svg class="an-svg" viewBox="0 0 ${W} ${H}" data-tip="${id}" role="img">${[0,max].map(v=>`<line x1="${L}" x2="${W}" y1="${T+(H-T-Bt)*(1-v/max)}" y2="${T+(H-T-Bt)*(1-v/max)}" stroke="${this.C.grid}"/><text x="${L-5}" y="${T+(H-T-Bt)*(1-v/max)+3.5}" text-anchor="end" class="an-ax">${this.fmt(v)}</text>`).join('')}
+   ${vals.map((v,i)=>{const hh=(H-T-Bt)*v/max,x=L+bw*i+Math.min(2,bw*.15);return v?`<path d="M${x},${H-Bt} v${-(hh-3)} q0,-3 3,-3 h${Math.max(1,bw-Math.min(4,bw*.3)-6)} q3,0 3,3 v${hh-3}z" fill="${color||this.C.one}"/>`:'';}).join('')}
+   ${labels.map((d,i)=>i%step===0||i===n-1?`<text x="${i===n-1?W:i===0?L:L+bw*(i+.5)}" y="${H-5}" text-anchor="${i===n-1?'end':i===0?'start':'middle'}" class="an-ax">${this.short(d)}</text>`:'').join('')}
+   <line class="an-x" x1="0" x2="0" y1="${T}" y2="${H-Bt}" stroke="#B4B4BB" opacity="0"/><rect x="${L}" y="0" width="${W-L}" height="${H}" fill="transparent"/></svg>`;},
+ /* part of a whole: one tall segmented bar with labels */
+ split(parts){const tot=parts.reduce((a,b)=>a+b.v,0);if(!tot)return '<p class="dim an-e">No data yet.</p>';
+  return `<div class="an-sp">${parts.filter(p=>p.v).map(p=>`<i style="flex:${p.v};background:${p.c}" title="${esc(p.l)}: ${p.v}"></i>`).join('')}</div><div class="an-lg">${parts.map(p=>`<span><i style="background:${p.c}"></i>${esc(p.l)} <b>${p.v}</b> <em>${this.pct(p.v,tot)}</em></span>`).join('')}</div>`;},
+ /* weekday × hour heat grid, one hue light->dark */
+ heat(grid,label){const max=Math.max(1,...grid.flat()),D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],seq=this.C.seq;
+  return `<div class="an-hm">${grid.map((row,d)=>`<span class="an-hd">${D[d]}</span>${row.map((v,h)=>`<i style="background:${v?seq[Math.min(seq.length-1,1+Math.floor(v/max*(seq.length-1.01)))]:'#1A1A1D'}" title="${D[d]} ${h}:00 · ${v} ${label}"></i>`).join('')}`).join('')}<span></span>${[0,6,12,18].map(h=>`<span class="an-hh" style="grid-column:${h+2}/span 6">${h===0?'12a':h===12?'12p':h<12?h+'a':h-12+'p'}</span>`).join('')}</div>
+   <div class="an-scale"><small>Fewer</small>${seq.slice(1).map(c=>`<i style="background:${c}"></i>`).join('')}<small>More</small></div>`;},
+ /* funnel: ordered stages, conversion between them */
+ funnel(stages){const top=Math.max(1,stages[0].v),ramp=['#9dc8f7','#6aabf1','#338ced','#2370cd','#1757ac'];
+  return `<div class="an-fn">${stages.map((s,i)=>`<div class="an-fr"><span class="an-bl">${esc(s.l)}</span><span class="an-bt"><i style="width:${Math.max(1.5,s.v/top*100)}%;background:${ramp[i]||ramp.at(-1)}"></i></span><b>${this.fmt(s.v)}</b><em>${i?this.pct(s.v,stages[i-1].v):''}</em></div>`).join('')}</div>`;},
+ /* map: OpenStreetMap tiles with bubbles sized by value */
+ map(points){const pts=points.filter(p=>p.lat&&p.lng);if(!pts.length)return '<p class="dim an-e">No events or venues with a map location yet.</p>';
+  const W=340,H=240,lx=l=>(l+180)/360,ly=a=>{const s=Math.sin(a*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI);};
+  const xs=pts.map(p=>lx(p.lng)),ys=pts.map(p=>ly(p.lat)),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  let z=14;while(z>3&&((maxX-minX)*256*2**z>W*.8||(maxY-minY)*256*2**z>H*.8))z--;
+  const S=256*2**z,cx=(minX+maxX)/2*S,cy=(minY+maxY)/2*S,ox=cx-W/2,oy=cy-H/2,t0x=Math.floor(ox/256),t0y=Math.floor(oy/256),t1x=Math.floor((ox+W)/256),t1y=Math.floor((oy+H)/256);
+  let tiles='';for(let tx=t0x;tx<=t1x;tx++)for(let ty=t0y;ty<=t1y;ty++){const n=2**z;tiles+=`<img src="https://tile.openstreetmap.org/${z}/${((tx%n)+n)%n}/${ty}.png" style="left:${(tx*256-ox)/W*100}%;top:${(ty*256-oy)/H*100}%;width:${256/W*100}%;height:${256/H*100}%" alt="" loading="lazy">`;}
+  const vmax=Math.max(1,...pts.map(p=>p.v||0));
+  const dots=pts.map(p=>{const x=(lx(p.lng)*S-ox)/W*100,y=(ly(p.lat)*S-oy)/H*100,r=p.kind==='venue'?8:10+Math.sqrt((p.v||0)/vmax)*22;
+   return `<button class="an-pt ${p.kind}" style="left:${x}%;top:${y}%;width:${r}px;height:${r}px" data-t="${esc(p.t)}"></button>`;}).join('');
+  return `<div class="an-map" style="aspect-ratio:${W}/${H}">${tiles}${dots}<div class="an-mt" hidden></div><small class="an-attr">© OpenStreetMap</small></div>
+   <div class="an-lg"><span><i style="background:${this.C.s1};border-radius:50%"></i>Event (bigger = more registrations)</span><span><i style="background:${this.C.s2};border-radius:50%"></i>Venue</span></div>`;},
+ _tips:{},
+ wire(root){/* chart tooltips: crosshair + values at the nearest day */
+  const tip=$('#anTip')||Object.assign(document.createElement('div'),{id:'anTip',className:'an-tip'});if(!tip.parentNode)$('#adm').appendChild(tip);tip.hidden=true;
+  $$('svg[data-tip]',root).forEach(svg=>{const d=this._tips[svg.dataset.tip];if(!d)return;const xl=svg.querySelector('.an-x');
+   const mv=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*d.W;let best=0,bd=1e9;d.labels.forEach((_,i)=>{const dd=Math.abs(d.X(i)-px);if(dd<bd){bd=dd;best=i;}});
+    xl.setAttribute('x1',d.X(best));xl.setAttribute('x2',d.X(best));xl.setAttribute('opacity',.6);
+    tip.innerHTML='';const h=document.createElement('div');h.className='an-th';h.textContent=this.short(d.labels[best]);tip.appendChild(h);
+    d.series.forEach(s=>{const row=document.createElement('div');row.className='an-tr';const k=document.createElement('i');k.style.background=s.color;const b=document.createElement('b');b.textContent=s.values[best].toLocaleString('en-IN');row.append(k,b);if(s.name){const sp=document.createElement('span');sp.textContent=s.name;row.append(sp);}tip.appendChild(row);});
+    tip.hidden=false;const a=$('#adm').getBoundingClientRect();let x=e.clientX-a.left+12,y=r.top-a.top-8;if(x+tip.offsetWidth>a.width-8)x=e.clientX-a.left-tip.offsetWidth-12;tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';};
+   const out=()=>{tip.hidden=true;xl.setAttribute('opacity',0);};
+   svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',out);});
+  $$('.an-t',root).forEach(b=>b.onclick=()=>{const t=b.closest('.an-c').querySelector('.an-tb');t.hidden=!t.hidden;b.classList.toggle('on',!t.hidden);});
+  $$('.an-map',root).forEach(m=>{const t=m.querySelector('.an-mt');$$('.an-pt',m).forEach(p=>p.onclick=e=>{e.stopPropagation();t.textContent=p.dataset.t;t.hidden=false;t.style.left=p.style.left;t.style.top=p.style.top;});m.onclick=()=>t.hidden=true;});
+  $$('[data-oe]',root).forEach(r=>r.onclick=()=>{Admin.close();openEvent(r.dataset.oe);});$$('[data-op]',root).forEach(r=>r.onclick=()=>{Admin.close();Cloud.post(r.dataset.op).then(p=>p&&openPostPage(p));});
+  $$('[data-ou]',root).forEach(r=>r.onclick=()=>{Admin.close();openProfile(r.dataset.ou);});},
+ /* ---------- the dashboard ---------- */
+ paint(){const D=this.data,n=this.days,now=Date.now(),from=now-n*864e5,prevFrom=from-n*864e5,inR=t=>t>=from,inP=t=>t>=prevFrom&&t<from;this._tips={};
+  const days=this.daysList(n),dayOf=this.dayKey,C=this.C;
+  const evById=Object.fromEntries(D.events.map(e=>[e.id,e])),hostIds=new Set(D.hosts.filter(h=>!h.revoked).map(h=>h.uid));
+  /* activity */
+  const actBy={};D.active.forEach(a=>(actBy[a.day]=actBy[a.day]||new Set()).add(a.uid));
+  const dau=days.map(d=>(actBy[d]||new Set()).size),uniq=(a,b)=>{const s=new Set();Object.entries(actBy).forEach(([d,u])=>{if(d>=a&&d<=b)u.forEach(x=>s.add(x));});return s.size;};
+  const today=days.at(-1),wau=uniq(this.daysList(7)[0],today),mau=uniq(this.daysList(30)[0],today),dauToday=dau.at(-1);
+  const newU=days.map(d=>D.users.filter(u=>dayOf(u.joined)===d).length),newNow=D.users.filter(u=>inR(u.joined)).length,newPrev=D.users.filter(u=>inP(u.joined)).length;
+  const actNow=uniq(days[0],today),actPrev=uniq(this.daysList(n,from)[0],this.daysList(1,from-864e5)[0]);
+  /* registrations & money */
+  const regs=D.regs.map(r=>({...r,ev:evById[r.parent]})),regNow=regs.filter(r=>inR(r.t)),regPrev=regs.filter(r=>inP(r.t));
+  const paid=r=>r.pay==='paid',rev=l=>l.filter(paid).reduce((a,r)=>a+(r.amt||0),0),pend=regs.filter(r=>r.pay==='pending');
+  const regDay=days.map(d=>regNow.filter(r=>dayOf(r.t)===d).length);
+  /* content */
+  const posts=D.posts,postNow=posts.filter(p=>inR(p.t)),postPrev=posts.filter(p=>inP(p.t));
+  const engNow=D.likes.filter(l=>inR(l.t)).length+D.comments.filter(c=>inR(c.t)).length,engPrev=D.likes.filter(l=>inP(l.t)).length+D.comments.filter(c=>inP(c.t)).length;
+  const likeDay=days.map(d=>D.likes.filter(l=>dayOf(l.t)===d).length),cmtDay=days.map(d=>D.comments.filter(c=>dayOf(c.t)===d).length),postDay=days.map(d=>posts.filter(p=>dayOf(p.t)===d).length);
+  /* events */
+  const todayStr=new Date().toLocaleDateString('en-CA'),evLive=D.events.filter(e=>e.status==='live'),upcoming=evLive.filter(e=>e.date>=todayStr);
+  const regCount={};regs.forEach(r=>regCount[r.parent]=(regCount[r.parent]||0)+1);
+  const fill=D.events.filter(e=>e.spots>0&&e.status!=='cancelled').map(e=>({e,f:(regCount[e.id]||0)/e.spots}));
+  const avgFill=fill.length?fill.reduce((a,b)=>a+Math.min(1,b.f),0)/fill.length:0;
+  /* funnel */
+  const regUsers=new Set(regs.map(r=>r.id)),paidUsers=new Set(regs.filter(paid).map(r=>r.id)),engUsers=new Set([...D.likes.map(l=>l.id),...D.comments.map(c=>c.uid)]);
+  let h=`<div class="an-ks">${this.kpi('Active today',dauToday,null,`${wau} this week · ${mau} this month`)}${this.kpi('Active users',actNow,actPrev)}${this.kpi('New sign-ups',newNow,newPrev)}${this.kpi('Stickiness',mau?Math.round(dauToday/mau*100)+'%':'–',null,'Active today ÷ active this month')}
+   ${this.kpi('Registrations',regNow.length,regPrev.length)}${this.kpi('Confirmed ticket money',`₹${this.fmt(rev(regNow))}`,null,`₹${this.fmt(rev(regPrev))} previous ${n}d · ₹${this.fmt(pend.reduce((a,r)=>a+(r.amt||0),0))} awaiting confirmation`)}
+   ${this.kpi('Posts',postNow.length,postPrev.length)}${this.kpi('Likes + comments',engNow,engPrev)}</div>`;
+  h+=this.card('Active users per day',`Last ${n} days · tap the chart for details`,this.line(days,[{name:'Active users',color:C.s1,values:dau},{name:'New sign-ups',color:C.s2,values:newU}]),this.table(['Day','Active','New'],days.map((d,i)=>[d,dau[i],newU[i]]).reverse()));
+  h+=this.card('Registrations per day',`${regNow.length} in the last ${n} days`,this.cols(days,regDay,{color:C.one}),this.table(['Day','Registrations'],days.map((d,i)=>[d,regDay[i]]).reverse()));
+  h+=this.card('From sign-up to paid ticket','All time · share of the stage above',this.funnel([{l:'Signed up',v:D.users.length},{l:'Liked or commented',v:engUsers.size},{l:'Registered for an event',v:regUsers.size},{l:'Paid for a ticket',v:paidUsers.size}]));
+  h+=this.card('Engagement per day','Likes and comments',this.line(days,[{name:'Likes',color:C.s1,values:likeDay},{name:'Comments',color:C.s2,values:cmtDay},{name:'New posts',color:C.s3,values:postDay}]),this.table(['Day','Likes','Comments','Posts'],days.map((d,i)=>[d,likeDay[i],cmtDay[i],postDay[i]]).reverse()));
+  /* activities */
+  const byAct={};D.events.filter(e=>e.status!=='cancelled').forEach(e=>{const k=e.act||'Other';byAct[k]=byAct[k]||{ev:0,reg:0};byAct[k].ev++;byAct[k].reg+=regCount[e.id]||0;});
+  const actL=Object.entries(byAct).sort((a,b)=>b[1].reg-a[1].reg||b[1].ev-a[1].ev).slice(0,8);
+  h+=this.card('Most popular activities','Registrations across all events',this.bars(actL.map(([k,v])=>({l:k,v:v.reg}))),this.table(['Activity','Events','Registrations','Per event'],actL.map(([k,v])=>[k,v.ev,v.reg,(v.reg/v.ev).toFixed(1)])));
+  /* when */
+  const grid=Array.from({length:7},()=>Array(24).fill(0));regs.forEach(r=>{const d=new Date(r.t);grid[(d.getDay()+6)%7][d.getHours()]++;});
+  h+=this.card('When people register','Day of the week and hour, all time',this.heat(grid,'registrations'));
+  /* events table: fill & outliers */
+  const evRows=D.events.filter(e=>e.status!=='cancelled').map(e=>({e,r:regCount[e.id]||0,f:e.spots?(regCount[e.id]||0)/e.spots:null})).sort((a,b)=>(b.e.date||'').localeCompare(a.e.date||'')).slice(0,12);
+  h+=this.card('Event fill rate',`Average ${Math.round(avgFill*100)}% full · ${upcoming.length} upcoming`,`<div class="an-list">${evRows.map(x=>`<button class="an-li" data-oe="${x.e.id}"><div><b>${esc(x.e.title)}</b><small>${esc(x.e.hostName||'')} · ${fmtD(x.e.date).full} · ${money(x.e.fee)}</small></div><span class="an-fill"><i style="width:${x.f==null?0:Math.min(100,x.f*100)}%;background:${x.f!=null&&x.f>=.9?C.s3:x.f!=null&&x.f<.2&&x.e.date<=todayStr?C.s2:C.s1}"></i></span><em>${x.f==null?x.r+' going':Math.round(x.f*100)+'%'}</em></button>`).join('')||'<p class="dim an-e">No events yet.</p>'}</div>
+   <div class="an-lg"><span><i style="background:${C.s3}"></i>Almost full (90%+)</span><span><i style="background:${C.s2}"></i>Under 20% and already happened</span></div>`,this.table(['Event','Date','Spots','Going','Fill'],evRows.map(x=>[x.e.title,x.e.date,x.e.spots||'No limit',x.r,x.f==null?'–':Math.round(x.f*100)+'%'])));
+  /* hosts */
+  const fol={};D.follows.forEach(f=>fol[f.to]=(fol[f.to]||0)+1);
+  const hostRows=D.hosts.filter(x=>!x.revoked).map(x=>{const evs=D.events.filter(e=>e.host===x.uid&&e.status!=='cancelled'),rg=regs.filter(r=>r.ev&&r.ev.host===x.uid);return {x,ev:evs.length,rg:rg.length,rev:rev(rg),fo:fol[x.uid]||0,po:posts.filter(p=>p.uid===x.uid&&!p.comm).length};}).sort((a,b)=>b.rg-a.rg||b.fo-a.fo).slice(0,10);
+  h+=this.card('Top hosts','By registrations, all time',`<div class="an-list">${hostRows.map(r=>`<button class="an-li" data-ou="${r.x.uid}">${av(r.x.org||r.x.name,r.x.photo,'s')}<div><b>${esc(r.x.org||r.x.name)}</b><small>${r.ev} events · ${r.fo} followers · ${r.po} posts</small></div><em>${r.rg} reg · ₹${this.fmt(r.rev)}</em></button>`).join('')||'<p class="dim an-e">No hosts yet.</p>'}</div>`,this.table(['Host','Events','Registrations','Confirmed ₹','Followers','Posts'],hostRows.map(r=>[r.x.org||r.x.name,r.ev,r.rg,r.rev,r.fo,r.po])));
+  /* communities */
+  const joinsNow={};D.members.forEach(m=>{if(inR(m.t))joinsNow[m.parent]=(joinsNow[m.parent]||0)+1;});
+  const cm=D.comms.map(c=>({l:c.name,v:c.members||0,nw:joinsNow[c.id]||0,po:posts.filter(p=>p.comm===c.id).length})).sort((a,b)=>b.v-a.v).slice(0,8);
+  h+=this.card('Community members',`New members in the last ${n} days in brackets`,this.bars(cm.map(c=>({l:`${c.l} (+${c.nw})`,v:c.v}))),this.table(['Community','Members',`New (${n}d)`,'Posts'],cm.map(c=>[c.l,c.v,c.nw,c.po])));
+  /* content mix + best posts with outliers */
+  const vid=p=>p.reel||(p.media||[]).some(x=>x.type==='video'),photo=p=>!vid(p)&&(p.media||[]).length,eng=p=>(p.likes||0)+(p.comments||0)*2+(p.reposts||0)*3;
+  const mix=[{l:'Videos',v:posts.filter(vid).length,c:C.s1},{l:'Photos',v:posts.filter(photo).length,c:C.s2},{l:'Text only',v:posts.filter(p=>!vid(p)&&!photo(p)).length,c:C.s3}];
+  const avgE=t=>{const l=posts.filter(t);return l.length?(l.reduce((a,p)=>a+eng(p),0)/l.length).toFixed(1):'–';};
+  h+=this.card('What hosts post',`Average engagement · videos ${avgE(vid)} · photos ${avgE(photo)}`,this.split(mix));
+  const es=posts.map(eng),mean=es.length?es.reduce((a,b)=>a+b,0)/es.length:0,sd=es.length?Math.sqrt(es.reduce((a,b)=>a+(b-mean)**2,0)/es.length):0;
+  const top=posts.filter(p=>inR(p.t)).sort((a,b)=>eng(b)-eng(a)).slice(0,8);
+  h+=this.card('Best posts',`Last ${n} days · engagement = likes + 2×comments + 3×reposts`,`<div class="an-list">${top.map(p=>`<button class="an-li" data-op="${p.id}"><div><b>${esc(p.name)}${sd&&eng(p)>mean+2*sd?' <span class="chip lime" style="height:20px;font-size:11px">Outlier</span>':''}</b><small>${esc((p.text||'').slice(0,60))||(vid(p)?'Video':'Photo')}</small></div><em>♥ ${p.likes||0} · 💬 ${p.comments||0} · ↻ ${p.reposts||0}</em></button>`).join('')||'<p class="dim an-e">No posts in this period.</p>'}</div>`);
+  /* cities */
+  const city={};D.users.forEach(u=>{const k=(u.city||'Not set').trim()||'Not set';city[k]=(city[k]||0)+1;});
+  const cityL=Object.entries(city).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  h+=this.card('Where members are','By the city on their profile',this.bars(cityL.map(([l,v])=>({l,v}))),this.table(['City','Members'],cityL));
+  /* map */
+  const pts=[...D.events.filter(e=>e.lat&&e.status!=='cancelled').map(e=>({lat:e.lat,lng:e.lng,v:regCount[e.id]||0,kind:'event',t:`${e.title} · ${regCount[e.id]||0} registered`})),...D.venues.filter(v=>v.lat&&!v.hidden).map(v=>({lat:v.lat,lng:v.lng,kind:'venue',t:v.name}))];
+  h+=this.card('Events and venues on the map','Tap a dot for details',this.map(pts));
+  /* venues */
+  const vr=D.venueReqs,vs=[{l:'Accepted',v:vr.filter(r=>r.status==='accepted').length,c:C.s3},{l:'Waiting',v:vr.filter(r=>r.status==='new').length,c:C.s1},{l:'Declined',v:vr.filter(r=>r.status==='declined').length,c:C.s2}];
+  const vu={};vr.filter(r=>r.status==='accepted').forEach(r=>vu[r.venueName]=(vu[r.venueName]||0)+1);
+  h+=this.card('Venue booking requests','All time',this.split(vs)+`<div style="margin-top:14px">${this.bars(Object.entries(vu).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([l,v])=>({l,v})),{color:C.s3})}</div>`);
+  h+=`<p class="dim" style="font-size:12px;line-height:1.5;margin:14px 2px 30px">Updated ${ago(D.at)}. Daily activity is counted from today’s version onwards, so active-user numbers start low and build up. Each refresh reads the whole database once, which counts toward Firebase’s free daily limit.</p>`;
+  $('#anB').innerHTML=h;this.wire($('#anB'));}};
+
 /* ================= admin account switcher ================= */
 function paintAs(){const b=$('#asBtn');if(!(CU()&&Cloud.isAdmin())){b.hidden=true;$('#asPop').hidden=true;return;}b.hidden=false;
  b.textContent=Cloud.as==='admin'?'👑':Cloud.as==='bot1'?'A':'M';$$('#asPop [data-as]').forEach(x=>x.classList.toggle('on',x.dataset.as===Cloud.as));}
@@ -992,7 +1170,7 @@ function onboard(u){const o=$('#onb');o.hidden=false;let photo=u.photo||'';
   <label class="f">Bio<textarea id="obB" maxlength="200" placeholder="e.g. Weekend trekker, chai lover, always up for pickleball"></textarea></label>
   <button class="btn lime w" style="margin-top:22px" id="obGo">Start exploring</button><p class="dim" style="font-size:13px;margin-top:16px;line-height:1.5">Want to run events? After this, open your profile and tap <b>Become a host</b>.</p>`;
  photoPicker(o,u.name,photo,x=>photo=x);
- $('#obGo').onclick=async()=>{const n=$('#obN').value.trim();if(!n){toast('Add your name');return;}try{await Cloud.saveProfile({name:n,city:$('#obC').value.trim(),bio:$('#obB').value.trim(),photo});Cloud.user.name=n;if(photo)Cloud.user.photo=photo;o.hidden=true;confetti();boot2();}catch(e){toast(e.code||e.message);}};}
+ $('#obGo').onclick=async()=>{const n=$('#obN').value.trim();if(!n){toast('Add your name');return;}try{await Cloud.saveProfile({name:n,city:$('#obC').value.trim(),bio:$('#obB').value.trim(),photo,joinedAt:true});Cloud.ping({joinedAt:1,city:$('#obC').value.trim()});Cloud.user.name=n;if(photo)Cloud.user.photo=photo;o.hidden=true;confetti();boot2();}catch(e){toast(e.code||e.message);}};}
 let booted=false;
 async function onAuth(){const u=CU()?Cloud.user:null;paintAs();
  if(!u){$('#gate').hidden=false;$('#gTxt').textContent='Continue with Google';startLive();return;}
@@ -1000,7 +1178,7 @@ async function onAuth(){const u=CU()?Cloud.user:null;paintAs();
  if(await Cloud.banned().catch(()=>false)){$('#onb').hidden=false;$('#onb').innerHTML='<h2>Account suspended</h2><p class="muted">This account can’t use GoIRL right now. Contact support if you think this is a mistake.</p>';return;}
  const prof=await Cloud.loadProfile(u.uid).catch(()=>null);
  if(!prof||!prof.name){onboard(u);return;}
- if(prof.name)u.name=prof.name;if(prof.photo&&!u.photo)u.photo=prof.photo;boot2();}
+ Cloud.ping(prof);if(prof.name)u.name=prof.name;if(prof.photo&&!u.photo)u.photo=prof.photo;boot2();}
 function boot2(){$('#onb').hidden=true;paintTabAv();$('#bPlus').hidden=!isHost();
  myGraph=null;feedAll=[];evCache=[];venCache=null;Search.hosts=null;Search.comms=null;myComms=null;storyAll=[];commCache=null;Home.last=0;annTxt=null;while(pages.length)closeTop();
  startLive();const t=cur||store.get('tab','home');cur=null;go(TABS[t]?t:'home');booted=true;deepLink();}
@@ -1011,11 +1189,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129t';
+const APP_V='20261129u';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129t"></script>
+<script type="module" src="cloud.js?v=20261129u"></script>
 </body>
 </html>
