@@ -165,7 +165,8 @@ service cloud.firestore {
     match /posts/{pid} {
       allow read: if signedIn();
       allow create: if signedIn() && notBanned()
-        && request.resource.data.keys().hasOnly(['uid','name','photo','text','media','reel','event','comm','tags','likes','comments','reposts','flags','at'])
+        && request.resource.data.keys().hasOnly(['uid','name','photo','text','media','reel','event','comm','mentions','tags','likes','comments','reposts','flags','at'])
+        && (!('mentions' in request.resource.data) || (request.resource.data.mentions is list && request.resource.data.mentions.size() <= 20))
         && request.resource.data.uid == me() && str(request.resource.data.comm, 40)
         && ((request.resource.data.comm == '' && isHost())
             || (request.resource.data.comm != '' && isAdmin()
@@ -197,8 +198,9 @@ service cloud.firestore {
       match /comments/{cid} {
         allow read: if signedIn();
         allow create: if signedIn() && notBanned()
-          && request.resource.data.keys().hasOnly(['uid','name','photo','text','at'])
+          && request.resource.data.keys().hasOnly(['uid','name','photo','text','mentions','at'])
           && request.resource.data.uid == me() && str(request.resource.data.name, 40) && str(request.resource.data.photo, 400)
+          && (!('mentions' in request.resource.data) || (request.resource.data.mentions is list && request.resource.data.mentions.size() <= 10))
           && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
           && request.resource.data.at == request.time;
         allow delete: if signedIn() && (resource.data.uid == me() || isAdmin()
@@ -267,7 +269,7 @@ service cloud.firestore {
       allow create: if signedIn() && notBanned()
         && request.resource.data.keys().hasOnly(['to','from','fromName','fromPhoto','kind','ref','col','text','at','read'])
         && request.resource.data.from == me() && request.resource.data.to != me()
-        && request.resource.data.kind in ['like', 'comment', 'repost', 'follow', 'register', 'payment', 'venue', 'host', 'event']
+        && request.resource.data.kind in ['like', 'comment', 'repost', 'follow', 'register', 'payment', 'venue', 'host', 'event', 'mention']
         && str(request.resource.data.to, 64) && str(request.resource.data.fromName, 60) && str(request.resource.data.fromPhoto, 400)
         && str(request.resource.data.ref, 64) && str(request.resource.data.col, 12) && str(request.resource.data.text, 140)
         && request.resource.data.at == request.time && request.resource.data.read == false;

@@ -165,6 +165,16 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 .f textarea{min-height:90px;resize:vertical;line-height:1.45}
 .f input:focus,.f textarea:focus{border-color:rgba(214,242,140,.5)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt{color:var(--lime);font-weight:600;cursor:pointer}
+.mbox{position:absolute;left:0;right:0;top:100%;z-index:20;margin-top:6px;border-radius:16px;background:var(--p2);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.5);overflow:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
+.mbox.up{top:auto;bottom:100%;margin:0 0 8px;transform:translateY(6px)}.mbox.on{opacity:1;transform:none;pointer-events:auto}
+.mbox button{color:var(--text);display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;font-size:14.5px;font-weight:600;text-align:left}.mbox button+button{border-top:1px solid var(--line)}
+.dd{position:relative;margin-top:7px;font-weight:500}
+.dd-b{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:13px 15px;border-radius:16px;background:var(--p1);border:1px solid var(--line);font-size:15px;color:var(--text);text-align:left}.dd-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-b svg.i{width:18px;height:18px;color:var(--t2);transition:transform .25s}.dd.open .dd-b{border-color:rgba(214,242,140,.5)}.dd.open .dd-b svg.i{transform:rotate(180deg)}
+.dd-l{max-height:0;opacity:0;overflow:hidden;margin-top:0;border-radius:16px;background:var(--p1);border:1px solid transparent;transition:max-height .28s ease,opacity .2s ease,margin-top .28s ease}
+.dd.open .dd-l{max-height:264px;opacity:1;overflow-y:auto;margin-top:6px;border-color:var(--line)}
+.dd-l button{display:block;width:100%;padding:12px 15px;font-size:14.5px;color:var(--t2);text-align:left}.dd-l button+button{border-top:1px solid var(--line)}.dd-l button.on{color:var(--lime);font-weight:600}
 .tagbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tagbox .chip button{margin-left:2px;font-size:15px;line-height:1}
 .mpick{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
 .mpick .t{position:relative;flex:none;width:96px;height:120px;border-radius:16px;background:var(--p2) center/cover;overflow:hidden}
@@ -313,6 +323,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stro
 
 <svg width="0" height="0" style="position:absolute">
  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="7.5" y="3.5" width="13" height="13" rx="3"/><path d="M4 8v9.5A2.5 2.5 0 0 0 6.5 20H16"/><circle cx="11.5" cy="8" r="1.4"/><path d="m8 14.5 3.2-3 2.3 2 1.8-1.5 4.7 4"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></symbol>
  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
@@ -361,7 +372,29 @@ const fmtT=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);if(isNaN(h))
 const money=n=>n?'₹'+Number(n).toLocaleString('en-IN'):'Free';
 const av=(name,photo,cls='')=>photo?`<img class="av ${cls}" src="${esc(photo)}" alt="" referrerpolicy="no-referrer">`:`<span class="av ${cls}">${esc((name||'?').trim()[0]||'?').toUpperCase()}</span>`;
 const img=(u,w=1080)=>window.Cloud&&Cloud.img?Cloud.img(u,w):u;
-const linkify=t=>esc(t).replace(/(^|\s)#([\p{L}\p{N}_]{2,40})/gu,'$1<span class="tg">#$2</span>');
+const linkify=(t,ms)=>{let h=esc(t).replace(/(^|\s)#([\p{L}\p{N}_-]{1,40})/gu,'$1<span class="tg">#$2</span>');
+ (ms||[]).slice().sort((a,b)=>b.name.length-a.name.length).forEach(m=>{const k='@'+esc(m.name);h=h.split(k).join(`<a class="mt" data-mu="${esc(m.uid)}">${k}</a>`);});return h;};
+document.addEventListener('click',e=>{const a=e.target.closest('.mt[data-mu]');if(!a)return;e.preventDefault();e.stopPropagation();if($('.reels'))history.back();setTimeout(()=>openProfile(a.dataset.mu),$('.reels')?200:0);},true);
+/* @mentions: suggest people while typing, remember who was picked */
+let peopleCache=null;async function loadPeople(){if(peopleCache)return peopleCache;const [u,h]=await Promise.all([Cloud.people().catch(()=>[]),Cloud.hosts().catch(()=>[])]);const m=new Map();
+ u.forEach(x=>m.set(x.uid,{uid:x.uid,name:x.name,photo:x.photo||''}));h.forEach(x=>m.set(x.uid,{uid:x.uid,name:x.org||x.name,photo:x.photo||'',host:1}));peopleCache=[...m.values()].filter(x=>x.name&&x.uid!==Cloud.user.uid);return peopleCache;}
+function attachMentions(field,up){const wrap=document.createElement('div');wrap.className='mbox'+(up?' up':'');field.parentNode.style.position='relative';field.parentNode.appendChild(wrap);const picked=new Map();
+ const close=()=>{wrap.classList.remove('on');};
+ field.addEventListener('input',async()=>{const pos=field.selectionStart,before=field.value.slice(0,pos),m=before.match(/(^|\s)@([^\s@]{0,24})$/u);if(!m){close();return;}
+  const q=m[2].toLowerCase(),l=(await loadPeople()).filter(x=>x.name.toLowerCase().split(/\s+/).some(w=>w.startsWith(q))||x.name.toLowerCase().startsWith(q)).slice(0,6);
+  if(!l.length){close();return;}
+  wrap.innerHTML=l.map(x=>`<button type="button" data-u="${x.uid}">${av(x.name,x.photo,'s')}<span>${esc(x.name)}</span>${x.host?'<span class="vbadge">✓</span>':''}</button>`).join('');wrap.classList.add('on');
+  $$('button',wrap).forEach(b=>b.onmousedown=b.ontouchstart=ev=>{ev.preventDefault();const x=l.find(y=>y.uid===b.dataset.u);const start=pos-m[2].length-1;
+   field.value=field.value.slice(0,start)+'@'+x.name+' '+field.value.slice(pos);const c=start+x.name.length+2;field.setSelectionRange(c,c);picked.set(x.uid,x);close();field.focus();});});
+ field.addEventListener('blur',()=>setTimeout(close,150));
+ return ()=>[...picked.values()].filter(x=>field.value.includes('@'+x.name)).map(x=>({uid:x.uid,name:x.name}));}
+/* smooth in-page dropdowns in place of the phone's pop-up pickers */
+function enhanceSelect(sel){if(sel._dd)return;sel._dd=1;sel.style.display='none';const w=document.createElement('div');w.className='dd';sel.after(w);
+ const paint=()=>{const o=sel.options[sel.selectedIndex];w.innerHTML=`<button type="button" class="dd-b"><span>${esc(o?o.text:'')}</span>${I('chev')}</button><div class="dd-l">${[...sel.options].map((o,i)=>`<button type="button" data-i="${i}" class="${i===sel.selectedIndex?'on':''}">${esc(o.text)}</button>`).join('')}</div>`;
+  w.querySelector('.dd-b').onclick=e=>{e.preventDefault();$$('.dd.open').forEach(x=>x!==w&&x.classList.remove('open'));w.classList.toggle('open');};
+  $$('.dd-l button',w).forEach(b=>b.onclick=e=>{e.preventDefault();sel.selectedIndex=+b.dataset.i;sel.dispatchEvent(new Event('change',{bubbles:true}));w.classList.remove('open');setTimeout(paint,220);});};paint();}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==='SELECT')enhanceSelect(n);n.querySelectorAll&&n.querySelectorAll('select').forEach(enhanceSelect);}))).observe(document.body,{childList:true,subtree:true});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))$$('.dd.open').forEach(x=>x.classList.remove('open'));});
 const ACTS=['Running','Cycling','Trekking','Yoga','Fitness','Pickleball','Badminton','Tennis','Cricket','Football','Swimming','Dance','Music','Comedy','Art','Photography','Food','Café','Board games','Workshop','Networking','Travel','Wellness','Kids'];
 function confetti(){const box=document.createElement('div');box.className='confetti';const C=['#D6F28C','#FF7A1A','#FFFFFF','#9AE6FF','#F9A8D4'];
  box.innerHTML=Array.from({length:34},(_,i)=>`<i style="left:${Math.random()*100}%;background:${C[i%C.length]};--dx:${(Math.random()*160-80)|0}px;--r:${(Math.random()*720-360)|0}deg;animation-delay:${(Math.random()*.25).toFixed(2)}s"></i>`).join('');$('#app').appendChild(box);setTimeout(()=>box.remove(),1800);}
@@ -414,7 +447,7 @@ function postHTML(p){const mine=CU()&&p.uid===Cloud.user.uid,ev=p.event&&evCache
  return `<article class="post up" data-id="${p.id}">${p.repBy?`<div class="rp">${I('rep')} ${esc(p.repBy)} reposted</div>`:''}
   <div class="ph"><span class="whoa who">${av(p.name,p.photo)}</span><div class="who"><b>${esc(p.name)} <span class="vbadge">✓</span></b><small>${p.comm?'Community · ':''}${ago(p.t)}</small></div>
    ${p.comm?(inComm(p.comm)?'':`<button class="fbtn glass on" data-cj="${esc(p.comm)}">Join</button>`):mine?'':followBtn(p.uid,p.name)}<button class="ib press more" style="width:36px;height:36px" aria-label="More">${I('more')}</button></div>
-  ${mediaHTML(p.media,{reel:p.reel})}${p.text?`<p class="cap">${linkify(p.text)}</p>`:''}
+  ${mediaHTML(p.media,{reel:p.reel})}${p.text?`<p class="cap">${linkify(p.text,p.mentions)}</p>`:''}
   ${p.event?`<div class="evlink" data-ev="${esc(p.event)}">${I('ticket')}<b>${ev?esc(ev.title):'See event'}</b><span class="chip lime">View</span></div>`:''}
   <div class="acts"><button class="act like ${p.liked?'on':''}">${I('heart')}<span>${p.likes||0}</span></button><button class="act cmb">${I('cmt')}<span>${p.comments||0}</span></button>
    <button class="act rep ${p.reposted?'on':''}" ${mine?'disabled style="opacity:.4"':''}>${I('rep')}<span>${p.reposts||0}</span></button><span style="flex:1"></span><button class="act shr">${I('share')}</button></div></article>`;}
@@ -436,9 +469,10 @@ function postMenu(p,after){const mine=p.uid===Cloud.user.uid;
  const r=$('#pmRep');if(r)r.onclick=async()=>{if(p.flagged){hideSheet();return;}try{await Cloud.toggle('flags',p.id,true);p.flagged=true;hideSheet();toast('Reported. The team will review it.');}catch(e){toast(e.code||e.message);}};
  $('#pmProf').onclick=()=>{hideSheet();setTimeout(()=>openProfile(p.uid),250);};$('#pmShare').onclick=()=>{hideSheet();share(p.name,p.text,'#post-'+p.id);};}
 async function openComments(p,after){sheet(`<h3>Comments</h3><div id="cList"><div class="skel" style="height:44px"></div></div><div class="cin"><input id="cIn" maxlength="500" placeholder="Add a comment…"><button class="btn lime sm" id="cGo">Post</button></div>`);
- const paint=async()=>{try{const l=await Cloud.comments(p.id),mine=Cloud.user.uid;$('#cList').innerHTML=l.length?l.map(c=>`<div class="cmt">${av(c.name,c.photo,'s')}<div><b>${esc(c.name)}</b>${esc(c.text)}<small>${ago(c.t)}${c.uid===mine||p.uid===mine?` · <a data-c="${c.id}" style="cursor:pointer">Delete</a>`:''}</small></div></div>`).join(''):'<p class="dim" style="text-align:center;padding:16px 0">No comments yet. Start the conversation.</p>';
+ const paint=async()=>{try{const l=await Cloud.comments(p.id),mine=Cloud.user.uid;$('#cList').innerHTML=l.length?l.map(c=>`<div class="cmt">${av(c.name,c.photo,'s')}<div><b>${esc(c.name)}</b>${linkify(c.text,c.mentions)}<small>${ago(c.t)}${c.uid===mine||p.uid===mine?` · <a data-c="${c.id}" style="cursor:pointer">Delete</a>`:''}</small></div></div>`).join(''):'<p class="dim" style="text-align:center;padding:16px 0">No comments yet. Start the conversation.</p>';
   $$('#cList [data-c]').forEach(a=>a.onclick=async()=>{try{await Cloud.deleteComment(p.id,a.dataset.c);p.comments=Math.max(0,(p.comments||1)-1);after&&after();paint();}catch(e){toast(e.code||e.message);}});}catch(e){$('#cList').innerHTML=`<p class="dim">Could not load (${esc(e.code||e.message)})</p>`;}};
- paint();$('#cGo').onclick=async()=>{const t=$('#cIn').value.trim();if(!t)return;$('#cIn').value='';try{await Cloud.addComment(p.id,t);p.comments=(p.comments||0)+1;after&&after();Cloud.notify(p.uid,'comment',{ref:p.id,col:'posts',text:t});paint();}catch(e){toast('Could not post: '+(e.code||e.message));}};}
+ paint();const ment=attachMentions($('#cIn'),true);$('#cIn').onkeydown=e=>{if(e.key==='Enter'&&!$('.mbox.on'))$('#cGo').click();};
+ $('#cGo').onclick=async()=>{const t=$('#cIn').value.trim();if(!t)return;const ms=ment();$('#cIn').value='';try{await Cloud.addComment(p.id,t,ms);p.comments=(p.comments||0)+1;after&&after();Cloud.notify(p.uid,'comment',{ref:p.id,col:'posts',text:t});ms.forEach(m=>Cloud.notify(m.uid,'mention',{ref:p.id,col:'posts',text:t}));paint();}catch(e){toast('Could not post: '+(e.code||e.message));}};}
 
 /* ================= follows ================= */
 let myGraph=null;async function loadGraph(force){if(!CU())return {followers:[],following:[]};if(myGraph&&!force)return myGraph;try{myGraph=await Cloud.graph(Cloud.user.uid);}catch(e){myGraph={followers:[],following:[]};}return myGraph;}
@@ -603,7 +637,7 @@ function openPostPage(p){const pg=openPage(`<div id="ppB">${postHTML(p)}</div>`,
 function openReels(list,start){if(!list.length)return;const R=document.createElement('div');R.className='reels';
  R.innerHTML=list.map(p=>{const v=(p.media||[]).find(x=>x.type==='video');return `<div class="rl" data-id="${p.id}">${v?`<video src="${esc(v.url)}" playsinline loop muted preload="metadata"></video>`:`<img src="${esc(img((p.media||[])[0]?.url||''))}" style="width:100%;height:100%;object-fit:cover">`}
   <div class="side"><button class="lk ${p.liked?'on':''}"><span class="ib">${I('heart')}</span><span>${p.likes||0}</span></button><button class="cm"><span class="ib">${I('cmt')}</span><span>${p.comments||0}</span></button><button class="rp2 ${p.reposted?'on':''}"><span class="ib">${I('rep')}</span><span>${p.reposts||0}</span></button><button class="sh"><span class="ib">${I('share')}</span></button><button class="snd2"><span class="ib">${I('mute')}</span></button></div>
-  <div class="who"><b data-u="${p.uid}">${esc(p.name)}</b>${linkify(p.text||'')}</div></div>`;}).join('');
+  <div class="who"><b data-u="${p.uid}">${esc(p.name)}</b>${linkify(p.text||'',p.mentions)}</div></div>`;}).join('');
  const X=document.createElement('button');X.className='ib press glass rx';X.innerHTML=I('x');X.onclick=()=>history.back();
  $('#app').append(R,X);history.pushState({r:1},'');
  const io=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target.querySelector('video');if(!v)return;if(x.isIntersecting)v.play().catch(()=>{});else v.pause();}),{root:R,threshold:.7});
@@ -732,7 +766,7 @@ async function openComposer(o={}){let files=[],mode=o.mode||(o.reel?'reel':'phot
  const p=openPage(`${comm?`<div class="evlink" style="margin:0 0 4px">${av(comm.name,comm.photo,'s')}<b>Posting as ${esc(comm.name)}</b></div>`:''}
   <div class="seg"><button data-m="photos">${I('img')} Photos</button><button data-m="reel">${I('video')} Video</button><button data-m="story">${I('plus')} Story</button></div>
   <div class="mpick" id="cpM"></div><input type="file" id="cpF" hidden><input type="file" id="cpC" hidden>
-  <div id="cpX"><label class="f">Caption<textarea id="cpT" maxlength="2000" placeholder="Say something about it. #hashtags work"></textarea></label>
+  <div id="cpX"><label class="f">Caption<textarea id="cpT" maxlength="2000" placeholder="Say something about it. Use @ to tag people and # for hashtags"></textarea></label>
   ${comm?'':`<label class="f">Link to an event (optional)<select id="cpE"><option value="">No event</option>${mine.map(e=>`<option value="${e.id}" ${o.event===e.id?'selected':''}>${esc(e.title)} · ${fmtD(e.date).full}</option>`).join('')}</select></label>`}</div>
   <p class="dim" id="cpSt" style="font-size:13px" hidden>Stories show at the top of the feed for 24 hours.</p>
   <button class="btn lime w" style="margin-top:18px" id="cpGo">Share</button>`,{title:'New post'});
@@ -745,15 +779,15 @@ async function openComposer(o={}){let files=[],mode=o.mode||(o.reel?'reel':'phot
   const a=box.querySelector('#cpAdd');if(a)a.onclick=()=>{const f=p.querySelector('#cpF');f.accept=acc();f.multiple=!one();f.click();};
   const c=box.querySelector('#cpCam');if(c)c.onclick=()=>{const f=p.querySelector('#cpC');f.accept=mode==='reel'?'video/*':'image/*';f.setAttribute('capture','environment');f.click();};};
  const take=e=>{for(const f of [...e.target.files]){if(one()?files.length>=1:files.length>=10)break;const vid=(f.type||'').startsWith('video');if(f.size>(vid?95:20)*1048576){toast(vid?'Video too big (max ~95 MB)':'Photo too big (max 20 MB)');continue;}files.push({file:f,type:f.type||(mode==='reel'?'video/mp4':'image/jpeg'),url:URL.createObjectURL(f)});}e.target.value='';paint();};
- p.querySelector('#cpF').onchange=take;p.querySelector('#cpC').onchange=take;
+ p.querySelector('#cpF').onchange=take;p.querySelector('#cpC').onchange=take;const ment=attachMentions(p.querySelector('#cpT'));
  $$('.seg button',p).forEach(b=>b.onclick=()=>{if(mode===b.dataset.m)return;mode=b.dataset.m;files=[];paint();});paint();
  p.querySelector('#cpGo').onclick=async()=>{const btn=p.querySelector('#cpGo'),text=mode==='story'?'':p.querySelector('#cpT').value.trim();
   if(mode==='story'&&!files.length){toast('Choose a photo or video for your story');return;}if(!files.length&&!text){toast('Add a photo, a video or a caption');return;}if(mode==='reel'&&!files.length){toast('Choose a video to post');return;}
   btn.disabled=true;try{const media=[];for(let i=0;i<files.length;i++)media.push(await Cloud.uploadMedia(files[i].file,x=>btn.textContent=`Uploading ${files.length>1?(i+1)+'/'+files.length+' · ':''}${Math.round(x*100)}%`));
    btn.textContent='Posting…';
    if(mode==='story'){await Cloud.createStory(media[0],comm);toast('Story shared');}
-   else{const tags=[...new Set([...text.matchAll(/#([\p{L}\p{N}_]{2,40})/gu)].map(m=>m[1]))];const ev=p.querySelector('#cpE');
-    await Cloud.createPost({text,media,reel:mode==='reel',event:ev?ev.value:'',tags,comm});confetti();toast('Shared!');}
+   else{const tags=[...new Set([...text.matchAll(/#([\p{L}\p{N}_-]{1,40})/gu)].map(m=>m[1]))];const ev=p.querySelector('#cpE'),ms=ment();
+    const pid=await Cloud.createPost({text,media,reel:mode==='reel',event:ev?ev.value:'',tags,comm,mentions:ms});ms.forEach(m=>Cloud.notify(m.uid,'mention',{ref:pid,col:'posts',text:text.slice(0,120)}));confetti();toast('Shared!');}
    closeAll();Home.last=0;feedAll=[];go('home');Home.show();}
   catch(e){toast('Could not post: '+(e.code||e.message));btn.disabled=false;btn.textContent='Share';}};}
 /* event form (create or edit) */
@@ -820,7 +854,7 @@ async function openDash(){const p=openPage('<div id="dsB"><div class="skel" styl
 
 /* ================= NOTIFICATIONS + DMs ================= */
 let ntfs=[],chats=[],ntfUn=null,chatUn=null,chatWith=null,msgUn=null;
-const NT={like:'liked your post',comment:'commented',repost:'reposted your post',follow:'started following you',register:'registered for',payment:'updated your registration',venue:'replied to your venue request',host:'',event:'posted a new event'};
+const NT={like:'liked your post',comment:'commented',repost:'reposted your post',follow:'started following you',register:'registered for',payment:'updated your registration',venue:'replied to your venue request',host:'',event:'posted a new event',mention:'mentioned you'};
 function startLive(){ntfUn&&ntfUn();chatUn&&chatUn();ntfUn=chatUn=null;ntfs=[];chats=[];badges();if(!CU())return;
  let f1=true;ntfUn=Cloud.listenNotifs(l=>{if(!f1){const n=l.find(x=>!x.read&&!ntfs.some(o=>o.id===x.id));if(n){toast(`${n.fromName} ${NT[n.kind]||''}${n.text?': '+n.text:''}`.slice(0,120));buzz(12);}}f1=false;ntfs=l;badges();});
  let f2=true;chatUn=Cloud.listenChats(l=>{const me=Cloud.user.uid;if(!f2)l.forEach(c=>{const o=chats.find(x=>x.id===c.id);if(c.lastFrom!==me&&(!o||o.t<c.t)&&!(chatWith&&Cloud.chatId(me,chatWith.uid)===c.id)){toast(`💬 ${(c.names||{})[c.lastFrom]||'Message'}: ${c.last}`);buzz(12);}});f2=false;chats=l;badges();if(cur==='chats')paintDMs();});}
@@ -946,9 +980,6 @@ $('#asCon').onclick=()=>{$('#asPop').hidden=true;if(Cloud.as!=='admin'){toast('S
 /* ================= sign-in, onboarding, boot ================= */
 function paintTabAv(){const u=CU()?Cloud.user:null,h=Cloud&&Cloud.host,ph=(h&&h.photo)||(u&&u.photo),n=(h&&(h.org||h.name))||(u&&u.name)||'?';
  const t=$('#tabAv');t.outerHTML=ph?`<img class="av" id="tabAv" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">`:`<span class="av" id="tabAv">${esc(n[0].toUpperCase())}</span>`;}
-function placeGate(){const g=$('#gate'),W=g.clientWidth,H=g.clientHeight;if(!W)return;const sc=Math.min(W/941,H/1672),ox=(W-941*sc)/2,P=(el,x,y,w,h)=>Object.assign(el.style,{left:ox+x*sc+'px',top:y*sc+'px',width:w*sc+'px',height:h*sc+'px'});
- P($('.gimg'),0,0,941,1672);P($('.gmask'),361,86,23,23);P($('.gdot'),363,88,19,19);const b=$('#gIn');P(b,135,1491,671,116);b.style.fontSize=Math.round(30*sc)+'px';}
-addEventListener('resize',placeGate);placeGate();setInterval(()=>$('.gdot').classList.toggle('off'),700);
 function placeGate(){const g=$('#gate'),W=g.clientWidth,H=g.clientHeight;if(!W)return;const sc=Math.max(W/841,H/1870),short=W/H>=.5,oy=(H-1870*sc)*(short?.36:.35);
  $('#gIn').style.top=Math.min(H-60,oy+1228*sc)+'px';
  const free=Math.max(40,oy+235*sc),f=Math.max(34,Math.min(64,free*.62,W/5.3)),L=$('.gwm2');L.style.fontSize=f+'px';L.style.top=Math.max(8,(free-f)*.55)+'px';}
@@ -980,11 +1011,11 @@ if(window.Cloud&&Cloud.ready)onAuth();
 
 setInterval(()=>$$('.wd').forEach(d=>d.classList.toggle('off')),700);
 /* ================= auto update ================= */
-const APP_V='20261129s';
+const APP_V='20261129t';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600);}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate();});
 </script>
-<script type="module" src="cloud.js?v=20261129s"></script>
+<script type="module" src="cloud.js?v=20261129t"></script>
 </body>
 </html>

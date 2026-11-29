@@ -132,7 +132,7 @@ const Cloud = {
   async createPost(p) {
     const c = p.comm || null, u = c ? Cloud.adminUser : me(), h = Cloud.host || {}, d = c ? adb : db;
     return (await addDoc(collection(d, 'posts'), { uid: u.uid, name: S(c ? c.name : (h.org || h.name || u.name), 60), photo: S(c ? c.photo : (h.photo || u.photo), 400), text: S(p.text, 2000),
-      media: media(p.media), reel: !!p.reel, event: S(p.event, 40), comm: c ? c.id : '', tags: (p.tags || []).slice(0, 20).map(t => S(t, 40)), likes: 0, comments: 0, reposts: 0, flags: 0, at: serverTimestamp() })).id;
+      media: media(p.media), reel: !!p.reel, event: S(p.event, 40), comm: c ? c.id : '', mentions: (p.mentions || []).slice(0, 20).map(m => ({ uid: S(m.uid, 64), name: S(m.name, 60) })), tags: (p.tags || []).slice(0, 20).map(t => S(t, 40)), likes: 0, comments: 0, reposts: 0, flags: 0, at: serverTimestamp() })).id;
   },
   /* ---------- stories (24 hours; hosts, and the admin for communities) ---------- */
   async stories() { const s = await getDocs(query(collection(db, 'stories'), where('at', '>=', new Date(Date.now() - 864e5)), limit(300))); return rows(s).sort((a, b) => a.t - b.t); },
@@ -185,9 +185,9 @@ const Cloud = {
     return posts.filter(Boolean);
   },
   async comments(id) { const s = await getDocs(query(collection(db, 'posts', id, 'comments'), orderBy('at', 'asc'), limit(200))); return rows(s); },
-  async addComment(id, text) {
+  async addComment(id, text, mentions) {
     const b = writeBatch(db), c = doc(collection(db, 'posts', id, 'comments'));
-    b.set(c, { uid: me().uid, name: S(me().name, 40), photo: S(me().photo, 400), text: S(text, 500), at: serverTimestamp() });
+    b.set(c, { uid: me().uid, name: S(me().name, 40), photo: S(me().photo, 400), text: S(text, 500), mentions: (mentions || []).slice(0, 10).map(m => ({ uid: S(m.uid, 64), name: S(m.name, 60) })), at: serverTimestamp() });
     b.update(doc(db, 'posts', id), { comments: increment(1) });
     return b.commit();
   },
