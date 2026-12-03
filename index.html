@@ -496,7 +496,7 @@ const Me={async render(){const u=CU();if(!u)return;const p=PROF||{};
   <div class="stats"><button data-go="plan"><b>${cart.length}</b><small>In your trip</small></button><div><b>${TRIPS?TRIPS.length:'–'}</b><small>Saved trips</small></div></div></div>
   <div class="sec"><h3>Saved trips</h3></div><div id="tripsL">${TRIPS?(TRIPS.map(t=>`<button class="trip" data-trip="${esc(t.id)}"><div><b>${esc(t.name)}</b><small>${t.ids.length} places · from ${esc(t.from)} · ${Math.round(t.km).toLocaleString('en-IN')} km · ${inr(t.cost)}</small></div><svg class="i"><use href="#i-chev"/></svg></button>`).join('')||'<div class="empty">No saved trips yet. Plan one and tap Save trip.</div>'):'<p class="dim">Loading…</p>'}</div>
   <div class="menu"><button data-m="edit"><span>Edit profile</span></button>${Cloud.isAdmin()?'<button data-m="admin"><span>Admin console</span></button>':''}
-  <button data-m="help"><span>Help</span></button><button data-m="about"><span>About GoIRL</span></button><button data-m="terms"><span>Terms of use</span></button><button data-m="privacy"><span>Privacy policy</span></button>
+  <button data-m="help"><span>Help and about</span></button><button data-m="terms"><span>Terms of use</span></button><button data-m="privacy"><span>Privacy policy</span></button>
   <button data-m="out"><span>Sign out</span></button><button data-m="del"><span style="color:var(--pin)">Delete account</span></button></div>`;
  if(!TRIPS){TRIPS=await Cloud.trips().catch(()=>[]);if(cur==='me')this.render()}}};
 function editProfile(){const p=PROF||{},u=CU();openSheet(`<h3>Edit profile</h3><label class="f">Name<input id="epN" maxlength="40" value="${esc(p.name||u.name)}"></label><label class="f">City<input id="epC" maxlength="40" value="${esc(p.city||'')}"></label><button class="btn g w" style="margin-top:16px" id="epGo">Save</button>`);
@@ -533,7 +533,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-add],[data
  if(t.dataset.clear){cart=[];cartChanged();Map3.repaintPins();return Plan.render()}
  if(t.dataset.trip)return openTrip(TRIPS.find(x=>x.id===t.dataset.trip));
  if(t.dataset.m){const m=t.dataset.m;if(m==='edit')return editProfile();if(m==='admin')return Admin.open();if(m==='out')return Cloud.signOut();if(m==='del')return delAccount();
-  return openPage({help:'Help',about:'About GoIRL',terms:'Terms of use',privacy:'Privacy policy'}[m],m+'.html')}});
+  return openPage({help:'Help and about',terms:'Terms of use',privacy:'Privacy policy'}[m],m+'.html')}});
 document.addEventListener('change',e=>{const id=e.target.id;if(e.target.closest('#adm'))return;if(id==='from')setPlan('from',e.target.value);else if(id==='pax'||id==='hpd')setPlan(id,+e.target.value);else if(id==='ret')setPlan('ret',e.target.checked)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))return closeSheet();if(cur==='explore')Map3.up()}});
 $('#admBtn').onclick=()=>Admin.open();
@@ -549,7 +549,11 @@ const Admin={tab:'over',data:{},
   b.innerHTML=`<div class="kp"><div><b>${s.users}</b><small>Users</small></div><div><b>${s.live}</b><small>Live places</small></div><div><b>${s.drafts}</b><small>Draft places</small></div><div><b>${cc.carts}</b><small>Trips in progress</small></div><div><b>${s.trips}</b><small>Saved trips</small></div><div><b>${s.bans}</b><small>Banned</small></div></div>
   <div class="sec"><h3>Most added places</h3></div>${top.length?`<div class="bars">${top.map(([id,n])=>`<div class="br"><span>${esc((by[id]||BYID[id]||{}).name||id)}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></div>`).join('')}</div>`:'<p class="dim">No one has added places yet.</p>'}
   <div class="sec"><h3>Sample places</h3></div><p class="muted" style="margin-top:0">${all.length?`The database has ${all.length} places.`:'The database has no places yet, so the app shows the built-in sample.'} Importing adds or refreshes the ${raw.length} sample places (same ids, so nothing duplicates).</p>
-  <button class="btn g" id="seed">Import ${raw.length} sample places</button> <span class="dim" id="seedSt"></span>`;
+  <button class="btn g" id="seed">Import ${raw.length} sample places</button> <span class="dim" id="seedSt"></span>
+  <div class="sec"><h3>Old GoIRL data</h3></div><p class="muted" style="margin-top:0">Deletes everything left from the old social app: events, registrations, posts, likes, comments, stories, chats, communities, venues, hosts, notifications, follows and reports, plus old profile fields (bio and so on). Users, places, trips, bans and planner settings stay. This can’t be undone.</p>
+  <button class="btn red" id="purge">Delete old data</button> <span class="dim" id="purgeSt"></span>`;
+  $('#purge').onclick=async()=>{const btn=$('#purge');if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Tap again to delete for good';return}
+   btn.disabled=true;try{const n=await Cloud.admin.purgeOld(m=>$('#purgeSt').textContent=m);$('#purgeSt').textContent='Done: '+n+' old records removed.';btn.textContent='Old data deleted'}catch(e){btn.disabled=false;$('#purgeSt').textContent='Stopped: '+(e.code||e.message)+'. Publish the new rules, then try again.'}};
   $('#seed').onclick=async()=>{const btn=$('#seed');btn.disabled=true;try{const list=raw.map(fromRaw);const n=await Cloud.admin.importPlaces(list,(a,t)=>$('#seedSt').textContent=a+' / '+t);toast(n+' places imported');await loadData();this.show()}catch(e){btn.disabled=false;toast('Import failed: '+(e.code||e.message))}}},
  async places(b){const all=this.data.places=await Cloud.admin.allPlaces(),states=[...new Set(all.map(p=>p.state))].sort();
   b.innerHTML=`<div class="tools"><label class="search"><svg class="i"><use href="#i-search"/></svg><input id="apQ" placeholder="Search places" value="${esc(this.q||'')}"></label>
@@ -663,12 +667,12 @@ window.addEventListener('cloud-auth',onAuth);
 if(window.Cloud&&Cloud.ready)onAuth();
 
 /* ================= auto update ================= */
-const APP_V='20261203t';
+const APP_V='20261203u';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600)}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
 </script>
-<script type="module" src="cloud.js?v=20261203t"></script>
+<script type="module" src="cloud.js?v=20261203u"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@ rules_version = '2';
 // GoIRL — Firestore security rules (full file). Firebase project: provn-96604
 // Travel organiser: the admin manages places, starting cities and planner rates;
 // each user keeps a private cart (current trip) and saved trips.
-// Everything else (old events, hosts, posts, chats, communities, venues) is closed.
+// Anything else (left over from the old social app) can only be read and deleted by the admin.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -33,6 +33,10 @@ service cloud.firestore {
         && (!('bio' in request.resource.data) || str(request.resource.data.bio, 200))
         && (!('photo' in request.resource.data) || str(request.resource.data.photo, 400));
       allow delete: if owner(uid);
+      // the admin may only strip fields left over from the old social app
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bio','sex','sexAt','age','bw','char','theme','interests'])
+        && request.resource.data.diff(resource.data).addedKeys().size() == 0;
 
       // the current trip ("cart") and planner settings
       match /data/{docId} {
@@ -77,7 +81,7 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // everything else is closed
-    match /{document=**} { allow read, write: if false; }
+    // anything left from the old social app: only the admin can see it, and only to delete it
+    match /{document=**} { allow read, delete: if isAdmin(); }
   }
 }

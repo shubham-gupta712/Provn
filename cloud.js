@@ -3,7 +3,7 @@
    The admin edits places, starting cities and planner rates. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut as fbSignOut, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, collection, query, where, limit, getDocs, serverTimestamp, writeBatch, addDoc, deleteDoc, updateDoc, getCountFromServer, collectionGroup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, doc, getDoc, setDoc, collection, query, where, limit, getDocs, serverTimestamp, writeBatch, addDoc, deleteDoc, updateDoc, getCountFromServer, collectionGroup, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g',
@@ -140,13 +140,34 @@ const Cloud = {
       return u.docs.map(d => ({ uid: d.id, ...d.data(), t: tsMs(d.data().lastSeen || d.data().updatedAt), banned: banned.has(d.id) })).sort((a, b) => b.t - a.t);
     },
     async userCart(uid) { const s = await getDoc(doc(db, 'users', uid, 'data', 'cart')); return s.exists() ? s.data() : null; },
-    ban(uid, on) { const r = doc(db, 'bans', uid); return on ? setDoc(r, { at: serverTimestamp(), by: Cloud.user.email }) : deleteDoc(r); }
+    ban(uid, on) { const r = doc(db, 'bans', uid); return on ? setDoc(r, { at: serverTimestamp(), by: Cloud.user.email }) : deleteDoc(r); },
+    /* one-time clean-up of the old social app: events, posts, chats, communities, venues, hosts and their sub-collections,
+       plus the old profile fields. Places, carts, trips, bans and planner config are kept. */
+    async purgeOld(onStep) {
+      const step = m => onStep && onStep(m); let n = 0;
+      const wipe = async (q, label) => {
+        for (;;) {
+          const s = await getDocs(query(q, limit(400)));
+          if (!s.size) return;
+          const b = writeBatch(db); s.docs.forEach(d => b.delete(d.ref)); await b.commit(); n += s.size; step(`${label}: ${n} deleted so far`);
+        }
+      };
+      for (const sub of ['regs', 'likes', 'flags', 'comments', 'members', 'msgs', 'going', 'comms', 'blocks']) await wipe(collectionGroup(db, sub), 'Old ' + sub);
+      for (const c of ['events', 'posts', 'stories', 'communities', 'venues', 'venueReqs', 'hosts', 'hostApps', 'notifs', 'chats', 'follows', 'reposts', 'reports', 'active', 'private',
+        'results', 'best', 'meetups', 'products', 'productClicks', 'venueApps', 'venueLeads', 'bookings', 'eventResults', 'records']) await wipe(collection(db, c), 'Old ' + c);
+      await deleteDoc(doc(db, 'config', 'app')).catch(() => {});
+      step('Tidying profiles…');
+      const OLD = ['bio', 'sex', 'sexAt', 'age', 'bw', 'char', 'theme', 'interests'];
+      const us = await getDocs(query(collection(db, 'users'), limit(5000)));
+      for (const d of us.docs) { const x = d.data(), k = OLD.filter(f => f in x); if (k.length) { await updateDoc(d.ref, Object.fromEntries(k.map(f => [f, deleteField()]))); n++; } }
+      return n;
+    }
   },
 
   /* photo upload straight to Cloudinary (unsigned preset) */
   uploadMedia(file, onProgress) {
     return new Promise((res, rej) => {
-      const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', CLOUDINARY.preset); fd.append('folder', 'goirl');
+      const fd = new FormData(); fd.append('file', file); fd.append('upload_preset', CLOUDINARY.preset); fd.append('folder', 'goirl-places');
       const x = new XMLHttpRequest(); x.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY.cloud}/image/upload`);
       x.upload.onprogress = e => e.lengthComputable && onProgress && onProgress(e.loaded / e.total);
       x.onload = () => { try { const j = JSON.parse(x.responseText); j.secure_url ? res({ url: j.secure_url }) : rej(new Error(j.error?.message || 'Upload failed')); } catch (e) { rej(e); } };
