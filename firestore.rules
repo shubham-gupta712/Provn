@@ -38,12 +38,13 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['bio','sex','sexAt','age','bw','char','theme','interests'])
         && request.resource.data.diff(resource.data).addedKeys().size() == 0;
 
-      // the current trip ("cart") and planner settings
+      // the current trip ("cart"), planner settings and saved places
       match /data/{docId} {
         allow read: if owner(uid) || isAdmin();
         allow create, update: if owner(uid) && notBanned() && docId == 'cart'
-          && request.resource.data.keys().hasOnly(['ids','plan','updatedAt'])
+          && request.resource.data.keys().hasOnly(['ids','plan','saved','updatedAt'])
           && idList(request.resource.data.ids)
+          && (!('saved' in request.resource.data) || (request.resource.data.saved is list && request.resource.data.saved.size() <= 200))
           && (!('plan' in request.resource.data) || request.resource.data.plan is map);
         allow delete: if owner(uid);
       }

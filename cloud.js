@@ -73,8 +73,9 @@ const Cloud = {
 
   /* ---------- the user's cart, plan settings and saved trips (private) ---------- */
   async loadCart() { const s = await getDoc(doc(db, 'users', me().uid, 'data', 'cart')); return s.exists() ? s.data() : null; },
-  saveCart(ids, plan) {
+  saveCart(ids, plan, saved) {
     const d = { ids: (ids || []).slice(0, 80).map(x => S(x, 80)), updatedAt: serverTimestamp() };
+    if (saved) d.saved = saved.slice(0, 200).map(x => S(x, 80));
     if (plan) d.plan = { from: S(plan.from, 40), mode: S(plan.mode, 10), stay: N(plan.stay, 0, 2), hpd: N(plan.hpd, 4, 14), pax: N(plan.pax, 1, 12), ret: !!plan.ret };
     return setDoc(doc(db, 'users', me().uid, 'data', 'cart'), d);
   },
