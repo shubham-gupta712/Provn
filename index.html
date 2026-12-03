@@ -382,6 +382,33 @@ html,body,#app{background:var(--bg)}
 .plan.scrolled .top{background:rgba(248,245,237,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .plan.scrolled .top .ib{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(29,92,66,.08)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(248,245,237,.96)}}
+/* ===== Explore refinement: balanced toolbar, calm map, compact controls ===== */
+:root{--text:#25382C;--t2:#55605A;--t3:#77776D;--sea:#D9EDE6}
+#mapBox{background:#D9EDE6}
+.top{gap:8px;padding:calc(var(--safe-t) + 10px) 14px 8px;align-items:center}
+.top h1{display:flex;align-items:center}
+.top h1 .wm{font-size:21px;line-height:1;height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;background:#F8F5ED;border:1px solid var(--line);box-shadow:0 2px 8px rgba(29,92,66,.1)}
+.explore .top .ib,.top .ib{width:40px;height:40px}
+.explore .top .ib{background:#F8F5ED;border:1px solid var(--line);box-shadow:0 2px 8px rgba(29,92,66,.1)}
+.explore .top .ib svg.i{width:19px;height:19px}
+.tripb{height:40px;padding:0 14px;border-radius:20px;font-size:14.5px;gap:7px;background:var(--g);box-shadow:0 3px 10px rgba(29,92,66,.25);transition:transform .15s,background var(--tt)}
+.tripb:active{background:#174C36}
+.xtop{top:calc(var(--safe-t) + 60px);right:64px}
+.zc{right:14px;top:calc(var(--safe-t) + 60px);gap:10px}
+.zc>div,.zc>button{background:#F8F5ED;border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 8px rgba(29,92,66,.1)}
+.zc>div{border-radius:18px}.zc button{width:42px;height:42px;font-size:21px;color:var(--text);transition:background var(--tt),transform .15s}
+.zc>div button+button{border-top:1px solid var(--line)}
+.zc button svg.i{width:19px;height:19px}
+.explore .top .ib:active,.zc button:active,.xback:active{background:var(--gs);box-shadow:none;transform:scale(.95)}
+.xback{width:42px;height:42px;background:#F8F5ED;border:1px solid var(--line);box-shadow:0 2px 8px rgba(29,92,66,.1)}
+/* map labels: one type style, one badge style */
+.lb{font:600 10.5px/1.15 Inter,sans-serif;color:#25382C;letter-spacing:0;text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px rgba(255,255,255,.9)}
+.lb.st{font-size:10.5px;font-weight:650}
+.lb .bd{display:inline-grid;place-items:center;width:15px;height:15px;min-width:0;padding:0;margin-left:3px;border-radius:50%;background:#E2412B;color:#fff;font:700 9px/1 Inter,sans-serif;vertical-align:-3px;text-shadow:none;box-shadow:0 0 0 1.5px #fff}
+/* navigation: ivory pill, quiet inactive items */
+.bar{background:rgba(248,245,237,.9);border:1px solid var(--line)}
+.tab{color:#5E6A62}
+
 
 
 </style>
@@ -492,24 +519,24 @@ function toggle(p){cart=inCart(p)?cart.filter(x=>x!==p.id):[...cart,p.id];cartCh
 /* ================= 3D map ================= */
 const Map3=(()=>{
  const box=$('#mapBox'),labelsEl=$('#labels'),msg=$('#mapMsg');
- const PAL=['#F2A33A','#E2775B','#4E9A6B','#3F7FA6','#E5C35A','#B06A98'];
- const K=Math.cos(22*Math.PI/180),LNG0=82.5,LAT0=22,TILT=0.55,SD=0.35,DD=0.45;
+ const PAL=['#F2B65E','#E98C70','#6DAE86','#6C9DC2','#EACB74','#BC8AB0'];
+ const K=Math.cos(22*Math.PI/180),LNG0=82.5,LAT0=22,TILT=0.55,SD=0.26,DD=0.4;
  const P=(a,b)=>new THREE.Vector2((a-LNG0)*K,b-LAT0),W3=(a,b,h)=>new THREE.Vector3((a-LNG0)*K,h,-(b-LAT0));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const M={ready:false,S:{level:'india',st:null,dist:null,place:null},STATES:[],W3,SD};
  if(!window.THREE){msg.textContent='Could not load the map. Check your connection.';return M}
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(new THREE.Color('#BFE3DA'));box.prepend(renderer.domElement);
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(new THREE.Color('#D9EDE6'));box.prepend(renderer.domElement);
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,0.05,400);cam.position.set(0,34,30);
  const ctl=new THREE.OrbitControls(cam,renderer.domElement);
  Object.assign(ctl,{enableDamping:true,screenSpacePanning:false,maxPolarAngle:1.15,minDistance:0.4,maxDistance:70,enableRotate:false});
  ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};
  scene.add(new THREE.HemisphereLight(0xffffff,0x6c8c88,0.5));
  const sun=new THREE.DirectionalLight(0xffffff,0.7);sun.position.set(-12,22,-12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.003;sun.shadow.normalBias=0.04;scene.add(sun,sun.target);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({opacity:0.2}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({opacity:0.1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  {const pts=[];for(let a=65;a<=100;a+=5)pts.push(W3(a,4,0.002),W3(a,40,0.002));for(let b=5;b<=40;b+=5)pts.push(W3(64,b,0.002),W3(101,b,0.002));
-  scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#1c4a3a',transparent:true,opacity:0.14})))}
- const edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.75});
+  scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#1c4a3a',transparent:true,opacity:0.07})))}
+ const edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.6});
  const shapes=g=>g.coordinates.map(p=>{const s=new THREE.Shape(p[0].map(c=>P(c[0],c[1])));p.slice(1).forEach(h=>s.holes.push(new THREE.Path(h.map(c=>P(c[0],c[1])))));return s});
  function slab(g,depth,col,recv=true){const geo=new THREE.ExtrudeGeometry(shapes(g),{depth,bevelEnabled:false});geo.rotateX(-Math.PI/2);
   const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:0.85,metalness:0}));m.castShadow=true;m.receiveShadow=recv;
@@ -911,12 +938,12 @@ window.addEventListener('cloud-auth',onAuth);
 if(window.Cloud&&Cloud.ready)onAuth();
 
 /* ================= auto update ================= */
-const APP_V='20261203y';
+const APP_V='20261203z';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600)}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
 </script>
-<script type="module" src="cloud.js?v=20261203y"></script>
+<script type="module" src="cloud.js?v=20261203z"></script>
 </body>
 </html>
