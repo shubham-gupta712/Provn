@@ -320,6 +320,70 @@ h4.grp{font:600 13px Inter,sans-serif;color:var(--t3);margin:22px 0 2px;letter-s
 .pickb{display:flex;align-items:center;gap:10px;width:100%;margin-top:6px;min-height:50px;padding:0 16px;border-radius:14px;background:var(--bg);box-shadow:var(--neu-in);font-size:16px;color:var(--text);text-align:left}
 .pickb span{flex:1}.pickb svg{transform:rotate(90deg);color:var(--t3)}
 
+/* ===== refined system: flat surfaces, subtle borders, restrained glass ===== */
+:root{--bg:#F8F5ED;--g:#1D5C42;--gs:#E4EADF;--line:#E6E0D3;--r-in:18px;--r-card:22px;--tt:200ms;
+ --lift:0 1px 2px rgba(29,92,66,.05),0 6px 18px rgba(29,92,66,.06);--nav-h:54px}
+html,body,#app{background:var(--bg)}
+.scr{padding-bottom:calc(var(--safe-b) + var(--nav-h) + 34px)}
+.xs .bd{padding-bottom:calc(var(--safe-b) + var(--nav-h) + 30px)}
+.toast{bottom:calc(var(--safe-b) + var(--nav-h) + 22px)}
+/* surfaces: white, hairline border, light lift */
+.btn{background:#fff;border:1px solid var(--line);box-shadow:none;transition:transform .15s,background var(--tt),box-shadow var(--tt)}
+.btn:active{box-shadow:none;transform:scale(.97);background:#F3F0E8}
+.btn.g{background:var(--g);border-color:transparent;box-shadow:0 4px 12px rgba(29,92,66,.22)}.btn.g:active{background:#174C36}
+.ib{background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px rgba(29,92,66,.08)}
+.f input,.f textarea,.f select,.pickb,.search{background:#fff;border:1px solid var(--line);box-shadow:none;border-radius:var(--r-in);transition:border-color var(--tt),box-shadow var(--tt)}
+.f input:focus,.f textarea:focus,.f select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(29,92,66,.12)}
+.xsearch,.sres{box-shadow:0 8px 24px rgba(29,92,66,.14)}
+.seg{background:#F2EEE5;border:1px solid var(--line);box-shadow:none;padding:4px;border-radius:var(--r-in);margin-top:6px}
+.seg button{height:38px;border-radius:14px;transition:background var(--tt),color var(--tt),box-shadow var(--tt)}
+.seg button.on{background:#fff;color:var(--g);box-shadow:0 1px 2px rgba(29,92,66,.12),0 2px 8px rgba(29,92,66,.10)}
+.seg button:active{transform:scale(.97)}
+.cats button{background:#fff;border:1px solid var(--line);box-shadow:none;transition:background var(--tt),color var(--tt)}
+.cats button.on{background:var(--gs);color:var(--g);border-color:transparent;box-shadow:none}
+.stats>*,.menu,.trip{background:#fff;border:1px solid var(--line);box-shadow:var(--lift);border-radius:var(--r-card)}
+.trip:active{box-shadow:none;background:#F3F0E8}
+.empty,.fact{background:#fff;border:1px solid var(--line);box-shadow:none}
+.pa.on{background:var(--gs);box-shadow:none}
+.sum{background:var(--g);border-radius:var(--r-card);box-shadow:0 8px 22px rgba(29,92,66,.2)}
+/* planner */
+.hero{background:var(--g);padding:calc(var(--safe-t) + 66px) 20px 20px;border-radius:0 0 26px 26px}
+.hero-art{width:170px;opacity:.95}
+.hsub{margin:0 0 14px;font-size:14.5px;line-height:1.5}
+.fromb{border-radius:var(--r-in);padding:11px 16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fromb b{font-size:18px}
+.panel{margin-top:14px;padding:2px 16px 16px;border-radius:var(--r-card);background:#fff;border:1px solid var(--line);box-shadow:var(--lift)}
+.panel .f{margin-top:14px}
+.f{font-size:13px;font-weight:600;color:var(--t2)}
+.two{gap:12px}
+.stepper{height:48px;padding:4px;border-radius:var(--r-in);background:#F2EEE5;border:1px solid var(--line);box-shadow:none;margin-top:6px}
+.stepper button{width:40px;height:38px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:none;font-size:20px;transition:background var(--tt),transform .15s}
+.stepper button:active{background:var(--gs);transform:scale(.94)}
+.tg{margin-top:16px;font-weight:500}
+.tg i{width:50px;height:30px;border-radius:15px;background:#DDD7CB;box-shadow:none;transition:background var(--tt)}
+.tg i::after{left:3px;top:3px;width:24px;height:24px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform var(--tt) var(--ease)}
+.tg input:checked+i::after{transform:translateX(20px);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg input:focus-visible+i{outline:2px solid var(--g);outline-offset:2px}
+.emptyx{display:grid;grid-template-columns:56px minmax(0,1fr);gap:2px 14px;align-items:center;margin-top:14px;padding:16px;border-radius:var(--r-card);background:#fff;border:1px solid var(--line);box-shadow:var(--lift);text-align:left}
+.emptyx .ic{grid-row:span 2;width:56px;height:56px;border-radius:16px;background:var(--gs);display:grid;place-items:center;color:var(--g)}
+.emptyx .ic svg{width:28px;height:28px}
+.emptyx b{display:block;margin:0;font-size:17px;font-weight:700}.emptyx p{margin:0;font-size:14px;line-height:1.45;color:var(--t2)}
+.emptyx .acts{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:14px}
+.emptyx .btn{height:44px;font-size:15px;flex:1}.lnk{color:var(--g);font-weight:600;font-size:14.5px;padding:10px 4px;white-space:nowrap}
+.dh{margin:18px 0 6px}
+.stp b.no{display:grid;place-items:center;margin-left:-30px;width:26px;height:26px;font-size:12.5px;border:2px solid var(--bg)}
+/* floating navigation: restrained glass */
+.bar{bottom:calc(var(--safe-b) + 10px);gap:4px;padding:5px;border-radius:30px;background:rgba(248,245,237,.72);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.7);box-shadow:0 6px 20px rgba(29,92,66,.12),0 1px 2px rgba(29,92,66,.06)}
+.tab{height:44px;min-width:44px;border-radius:22px;background:transparent;box-shadow:none;color:var(--t2);transition:background var(--tt),color var(--tt),padding var(--tt),box-shadow var(--tt)}
+.tab svg.i{width:20px;height:20px}.tab .av{width:30px;height:30px;font-size:13px}
+.tab:active{transform:scale(.95);box-shadow:none}
+.tab.on{padding:0 16px;background:var(--g);color:#fff;font-size:14.5px;box-shadow:0 4px 12px rgba(29,92,66,.28)}
+.tab .bdg{min-width:17px;height:17px;font-size:10.5px;top:-2px;right:-2px}
+.plan.scrolled .top{background:rgba(248,245,237,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.plan.scrolled .top .ib{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(29,92,66,.08)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(248,245,237,.96)}}
+
+
 </style>
 </head>
 <body>
@@ -640,8 +704,8 @@ const Plan={render(){const P=plan(),n=cart.length;
  <div class="f">Stay${seg('stay',[[0,'Budget'],[1,'Mid-range'],[2,'Comfort']])}</div>
  <div class="two"><div class="f">Travellers${stepper('pax',PL.pax)}</div><div class="f">Hours a day${stepper('hpd',PL.hpd)}</div></div>
  <label class="tg"><span>Return to ${esc(PL.from)} at the end</span><input type="checkbox" id="ret"${PL.ret?' checked':''}><i></i></label></div>`;
- if(!P){$('#planB').innerHTML=h+`<div class="emptyx"><svg viewBox="0 0 160 100" aria-hidden="true"><path d="M20 20l38-10 44 12 38-10v68l-38 10-44-12-38 10z" fill="#fff" stroke="#E8CFA2" stroke-width="2" stroke-linejoin="round"/><path d="M58 10v68M102 22v68" stroke="#E8CFA2" stroke-width="2"/><path d="M36 64c14-22 34 6 50-12s26-8 34-20" fill="none" stroke="#1F5C3A" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="36" cy="64" r="5" fill="#F2A33A"/><path d="M120 18a8 8 0 0 1 8 8c0 6-8 14-8 14s-8-8-8-14a8 8 0 0 1 8-8z" fill="#E2412B"/><circle cx="120" cy="26" r="2.8" fill="#fff"/></svg>
-  <b>Your trip is empty</b><p>Open Explore, tap a state and add places. Or start with a sample Ujjain trip.</p><div class="acts"><button class="btn g" data-go="explore">Explore the map</button><button class="btn" data-sample="1">Sample trip</button></div></div>`;return}
+ if(!P){$('#planB').innerHTML=h+`<div class="emptyx"><span class="ic"><svg class="i"><use href="#i-map"/></svg></span><b>Your trip is empty</b><p>Explore places and add destinations to start planning your trip.</p>
+  <div class="acts"><button class="btn g" data-go="explore">Explore places</button><button class="lnk" data-sample="1">Try a sample trip</button></div></div>`;return}
  h+=`<div class="sum"><div style="font-weight:700;opacity:.9;margin-bottom:4px">Smart route · least travel</div><div class="km">${Math.round(P.km).toLocaleString('en-IN')} km</div><div class="sl">${P.days.length} day${P.days.length>1?'s':''} · ${P.nights} night${P.nights===1?'':'s'} · about ${inr(P.total)} for ${PL.pax}</div>
  <div class="bk"><span>Travel <b>${inr(P.travel)}</b></span><span>Stay <b>${inr(P.stay)}</b></span><span>Food <b>${inr(P.food)}</b></span></div></div>
  <div class="acts"><button class="btn g" data-route="1">See on map</button><button class="btn" data-save="1">Save trip</button></div>`;
@@ -847,12 +911,12 @@ window.addEventListener('cloud-auth',onAuth);
 if(window.Cloud&&Cloud.ready)onAuth();
 
 /* ================= auto update ================= */
-const APP_V='20261203x';
+const APP_V='20261203y';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600)}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
 </script>
-<script type="module" src="cloud.js?v=20261203x"></script>
+<script type="module" src="cloud.js?v=20261203y"></script>
 </body>
 </html>
