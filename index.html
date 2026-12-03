@@ -491,6 +491,23 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .pp-n{margin:12px 0 0;color:var(--t2);font-size:15.5px;line-height:1.6}
 .pp-act{display:grid;gap:10px;margin-top:20px}
 @media(prefers-reduced-motion:reduce){.ppage{transition:none}}
+
+/* ===== home like the reference: top-view map, name + dot tags, full-width nav ===== */
+:root{--sea:#C2E9DC}
+#mapBox{background:#C2E9DC}
+.lb.st{font:600 10px/1.15 Inter,sans-serif;color:#25382C;letter-spacing:0}
+.lb .dt{display:inline-block;width:6px;height:6px;margin-left:4px;border-radius:50%;background:#1D5C42;box-shadow:0 0 0 1.5px #fff;vertical-align:1px}
+.top h1 .wm{background:#F8F5ED}
+.fsearch{height:52px;border-radius:999px;background:#F8F5ED;padding:0 6px 0 18px}
+.qx.on{background:var(--gs);color:var(--g)}
+#qF{color:var(--g)}
+.zc>div,.zc>button{background:#F8F5ED}
+.bar{left:20px;right:20px;transform:none;justify-content:space-between;padding:6px;background:rgba(248,245,237,.95);border-radius:999px}
+.tab{flex:1 1 0;height:50px;min-width:0}
+.tab span{display:none!important}
+.tab.on{padding:0;background:var(--g);color:#fff}
+.tab svg.i{width:24px;height:24px}
+.tab .bdg{right:calc(50% - 22px)}
 </style>
 </head>
 <body>
@@ -503,6 +520,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+ <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
  <symbol id="c-temple" viewBox="0 0 24 24"><path d="M12 2v2M8 9l4-5 4 5M6 13l6-4 6 4M5 21V13h14v8M10 21v-4h4v4"/></symbol>
@@ -518,7 +537,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
   <section class="scr" id="s-explore">
     <div id="mapBox"><div id="mapMsg">Loading the map…</div><div id="labels"></div></div>
     <div class="xtop">
-      <label class="fsearch"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Search places, cities or states" autocomplete="off" aria-label="Search places, cities or states"><button type="button" id="qX" class="qx" hidden aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button></label>
+      <label class="fsearch"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Search places, cities or states" autocomplete="off" aria-label="Search places, cities or states"><button type="button" id="qF" class="qx" aria-label="Filter by category" aria-pressed="false"><svg class="i"><use href="#i-sliders"/></svg></button><button type="button" id="qX" class="qx" hidden aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button></label>
       <div class="sres" id="sres" hidden></div>
     </div>
     <button class="ib xback" id="xBack" hidden aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
@@ -531,13 +550,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
   <header class="top" id="top">
     <h1 id="ttl"></h1>
     <button class="ib press" id="admBtn" hidden aria-label="Admin console"><svg class="i"><use href="#i-shield"/></svg></button>
-    <button class="tripb press" data-go="plan"><svg class="i" style="width:19px;height:19px"><use href="#i-bag"/></svg><span id="xTripN">Trip · 0</span></button>
+    <button class="tripb press" data-go="plan"><svg class="i" style="width:20px;height:20px"><use href="#i-route"/></svg><span id="xTripN">Trip · 0</span></button>
   </header>
 
   <nav class="bar" id="bar">
     <button class="tab" data-t="explore" aria-label="Explore"><svg class="i"><use href="#i-map"/></svg><span>Explore</span></button>
     <button class="tab" data-t="plan" aria-label="Planner"><svg class="i"><use href="#i-route"/></svg><span>Planner</span><i class="bdg" id="cartBdg" hidden></i></button>
-    <button class="tab" data-t="me" aria-label="Profile"><span class="av" id="tabAv">?</span><span>Profile</span></button>
+    <button class="tab" data-t="me" aria-label="Profile"><svg class="i"><use href="#i-user"/></svg><span class="av" id="tabAv" hidden>?</span><span>Profile</span></button>
   </nav>
 
   <div id="pages"></div>
@@ -598,24 +617,24 @@ function toggle(p){cart=inCart(p)?cart.filter(x=>x!==p.id):[...cart,p.id];cartCh
 /* ================= 3D map ================= */
 const Map3=(()=>{
  const box=$('#mapBox'),labelsEl=$('#labels'),msg=$('#mapMsg');
- const PAL=['#F2B65E','#E98C70','#6DAE86','#6C9DC2','#EACB74','#BC8AB0'];
- const K=Math.cos(22*Math.PI/180),LNG0=82.5,LAT0=22,TILT=0.55,SD=0.26,DD=0.4;
+ const PAL=['#FBD14B','#F99A7C','#6CC488','#62B2F0','#F6A2A0','#5CC6D6'];
+ const K=Math.cos(22*Math.PI/180),LNG0=82.5,LAT0=22,TILT=0.0005,SD=0.26,DD=0.4;
  const P=(a,b)=>new THREE.Vector2((a-LNG0)*K,b-LAT0),W3=(a,b,h)=>new THREE.Vector3((a-LNG0)*K,h,-(b-LAT0));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const M={ready:false,S:{level:'india',st:null,dist:null,place:null},STATES:[],W3,SD};
  if(!window.THREE){msg.textContent='Could not load the map. Check your connection.';return M}
  const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(new THREE.Color('#D9EDE6'));box.prepend(renderer.domElement);
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(new THREE.Color('#C2E9DC'));box.prepend(renderer.domElement);
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,0.05,400);cam.position.set(0,34,30);
  const ctl=new THREE.OrbitControls(cam,renderer.domElement);
  Object.assign(ctl,{enableDamping:true,screenSpacePanning:false,maxPolarAngle:1.15,minDistance:0.4,maxDistance:160,enableRotate:false});
  ctl.mouseButtons={LEFT:THREE.MOUSE.PAN,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};ctl.touches={ONE:THREE.TOUCH.PAN,TWO:THREE.TOUCH.DOLLY_PAN};
  scene.add(new THREE.HemisphereLight(0xffffff,0x6c8c88,0.5));
- const sun=new THREE.DirectionalLight(0xffffff,0.7);sun.position.set(-12,22,-12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.003;sun.shadow.normalBias=0.04;scene.add(sun,sun.target);
- const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({opacity:0.1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const sun=new THREE.DirectionalLight(0xffffff,0.56);sun.position.set(-4,22,-5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.003;sun.shadow.normalBias=0.04;scene.add(sun,sun.target);
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({opacity:0.18}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
  {const pts=[];for(let a=50;a<=115;a+=5)pts.push(W3(a,-10,0.002),W3(a,55,0.002));for(let b=-10;b<=55;b+=5)pts.push(W3(50,b,0.002),W3(115,b,0.002));
-  scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#1c4a3a',transparent:true,opacity:0.07})))}
- const edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.6});
+  scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#ffffff',transparent:true,opacity:0.5})))}
+ const edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0.95});
  const shapes=g=>g.coordinates.map(p=>{const s=new THREE.Shape(p[0].map(c=>P(c[0],c[1])));p.slice(1).forEach(h=>s.holes.push(new THREE.Path(h.map(c=>P(c[0],c[1])))));return s});
  function slab(g,depth,col,recv=true){const geo=new THREE.ExtrudeGeometry(shapes(g),{depth,bevelEnabled:false});geo.rotateX(-Math.PI/2);
   const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:0.85,metalness:0}));m.castShadow=true;m.receiveShadow=recv;
@@ -630,23 +649,25 @@ const Map3=(()=>{
  M.inGeom=inGeom;
  /* labels */
  let labels=[],picks=[],pins=[],distGroup=null,routeGroup=null,INDIA=null;const dcache={},v=new THREE.Vector3();
- function setLabels(items){labelsEl.innerHTML='';labels=items.map(it=>{const el=document.createElement('div');el.className='lb '+(it.cls||'');el.textContent=it.text;if(it.badge){const b=document.createElement('span');b.className='bd';b.textContent=it.badge;el.appendChild(b)}labelsEl.appendChild(el);return{...it,el}});
+ function setLabels(items){labelsEl.innerHTML='';labels=items.map(it=>{const el=document.createElement('div');el.className='lb '+(it.cls||'');el.textContent=it.text;if(it.badge){const b=document.createElement('span');b.className='bd';b.textContent=it.badge;el.appendChild(b)}if(it.dot){const d=document.createElement('i');d.className='dt';el.appendChild(d)}labelsEl.appendChild(el);return{...it,el}});
   labels.forEach(l=>{l.w=l.el.offsetWidth;l.h=l.el.offsetHeight});labels.sort((a,b)=>b.pri-a.pri)}
  function drawLabels(){const W=box.clientWidth,H=box.clientHeight,taken=[];
   for(const l of labels){v.copy(l.pos);if(l.mesh)v.y=l.mesh.userData.depth*l.mesh.scale.y+0.01;if(l.lift)v.y+=l.lift();v.project(cam);
    let x=(v.x+1)/2*W-l.w/2,y=(1-v.y)/2*H-l.h/2;if(l.cls&&l.cls.startsWith('pl'))y-=l.h+14;else if(l.cls&&l.cls.startsWith('num'))y-=l.h/2+12;
-   const r=[x-2,y-1,x+l.w+2,y+l.h+1],ok=v.z<1&&x>=0&&x+l.w<=W&&y>=0&&y+l.h<=H-M.inset()&&!taken.some(t=>r[0]<t[2]&&r[2]>t[0]&&r[1]<t[3]&&r[3]>t[1]);
+   if(l.force){x=Math.min(Math.max(x,2),W-l.w-2);const hit=(xx,yy)=>taken.some(t=>xx-2<t[2]&&xx+l.w+2>t[0]&&yy-1<t[3]&&yy+l.h+1>t[1]);
+    for(const [a,k] of [[0,0],[0,1],[0,-1],[.55,0],[-.55,0],[.55,1],[-.55,1],[.55,-1],[-.55,-1],[0,2],[0,-2]]){const xx=Math.min(Math.max(x+a*l.w,2),W-l.w-2),yy=y+k*(l.h+1);if(!hit(xx,yy)){x=xx;y=yy;break}}}
+   const r=[x-2,y-1,x+l.w+2,y+l.h+1],ok=v.z<1&&x>=0&&x+l.w<=W&&y>=0&&y+l.h<=H-M.inset()&&(l.force||!taken.some(t=>r[0]<t[2]&&r[2]>t[0]&&r[1]<t[3]&&r[3]>t[1]));
    if(ok){taken.push(r);l.el.style.display='';l.el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}else l.el.style.display='none'}}
  /* camera */
  let tw=null;const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
  M.inset=()=>0;M.topInset=()=>120;M.zoom=f=>{const off=cam.position.clone().sub(ctl.target),d=Math.min(ctl.maxDistance,Math.max(ctl.minDistance,off.length()*f));tw={p0:cam.position.clone(),t0:ctl.target.clone(),p1:ctl.target.clone().add(off.setLength(d)),t1:ctl.target.clone(),s:performance.now(),dur:reduce?1:350}};
  M.refit=()=>M.lastFit&&fit(...M.lastFit);
- function fit(b,pad=1.12){M.lastFit=[b,pad];{const H=box.clientHeight||1,bot=M.inset(),top=M.topInset(),dz=b.z1-b.z0,vis=Math.max(H-bot-top,H*.3);b={...b,z1:b.z1+dz*bot/vis,z0:b.z0-dz*top/vis}}const cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,w=Math.max(b.x1-b.x0,0.05)*pad,d=Math.max(b.z1-b.z0,0.05)*pad;
-  const vf=cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*cam.aspect),dist=Math.max((w/2)/Math.tan(hf/2),(d*Math.cos(TILT)/2)/Math.tan(vf/2)*1.15,0.5);
-  const tgt=new THREE.Vector3(cx,0,cz+d*0.04),pos=tgt.clone().add(new THREE.Vector3(0,Math.cos(TILT)*dist,Math.sin(TILT)*dist));
+ function fit(b,pad=1.12,mode){M.lastFit=[b,pad,mode];{const H=box.clientHeight||1,bot=M.inset(),top=M.topInset(),dz=b.z1-b.z0,vis=Math.max(H-bot-top,H*.3);b={...b,z1:b.z1+dz*bot/vis,z0:b.z0-dz*top/vis}}const cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2,w=Math.max(b.x1-b.x0,0.05)*pad,d=Math.max(b.z1-b.z0,0.05)*pad;
+  const vf=cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*cam.aspect),dV=(d*Math.cos(TILT)/2)/Math.tan(vf/2),dW=(w/2)/Math.tan(hf/2),dist=mode==='h'?Math.max(dV,dW/1.12,0.5):Math.max((w/2)/Math.tan(hf/2),dV*1.15,0.5);
+  const tgt=new THREE.Vector3(cx,0,cz+d*0.04*Math.sin(TILT)/Math.sin(.55)),pos=tgt.clone().add(new THREE.Vector3(0,Math.cos(TILT)*dist,Math.sin(TILT)*dist));
   tw={p0:cam.position.clone(),t0:ctl.target.clone(),p1:pos,t1:tgt,s:performance.now(),dur:reduce?1:900};
   const span=Math.max(w,d)*0.75+1;Object.assign(sun.shadow.camera,{left:-span,right:span,top:span,bottom:-span,near:1,far:80});
-  sun.target.position.set(cx,0,cz);sun.position.set(cx-12,22,cz-12);sun.shadow.camera.updateProjectionMatrix()}
+  sun.target.position.set(cx,0,cz);sun.position.set(cx-4,22,cz-5);sun.shadow.camera.updateProjectionMatrix()}
  /* pins */
  const pinGeo={stem:new THREE.CylinderGeometry(0.035,0.035,1,8).translate(0,0.5,0),head:new THREE.SphereGeometry(0.22,20,14).translate(0,1.12,0)};
  const stemMat=new THREE.MeshStandardMaterial({color:0x2a2630,roughness:.6}),pinMat=new THREE.MeshStandardMaterial({color:0xE2412B,roughness:.45}),pinMatIn=new THREE.MeshStandardMaterial({color:0x1F5C3A,roughness:.45});
@@ -656,8 +677,9 @@ const Map3=(()=>{
  function clearRoute(){if(routeGroup){scene.remove(routeGroup);routeGroup.traverse(o=>o.geometry&&o.geometry.dispose())}routeGroup=null}
  function resetStates(){M.STATES.forEach(s=>{s.mesh.visible=true;s.mesh.userData.ty=1;s.mesh.userData.tc.copy(s.mesh.userData.base)})}
  M.recount=()=>{M.STATES.forEach(s=>s.n=PLACES.filter(p=>p.state===s.name).length);if(M.S.level==='india')stateLabels();for(const k in dcache)assignDistricts(M.STATES.find(s=>s.slug===k),dcache[k])};
- function stateLabels(){setLabels(M.STATES.map(s=>({text:s.name,pos:W3(...s.anc,0),mesh:s.mesh,pri:s.bb.a,cls:'st',badge:s.n?String(s.n):''})))}
- M.goIndia=()=>{clearDistricts();clearRoute();Object.assign(M.S,{level:'india',st:null,dist:null,place:null});resetStates();picks=M.STATES.map(s=>s.mesh);stateLabels();fit(INDIA,1.06);M.onChange()};
+ const SHORT={'Dadra and Nagar Haveli and Daman and Diu':'Dadra & Daman','Andaman and Nicobar Islands':'Andaman & Nicobar','Jammu and Kashmir':'Jammu & Kashmir'};
+ function stateLabels(){setLabels(M.STATES.map(s=>({text:SHORT[s.name]||s.name,pos:W3(...s.anc,0),mesh:s.mesh,pri:s.bb.a,cls:'st',dot:1,force:1})))}
+ M.goIndia=()=>{clearDistricts();clearRoute();Object.assign(M.S,{level:'india',st:null,dist:null,place:null});resetStates();picks=M.STATES.map(s=>s.mesh);stateLabels();fit(INDIA,1.0,'h');M.onChange()};
  function assignDistricts(s,ds){const named=ds.filter(d=>d.name);PLACES.filter(p=>p.state===s.name).forEach(p=>{let d=named.find(d=>inGeom(p.lng,p.lat,d.geom));
   if(!d&&p.district)d=named.find(x=>x.name.toLowerCase()===p.district.toLowerCase());
   if(!d)d=named.reduce((m,d)=>{const q=(d.anc[0]-p.lng)**2+(d.anc[1]-p.lat)**2;return q<m.q?{q,d}:m},{q:1e9,d:named[0]}).d;p.district=d?d.name:p.district})}
@@ -753,7 +775,7 @@ const thumb=(p,cls='')=>{const c=CAT[p.type]||['c-heritage','#EDE4D3','#6B5530']
 const addBtn=p=>`<span class="pa${inCart(p)?' on':''}" data-add="${esc(p.id)}" role="button" aria-label="${inCart(p)?'Remove '+esc(p.name)+' from trip':'Add '+esc(p.name)+' to trip'}">${inCart(p)?'✓ In trip':'+ Add'}</span>`;
 const pcard=p=>`<button class="pc" data-p="${esc(p.id)}">${thumb(p)}<div><b>${esc(p.name)}</b><small>${[p.timings,hrs(p.hrs||2),p.fee].filter(Boolean).map(esc).join(' · ')}</small><span class="ft"><span class="tag">${esc(p.district||p.city||p.state)}</span>${addBtn(p)}</span></div></button>`;
 const POP=[['Ujjain','Mahakaleshwar Jyotirlinga'],['Agra','Taj Mahal'],['Varanasi','Dashashwamedh Ghat'],['Hampi','Hampi'],['Amritsar','Golden Temple'],['Munnar','Munnar']];
-const Explore={cat:'',lastKey:'',
+const Explore={cat:'',lastKey:'',fmode:false,
  /* the floating search field adapts to where you are on the map */
  render(){const S=Map3.S,key=S.level+(S.st?S.st.slug:'')+(S.dist?S.dist.name:'');if(key!==this.lastKey){this.cat='';this.lastKey=key}
   const q=$('#q');q.placeholder=S.level==='district'?`Search in ${S.dist.name}`:S.st?`Search in ${S.st.name}`:'Search places, cities or states';
@@ -763,6 +785,9 @@ const Explore={cat:'',lastKey:'',
  scoped(){const S=Map3.S;return S.level==='district'?PLACES.filter(p=>p.state===S.st.name&&p.district===S.dist.name):S.st?PLACES.filter(p=>p.state===S.st.name):null},
  search(q){const r=$('#sres');q=(q||'').trim().toLowerCase();$('#qX').hidden=!q;
   const scope=this.scoped();
+  if(!q&&this.fmode){const pool=scope||PLACES,cats=[...new Set(pool.map(p=>p.type).filter(Boolean))].sort(),sh=this.cat?pool.filter(p=>p.type===this.cat):[];
+   r.innerHTML=`<h4>Filter by category${scope?' in '+esc(Map3.S.level==='district'?Map3.S.dist.name:Map3.S.st.name):''}</h4><div class="cats">${cats.map(c=>`<button data-cat="${esc(c)}" class="${c===this.cat?'on':''}" aria-pressed="${c===this.cat}">${esc(c)}</button>`).join('')}</div>
+    ${this.cat?`<h4>${sh.length} ${esc(this.cat.toLowerCase())} place${sh.length===1?'':'s'}</h4>`+sh.slice(0,60).map(pcard).join(''):'<p class="dim" style="margin:10px 0 4px">Pick a category to see matching places.</p>'}`;r.hidden=false;return}
   if(!q&&scope){const cats=[...new Set(scope.map(p=>p.type).filter(Boolean))].sort();if(this.cat&&!cats.includes(this.cat))this.cat='';const sh=this.cat?scope.filter(p=>p.type===this.cat):scope;
    r.innerHTML=`<h4>${scope.length} place${scope.length===1?'':'s'} in ${esc(Map3.S.level==='district'?Map3.S.dist.name:Map3.S.st.name)}</h4>${cats.length>1?`<div class="cats">${['',...cats].map(c=>`<button data-cat="${esc(c)}" class="${c===this.cat?'on':''}" aria-pressed="${c===this.cat}">${c?esc(c):'All'}</button>`).join('')}</div>`:''}
     ${sh.map(pcard).join('')||'<p class="dim">No places here yet.</p>'}`;r.hidden=false;return}
@@ -772,7 +797,8 @@ const Explore={cat:'',lastKey:'',
   const pool=scope||PLACES,ss=Map3.STATES.filter(s=>s.name.toLowerCase().includes(q)).slice(0,5),ps=pool.filter(p=>(p.name+' '+p.type+' '+(p.district||'')+' '+(p.city||'')+' '+p.state).toLowerCase().includes(q)).slice(0,25);
   r.innerHTML=(ss.length?'<h4>States</h4>'+ss.map(s=>`<button class="strow" data-st="${esc(s.slug)}"><span class="sw" style="background:${Map3.color(s)}"></span><b>${esc(s.name)}</b><small>State</small></button>`).join(''):'')
    +(ps.length?'<h4>Places</h4>'+ps.map(pcard).join(''):'')||'<p class="dim" style="padding:12px 0;margin:0">Nothing matches yet.</p>';r.hidden=false},
- close(){$('#sres').hidden=true;$('#q').blur()}};
+ close(){$('#sres').hidden=true;$('#q').blur();this.setF(false)},
+ setF(on){this.fmode=on;const b=$('#qF');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}};
 /* full-screen place page: a normal screen with its own back button, not a sheet */
 const PlacePage={p:null,
  open(p){this.p=p;this.draw();const el=$('#ppage');el.hidden=false;requestAnimationFrame(()=>el.classList.add('on'));el.scrollTop=0},
@@ -794,9 +820,10 @@ $('#xBack').onclick=()=>{if(Map3.S.level==='route')return go('plan');Map3.up()};
 $('#zIn').onclick=()=>Map3.zoom(.6);$('#zOut').onclick=()=>Map3.zoom(1.6);$('#zFit').onclick=()=>Map3.refit();
 $('#q').addEventListener('focus',e=>Explore.search(e.target.value));
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#sres [data-p],#sres [data-st]');if(f)f.click()}});
+$('#qF').onclick=()=>{const on=!Explore.fmode;Explore.setF(on);if(on){$('#q').value='';Explore.cat=''}Explore.search($('#q').value)};
 $('#qX').onclick=()=>{$('#q').value='';Explore.search('');$('#q').focus()};
 $('#ppage').addEventListener('click',e=>{if(e.target.closest('[data-ppx]'))PlacePage.close()});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.xtop'))$('#sres').hidden=true});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.xtop')){$('#sres').hidden=true;Explore.setF(false)}});
 
 /* ================= Planner tab ================= */
 const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button type="button" data-set="${k}" data-v="${v}" class="${String(PL[k])===String(v)?'on':''}" aria-pressed="${String(PL[k])===String(v)}">${l}</button>`).join('')}</div>`;
@@ -1018,12 +1045,12 @@ window.addEventListener('cloud-auth',onAuth);
 if(window.Cloud&&Cloud.ready)onAuth();
 
 /* ================= auto update ================= */
-const APP_V='20261204a';
+const APP_V='20261204b';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600)}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
 </script>
-<script type="module" src="cloud.js?v=20261204a"></script>
+<script type="module" src="cloud.js?v=20261204b"></script>
 </body>
 </html>
