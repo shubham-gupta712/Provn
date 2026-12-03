@@ -8,8 +8,11 @@
 <meta name="description" content="GoIRL: explore India on a 3D map, pick places and get a trip plan with travel, stay and costs.">
 <meta property="og:title" content="GoIRL">
 <meta property="og:description" content="Explore India, pick places, get your trip planned.">
-<meta property="og:image" content="login.jpg">
+<meta property="og:image" content="icon-512.png">
 <meta name="apple-mobile-web-app-title" content="GoIRL">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -121,10 +124,7 @@ details.as summary{cursor:pointer;min-height:36px;color:var(--text);font-weight:
 .page .phd h2{flex:1;margin:0;font-size:22px}
 .page iframe{flex:1;border:0;width:100%;background:#fff}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.gate{position:absolute;inset:0;z-index:100;overflow:hidden;background:url('login.jpg?v=4') center 35%/cover no-repeat #082b26}
-.gwm2{position:absolute;left:22px;white-space:nowrap;top:calc(var(--safe-t) + 5vh);font:800 56px/1 "Baloo 2",sans-serif;letter-spacing:-.03em;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .gwm2 b{color:var(--sf)}
-#gIn{position:absolute;z-index:2;left:50%;transform:translate(-50%,-50%);width:min(320px,calc(100% - 64px));height:56px;gap:12px;font-size:17px;border-radius:999px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .g-ic{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#fff}
 .onb{position:absolute;inset:0;z-index:110;background:var(--bg);padding:calc(var(--safe-t) + 40px) 24px calc(var(--safe-b) + 24px);overflow-y:auto}
 .onb h2{margin:0;font-size:30px;font-weight:800;line-height:1.1}
@@ -336,6 +336,31 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .tab span{display:none!important}
 .tab.on{background:var(--g);font-weight:700;box-shadow:none;font-size:15px;padding:0;color:#fff}
 .tab svg.i{width:24px;height:24px}
+
+/* ===== new logo ===== */
+.top h1 .wm{padding:0 14px}.top h1 .wm img{display:block;height:34px;width:auto}
+.gwm2 img{display:block;width:min(200px,52vw);height:auto}
+/* ===== home: glass controls over the map ===== */
+.explore .top h1 .wm,.explore .top .ib,.explore .fsearch,.explore .zc>div,.explore .zc>button,.explore .xback,.explore~.bar,.explore .bar{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(29,92,66,.12),inset 0 1px 0 rgba(255,255,255,.6)}
+.explore .zc>div button+button{border-top-color:rgba(29,92,66,.10)}
+.explore .tripb{background:rgba(29,92,66,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22)}
+.explore .fsearch:focus-within{background:rgba(255,255,255,.82);border-color:var(--g)}
+.explore .sres{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.8)}
+.explore .tab:not(.on){color:#3F4D44}
+.explore .zc button:active,.explore .xback:active,.explore .top .ib:active{background:rgba(228,234,223,.85)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.explore .top h1 .wm,.explore .top .ib,.explore .fsearch,.explore .zc>div,.explore .zc>button,.explore .xback,.explore .bar,.explore .sres{background:rgba(255,255,255,.94)}.explore .tripb{background:var(--g)}}
+
+/* ===== sign-in screen ===== */
+.gate[hidden]{display:none}
+.gate{position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(var(--safe-t) + 24px) 24px calc(var(--safe-b) + 32px);text-align:center;
+ background:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 0 0/44px 44px,#C2E9DC}
+.gwm2{padding:22px 26px;border-radius:28px;background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 30px rgba(29,92,66,.14)}
+.gwm2 img{display:block;width:min(230px,58vw);height:auto}
+.gtag{text-wrap:balance;margin:10px 0 0;max-width:300px;font:700 24px/1.2 Inter,sans-serif;letter-spacing:-.02em;color:var(--text)}
+.gsub{text-wrap:balance;margin:0 0 18px;max-width:300px;font-size:15.5px;color:var(--t2)}
+#gIn{width:min(320px,100%);height:56px;gap:12px;font-size:16.5px;font-weight:700;border-radius:999px;color:#fff;background:var(--g);border:0;box-shadow:0 8px 20px rgba(29,92,66,.28)}
+#gIn:active{background:var(--g-press);transform:scale(.97)}
+.g-ic{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff}
 </style>
 </head>
 <body>
@@ -393,7 +418,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
   <div class="toast" id="toast"></div>
 
   <div class="gate" id="gate">
-    <div class="gwm2">go<b>IRL</b></div>
+    <div class="gwm2"><img src="logo.png" alt="goIRL"></div>
+    <p class="gtag">Explore India. Plan your trip.</p>
+    <p class="gsub">Pick places on the map. We order them, split them into days and estimate the cost.</p>
     <button class="btn" id="gIn"><span class="g-ic"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg></span><span id="gTxt">Continue with Google</span></button>
   </div>
   <div class="onb" id="onb" hidden></div>
@@ -714,7 +741,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('button,[role=bu
 /* ================= tabs + clicks ================= */
 let cur=null;const TT={explore:'',plan:'Planner',me:'Profile'};
 function go(t){if(!TT.hasOwnProperty(t))t='explore';cur=t;store.set('tab',t);$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));
- $('#app').classList.toggle('explore',t==='explore');$('#ttl').innerHTML=t==='explore'?'<span class="wm">go<b>IRL</b></span>':TT[t];$('#top').classList.toggle('solid',t==='me');$('#app').classList.toggle('plan',t==='plan');
+ $('#app').classList.toggle('explore',t==='explore');$('#ttl').innerHTML=t==='explore'?'<span class="wm"><img src="logo.png" alt="goIRL"></span>':TT[t];$('#top').classList.toggle('solid',t==='me');$('#app').classList.toggle('plan',t==='plan');
  Map3.active=t==='explore';if(t==='explore'){Map3.init();Map3.resize&&Map3.resize()}if(t==='plan')Plan.render();if(t==='me')Me.render()}
 $$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
 $('#s-plan').addEventListener('scroll',e=>$('#app').classList.toggle('scrolled',e.target.scrollTop>150),{passive:true});
@@ -842,12 +869,9 @@ $('#admX').onclick=()=>{$('#adm').hidden=true};
 
 /* ================= sign-in, onboarding, boot ================= */
 function paintTabAv(){const u=CU(),p=PROF||{},ph=p.photo||(u&&u.photo),n=p.name||(u&&u.name)||'?';$('#tabAv').outerHTML=ph?`<img class="av" id="tabAv" src="${esc(ph)}" alt="" referrerpolicy="no-referrer">`:`<span class="av" id="tabAv">${esc(n[0].toUpperCase())}</span>`}
-function placeGate(){const g=$('#gate'),W=g.clientWidth,H=g.clientHeight;if(!W)return;const sc=Math.max(W/841,H/1870),short=W/H>=.5,oy=(H-1870*sc)*(short?.36:.35);
- $('#gIn').style.top=Math.min(H-60,oy+1228*sc)+'px';const free=Math.max(40,oy+235*sc),f=Math.max(34,Math.min(64,free*.62,W/5.3)),L=$('.gwm2');L.style.fontSize=f+'px';L.style.top=Math.max(8,(free-f)*.55)+'px'}
-addEventListener('resize',placeGate);placeGate();
 $('#gIn').onclick=async()=>{if(!window.Cloud)return toast('Still loading…');$('#gTxt').textContent='Signing in…';try{await Cloud.signIn()}catch(e){$('#gTxt').textContent='Continue with Google';toast(e.code==='auth/popup-closed-by-user'?'Sign-in cancelled':'Sign-in failed: '+(e.code||e.message))}};
 function onboard(u){const o=$('#onb');o.hidden=false;
- o.innerHTML=`<div class="wm" style="font-size:30px;margin-bottom:22px">go<b>IRL</b></div><h2>Welcome! Let’s set you up.</h2><p class="muted">Your name and home city. The planner starts trips from your city.</p>
+ o.innerHTML=`<img src="logo.png" alt="goIRL" style="height:56px;margin-bottom:22px"><h2>Welcome! Let’s set you up.</h2><p class="muted">Your name and home city. The planner starts trips from your city.</p>
   <label class="f">Your name<input id="obN" maxlength="40" value="${esc(u.name||'')}"></label>
   <div class="f">Home city<button class="pickb" id="obC" type="button" data-v="Delhi"><span>Delhi</span><svg class="i"><use href="#i-chev"/></svg></button></div>
   <label class="chk"><input type="checkbox" id="obOk"><span>I agree to the <a data-lg="terms">Terms of use</a> and <a data-lg="privacy">Privacy policy</a>.</span></label>
@@ -869,12 +893,12 @@ window.addEventListener('cloud-auth',onAuth);
 if(window.Cloud&&Cloud.ready)onAuth();
 
 /* ================= auto update ================= */
-const APP_V='20261204c';
+const APP_V='20261204e';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600)}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
 </script>
-<script type="module" src="cloud.js?v=20261204c"></script>
+<script type="module" src="cloud.js?v=20261204e"></script>
 </body>
 </html>
