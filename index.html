@@ -361,6 +361,30 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 #gIn{width:min(320px,100%);height:56px;gap:12px;font-size:16.5px;font-weight:700;border-radius:999px;color:#fff;background:var(--g);border:0;box-shadow:0 8px 20px rgba(29,92,66,.28)}
 #gIn:active{background:var(--g-press);transform:scale(.97)}
 .g-ic{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#fff}
+
+/* ===== home v2: one top line, thinner, clearer glass ===== */
+#app:not(.explore) .xtop{display:none}
+.explore{--h-ib:40px}
+.top .xtop{position:static;flex:1;min-width:0;pointer-events:auto}
+.explore .top h1{flex:none}
+.top .sres{position:absolute;left:16px;right:16px;top:calc(var(--safe-t) + 56px);margin:0}
+.explore .top h1 .wm{padding:0 12px}.explore .top h1 .wm img{height:24px}
+.explore .fsearch{height:40px;padding:0 2px 0 14px;gap:8px}
+.explore .fsearch input{font-size:15px}
+.explore .fsearch svg.i{width:18px;height:18px}
+.explore .qx{width:36px;height:36px}
+.explore .zc,.explore .xback{top:calc(var(--safe-t) + 62px)}
+.explore .zc{gap:8px}
+.explore .zc>div{border-radius:14px}
+.explore .zc button{font-size:20px}
+.explore .zc button svg.i{width:17px;height:17px}
+.explore .bar{padding:4px;left:28px;right:28px}
+.explore .tab{height:40px}
+.explore .tab svg.i{width:21px;height:21px}
+.explore .top h1 .wm,.explore .top .ib,.explore .fsearch,.explore .zc>div,.explore .zc>button,.explore .xback,.explore .bar{background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px) saturate(1.3);backdrop-filter:blur(8px) saturate(1.3);border:1px solid rgba(255,255,255,.65);box-shadow:0 4px 14px rgba(29,92,66,.08),inset 0 1px 0 rgba(255,255,255,.5)}
+.explore .fsearch:focus-within{background:rgba(255,255,255,.7)}
+.explore .fsearch input::placeholder{color:#4F5D54}
+.tab.soon .ph{flex:none;display:block!important;width:20px!important;height:20px!important;padding:0!important;margin:0!important;border-radius:50%;border:1.6px dashed currentColor;opacity:.55}
 </style>
 </head>
 <body>
@@ -385,16 +409,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <symbol id="c-wild" viewBox="0 0 24 24"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-5 4-5 6a2 2 0 0 0 2 2c1 0 2-1 3-1s2 1 3 1a2 2 0 0 0 2-2c0-2-2-6-5-6z"/></symbol>
  <symbol id="c-food" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/></symbol>
  <symbol id="c-hill" viewBox="0 0 24 24"><path d="M2 20l7-12 4 6 2-3 7 9H2z"/><path d="M7.5 10.5 9 12l1.5-1.5"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 </svg>
 <div id="app">
   <section class="scr" id="s-explore">
     <div id="mapBox"><div id="mapMsg">Loading the map…</div><div id="labels"></div></div>
-    <div class="xtop">
-      <label class="fsearch"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Search places, cities or states" autocomplete="off" aria-label="Search places, cities or states"><button type="button" id="qF" class="qx" aria-label="Filter by category" aria-pressed="false"><svg class="i"><use href="#i-sliders"/></svg></button><button type="button" id="qX" class="qx" hidden aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button></label>
-      <div class="sres" id="sres" hidden></div>
-    </div>
     <button class="ib xback" id="xBack" hidden aria-label="Back"><svg class="i"><use href="#i-back"/></svg></button>
-    <div class="zc"><div><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div><button id="zFit" aria-label="Fit the map to the screen"><svg class="i"><use href="#i-target"/></svg></button></div>
+    <div class="zc"><div><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div><button id="zFit" aria-label="Fit the map to the screen"><svg class="i"><use href="#i-fit"/></svg></button></div>
     <section class="ppage" id="ppage" hidden aria-label="Place details"></section>
   </section>
   <section class="scr" id="s-plan"><div id="planB"></div></section>
@@ -402,13 +423,17 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 
   <header class="top" id="top">
     <h1 id="ttl"></h1>
+  <div class="xtop">
+      <label class="fsearch"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Search India" autocomplete="off" aria-label="Search places, cities or states"><button type="button" id="qF" class="qx" aria-label="Filter by category" aria-pressed="false"><svg class="i"><use href="#i-sliders"/></svg></button><button type="button" id="qX" class="qx" hidden aria-label="Clear search"><svg class="i"><use href="#i-x"/></svg></button></label>
+      <div class="sres" id="sres" hidden></div>
+    </div>
     <button class="ib press" id="admBtn" hidden aria-label="Admin console"><svg class="i"><use href="#i-shield"/></svg></button>
-    <button class="tripb press" data-go="plan"><svg class="i" style="width:20px;height:20px"><use href="#i-route"/></svg><span id="xTripN">Trip · 0</span></button>
   </header>
 
   <nav class="bar" id="bar">
     <button class="tab" data-t="explore" aria-label="Explore"><svg class="i"><use href="#i-map"/></svg><span>Explore</span></button>
     <button class="tab" data-t="plan" aria-label="Planner"><svg class="i"><use href="#i-route"/></svg><span>Planner</span><i class="bdg" id="cartBdg" hidden></i></button>
+    <button class="tab soon" id="tabSoon" aria-label="Coming soon"><span class="ph"></span></button>
     <button class="tab" data-t="me" aria-label="Profile"><svg class="i"><use href="#i-user"/></svg><span class="av" id="tabAv" hidden>?</span><span>Profile</span></button>
   </nav>
 
@@ -633,7 +658,7 @@ const POP=[['Ujjain','Mahakaleshwar Jyotirlinga'],['Agra','Taj Mahal'],['Varanas
 const Explore={cat:'',lastKey:'',fmode:false,
  /* the floating search field adapts to where you are on the map */
  render(){const S=Map3.S,key=S.level+(S.st?S.st.slug:'')+(S.dist?S.dist.name:'');if(key!==this.lastKey){this.cat='';this.lastKey=key}
-  const q=$('#q');q.placeholder=S.level==='district'?`Search in ${S.dist.name}`:S.st?`Search in ${S.st.name}`:'Search places, cities or states';
+  const q=$('#q');q.placeholder=S.level==='district'?`Search ${S.dist.name}`:S.st?`Search ${S.st.name}`:'Search India';
   $('#xBack').hidden=S.level==='india';
   if(!$('#sres').hidden)this.search(q.value);
   PlacePage.sync()},
@@ -743,7 +768,7 @@ let cur=null;const TT={explore:'',plan:'Planner',me:'Profile'};
 function go(t){if(!TT.hasOwnProperty(t))t='explore';cur=t;store.set('tab',t);$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.scr').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));
  $('#app').classList.toggle('explore',t==='explore');$('#ttl').innerHTML=t==='explore'?'<span class="wm"><img src="logo.png" alt="goIRL"></span>':TT[t];$('#top').classList.toggle('solid',t==='me');$('#app').classList.toggle('plan',t==='plan');
  Map3.active=t==='explore';if(t==='explore'){Map3.init();Map3.resize&&Map3.resize()}if(t==='plan')Plan.render();if(t==='me')Me.render()}
-$$('.tab').forEach(b=>b.onclick=()=>go(b.dataset.t));
+$$('.tab[data-t]').forEach(b=>b.onclick=()=>go(b.dataset.t));$('#tabSoon').onclick=()=>toast('Coming soon');
 $('#s-plan').addEventListener('scroll',e=>$('#app').classList.toggle('scrolled',e.target.scrollTop>150),{passive:true});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pick],[data-step],[data-cat],[data-add],[data-p],[data-st],[data-go],[data-set],[data-rm],[data-sample],[data-route],[data-save],[data-clear],[data-trip],[data-m]');if(!t||t.closest('#adm'))return;
  if(t.dataset.pick)return picker('Starting from',CITIES.map(c=>c.name),PL.from,v=>setPlan('from',v),true);
@@ -893,12 +918,12 @@ window.addEventListener('cloud-auth',onAuth);
 if(window.Cloud&&Cloud.ready)onAuth();
 
 /* ================= auto update ================= */
-const APP_V='20261204e';
+const APP_V='20261204f';
 async function checkUpdate(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();
  if(j.v&&j.v!==APP_V&&sessionStorage.getItem('am_upd')!==j.v){sessionStorage.setItem('am_upd',j.v);toast('Updating GoIRL…');setTimeout(()=>location.replace(location.pathname+'?v='+j.v+location.hash),600)}}catch(e){}}
 checkUpdate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 }
 </script>
-<script type="module" src="cloud.js?v=20261204e"></script>
+<script type="module" src="cloud.js?v=20261204f"></script>
 </body>
 </html>
