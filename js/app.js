@@ -331,6 +331,8 @@ document.addEventListener('click', e => {
   if ('csv' in d) return downloadCSV();
   if (d.tilerm) { const [k, id] = d.tilerm.split(':'); delete A.home[k][id]; getCloud().then(c => c.saveHome(A.home)).then(() => { HOMECFG = JSON.parse(JSON.stringify(A.home)); try { localStorage.setItem('goirl.home', JSON.stringify(HOMECFG)); } catch {} toast('Photo removed'); render(true); }).catch(err => toast('Could not save: ' + (err.code || err.message))); return; }
   if ('astopadd' in d) { $('#astops').insertAdjacentHTML('beforeend', stopRow({ days: 2 }, [...A.data.places].sort((a, b) => a.name.localeCompare(b.name)))); return; }
+  if ('pickstop' in d) { A.stopBtn = t; const places = [...A.data.places].sort((a, b) => a.name.localeCompare(b.name)); return sheet(`<h2 class="serif">Choose a stop</h2><input class="ain" type="search" placeholder="Search places" data-stopq style="width:100%;margin-bottom:8px"><div class="pick" id="stopL">${places.map(x => `<button type="button" class="pick-r" data-stopval="${esc(x.id)}" data-n="${esc((x.name + ' ' + x.state).toLowerCase())}"><b>${esc(x.name)}</b><small>${esc(x.state)}</small></button>`).join('')}</div>`, 'Choose a stop'); }
+  if (d.stopval) { const p = A.data.places.find(x => x.id === d.stopval), b = A.stopBtn; if (b && p) { b.innerHTML = `${esc(p.name)}, ${esc(p.state)}${icon('down')}`; b.nextElementSibling.value = p.id; } closeSheet(); return; }
   if ('astoprm' in d) { t.closest('.astop').remove(); return; }
   if ('profile' in d) { location.hash = '#/profile'; return; }
   if ('clearall' in d) return sheet(`<h2 class="serif">Clear everything?</h2><p>This deletes your saved places and trips from this phone. It cannot be undone.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn danger" data-clearok>Clear</button></div>`, 'Clear data');
@@ -346,6 +348,7 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') search(e.target.value);
+  if ('stopq' in e.target.dataset) { const q = e.target.value.toLowerCase(); document.querySelectorAll('#stopL [data-stopval]').forEach(b => b.hidden = !b.dataset.n.includes(q)); }
   if ('usearch' in e.target.dataset) { clearTimeout(e.target._t); const v = e.target.value; e.target._t = setTimeout(() => { history.replaceState(null, '', '#/admin?t=users' + (v ? '&uq=' + encodeURIComponent(v) : '')); const pos = e.target.selectionStart; render(true); const i = $('[data-usearch]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }, 250); }
   if ('asearch' in e.target.dataset) { clearTimeout(e.target._t); const v = e.target.value; e.target._t = setTimeout(() => { history.replaceState(null, '', '#/admin?t=places' + (v ? '&q=' + encodeURIComponent(v) : '')); const pos = e.target.selectionStart; render(true); const i = $('[data-asearch]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }, 250); }
   if (e.target.dataset.tname) { const tr = store.trip(e.target.dataset.tname); if (tr) { tr.name = e.target.value.trim() || 'My trip'; store.saveTrip(tr); } }
@@ -472,8 +475,8 @@ function placeForm(id) {
     ${field('Photo credit', `<input name="credit" value="${esc(p.img && p.img.by || '')}" placeholder="Photographer or source">`, p.img && p.img.p ? 'Current photo is from Wikimedia Commons.' : 'Shown under the photo on the place page.')}
     ${field('Name *', `<input name="name" required maxlength="60" value="${esc(p.name || '')}">`)}
     ${isNew ? field('Address name', `<input name="id" maxlength="40" placeholder="made from the name" pattern="[a-z0-9-]+">`, 'Lower-case letters, numbers and dashes. Used in links; cannot change later.') : ''}
-    ${field('State or union territory *', `<input name="state" required maxlength="40" list="astates" value="${esc(p.state || '')}"><datalist id="astates">${[...new Set(A.data.places.map(x => x.state))].sort().map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}
-    ${field('Region', `<select name="region"><option value="">Automatic from state${p.state && REGION_OF[p.state] ? ' (' + RL[REGION_OF[p.state]] + ')' : ''}</option>${REGIONS.map(r => `<option value="${r.id}" ${p.region === r.id ? 'selected' : ''}>${r.label}</option>`).join('')}</select>`, 'Used by the Explore north, south, east and west tiles.')}
+    ${field('State or union territory *', `<input name="state" required maxlength="40" autocomplete="off" value="${esc(p.state || '')}" data-suggest="states"><div class="sugg" hidden></div>`)}
+    <fieldset class="fld"><legend>Region</legend><div class="chips flat">${[['', 'Automatic'], ...REGIONS.map(r => [r.id, r.label])].map(([v, l]) => `<label class="chk"><input type="radio" name="region" value="${v}" ${(p.region || '') === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div><small>Automatic uses the state. Used by the Explore north, south, east and west tiles.</small></fieldset>
     ${field('Location *', `<input name="ll" required inputmode="decimal" value="${p.lat != null ? `${p.lat}, ${p.lng}` : ''}" placeholder="10.0889, 77.0595">`, 'In Google Maps, long-press the spot and copy the two numbers.')}
     <fieldset class="fld"><legend>Interests *</legend><div class="chips flat">${ALL_INTERESTS.map(i => `<label class="chk"><input type="checkbox" name="int" value="${i.id}" ${(p.interests || []).includes(i.id) ? 'checked' : ''}><span>${i.label}</span></label>`).join('')}</div></fieldset>
     ${field('Tagline *', `<input name="tagline" required maxlength="80" value="${esc(p.tagline || '')}">`, 'One short line, shown on cards.')}
@@ -485,7 +488,7 @@ function placeForm(id) {
     <div class="trip-act"><button class="btn" type="submit">Save place</button>${isNew ? '' : `<button class="btn line danger-t" type="button" data-adel="place" data-id="${esc(p.id)}">Delete</button>`}</div>
   </form>`;
 }
-function stopRow(st, places) { return `<div class="astop"><select name="sid">${places.map(x => `<option value="${esc(x.id)}" ${x.id === st.id ? 'selected' : ''}>${esc(x.name)}, ${esc(x.state)}</option>`).join('')}</select><input name="sdays" type="number" min="1" max="30" value="${+st.days || 1}" aria-label="Days"><span>days</span><button type="button" class="ib sm" data-astoprm aria-label="Remove stop">${icon('x')}</button></div>`; }
+function stopRow(st, places) { const cur = places.find(x => x.id === st.id) || places[0] || {}; return `<div class="astop"><button type="button" class="pselect" data-pickstop>${esc(cur.name ? `${cur.name}, ${cur.state}` : 'Choose a place')}${icon('down')}</button><input type="hidden" name="sid" value="${esc(cur.id || '')}"><input name="sdays" type="number" min="1" max="30" value="${+st.days || 1}" aria-label="Days"><span>days</span><button type="button" class="ib sm" data-astoprm aria-label="Remove stop">${icon('x')}</button></div>`; }
 function journeyForm(id) {
   const isNew = id === 'new', j = isNew ? { stops: [], published: true } : A.data.journeys.find(x => x.id === id);
   if (!j) return empty('compass', 'Journey not found', '', '<a class="btn" href="#/admin?t=journeys">Back to journeys</a>');
@@ -558,7 +561,7 @@ function gate(state, msg) {
   const g = $('#gate'); document.body.classList.toggle('gated', state !== 'off');
   if (state === 'off') { g.hidden = true; g.innerHTML = ''; return; }
   g.hidden = false;
-  const ob = state === 'onboard' || state === 'edit'; g.classList.toggle('ob-mode', ob); g.scrollTop = 0;
+  const ob = state === 'onboard' || state === 'edit'; g.classList.toggle('ob-mode', ob); g.scrollTop = 0; if (ob) requestAnimationFrame(() => wheelInit(g));
   g.innerHTML = `<div class="gate-art">${heroArt()}</div><div class="gate-c">
     <span class="gate-logo"><img src="logo.png" alt="goIRL" width="242" height="128"></span>
     ${ob ? '' : `<h1>Your India,<br>one trip at a time.</h1>
@@ -574,15 +577,47 @@ const pushUser = () => { if (!ME) return; clearTimeout(pushT); pushT = setTimeou
 function trackView(id) { if (!ME || !MEMBER || VIEWED.has(id)) return; VIEWED.add(id); getCloud().then(c => c.view(ME.uid, id)).catch(() => {}); }
 const CITIES = ['Ahmedabad', 'Bengaluru', 'Bhopal', 'Bhubaneswar', 'Chandigarh', 'Chennai', 'Coimbatore', 'Dehradun', 'Delhi', 'Goa', 'Gurugram', 'Guwahati', 'Hyderabad', 'Indore', 'Jaipur', 'Kanpur', 'Kochi', 'Kolkata', 'Lucknow', 'Ludhiana', 'Mumbai', 'Mysuru', 'Nagpur', 'Noida', 'Patna', 'Pune', 'Raipur', 'Ranchi', 'Surat', 'Thiruvananthapuram', 'Vadodara', 'Varanasi', 'Visakhapatnam'];
 const GENDERS = ['Female', 'Male'], TRAVEL = ['Rarely', '1–2 trips a year', '3–5 trips a year', '6 or more a year'];
+/* three-column scroll wheel for date of birth (replaces the phone's date pop-up) */
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function wheelDOB(v) {
+  const Y = new Date().getFullYear(), years = []; for (let y = Y; y >= 1920; y--) years.push(y);
+  const [yy, mm, dd] = (v || '').split('-').map(Number), col = (k, items, cur, label) => `<div class="wcol" data-col="${k}" tabindex="0" role="listbox" aria-label="${label}" data-init="${cur}">${items.map((t, i) => `<div class="wit" role="option" data-i="${i}">${t}</div>`).join('')}</div>`;
+  return `<div class="wheel" data-wheel role="group" aria-labelledby="dobl">
+    ${col('d', [...Array(31)].map((_, i) => i + 1), dd ? dd - 1 : 0, 'Day')}${col('m', MONTHS, mm ? mm - 1 : 0, 'Month')}${col('y', years, yy ? Y - yy : Y - 2000, 'Year')}
+    <i class="wband" aria-hidden="true"></i></div><input type="hidden" name="dob" value="${esc(v || '')}"><small class="whint">${v ? '' : 'Scroll each column to set your date of birth.'}</small>`;
+}
+const WH = 44;
+function wheelInit(root) {
+  root.querySelectorAll('.wcol').forEach(c => { c.scrollTop = (+c.dataset.init || 0) * WH; mark(c); });
+}
+function mark(c) { const i = Math.round(c.scrollTop / WH); c.querySelectorAll('.wit').forEach(x => x.classList.toggle('on', +x.dataset.i === i)); return i; }
+function wheelRead(w) {
+  const [d, m, y] = ['d', 'm', 'y'].map(k => mark(w.querySelector(`[data-col=${k}]`))), year = new Date().getFullYear() - y, max = new Date(year, m + 1, 0).getDate();
+  const dc = w.querySelector('[data-col=d]'); if (d + 1 > max) { dc.scrollTo({ top: (max - 1) * WH, behavior: 'smooth' }); return; }
+  const f = w.closest('form'); f.elements.dob.value = `${year}-${String(m + 1).padStart(2, '0')}-${String(d + 1).padStart(2, '0')}`;
+  const h = f.querySelector('.whint'); if (h) h.textContent = '';
+}
+document.addEventListener('scroll', e => { const c = e.target; if (!c.classList || !c.classList.contains('wcol')) return; mark(c); clearTimeout(c._t); c._t = setTimeout(() => wheelRead(c.closest('.wheel')), 120); }, true);
+document.addEventListener('keydown', e => { const c = e.target; if (!c.classList || !c.classList.contains('wcol') || !/Arrow(Up|Down)/.test(e.key)) return; e.preventDefault(); c.scrollBy({ top: e.key === 'ArrowUp' ? -WH : WH, behavior: 'smooth' }); });
+document.addEventListener('click', e => { const it = e.target.closest && e.target.closest('.wit'); if (!it) return; const c = it.parentElement; c.scrollTo({ top: +it.dataset.i * WH, behavior: 'smooth' }); });
+/* in-app suggestions under a text field (replaces the browser's suggestion pop-up) */
+document.addEventListener('input', e => {
+  const t = e.target, k = t.dataset && t.dataset.suggest; if (!k) return;
+  const box = t.parentElement.querySelector('.sugg'), q = t.value.trim().toLowerCase();
+  const src = k === 'cities' ? CITIES : [...new Set([...(A.data ? A.data.places : []), ...DESTINATIONS].map(x => x.state).concat(Object.keys(REGION_OF)))].sort();
+  const hits = q ? src.filter(x => x.toLowerCase().startsWith(q) || x.toLowerCase().includes(' ' + q)).filter(x => x.toLowerCase() !== q).slice(0, 6) : [];
+  box.innerHTML = hits.map(x => `<button type="button" class="chip" data-sugg="${esc(x)}">${esc(x)}</button>`).join(''); box.hidden = !hits.length;
+});
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sugg]'); if (!b) return; const box = b.parentElement, inp = box.parentElement.querySelector('[data-suggest]'); inp.value = b.dataset.sugg; box.hidden = true; box.innerHTML = ''; });
 const ageOf = dob => { if (!dob) return null; const d = new Date(dob + 'T00:00:00'), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n.getMonth() < d.getMonth() || (n.getMonth() === d.getMonth() && n.getDate() < d.getDate())) a--; return a; };
 function onboardHTML(m, editing) {
   const today = new Date().toISOString().slice(0, 10), r = (n, v, cur) => `<label class="chk"><input type="radio" name="${n}" value="${esc(v)}" ${cur === v ? 'checked' : ''}><span>${esc(v)}</span></label>`;
   return `<form class="ob" data-onboard="${editing ? 'edit' : 'new'}" novalidate>
     <h1>${editing ? 'Your details' : `Welcome${ME && ME.name ? ', ' + esc(ME.name.split(' ')[0]) : ''}!`}</h1>
     <p class="gate-p">${editing ? 'Update anything that has changed.' : 'A few quick questions so we can suggest the right places. Takes about 20 seconds.'}</p>
-    <label class="obf"><span>Which city do you live in?</span><input name="city" list="obcities" maxlength="60" autocomplete="address-level2" value="${esc(m.city || '')}" placeholder="e.g. Pune"><datalist id="obcities">${CITIES.map(c => `<option value="${c}">`).join('')}</datalist></label>
+    <label class="obf"><span>Which city do you live in?</span><input name="city" maxlength="60" autocomplete="off" value="${esc(m.city || '')}" placeholder="e.g. Pune" data-suggest="cities"><div class="sugg" hidden></div></label>
     <fieldset class="obf"><legend>Gender</legend><div class="chips flat">${GENDERS.map(g => r('gender', g, m.gender)).join('')}</div></fieldset>
-    <label class="obf"><span>Date of birth</span><input name="dob" type="date" min="1920-01-01" max="${today}" value="${esc(m.dob || '')}"></label>
+    <div class="obf"><span id="dobl">Date of birth</span>${wheelDOB(m.dob)}</div>
     <fieldset class="obf"><legend>What do you love? <small>Pick any</small></legend><div class="chips flat">${ALL_INTERESTS.map(i => `<label class="chk"><input type="checkbox" name="oint" value="${i.id}" ${(m.interests || []).includes(i.id) ? 'checked' : ''}><span>${i.label}</span></label>`).join('')}</div></fieldset>
     <fieldset class="obf"><legend>How often do you travel?</legend><div class="chips flat">${TRAVEL.map(t => r('travel', t, m.travel)).join('')}</div></fieldset>
     <p class="gate-err" id="oberr" hidden></p>
