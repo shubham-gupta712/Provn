@@ -49,4 +49,4 @@ export const heroArt = () => { const g = 'g' + (++n); return svg('0 0 400 300', 
   <path d="M0 284c80-8 160-10 400-2v18H0z" fill="#2E1E3A"/>`); };
 
 /* bottom bar hills */
-export const navHills = () => `<svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34c22 0 30-22 58-22s38 22 62 22 34-28 70-28 44 28 68 28 32-22 60-22 34 22 52 22 22-6 30-12v78H0z" fill="#4E6B2E"/><path d="M0 46c30-6 60-4 90 2s60 4 100-4 70-4 110 2 70 2 100-4v48H0z" fill="#3F5A24"/></svg>`;
+export const navHills = () => `<svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C30 26 40 8 72 8s46 20 72 20 40-22 76-22 46 22 72 22 34-18 62-18 30 16 46 18v82H0z" fill="#4E6B2E"/></svg>`;

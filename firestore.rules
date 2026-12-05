@@ -1,0 +1,42 @@
+rules_version = '2';
+// goIRL — Firestore security rules (full file). Firebase project: provn-96604
+// Visitors (not signed in) can read published places and journeys.
+// Only the admin account can create, edit or delete them, or see drafts.
+// Everything else (data from the old app) can only be read and deleted by the admin.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'shubhamgupta1414@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function okPlace(d) {
+      return d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.state is string && d.state.size() <= 40
+        && d.lat is number && d.lng is number
+        && d.interests is list && d.interests.size() <= 8
+        && d.published is bool;
+    }
+    function okJourney(d) {
+      return d.title is string && d.title.size() > 0 && d.title.size() <= 70
+        && d.stops is list && d.stops.size() >= 2 && d.stops.size() <= 20
+        && d.published is bool;
+    }
+
+    match /destinations/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin() && okPlace(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /journeys/{id} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin() && okJourney(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // anything left from the old app: only the admin can see it, and only to delete it
+    match /{document=**} { allow read, delete: if isAdmin(); }
+  }
+}

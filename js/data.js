@@ -627,18 +627,18 @@ export const JOURNEYS=[
 "title": "A Himalayan escape",
 "sub": "River valleys, monasteries and high-altitude lakes.",
 "stops": [
-[
-"tirthan",
-3
-],
-[
-"spiti",
-4
-],
-[
-"ladakh",
-4
-]
+{
+"id": "tirthan",
+"days": 3
+},
+{
+"id": "spiti",
+"days": 4
+},
+{
+"id": "ladakh",
+"days": 4
+}
 ],
 "note": "Spiti to Ladakh crosses high passes that are usually open only in summer."
 },
@@ -647,22 +647,22 @@ export const JOURNEYS=[
 "title": "Kerala, hills to backwaters",
 "sub": "Old port streets, tea hills, houseboats and cliffs.",
 "stops": [
-[
-"kochi",
-2
-],
-[
-"munnar",
-2
-],
-[
-"alappuzha",
-1
-],
-[
-"varkala",
-2
-]
+{
+"id": "kochi",
+"days": 2
+},
+{
+"id": "munnar",
+"days": 2
+},
+{
+"id": "alappuzha",
+"days": 1
+},
+{
+"id": "varkala",
+"days": 2
+}
 ],
 "note": ""
 },
@@ -671,18 +671,18 @@ export const JOURNEYS=[
 "title": "A Rajasthan heritage circuit",
 "sub": "Hill forts, a golden desert city and lake palaces.",
 "stops": [
-[
-"jaipur",
-2
-],
-[
-"jaisalmer",
-2
-],
-[
-"udaipur",
-2
-]
+{
+"id": "jaipur",
+"days": 2
+},
+{
+"id": "jaisalmer",
+"days": 2
+},
+{
+"id": "udaipur",
+"days": 2
+}
 ],
 "note": ""
 },
@@ -691,18 +691,18 @@ export const JOURNEYS=[
 "title": "A Western Ghats road trip",
 "sub": "Coffee country, forest plateaus and the Nilgiris.",
 "stops": [
-[
-"kodagu",
-2
-],
-[
-"wayanad",
-2
-],
-[
-"ooty",
-2
-]
+{
+"id": "kodagu",
+"days": 2
+},
+{
+"id": "wayanad",
+"days": 2
+},
+{
+"id": "ooty",
+"days": 2
+}
 ],
 "note": ""
 }
