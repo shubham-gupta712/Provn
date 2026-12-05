@@ -573,7 +573,7 @@ function gate(state, msg) {
 const pushUser = () => { if (!ME) return; clearTimeout(pushT); pushT = setTimeout(() => getCloud().then(async c => { const snap = store.snapshot(); await c.saveUser(ME.uid, snap); if (MEMBER) c.counts(ME.uid, snap.saved.length, snap.trips.length).catch(() => {}); }).catch(() => toast('Could not sync. Your changes are kept on this phone.')), 1200); };
 function trackView(id) { if (!ME || !MEMBER || VIEWED.has(id)) return; VIEWED.add(id); getCloud().then(c => c.view(ME.uid, id)).catch(() => {}); }
 const CITIES = ['Ahmedabad', 'Bengaluru', 'Bhopal', 'Bhubaneswar', 'Chandigarh', 'Chennai', 'Coimbatore', 'Dehradun', 'Delhi', 'Goa', 'Gurugram', 'Guwahati', 'Hyderabad', 'Indore', 'Jaipur', 'Kanpur', 'Kochi', 'Kolkata', 'Lucknow', 'Ludhiana', 'Mumbai', 'Mysuru', 'Nagpur', 'Noida', 'Patna', 'Pune', 'Raipur', 'Ranchi', 'Surat', 'Thiruvananthapuram', 'Vadodara', 'Varanasi', 'Visakhapatnam'];
-const GENDERS = ['Female', 'Male', 'Non-binary', 'Prefer not to say'], TRAVEL = ['Rarely', '1–2 trips a year', '3–5 trips a year', '6 or more a year'];
+const GENDERS = ['Female', 'Male'], TRAVEL = ['Rarely', '1–2 trips a year', '3–5 trips a year', '6 or more a year'];
 const ageOf = dob => { if (!dob) return null; const d = new Date(dob + 'T00:00:00'), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n.getMonth() < d.getMonth() || (n.getMonth() === d.getMonth() && n.getDate() < d.getDate())) a--; return a; };
 function onboardHTML(m, editing) {
   const today = new Date().toISOString().slice(0, 10), r = (n, v, cur) => `<label class="chk"><input type="radio" name="${n}" value="${esc(v)}" ${cur === v ? 'checked' : ''}><span>${esc(v)}</span></label>`;
@@ -594,7 +594,7 @@ async function saveOnboard(f) {
   const err = m => { const e = $('#oberr'); e.textContent = m; e.hidden = false; }, fd = new FormData(f);
   const city = (fd.get('city') || '').trim(), gender = fd.get('gender'), dob = fd.get('dob') || '', travel = fd.get('travel'), age = ageOf(dob);
   if (!city) return err('Tell us your city.');
-  if (!gender) return err('Choose a gender option. "Prefer not to say" is fine.');
+  if (!gender) return err('Choose your gender.');
   if (!dob || age == null || isNaN(age) || age > 110 || age < 0) return err('Enter your date of birth.');
   if (age < 13) return err('goIRL is for people aged 13 and over.');
   if (!travel) return err('Tell us how often you travel.');

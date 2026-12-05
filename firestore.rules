@@ -55,7 +55,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['name', 'email', 'photo', 'city', 'gender', 'dob', 'interests', 'travel', 'profileDone',
                                                  'createdAt', 'lastSeen', 'opens', 'views', 'savedCount', 'tripCount'])
         && (!('city' in request.resource.data) || (request.resource.data.city is string && request.resource.data.city.size() <= 60))
-        && (!('gender' in request.resource.data) || request.resource.data.gender in ['Female', 'Male', 'Non-binary', 'Prefer not to say'])
+        && (!('gender' in request.resource.data) || request.resource.data.gender in ['Female', 'Male'])
         && (!('dob' in request.resource.data) || (request.resource.data.dob is string && request.resource.data.dob.size() == 10))
         && (!('interests' in request.resource.data) || (request.resource.data.interests is list && request.resource.data.interests.size() <= 8))
         && (!('views' in request.resource.data) || (request.resource.data.views is map && request.resource.data.views.size() <= 500));
