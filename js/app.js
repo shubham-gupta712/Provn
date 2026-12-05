@@ -304,7 +304,9 @@ let cur = '';
 function parse() { const h = location.hash.slice(1) || '/'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', q: new URLSearchParams(qs || ''), key: h }; }
 const NAV = { home: 'discover', discover: 'discover', place: 'discover', explore: 'explore', trips: 'trips', trip: 'trips', journey: 'trips', saved: 'saved' };
 function render(keepScroll) {
-  const r = parse(), view = $('#view'), v = V[r.name] || (() => notFound());
+  let r = parse();
+  if (!V[r.name]) { history.replaceState(null, '', '#/'); r = parse(); } /* old or mistyped addresses go to Discover */
+  const view = $('#view'), v = V[r.name];
   if (cur) scrollMem[cur] = scrollY;
   const prevName = cur.split('?')[0].split('/')[1] || 'home';
   closeSheet();
