@@ -182,7 +182,7 @@ V.trips = () => {
   return head('My trips', false, `<button class="ib" data-newtrip aria-label="New trip">${icon('plus')}</button>`) + `<div class="pad">
   ${t.length ? `<div class="trows">${t.map(tripRow).join('')}</div>` : empty('route', 'No trips yet', 'Start one here, add places from any place page, or begin from a curated journey below.', '<button class="btn" data-newtrip>Start a trip</button>')}
   <h2 class="h2 serif">Ideas to start from</h2></div><div class="rail jr">${JOURNEYS.map(journeyCard).join('')}</div>
-  <p class="fine">${store.canPersist ? 'Trips and saved places are kept on this phone only.' : 'This browser is blocking storage, so trips will be lost when you close the app.'}</p>`;
+  <p class="fine">${store.canPersist ? 'Your trips are saved to your account.' : 'This browser is blocking storage, so trips will be lost when you close the app.'}</p>`;
 };
 
 V.trip = (q, id) => {
@@ -202,19 +202,20 @@ V.trip = (q, id) => {
         <div class="stop-c"><button class="ib sm" data-mv="-1" data-pid="${pid}" ${first ? 'disabled' : ''} aria-label="Move ${esc(d.name)} earlier">${icon('up')}</button><button class="ib sm" data-mv="1" data-pid="${pid}" ${last ? 'disabled' : ''} aria-label="Move ${esc(d.name)} later">${icon('down')}</button><button class="ib sm" data-rm="${pid}" aria-label="Remove ${esc(d.name)}">${icon('x')}</button></div></div></li>`; }).join('')}</ol>`
       : `<p class="dayempty">Nothing planned yet. Use the arrows on a stop to move it here.</p>`}</section>`).join('')}
   <div class="trip-act"><button class="btn line" data-addday>${icon('plus')}Add a day</button><a class="btn line" href="#/discover">${icon('search')}Add places</a></div>
-  <p class="fine">Saved on this phone. Up and down arrows move a stop within a day or into the next or previous day.</p></div>`;
+  <p class="fine">Saved to your account. Up and down arrows move a stop within a day or into the next or previous day.</p></div>`;
 };
 
 V.profile = () => {
   const sv = store.saved().map(i => BY[i]).filter(Boolean), t = store.trips().length;
-  return head('Profile', false) + `<div class="pad"><div class="stats"><div><b>${sv.length}</b><span>Saved places</span></div><div><b>${t}</b><span>Trips</span></div></div>
-    <p class="fine l">There is no account yet. Saved places and trips are kept in this browser on this phone only.</p></div>
+  return head('Profile', false) + `<div class="pad">${ME ? `<div class="me-card">${ME.photo ? `<img src="${esc(ME.photo)}" alt="" width="56" height="56" referrerpolicy="no-referrer">` : `<span class="me-i">${esc((ME.name || ME.email || '?')[0].toUpperCase())}</span>`}<span><b>${esc(ME.name || 'Traveller')}</b><small>${esc(ME.email || '')}</small></span></div>` : ''}<div class="stats"><div><b>${sv.length}</b><span>Saved places</span></div><div><b>${t}</b><span>Trips</span></div></div>
+    <p class="fine l">Saved places and trips sync to your account, so they follow you to any phone.</p></div>
   <h2 class="h2 serif pad">Saved places</h2>
   ${sv.length ? `<div class="grid">${sv.map(d => card(d, 'p', '50vw')).join('')}</div>` : empty('heart', 'Nothing saved yet', 'Tap the heart on any place to keep it here for later.', '<a class="btn" href="#/">Discover places</a>')}
   <div class="pad"><h2 class="h2 serif" style="margin-top:28px">Settings</h2><div class="pick">
     <button class="pick-r" data-credits><b>Photo credits</b><small>Who took the photos</small></button>
     <a class="pick-r" href="privacy.html"><b>Privacy</b><small>What the app stores and sends</small></a>
-    <button class="pick-r danger" data-clearall><b>Clear saved places and trips</b></button>
+    <button class="pick-r" data-usignout><b>Sign out</b><small>Your saved places and trips stay in your account</small></button>
+    <button class="pick-r danger" data-udelete><b>Delete account</b><small>Removes your account and everything saved in it</small></button>
     <a class="pick-r" href="#/admin"><b>Admin dashboard</b><small>For the goIRL team</small></a></div></div>`;
 };
 V.saved = V.profile;
@@ -303,7 +304,11 @@ document.addEventListener('click', e => {
   if ('state' in d) { const st = parse().q.get('s') || ''; return sheet(`<h2 class="serif">Choose a state</h2><div class="pick">${['', ...states()].map(s => `<button class="pick-r${s === st ? ' on' : ''}" data-setstate="${esc(s)}"><b>${s ? esc(s) : 'All states'}</b></button>`).join('')}</div>`, 'Choose a state'); }
   if ('setstate' in d) { const r = parse(), q = new URLSearchParams(r.q); d.setstate ? q.set('s', d.setstate) : q.delete('s'); closeSheet(); history.replaceState(null, '', '#/discover' + (q.toString() ? '?' + q : '')); render(true); return; }
   if ('asignin' in d) { t.disabled = true; getCloud().then(c => c.signIn()).catch(err => { t.disabled = false; toast(err.code === 'auth/popup-closed-by-user' ? 'Sign-in was cancelled.' : 'Sign-in failed. Try again.'); }); return; }
-  if ('asignout' in d) { getCloud().then(c => c.signOut()); A.data = null; return; }
+  if ('asignout' in d || 'usignout' in d) { userSignOut(); return; }
+  if ('udelete' in d) return sheet(`<h2 class="serif">Delete your account?</h2><p>This permanently deletes your goIRL account with all saved places and trips. Google may ask you to sign in again to confirm.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn danger" data-udeleteok>Delete</button></div>`, 'Delete account');
+  if ('udeleteok' in d) { t.disabled = true; getCloud().then(c => c.deleteAccount()).then(() => { closeSheet(); store.clearAll(); toast('Your account was deleted'); }).catch(err => { t.disabled = false; toast('Could not delete: ' + (err.code === 'auth/popup-closed-by-user' ? 'sign-in was cancelled' : (err.code || err.message))); }); return; }
+  if ('gsignin' in d) { t.disabled = true; t.lastChild.textContent = 'Opening Google…'; getCloud().then(c => c.signIn()).catch(err => { toast(err.code === 'auth/popup-closed-by-user' ? 'Sign-in was cancelled.' : 'Sign-in failed. Check your connection and try again.'); }).finally(() => { t.disabled = false; t.lastChild.textContent = 'Continue with Google'; }); return; }
+  if ('gretry' in d) { location.reload(); return; }
   if ('areload' in d) { A.err = ''; render(true); adminLoad(); return; }
   if ('aimport' in d) return sheet(`<h2 class="serif">Import built-in content?</h2><p>This copies the ${BUILTIN.length} built-in places and ${BUILTIN_J.length} journeys into the live content. Any of them you have already edited will be overwritten.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn" data-aimportok>Import</button></div>`, 'Import');
   if ('aimportok' in d) { t.disabled = true; getCloud().then(c => c.importAll(BUILTIN, BUILTIN_J)).then(() => { closeSheet(); toast('Imported'); A.data = null; adminLoad(); syncLive(); }).catch(err => { t.disabled = false; toast('Import failed: ' + (err.code || err.message)); }); return; }
@@ -355,12 +360,7 @@ async function adminLoad() {
   try { const c = await getCloud(); A.data = await c.all(); A.err = ''; } catch (e) { A.err = 'Could not load content: ' + (e.code || e.message); }
   if (document.body.dataset.view === 'admin') render(true);
 }
-function adminAuth() {
-  if (A.unsub) return;
-  A.unsub = true;
-  getCloud().then(c => { A.unsub = c.onUser(u => { A.user = u; if (u && u.admin && !A.data) adminLoad(); if (document.body.dataset.view === 'admin') render(true); }); })
-    .catch(() => { A.user = null; A.err = 'Could not reach the sign-in service. Check your connection.'; A.unsub = null; if (document.body.dataset.view === 'admin') render(true); });
-}
+function adminAuth() { A.user = ME; if (ME && ME.admin && !A.data && !A.loading) { A.loading = true; adminLoad().finally(() => A.loading = false); } }
 const field = (label, input, hint = '') => `<label class="fld"><span>${label}</span>${input}${hint ? `<small>${hint}</small>` : ''}</label>`;
 const toggle = (name, label, on) => `<label class="tgl"><input type="checkbox" name="${name}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
 
@@ -471,6 +471,44 @@ document.addEventListener('change', async e => {
   t.value = '';
 });
 
+/* ---------- accounts: everyone signs in; saved places and trips sync to the account ---------- */
+let ME = undefined, pushT = null;
+const G_LOGO = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.2-8.5 2.2-6.3 0-11.6-4.1-13.5-9.7l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
+function gate(state, msg) {
+  const g = $('#gate'); document.body.classList.toggle('gated', state !== 'off');
+  if (state === 'off') { g.hidden = true; g.innerHTML = ''; return; }
+  g.hidden = false;
+  g.innerHTML = `<div class="gate-art">${heroArt()}</div><div class="gate-c">
+    <span class="gate-logo"><img src="logo.png" alt="goIRL" width="242" height="128"></span>
+    <h1>Your India,<br>one trip at a time.</h1>
+    <p class="gate-p">Save the places you love, plan trips day by day, and pick them up on any phone.</p>
+    ${state === 'wait' ? '<p class="gate-wait"><span class="spin"></span>Getting things ready…</p>'
+      : state === 'err' ? `<p class="gate-err">${esc(msg)}</p><button class="btn gbtn" data-gretry>Try again</button>`
+      : `<ul class="gate-f"><li>${icon('heart')}Save places</li><li>${icon('route')}Plan by day</li><li>${icon('compass')}Curated journeys</li></ul>
+         <button class="btn gbtn" data-gsignin>${G_LOGO}<span>Continue with Google</span></button>`}
+    <p class="gate-s">By continuing you agree to our <a href="privacy.html">privacy policy</a>.</p></div>`;
+}
+const pushUser = () => { if (!ME) return; clearTimeout(pushT); pushT = setTimeout(() => getCloud().then(c => c.saveUser(ME.uid, store.snapshot())).catch(() => toast('Could not sync. Your changes are kept on this phone.')), 1200); };
+store.on(pushUser);
+async function userSignOut() {
+  clearTimeout(pushT);
+  try { const c = await getCloud(); if (ME) await c.saveUser(ME.uid, store.snapshot()).catch(() => {}); await c.signOut(); } catch {}
+  store.clearAll(); A.data = null; location.hash = '#/';
+}
+function startAuth() {
+  gate('wait');
+  const slow = setTimeout(() => { if (ME === undefined) gate('err', "Can't reach goIRL right now. Check your internet connection."); }, 12000);
+  getCloud().then(c => c.onUser(async u => {
+    clearTimeout(slow);
+    const first = ME === undefined || (ME && u && ME.uid !== u.uid) || (!ME && u);
+    ME = u; A.user = u;
+    if (!u) { A.data = null; gate('on'); return; }
+    if (first) { gate('wait'); try { const d = await c.loadUser(u.uid); if (d) store.merge(d); else pushUser(); } catch {} }
+    gate('off'); render(true);
+  })).catch(() => { clearTimeout(slow); gate('err', "Can't reach goIRL right now. Check your internet connection."); });
+}
+
 $('#navBg').innerHTML = navHills();
 render();
+startAuth();
 syncLive();

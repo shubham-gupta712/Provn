@@ -1,8 +1,8 @@
 /* Firebase (project provn-96604) for live content and admin sign-in; Cloudinary for photo uploads.
    Visitors never sign in: they only read published places and journeys. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, query, where, getDocs, doc, setDoc, deleteDoc, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, deleteDoc, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g',
@@ -31,12 +31,29 @@ export const cloud = {
   },
 
   /* admin */
-  onUser(f) { return onAuthStateChanged(auth, u => f(u ? { email: u.email, name: u.displayName, photo: u.photoURL, admin: u.email === ADMIN_EMAIL && u.emailVerified } : null)); },
+  onUser(f) { return onAuthStateChanged(auth, u => f(u ? { uid: u.uid, email: u.email, name: u.displayName, photo: u.photoURL, admin: u.email === ADMIN_EMAIL && u.emailVerified } : null)); },
   async signIn() {
     try { await signInWithPopup(auth, provider); }
     catch (e) { if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment', 'auth/cancelled-popup-request'].includes(e.code)) return signInWithRedirect(auth, provider); throw e; }
   },
   signOut() { return signOut(auth); },
+
+  /* each user's saved places and trips: users/{uid}/data/app (Firestore can't nest arrays, so days are { stops: [...] }) */
+  async loadUser(uid) {
+    const s = await getDoc(doc(db, 'users', uid, 'data', 'app')); if (!s.exists()) return null;
+    const d = s.data(); return { saved: d.saved || [], trips: (d.trips || []).map(t => ({ ...t, days: (t.days || []).map(x => x.stops || []) })) };
+  },
+  saveUser(uid, { saved, trips }) {
+    return setDoc(doc(db, 'users', uid, 'data', 'app'), { saved: saved.slice(0, 300),
+      trips: trips.slice(0, 50).map(t => ({ id: t.id, name: String(t.name || 'My trip').slice(0, 60), created: t.created || 0, updated: t.updated || 0, days: t.days.slice(0, 60).map(x => ({ stops: x.slice(0, 40) })) })),
+      updatedAt: serverTimestamp() });
+  },
+  async deleteAccount() {
+    const u = auth.currentUser; if (!u) return;
+    await deleteDoc(doc(db, 'users', u.uid, 'data', 'app'));
+    try { await deleteUser(u); }
+    catch (e) { if (e.code !== 'auth/requires-recent-login') throw e; await reauthenticateWithPopup(u, provider); await deleteUser(u); }
+  },
   async all() {
     const [p, j] = await Promise.all([getDocs(collection(db, 'destinations')), getDocs(collection(db, 'journeys'))]);
     return { places: rows(p), journeys: rows(j) };

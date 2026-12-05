@@ -1,6 +1,7 @@
 rules_version = '2';
 // goIRL — Firestore security rules (full file). Firebase project: provn-96604
-// Visitors (not signed in) can read published places and journeys.
+// Everyone can read published places and journeys.
+// Each signed-in user can read and write only their own saved places and trips.
 // Only the admin account can create, edit or delete them, or see drafts.
 // Everything else (data from the old app) can only be read and deleted by the admin.
 service cloud.firestore {
@@ -34,6 +35,15 @@ service cloud.firestore {
       allow read: if resource.data.published == true || isAdmin();
       allow create, update: if isAdmin() && okJourney(request.resource.data);
       allow delete: if isAdmin();
+    }
+
+    // each user's saved places and trips (one document: users/{uid}/data/app)
+    match /users/{uid}/data/{docId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && docId == 'app'
+        && request.resource.data.keys().hasOnly(['saved', 'trips', 'updatedAt'])
+        && request.resource.data.saved is list && request.resource.data.saved.size() <= 300
+        && request.resource.data.trips is list && request.resource.data.trips.size() <= 50;
     }
 
     // anything left from the old app: only the admin can see it, and only to delete it

@@ -431,3 +431,32 @@ body{background:var(--bg) radial-gradient(120% 60% at 100% 0,#FDE3C0 0,transpare
 .btn.danger-t{color:var(--danger)}
 .empty .err{max-width:300px}
 p.credit{text-decoration:none}
+
+/* sign-in page */
+body.gated{overflow:hidden}body.gated #nav{display:none}
+#gate[hidden]{display:none}
+#gate{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#2E1E3A;overflow-y:auto}
+.gate-art{position:relative;flex:1 0 46vh;min-height:280px}
+.gate-art .art{position:absolute;inset:0;width:100%;height:100%}
+.gate-art:after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,#2E1E3A)}
+.gate-c{position:relative;padding:0 24px calc(var(--sb) + 28px);margin-top:-110px;color:#FFF4DE;animation:rise 500ms var(--ease) both}
+.gate-logo{display:inline-block;padding:10px 16px;border-radius:20px;background:#FFF4DE;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.gate-logo img{display:block;height:40px;width:auto}
+.gate-c h1{margin-top:18px;font:600 clamp(34px,9.5vw,46px)/1.05 var(--serif)}
+.gate-p{margin-top:10px;font-size:16.5px;color:#F3D9BC;max-width:420px}
+.gate-f{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.gate-f li{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,244,222,.12);font-size:13.5px}
+.gate-f .i{width:17px;height:17px;color:#FFC98A}
+.gbtn{width:100%;max-width:420px;margin-top:22px;min-height:56px;border-radius:18px;background:#FFF4DE;color:var(--plum);font-size:16.5px;box-shadow:0 10px 24px rgba(0,0,0,.3);gap:12px}
+.gbtn:active{background:#F6E3C3}
+.gbtn .g{width:22px;height:22px}
+.gate-s{margin-top:14px;font-size:12.5px;color:#D9BFA6}.gate-s a{color:#FFE2A8;text-decoration:underline}
+.gate-wait{display:flex;align-items:center;gap:10px;margin-top:24px;color:#F3D9BC}
+.gate-err{margin-top:20px;color:#FFC0A8;font-weight:600}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(255,244,222,.3);border-top-color:#FFE2A8;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.gate-c{animation:none}}
+.me-card{display:flex;align-items:center;gap:14px;margin:4px 0 14px;padding:14px;border-radius:var(--r);background:linear-gradient(135deg,#4B2E5C,#7A4A6E);color:#FFF4DE}
+.me-card img,.me-i{width:56px;height:56px;border-radius:50%;flex:none;object-fit:cover;box-shadow:0 0 0 3px #FFE2A8}
+.me-i{display:grid;place-items:center;background:var(--sun);font:600 24px var(--serif)}
+.me-card b{display:block;font:600 19px/1.2 var(--serif)}.me-card small{color:#F3D9BC;font-size:13.5px;word-break:break-all}

@@ -1,5 +1,4 @@
-/* Saved places and trips. Kept in this browser's localStorage only (no account, no server).
-   Clearing site data or switching phones loses them; the UI says so. */
+/* Saved places and trips. Kept in localStorage on the phone and synced to the signed-in account (see app.js). */
 const K = { saved: 'goirl.saved', trips: 'goirl.trips', recent: 'goirl.recent' };
 const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
 let ok = true;
@@ -29,5 +28,10 @@ export const store = {
   deleteTrip(id) { write(K.trips, read(K.trips, []).filter(t => t.id !== id)); emit(); },
   tripHas(t, pid) { return t.days.some(d => d.includes(pid)); },
   addToTrip(tid, pid) { const t = this.trip(tid); if (!t) return null; if (this.tripHas(t, pid)) return t; t.days[t.days.length - 1].push(pid); return this.saveTrip(t); },
+  snapshot() { return { saved: this.saved(), trips: read(K.trips, []) }; },
+  merge(c) { /* on sign-in: union of this phone and the account; newer trip wins */
+    const m = new Map(); [...(c.trips || []), ...read(K.trips, [])].forEach(t => { const o = m.get(t.id); if (!o || (t.updated || 0) > (o.updated || 0)) m.set(t.id, t); });
+    write(K.saved, [...new Set([...(c.saved || []), ...this.saved()])]); write(K.trips, [...m.values()]); emit();
+  },
   clearAll() { Object.values(K).forEach(k => { try { localStorage.removeItem(k); } catch {} }); emit(); }
 };
