@@ -64,5 +64,3 @@ export const heroArt = () => { const g = 'g' + (++n); return svg('0 0 400 300', 
   ${pine(40, 300, 110, '#2E1E3A')}${pine(92, 300, 82, '#3F2D57')}${pine(320, 300, 96, '#2E1E3A')}${pine(366, 300, 120, '#3F2D57')}
   <path d="M0 284c80-8 160-10 400-2v18H0z" fill="#2E1E3A"/>`); };
 
-/* bottom bar hills */
-export const navHills = () => `<svg class="hills" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C30 26 40 8 72 8s46 20 72 20 40-22 76-22 46 22 72 22 34-18 62-18 30 16 46 18v82H0z" fill="#4E6B2E"/></svg>`;

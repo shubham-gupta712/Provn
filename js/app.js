@@ -1,6 +1,6 @@
 import { DESTINATIONS as BUILTIN, JOURNEYS as BUILTIN_J } from './data.js';
 import { store } from './store.js';
-import { scene, heroArt, navHills } from './art.js';
+import { scene, heroArt } from './art.js';
 
 /* ---------- basics ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -112,15 +112,15 @@ V.home = () => {
   </section>
   <section class="sx"><h2 class="h2">Explore by interest</h2>
     <div class="rail tiles">${INTERESTS.map(i => `<a class="tile" href="#/discover?i=${i.id}">${tileArt('tiles', i.id)}<span>${i.label}</span></a>`).join('')}</div></section>
-  <section class="sx journeys"><div class="h2row"><h2 class="h2 serif">Plan a journey</h2></div>
-    <div class="rail jr">${JOURNEYS.map(journeyCard).join('')}</div></section>
   <section class="sx"><h2 class="h2 serif">Explore by region</h2>
     <div class="regions">${REGIONS.map(r => { const n = DESTINATIONS.filter(d => regionOf(d) === r.id).length; return `<a class="rtile" href="#/discover?r=${r.id}">${tileArt('regions', r.id)}<span><b>Explore ${r.label.toLowerCase()}</b><small>${esc(r.sub)} · ${n} place${n === 1 ? '' : 's'}</small></span></a>`; }).join('')}</div></section>
+  <section class="sx journeys"><div class="h2row"><h2 class="h2 serif">Plan a journey</h2></div>
+    <div class="rail jr">${JOURNEYS.map(journeyCard).join('')}</div></section>
   <section class="sx"><div class="h2row"><h2 class="h2 serif">Worth the journey</h2><a class="more" href="#/discover">View all</a></div>
     <div class="ed">${feat.map((d, i) => card(d, K[i % K.length], K[i % K.length] === 'p' ? '50vw' : '100vw')).join('')}</div></section>
   ${trips.length ? `<section class="sx"><h2 class="h2">Continue planning</h2>${tripRow(trips[0])}</section>` : ''}
-  ${saved.length ? `<section class="sx"><div class="h2row"><h2 class="h2">Your saved places</h2><a class="more" href="#/profile">See all</a></div><div class="rail minis">${saved.slice(0, 8).map(mini).join('')}</div></section>`
-    : `<section class="sx"><div class="tip">${icon('heart')}<p>Tap the heart on any place to save it. Saved places appear here and in your Profile.</p></div></section>`}
+  ${saved.length ? `<section class="sx"><div class="h2row"><h2 class="h2">Your saved places</h2><a class="more" href="#/saved">See all</a></div><div class="rail minis">${saved.slice(0, 8).map(mini).join('')}</div></section>`
+    : `<section class="sx"><div class="tip">${icon('heart')}<p>Tap the heart on any place to save it. Saved places appear here and under Saved.</p></div></section>`}
   ${recent.length > 1 ? `<section class="sx"><h2 class="h2">Recently explored</h2><div class="rail minis">${recent.map(mini).join('')}</div></section>` : ''}
   ${gems.length ? `<section class="sx"><div class="h2row"><h2 class="h2 serif">Hidden gems</h2></div><p class="lede">Quieter places that reward the extra effort to reach them.</p>
     <div class="rail gems">${gems.map(d => card(d, 'g', '70vw')).join('')}</div></section>` : ''}
@@ -218,10 +218,8 @@ V.trip = (q, id) => {
 
 V.profile = () => {
   const sv = store.saved().map(i => BY[i]).filter(Boolean), t = store.trips().length;
-  return head('Profile', false) + `<div class="pad">${ME ? `<div class="me-card">${ME.photo ? `<img src="${esc(ME.photo)}" alt="" width="56" height="56" referrerpolicy="no-referrer">` : `<span class="me-i">${esc((ME.name || ME.email || '?')[0].toUpperCase())}</span>`}<span><b>${esc(ME.name || 'Traveller')}</b><small>${esc(ME.email || '')}</small>${MEMBER && MEMBER.city ? `<small>${icon('pin')}${esc(MEMBER.city)}</small>` : ''}</span></div>` : ''}<div class="stats"><div><b>${sv.length}</b><span>Saved places</span></div><div><b>${t}</b><span>Trips</span></div></div>
+  return head('Profile', false) + `<div class="pad">${ME ? `<div class="me-card">${ME.photo ? `<img src="${esc(ME.photo)}" alt="" width="56" height="56" referrerpolicy="no-referrer">` : `<span class="me-i">${esc((ME.name || ME.email || '?')[0].toUpperCase())}</span>`}<span><b>${esc(ME.name || 'Traveller')}</b><small>${esc(ME.email || '')}</small>${MEMBER && MEMBER.city ? `<small>${icon('pin')}${esc(MEMBER.city)}</small>` : ''}</span></div>` : ''}<div class="stats"><a href="#/saved"><b>${sv.length}</b><span>Saved places</span></a><div><b>${t}</b><span>Trips</span></div></div>
     <p class="fine l">Saved places and trips sync to your account, so they follow you to any phone.</p></div>
-  <h2 class="h2 serif pad">Saved places</h2>
-  ${sv.length ? `<div class="grid">${sv.map(d => card(d, 'p', '50vw')).join('')}</div>` : empty('heart', 'Nothing saved yet', 'Tap the heart on any place to keep it here for later.', '<a class="btn" href="#/">Discover places</a>')}
   <div class="pad"><h2 class="h2 serif" style="margin-top:28px">Settings</h2><div class="pick">
     <button class="pick-r" data-editme><b>Your details</b><small>City, gender, date of birth, interests</small></button>
     <button class="pick-r" data-credits><b>Photo credits</b><small>Who took the photos</small></button>
@@ -230,7 +228,11 @@ V.profile = () => {
     <button class="pick-r danger" data-udelete><b>Delete account</b><small>Removes your account and everything saved in it</small></button>
     <a class="pick-r" href="#/admin"><b>Admin dashboard</b><small>For the goIRL team</small></a></div></div>`;
 };
-V.saved = V.profile;
+V.saved = () => {
+  const sv = store.saved().map(i => BY[i]).filter(Boolean);
+  return head('Saved', false) + (sv.length ? `<p class="lede pad0">${sv.length} place${sv.length === 1 ? '' : 's'} saved to your account.</p><div class="grid">${sv.map(d => card(d, 'p', '50vw')).join('')}</div>`
+    : empty('heart', 'Nothing saved yet', 'Tap the heart on any place to keep it here for later.', '<a class="btn" href="#/">Discover places</a>'));
+};
 const notFound = (msg = 'That page does not exist.') => head('Not found', true) + empty('compass', 'Lost the trail', esc(msg), '<a class="btn" href="#/">Go to Discover</a>');
 
 /* ---------- trips: actions ---------- */
@@ -269,7 +271,7 @@ function search(qs) {
 const scrollMem = {};
 let cur = '';
 function parse() { const h = location.hash.slice(1) || '/'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', sub: parts[2] ? decodeURIComponent(parts[2]) : '', q: new URLSearchParams(qs || ''), key: h }; }
-const NAV = { home: 'discover', discover: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'profile', admin: 'profile' };
+const NAV = { home: 'discover', discover: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'saved', admin: 'profile' };
 function render(keepScroll) {
   let r = parse();
   if (!V[r.name]) { history.replaceState(null, '', '#/'); r = parse(); } /* old or mistyped addresses go to Discover */
@@ -281,6 +283,7 @@ function render(keepScroll) {
   document.body.dataset.view = r.name;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.nav === NAV[r.name]; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   if (v.after) v.after(r.q, r.id);
+  moveGlass();
   const restore = keepScroll || (['home', 'discover', 'profile', 'trips'].includes(r.name) && scrollMem[r.key] != null);
   scrollTo(0, restore ? (scrollMem[r.key] ?? scrollY) : 0);
   if (!keepScroll && !reduce() && prevName !== r.name) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
@@ -299,8 +302,8 @@ document.addEventListener('click', e => {
   if (d.save) {
     e.preventDefault(); const on = store.toggleSave(d.save); buzz(12);
     document.querySelectorAll(`[data-save="${d.save}"]`).forEach(b => { if ('label' in b.dataset) { b.innerHTML = on ? icon('heart', 'fill') + 'Saved' : icon('heart') + 'Save'; return; } b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', `${on ? 'Remove from saved' : 'Save'} ${BY[d.save].name}`); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); });
-    toast(on ? `Saved ${BY[d.save].name}` : `Removed ${BY[d.save].name}`, on ? { href: '#/profile', label: 'View saved' } : null);
-    if (document.body.dataset.view === 'profile') render(true); return;
+    toast(on ? `Saved ${BY[d.save].name}` : `Removed ${BY[d.save].name}`, on ? { href: '#/saved', label: 'View saved' } : null);
+    if (['profile', 'saved'].includes(document.body.dataset.view)) render(true); return;
   }
   if (d.addtrip) return addToTripSheet(d.addtrip);
   if (d.pick) { const pid = $('.newt').dataset.newt; const tr = store.addToTrip(d.pick, pid); closeSheet(); buzz(16); toast(`Added ${BY[pid].name} to ${tr.name}`, { href: `#/trip/${tr.id}`, label: 'Open trip' }); return; }
@@ -665,7 +668,14 @@ function startAuth() {
   })).catch(() => { clearTimeout(slow); gate('err', "Can't reach goIRL right now. Check your internet connection."); });
 }
 
-$('#navBg').innerHTML = navHills();
+function moveGlass() {
+  const n = $('#nav'), a = n.querySelector('a.on'), g = $('#navGlass');
+  if (!a) { g.style.opacity = 0; return; }
+  const nr = n.getBoundingClientRect(), ar = a.getBoundingClientRect();
+  g.style.opacity = 1; g.style.width = ar.width + 'px'; g.style.transform = `translateX(${ar.left - nr.left}px)`;
+  g.classList.remove('wob'); void g.offsetWidth; g.classList.add('wob');
+}
+addEventListener('resize', () => { const g = $('#navGlass'); g.style.transition = 'none'; moveGlass(); requestAnimationFrame(() => g.style.transition = ''); });
 render();
 startAuth();
 syncLive();
