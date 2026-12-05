@@ -1,7 +1,8 @@
 rules_version = '2';
 // goIRL — Firestore security rules (full file). Firebase project: provn-96604
 // Everyone can read published places and journeys.
-// Each signed-in user can read and write only their own saved places and trips.
+// Each signed-in user can read and write only their own saved places, trips, profile answers and activity counts.
+// The admin can read every profile for analytics.
 // Only the admin account can create, edit or delete them, or see drafts.
 // Everything else (data from the old app) can only be read and deleted by the admin.
 service cloud.firestore {
@@ -44,6 +45,26 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['saved', 'trips', 'updatedAt'])
         && request.resource.data.saved is list && request.resource.data.saved.size() <= 300
         && request.resource.data.trips is list && request.resource.data.trips.size() <= 50;
+    }
+
+    // profile answers and activity counts: members/{uid}
+    match /members/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'photo', 'city', 'gender', 'dob', 'interests', 'travel', 'profileDone',
+                                                 'createdAt', 'lastSeen', 'opens', 'views', 'savedCount', 'tripCount'])
+        && (!('city' in request.resource.data) || (request.resource.data.city is string && request.resource.data.city.size() <= 60))
+        && (!('gender' in request.resource.data) || request.resource.data.gender in ['Female', 'Male', 'Non-binary', 'Prefer not to say'])
+        && (!('dob' in request.resource.data) || (request.resource.data.dob is string && request.resource.data.dob.size() == 10))
+        && (!('interests' in request.resource.data) || (request.resource.data.interests is list && request.resource.data.interests.size() <= 8))
+        && (!('views' in request.resource.data) || (request.resource.data.views is map && request.resource.data.views.size() <= 500));
+    }
+
+    // home tile photos (config/home); anyone can read, only the admin can change
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
     // anything left from the old app: only the admin can see it, and only to delete it

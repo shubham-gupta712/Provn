@@ -33,6 +33,22 @@ const SCENES = {
     <path d="M-5 64c20-14 40-10 60-2s35 6 50-6v64H-5z" fill="#C7713E"/><path d="M-5 80c30-14 60-6 110-12v52H-5z" fill="#9C4E2C"/>
     <path d="M44 120c4-14 22-18 18-30-3-8-16-8-14-18 1-4 4-6 8-8h4c-4 2-6 4-6 8-1 8 14 10 16 20 3 14-12 18-14 28z" fill="#F7E3C4"/>${pine(18, 106, 30, '#3F2D57')}${pine(86, 110, 26, '#3F2D57')}`; }
 };
+/* region tiles */
+Object.assign(SCENES, {
+  north: () => { const [g, d] = sky('#6E8FC7', '#DCE6F2'); return d + `<rect width="100" height="120" fill="url(#${g})"/><circle cx="76" cy="26" r="9" fill="#FFF6DC"/>
+    <path d="M-5 96 30 34l18 26 16-22 41 58z" fill="#8C9BBF"/><path d="M30 34l-9 16 6-2 4 6 5-6 6 3zM64 38l-7 10 5-1 5 4z" fill="#fff"/>
+    <path d="M-5 104c30-12 70-14 110-4v20H-5z" fill="#3F5A7A"/>${pine(20, 112, 28, '#2E4058')}${pine(84, 114, 24, '#2E4058')}`; },
+  south: () => { const [g, d] = sky('#F59A4E', '#FFE0A6'); return d + `<rect width="100" height="120" fill="url(#${g})"/><circle cx="32" cy="58" r="16" fill="#FFF1D0"/>
+    <path d="M0 74h100v46H0z" fill="#2F8C8A"/><path d="M0 84c14-3 24 3 36 0s24 3 36 0 18 3 28 0" stroke="#9AD6CC" stroke-width="2" fill="none" opacity=".8"/>
+    <path d="M70 104c-1-20 2-38 8-50" stroke="#4A2E18" stroke-width="3" fill="none"/><path d="M78 54c-12-6-22-2-24 6 8-4 16-4 24-6zm0 0c10-8 20-6 22 2-8-3-15-3-22-2zm0 0c-3-10 3-16 10-16-3 6-6 10-10 16zm0 0c-8-2-12-10-8-16 2 6 4 10 8 16z" fill="#3D6B2A"/>
+    <path d="M0 104c30-6 60-6 100 0v16H0z" fill="#3D6B2A"/>`; },
+  east: () => { const [g, d] = sky('#E9845E', '#FFD7A3'); return d + `<rect width="100" height="120" fill="url(#${g})"/><circle cx="50" cy="44" r="14" fill="#FFF1D0"/>
+    <path d="M-5 74c20-14 40-14 56-4s34 10 54-4v54H-5z" fill="#7AA25A"/><path d="M-5 90c26-12 56-10 110-2v32H-5z" fill="#4E7A36"/>
+    <path d="M4 98c10-3 20-3 30 0M40 100c10-3 20-3 30 0M70 96c8-2 16-2 26 0M10 110c12-3 24-3 36 0M52 112c12-3 26-3 40 0" stroke="#2F5A22" stroke-width="2" stroke-linecap="round" fill="none"/>`; },
+  west: () => { const [g, d] = sky('#F3B14D', '#FCE2A6'); return d + `<rect width="100" height="120" fill="url(#${g})"/><circle cx="72" cy="30" r="12" fill="#FFF4D6"/>
+    <path d="M14 76V54h8v-6h6v6h8v-8h8v8h8v-6h6v6h8v22z" fill="#A4502C"/><path d="M30 76V64a4 4 0 0 1 8 0v12z" fill="#F3B14D"/>
+    <path d="M-5 84c20-10 40-8 56 0s34 6 54-4v44H-5z" fill="#E2A55A"/><path d="M-5 100c30-10 60-8 110 2v18H-5z" fill="#C7813E"/>`; }
+});
 export const scene = id => svg('0 0 100 120', (SCENES[id] || SCENES.mountains)());
 
 /* home hero, 400 x 300 */

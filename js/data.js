@@ -214,8 +214,7 @@ export const DESTINATIONS=[
 "lat": 9.4981,
 "lng": 76.3388,
 "interests": [
-"nature",
-"food"
+"nature"
 ],
 "tagline": "Slow days on Kerala's waterways",
 "intro": "A web of canals, lagoons and lakes links Alappuzha to Vembanad Lake. Traditional rice barges, now houseboats, drift past paddy fields and villages.",
@@ -243,8 +242,7 @@ export const DESTINATIONS=[
 "lat": 9.9658,
 "lng": 76.2421,
 "interests": [
-"heritage",
-"food"
+"heritage"
 ],
 "tagline": "Centuries of trade on the waterfront",
 "intro": "Portuguese, Dutch and British traders all left their mark on this old port town. Shore-operated Chinese fishing nets still line the waterfront.",
@@ -330,8 +328,7 @@ export const DESTINATIONS=[
 "lat": 26.9124,
 "lng": 75.7873,
 "interests": [
-"heritage",
-"food"
+"heritage"
 ],
 "tagline": "The pink city and its hill forts",
 "intro": "Rajasthan's capital mixes grand forts and palaces with busy bazaars. Amber Fort rises above Maota Lake on the city's northern edge.",
@@ -360,8 +357,7 @@ export const DESTINATIONS=[
 "lng": 82.9739,
 "interests": [
 "spirituality",
-"heritage",
-"food"
+"heritage"
 ],
 "tagline": "Life and ritual along the Ganges",
 "intro": "One of the oldest continuously inhabited cities in the world, Varanasi rises from the Ganges in a long line of stone ghats. Mornings bring bathers and boats; evenings bring the river aarti.",
@@ -390,7 +386,6 @@ export const DESTINATIONS=[
 "lng": 74.8765,
 "interests": [
 "spirituality",
-"food",
 "heritage"
 ],
 "tagline": "The Golden Temple and its open kitchen",
@@ -420,8 +415,7 @@ export const DESTINATIONS=[
 "lng": 75.7382,
 "interests": [
 "nature",
-"roadtrips",
-"food"
+"roadtrips"
 ],
 "tagline": "Coffee estates and misty hills",
 "intro": "Kodagu's forested hills are covered with coffee and pepper plantations. It is a slower, greener side of Karnataka, with its own Kodava food and culture.",
@@ -479,8 +473,7 @@ export const DESTINATIONS=[
 "lat": 27.041,
 "lng": 88.2663,
 "interests": [
-"mountains",
-"food"
+"mountains"
 ],
 "tagline": "Tea gardens facing Kangchenjunga",
 "intro": "Darjeeling's tea estates tumble down steep slopes beneath the Kangchenjunga range. A narrow-gauge toy train still climbs to the town.",
@@ -567,8 +560,7 @@ export const DESTINATIONS=[
 "lat": 15.01,
 "lng": 74.0232,
 "interests": [
-"beaches",
-"food"
+"beaches"
 ],
 "tagline": "A calm crescent beach in South Goa",
 "intro": "Palolem is a wide, palm-lined bay in quieter South Goa. Its calm water suits swimming and kayaking.",

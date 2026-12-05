@@ -2,7 +2,7 @@
    Visitors never sign in: they only read published places and journeys. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, deleteDoc, writeBatch, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, increment, FieldPath } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g',
@@ -48,9 +48,22 @@ export const cloud = {
       trips: trips.slice(0, 50).map(t => ({ id: t.id, name: String(t.name || 'My trip').slice(0, 60), created: t.created || 0, updated: t.updated || 0, days: t.days.slice(0, 60).map(x => ({ stops: x.slice(0, 40) })) })),
       updatedAt: serverTimestamp() });
   },
+  /* member profile + activity: members/{uid} */
+  async member(uid) { const s = await getDoc(doc(db, 'members', uid)); return s.exists() ? s.data() : null; },
+  saveMember(uid, d, isNew) { return setDoc(doc(db, 'members', uid), clean({ ...d, ...(isNew ? { createdAt: serverTimestamp(), opens: 1 } : {}), lastSeen: serverTimestamp() }), { merge: true }); },
+  touch(uid, d) { return setDoc(doc(db, 'members', uid), { ...clean(d), lastSeen: serverTimestamp(), opens: increment(1) }, { merge: true }); },
+  view(uid, pid) { return updateDoc(doc(db, 'members', uid), new FieldPath('views', pid), increment(1)); },
+  counts(uid, savedCount, tripCount) { return setDoc(doc(db, 'members', uid), { savedCount, tripCount, lastSeen: serverTimestamp() }, { merge: true }); },
+  async members() { return rows(await getDocs(collection(db, 'members'))); },
+
+  /* home tile photos: config/home { tiles: { mountains: {url, by}, ... }, regions: { north: {...} } } */
+  async home() { const s = await getDoc(doc(db, 'config', 'home')); return s.exists() ? s.data() : {}; },
+  saveHome(d) { return setDoc(doc(db, 'config', 'home'), clean({ tiles: d.tiles || {}, regions: d.regions || {}, updatedAt: serverTimestamp() })); },
+
   async deleteAccount() {
     const u = auth.currentUser; if (!u) return;
     await deleteDoc(doc(db, 'users', u.uid, 'data', 'app'));
+    await deleteDoc(doc(db, 'members', u.uid));
     try { await deleteUser(u); }
     catch (e) { if (e.code !== 'auth/requires-recent-login') throw e; await reauthenticateWithPopup(u, provider); await deleteUser(u); }
   },
