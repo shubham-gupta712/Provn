@@ -23,10 +23,10 @@ export async function createMap(el, opts) {
     container: el, interactive: opts.interactive !== false, attributionControl: false,
     style: { version: 8, sources: { st: { type: 'geojson', data: states }, rt: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
       layers: [
-        { id: 'bg', type: 'background', paint: { 'background-color': '#DCE8E1' } },
-        { id: 'st', type: 'fill', source: 'st', paint: { 'fill-color': '#F6F7F0' } },
-        { id: 'stl', type: 'line', source: 'st', paint: { 'line-color': '#B9D9BD', 'line-width': 0.8 } },
-        { id: 'rt', type: 'line', source: 'rt', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#245642', 'line-width': 2, 'line-dasharray': [1.5, 1.8], 'line-opacity': 0.8 } }
+        { id: 'bg', type: 'background', paint: { 'background-color': '#F3DDB8' } },
+        { id: 'st', type: 'fill', source: 'st', paint: { 'fill-color': '#FFF8EA' } },
+        { id: 'stl', type: 'line', source: 'st', paint: { 'line-color': '#E8B978', 'line-width': 0.9 } },
+        { id: 'rt', type: 'line', source: 'rt', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#4B2E5C', 'line-width': 2, 'line-dasharray': [1.5, 1.8], 'line-opacity': 0.8 } }
       ] },
     bounds: INDIA, fitBoundsOptions: { padding: 16 }, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0, renderWorldCopies: false, minZoom: 2
   });

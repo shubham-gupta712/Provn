@@ -1,6 +1,7 @@
-import { DESTINATIONS, HERO, JOURNEYS } from './data.js';
+import { DESTINATIONS, JOURNEYS } from './data.js';
 import { store } from './store.js';
 import { createMap } from './map.js';
+import { scene, heroArt, navHills } from './art.js';
 
 /* ---------- basics ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -76,22 +77,22 @@ V.home = () => {
   const feat = DESTINATIONS.filter(d => d.featured), K = ['l', 'p', 'p', 'w', 'p', 'p', 'l', 'p', 'p'];
   const trips = store.trips(), saved = store.saved().map(i => BY[i]).filter(Boolean), recent = store.recent().map(i => BY[i]).filter(Boolean);
   const gems = DESTINATIONS.filter(d => d.gem);
-  const hero = BY[HERO.place];
-  return `
+    return `
   <header class="top"><img class="logo" src="logo.png" alt="goIRL" width="242" height="128"><span class="ctx">${icon('pin')}India</span>
     <button class="ib avatar" data-profile aria-label="Your data and settings">${icon('user')}</button></header>
   <section class="hero">
-    <a href="#/place/${hero.id}" class="hero-a" aria-label="${esc(HERO.label)}">${pic(HERO.img, { sizes: '100vw', w: 1280, eager: true, alt: 'Tea estates on the hills of Munnar', label: '' })}</a>
-    <div class="hero-t"><span class="tag">${icon('pin')}${esc(HERO.label)}</span><h1>Go somewhere new.</h1><p>Find places you'll remember.</p></div>
+    ${heroArt()}
+    <div class="hero-t"><span class="tag">${icon('pin')}${DESTINATIONS.length} places across India</span><h1>Go somewhere new.</h1><p>Find places you'll remember.</p>
+      <div class="hero-b"><a class="btn sun" href="#/explore">${icon('map')}Start exploring</a><a class="btn ghostw" href="#/trips">Plan a trip</a></div></div>
   </section>
-  <section class="sx search-s">
+  <section class="sx search-s"><h2 class="ask">Where do you want to go?</h2>
     <form class="search" role="search" data-search><label class="sr" for="q">Search</label>${icon('search')}
       <input id="q" type="search" placeholder="Places, states, experiences..." autocomplete="off" enterkeyhint="search">
       <a class="ib flt" href="#/discover" aria-label="Browse with filters">${icon('sliders')}</a></form>
     <div class="sres" id="sres" hidden aria-live="polite"></div>
   </section>
   <section class="sx"><h2 class="h2">Explore by interest</h2>
-    <div class="rail tiles">${INTERESTS.map(i => `<a class="tile" href="#/discover?i=${i.id}">${icon(i.icon)}<span>${i.label}</span></a>`).join('')}</div></section>
+    <div class="rail tiles">${INTERESTS.map(i => `<a class="tile" href="#/discover?i=${i.id}">${scene(i.id)}<span>${i.label}</span></a>`).join('')}</div></section>
   <section class="sx"><div class="h2row"><h2 class="h2 serif">Worth the journey</h2><a class="more" href="#/discover">View all</a></div>
     <div class="ed">${feat.map((d, i) => card(d, K[i % K.length], K[i % K.length] === 'p' ? '50vw' : '100vw')).join('')}</div></section>
   <section class="sx"><div class="h2row"><h2 class="h2">India at a glance</h2></div>
@@ -356,7 +357,7 @@ document.addEventListener('click', e => {
   if ('profile' in d) return profile();
   if ('clearall' in d) return sheet(`<h2 class="serif">Clear everything?</h2><p>This deletes your saved places and trips from this phone. It cannot be undone.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn danger" data-clearok>Clear</button></div>`, 'Clear data');
   if ('clearok' in d) { store.clearAll(); closeSheet(); toast('Cleared'); render(true); return; }
-  if ('credits' in d) return sheet(`<h2 class="serif">Photo credits</h2><p>All photos come from Wikimedia Commons under their authors' free licences. Tap a name to see the photo, its author and its licence.</p><ul class="credits">${[HERO.img, ...DESTINATIONS.map(x => x.img)].map(i => `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(i.f)}" target="_blank" rel="noopener">${esc(i.f.replace(/_/g, ' ').replace(/\.\w+$/, ''))}</a> — ${esc(i.by)}</li>`).join('')}</ul>`, 'Photo credits');
+  if ('credits' in d) return sheet(`<h2 class="serif">Photo credits</h2><p>All photos come from Wikimedia Commons under their authors' free licences. Tap a name to see the photo, its author and its licence.</p><ul class="credits">${DESTINATIONS.map(x => x.img).map(i => `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(i.f)}" target="_blank" rel="noopener">${esc(i.f.replace(/_/g, ' ').replace(/\.\w+$/, ''))}</a> — ${esc(i.by)}</li>`).join('')}</ul>`, 'Photo credits');
 });
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
@@ -378,4 +379,5 @@ function profile() {
     <button class="pick-r danger" data-clearall><b>Clear saved places and trips</b></button></div>`, 'Your data');
 }
 
+$('#navBg').innerHTML = navHills();
 render();
