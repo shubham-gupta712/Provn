@@ -1,7 +1,8 @@
 rules_version = '2';
 // goIRL — Firestore security rules (full file). Firebase project: provn-96604
 // Everyone can read published places and journeys.
-// Each signed-in user can read and write only their own saved places, trips, profile answers and activity counts.
+// Each signed-in user can read and write only their own saved places, trips, visited places, quiz scores, profile answers and activity counts.
+// Signed-in users can suggest tips for a place; tips appear after the admin approves them.
 // The admin can read every profile for analytics.
 // Only the admin account can create, edit or delete them, or see drafts.
 // Everything else (data from the old app) can only be read and deleted by the admin.
@@ -42,9 +43,27 @@ service cloud.firestore {
     match /users/{uid}/data/{docId} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid && docId == 'app'
-        && request.resource.data.keys().hasOnly(['saved', 'trips', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['saved', 'trips', 'been', 'quiz', 'updatedAt'])
         && request.resource.data.saved is list && request.resource.data.saved.size() <= 300
-        && request.resource.data.trips is list && request.resource.data.trips.size() <= 50;
+        && request.resource.data.trips is list && request.resource.data.trips.size() <= 50
+        && (!('been' in request.resource.data) || (request.resource.data.been is list && request.resource.data.been.size() <= 500))
+        && (!('quiz' in request.resource.data) || (request.resource.data.quiz is map && request.resource.data.quiz.size() <= 500));
+    }
+
+    // visitor tips: anyone signed in can suggest one (it starts as pending); everyone sees approved tips;
+    // the writer sees their own; only the admin can approve, hide or delete
+    match /tips/{id} {
+      allow read: if resource.data.status == 'approved' || isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['place', 'text', 'name', 'uid', 'status', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.place is string && request.resource.data.place.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() >= 10 && request.resource.data.text.size() <= 280
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
+      allow update: if isAdmin() && request.resource.data.status in ['pending', 'approved', 'hidden'];
+      allow delete: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
     }
 
     // profile answers and activity counts: members/{uid}

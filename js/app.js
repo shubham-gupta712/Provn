@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 /* content: built-in file first, then the live published content from the admin dashboard (cached on the phone) */
 let DESTINATIONS = BUILTIN, JOURNEYS = BUILTIN_J, BY = {};
 function setContent(places, journeys) {
-  DESTINATIONS = places.filter(p => p && p.id && p.name && isFinite(p.lat) && isFinite(p.lng)).map(p => { const imgs = (Array.isArray(p.imgs) && p.imgs.length ? p.imgs : p.img ? [p.img] : []).filter(i => i && (i.url || i.p)); return { ...p, imgs, img: imgs[0] || p.img || null, todo: p.todo || p.highlights || [], facts: p.facts || [], tips: p.tips || [] }; });
+  DESTINATIONS = places.filter(p => p && p.id && p.name && isFinite(p.lat) && isFinite(p.lng)).map(p => { const imgs = (Array.isArray(p.imgs) && p.imgs.length ? p.imgs : p.img ? [p.img] : []).filter(i => i && (i.url || i.p)); return { ...p, imgs, img: imgs[0] || p.img || null, todo: p.todo || p.highlights || [], facts: p.facts || [], tips: p.tips || [], food: p.food || [], fest: p.fest || [], spots: p.spots || [] }; });
   JOURNEYS = journeys.filter(j => j && j.id && Array.isArray(j.stops)).map(j => ({ ...j, stops: j.stops.filter(s => s && s.id) }));
   BY = Object.fromEntries(DESTINATIONS.map(d => [d.id, d]));
   JOURNEYS = JOURNEYS.filter(j => j.stops.length && j.stops.every(s => BY[s.id]));
@@ -41,7 +41,7 @@ const HUBS = [['Mumbai', 19.0760, 72.8777], ['Pune', 18.5204, 73.8567], ['Nashik
 function fromCity(d) {
   if (d.city && d.cityKm != null && d.cityKm !== '') return { city: d.city, km: +d.cityKm, inCity: !!d.inCity };
   let best = null; HUBS.forEach(([c, lat, lng]) => { const k = km(d, { lat, lng }); if (!best || k < best.km) best = { city: c, km: Math.round(k) }; });
-  return { ...best, inCity: best.km < 5 };
+  return { ...best, inCity: best.km < 8 };
 }
 const place = d => [d.district, d.state].filter(Boolean).join(', ');
 const REGION_OF = {};
@@ -169,45 +169,95 @@ V.discover = q => {
   ${list.length ? `<div class="grid">${list.map(d => card(d, 'p', '50vw')).join('')}</div>` : empty('search', 'Nothing matches yet', 'Try fewer interests or another state.', '<a class="btn" href="#/discover">Clear filters</a>')}`;
 };
 
+/* place page: photos, a compact summary, then tabs so the page never becomes one long scroll */
+const PTABS = [['about', 'About'], ['do', 'Do'], ['eat', 'Eat & events'], ['plan', 'Plan'], ['quiz', 'Quiz'], ['tips', 'Tips']];
+let PT = { id: '', tab: 'about' };
+const hashN = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const mix = h => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return h >>> 0; };
+const shuffle = (arr, seed) => arr.map((x, i) => [x, mix(mix(hashN(seed + '|' + i)))]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+const mapQ = (n, d) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n + ', ' + (d.name !== n ? d.name + ', ' : '') + (d.district || '') + ', ' + d.state)}`;
+function monthStrip(d) {
+  if (!d.months || d.months.length !== 12) return d.season ? `<p class="lede sm">${icon('cal')}Best: ${esc(d.season)}</p>` : '';
+  const now = new Date().getMonth(), L = 'JFMAMJJASOND';
+  return `<div class="mrow"><span class="mlab">Best months</span><div class="mstrip" role="img" aria-label="Best months: ${MONTHS.filter((_, i) => d.months[i] === '2').join(', ')}">${[...L].map((l, i) => `<i class="m${d.months[i]}${i === now ? ' now' : ''}" title="${MONTHS[i]}">${l}</i>`).join('')}</div></div>`;
+}
+function quizFor(d) {
+  const qs = [];
+  if (d.quiz && d.quiz.q) qs.push({ q: d.quiz.q, o: d.quiz.o, a: d.quiz.a });
+  const ds = [...new Set(DESTINATIONS.map(x => x.district).filter(x => x && x !== d.district))];
+  if (d.district && ds.length >= 2) qs.push({ q: `Which district is ${d.name} in?`, o: [d.district, ...shuffle(ds, d.id).slice(0, 2)], a: 0 });
+  const zero = d.months ? [...d.months].map((v, i) => v === '0' ? MONTHS[i] : '').filter(Boolean) : [];
+  if (d.months && d.months.includes('2') && zero.length >= 2) { const bests = [...d.months].map((v, i) => v === '2' ? MONTHS[i] : '').filter(Boolean), z = shuffle(zero, d.id + 'z'); qs.push({ q: `Which is one of the best months to visit ${d.name}?`, o: [shuffle(bests, d.id + 'b')[0], z[0], z[1]], a: 0 }); }
+  else { const cs = CATS.filter(c => c.id !== d.category); if (CL[d.category]) qs.push({ q: `What kind of place is ${d.name}?`, o: [CL[d.category], ...shuffle(cs.map(c => c.label), d.id).slice(0, 2)], a: 0 }); }
+  return qs.slice(0, 3).map((x, i) => { const o = shuffle(x.o.map((t, j) => ({ t, ok: j === x.a })), d.id + i); return { q: x.q, o }; });
+}
+const QA = {}; /* answers given in this session, per place */
+function quizHTML(d) {
+  const qs = quizFor(d), ans = QA[d.id] || [], done = ans.filter(x => x != null).length, right = ans.filter((x, i) => x != null && qs[i].o[x].ok).length, best = store.quiz()[d.id] || 0;
+  return `<div class="quiz">${qs.map((x, i) => `<div class="qq"><p><b>${i + 1}.</b> ${esc(x.q)}</p><div class="qo">${x.o.map((o, j) => { const st = ans[i] == null ? '' : o.ok ? ' ok' : ans[i] === j ? ' no' : ' dim'; return `<button data-qa="${i}:${j}" ${ans[i] != null ? 'disabled' : ''} class="${st}">${esc(o.t)}</button>`; }).join('')}</div></div>`).join('')}
+    ${done === qs.length ? `<div class="qres ${right === qs.length ? 'win' : ''}">${right === qs.length ? `${icon('heart', 'fill')}<b>${esc(d.name)} expert!</b><span>All ${qs.length} right. Badge added to your profile.</span>` : `<b>${right} of ${qs.length} right</b><span>Read the About tab and try again.</span><button class="pill ghost" data-qreset>Try again</button>`}</div>` : best === qs.length ? `<p class="fine l">You already earned this badge.</p>` : ''}</div>`;
+}
+function pairHTML(d) {
+  const n = DESTINATIONS.filter(x => x.id !== d.id).map(x => [x, km(d, x)]).filter(([, k]) => k < 80).sort((a, b) => a[1] - b[1]).slice(0, 2);
+  if (!n.length) return `<p class="lede sm">No other places nearby yet. More are coming.</p>`;
+  const day = (lbl, x, extra) => `<a class="pday" href="#/place/${x.id}">${pic(x.img, { sizes: '64px', w: 330, label: x.name })}<span><small>${lbl}</small><b>${esc(x.name)}</b><em>${extra}</em></span></a>`;
+  return `<div class="pair">${day('Day 1', d, esc(d.dur || 'Spend the day here'))}${day('Day 2', n[0][0], `about ${fmtKm(n[0][1])} away`)}${n[1] ? day('Or swap in', n[1][0], `about ${fmtKm(n[1][1])} away`) : ''}</div>
+    <button class="btn line sm" data-pair="${d.id}:${n[0][0].id}">${icon('route')}Make this a 2-day trip</button>`;
+}
 V.place = (q, id) => {
   const d = BY[id]; if (!d) return notFound();
   store.seen(id); trackView(id);
-  const near = DESTINATIONS.filter(x => x.id !== id).map(x => [x, km(d, x)]).sort((a, b) => a[1] - b[1]).slice(0, 4);
+  if (PT.id !== id) PT = { id, tab: 'about' };
+  const near = DESTINATIONS.filter(x => x.id !== id).map(x => [x, km(d, x)]).sort((a, b) => a[1] - b[1]).slice(0, 3);
   const inJ = JOURNEYS.filter(j => j.stops.some(s => s.id === id));
-  const rel = DESTINATIONS.filter(x => x.id !== id && (x.category === d.category || x.interests.some(i => d.interests.includes(i))) && !near.some(([n]) => n === x)).sort((a, b) => (b.category === d.category) - (a.category === d.category)).slice(0, 6);
-  const imgs = d.imgs.length ? d.imgs : [null], fc = fromCity(d), cat = CATS.find(c => c.id === d.category);
-  const tile = (ic, big, small, cls = '') => `<div class="it ${cls}">${icon(ic)}<b>${big}</b><small>${small}</small></div>`;
+  const imgs = d.imgs.length ? d.imgs : [null], fc = fromCity(d), cat = CATS.find(c => c.id === d.category), been = store.isBeen(id), badge = (store.quiz()[id] || 0) >= 3;
+  const qi = (ic, big, small) => `<div class="qi">${icon(ic)}<span><b>${big}</b><small>${small}</small></span></div>`;
+  const pan = (k, html) => `<section class="ppan" data-pan="${k}" ${PT.tab === k ? '' : 'hidden'}>${html}</section>`;
   return `<article class="pd">
   <div class="pd-hero gal" data-gal>
     <div class="gal-s" id="galS">${imgs.map((im, i) => `<button class="gal-i" data-lb="${i}" aria-label="Photo ${i + 1} of ${imgs.length}, open full screen">${pic(im, { sizes: '100vw', w: 1280, eager: !i, alt: i ? '' : d.name, label: d.name })}</button>`).join('')}</div>
     ${imgs.length > 1 ? `<span class="gal-n" id="galN">1 / ${imgs.length}</span><div class="gal-d" id="galD">${imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
     <button class="ib back glass" data-back aria-label="Back">${icon('left')}</button>${saveBtn(d.id, 'glass big')}</div>
-  <div class="pd-b"><p class="kicker">${esc(place(d))}</p><h1 class="serif">${esc(d.name)}</h1><p class="pd-tag">${esc(d.tagline)}</p>
-    <div class="chips flat tags">${d.state ? `<a class="chip" href="#/discover?s=${encodeURIComponent(d.state)}">${icon('pin')}${esc(d.state)}</a>` : ''}${d.district ? `<a class="chip" href="#/discover?d=${encodeURIComponent(d.district)}">${esc(d.district)}</a>` : ''}${cat ? `<a class="chip hot" href="#/discover?c=${cat.id}">${icon(cat.icon)}${cat.label}</a>` : ''}</div>
-    <div class="itiles">
-      ${tile('road', fc.inCity ? `In ${esc(fc.city)}` : `${fc.km} km`, fc.inCity ? 'Right in the city' : `from ${esc(fc.city)}, as the crow flies`, d.dur ? '' : 'wide')}
-      ${d.dur ? tile('route', esc(d.dur), 'Time to spend') : ''}
-      ${d.season ? tile('cal', esc(d.season), 'Best time to go', 'wide') : ''}
-      ${cat ? tile(cat.icon, esc(cat.label), 'Category', d.diff ? '' : 'wide') : ''}${d.diff ? tile('boot', esc(d.diff), 'Difficulty', cat ? '' : 'wide') : ''}
-    </div>
-    <p class="pd-intro">${esc(d.intro)}</p>
-    ${d.story ? `<h2 class="h3">The story</h2><div class="story">${d.story.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
-    ${d.todo.length ? `<h2 class="h3">What to do</h2><ol class="todo">${d.todo.map(h => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}
-    ${d.facts.length ? `<h2 class="h3">Fun facts</h2><div class="rail factr">${d.facts.map((f, i) => `<div class="fact f${i % 3}"><span>Did you know?</span><p>${esc(f)}</p></div>`).join('')}</div>` : ''}
-    <h2 class="h3">Good to know</h2><dl class="facts">
-      ${d.tips.map(t => `<div><dt>${icon('info')}${esc(t)}</dt></div>`).join('')}
-      <div><dt>${icon('pin')}Location</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Open in Google Maps</a><small>Distances on this page are straight-line guides, not road distances. Timings and rules change, so check before you go.</small></dd></div></dl>
-    <h2 class="h3">Nearby</h2><div class="nearL">${near.map(([n, k]) => `<a class="mini" href="#/place/${n.id}">${pic(n.img, { sizes: '96px', w: 330, label: n.name })}<span><b>${esc(n.name)}</b><small>${esc(n.district || n.state)} · about ${fmtKm(k)} away</small></span></a>`).join('')}</div>
-    ${inJ.length ? `<h2 class="h3">Part of these journeys</h2><div class="rail jr">${inJ.map(journeyCard).join('')}</div>` : ''}
-    ${rel.length ? `<h2 class="h3">If you like ${esc(d.name)}</h2><div class="rail gems">${rel.map(x => card(x, 'g', '60vw')).join('')}</div>` : ''}
-    ${credits(d.imgs)}
-  </div></article>
-  <div class="actbar"><button class="btn line" data-save="${d.id}" data-label>${store.isSaved(d.id) ? icon('heart', 'fill') + 'Saved' : icon('heart') + 'Save'}</button><button class="btn" data-addtrip="${d.id}">${icon('plus')}Add to trip</button></div>`;
+  <div class="pd-b">
+    <p class="kicker">${esc(place(d))}</p><h1 class="serif">${esc(d.name)}</h1>
+    <p class="pd-tag">${esc(d.tagline)}${badge ? ' <i class="bd f">Expert</i>' : ''}</p>
+    <div class="pacts"><button class="been add" data-addtrip="${d.id}">${icon('plus')}<span>Add to trip</span></button><button class="been${been ? ' on' : ''}" data-been="${d.id}" aria-pressed="${been}">${icon(been ? 'heart' : 'pin', been ? 'fill' : '')}<span>${been ? 'Been here' : 'Been here?'}</span></button></div>
+    <div class="chips tags">${cat ? `<a class="chip hot" href="#/discover?c=${cat.id}">${icon(cat.icon)}${cat.label}</a>` : ''}${d.district ? `<a class="chip" href="#/discover?d=${encodeURIComponent(d.district)}">${esc(d.district)}</a>` : ''}${d.state ? `<a class="chip" href="#/discover?s=${encodeURIComponent(d.state)}">${icon('pin')}${esc(d.state)}</a>` : ''}</div>
+    <div class="qinfo">${qi('road', fc.inCity ? 'In ' + esc(fc.city) : fc.km + ' km', fc.inCity ? 'in the city' : 'from ' + esc(fc.city))}${d.dur ? qi('route', esc(d.dur), 'to spend') : ''}${d.diff ? qi('boot', esc(d.diff), 'difficulty') : ''}</div>
+    ${monthStrip(d)}
+  </div>
+  <div class="ptabs" role="tablist">${PTABS.map(([k, l]) => `<button role="tab" data-ptab="${k}" aria-selected="${PT.tab === k}" class="${PT.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="pd-b pans">
+    ${pan('about', `<p class="pd-intro">${esc(d.intro)}</p>
+      ${d.story ? `<div class="story clamp" id="story">${d.story.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div><button class="more-b" data-more>Read the full story</button>` : ''}
+      ${d.facts.length ? `<h2 class="h3">Did you know?</h2><div class="rail factr">${d.facts.map((f, i) => `<div class="fact f${i % 3}"><span>Fact ${i + 1}</span><p>${esc(f)}</p></div>`).join('')}</div>` : ''}
+      ${credits(d.imgs)}`)}
+    ${pan('do', `${d.todo.length ? `<ol class="todo">${d.todo.map(h => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}
+      ${d.trek ? `<h2 class="h3">Trek details</h2><div class="trek"><div>${icon('pin')}<span><small>Start from</small><b>${esc(d.trek.base)}</b></span></div><div>${icon('route')}<span><small>Climb</small><b>${esc(d.trek.up)}</b></span></div>${d.diff ? `<div>${icon('boot')}<span><small>Difficulty</small><b>${esc(d.diff)}</b></span></div>` : ''}<p>${icon('info')}${esc(d.trek.water)}</p></div>` : ''}
+      ${d.spots.length ? `<h2 class="h3">Photo spots</h2><div class="spots">${d.spots.map(sp => `<a class="spot" href="${mapQ(sp.n, d)}" target="_blank" rel="noopener">${icon('pin')}<span><b>${esc(sp.n)}</b><small>${esc(sp.t)}</small></span>${icon('right', 'chev')}</a>`).join('')}</div>` : ''}`)}
+    ${pan('eat', `${d.food.length ? `<h2 class="h3 first">Local food to try</h2><div class="foods">${d.food.map((f, i) => { const [n, ...r] = f.split(/,\s(.+)/); return `<div class="food f${i % 4}"><b>${esc(n)}</b>${r[0] ? `<small>${esc(r[0])}</small>` : ''}</div>`; }).join('')}</div>` : ''}
+      <h2 class="h3">Festivals and events</h2>${d.fest.length ? `<div class="fests">${d.fest.map(f => `<div class="fest">${icon('cal')}<span><b>${esc(f.n)}</b><small>${esc(f.w)}</small></span></div>`).join('')}</div><p class="fine l">Dates move with the calendar each year; check before you plan.</p>` : `<p class="lede sm">No big festivals here. Come for the place itself.</p>`}`)}
+    ${pan('plan', `<h2 class="h3 first">Pair it with</h2>${pairHTML(d)}
+      <h2 class="h3">Good to know</h2><ul class="gtk">${d.tips.map(t => `<li>${esc(t)}</li>`).join('')}<li><a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Open in Google Maps</a>. Distances here are straight-line guides, not road distances.</li></ul>
+      <h2 class="h3">Nearby</h2><div class="nearL">${near.map(([n, k]) => `<a class="mini" href="#/place/${n.id}">${pic(n.img, { sizes: '96px', w: 330, label: n.name })}<span><b>${esc(n.name)}</b><small>${esc(n.district || n.state)} · about ${fmtKm(k)} away</small></span></a>`).join('')}</div>
+      ${inJ.length ? `<h2 class="h3">Part of these journeys</h2><div class="rail jr">${inJ.map(journeyCard).join('')}</div>` : ''}`)}
+    ${pan('quiz', `<p class="lede sm first">Three quick questions. Get all three right to earn the ${esc(d.name)} badge.</p><div id="quizB">${quizHTML(d)}</div>`)}
+    ${pan('tips', `<p class="lede sm first">Tips from people who have been. New tips appear after a quick check by the goIRL team.</p><div id="tipsL"><p class="fine l">Loading tips…</p></div>
+      ${ME ? `<form class="tipf" data-tipf="${d.id}"><textarea name="t" rows="3" maxlength="280" placeholder="Share a useful tip: best time, a hidden spot, what to carry…" required></textarea><button class="btn sm" type="submit">Send tip</button></form>` : ''}`)}
+  </div></article>`;
 };
-V.place.after = () => {
-  const s = $('#galS'), n = $('#galN'), dots = $('#galD'); if (!s || !n) return;
-  s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / s.clientWidth); n.textContent = `${i + 1} / ${s.children.length}`; [...dots.children].forEach((x, j) => x.classList.toggle('on', j === i)); }, { passive: true });
+V.place.after = (q, id) => {
+  const s = $('#galS'), n = $('#galN'), dots = $('#galD');
+  if (s && n) s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / s.clientWidth); n.textContent = `${i + 1} / ${s.children.length}`; [...dots.children].forEach((x, j) => x.classList.toggle('on', j === i)); }, { passive: true });
+  if (PT.tab === 'tips') loadTips(id);
 };
+const TIPS = {};
+function loadTips(id) {
+  const box = $('#tipsL'); if (!box) return;
+  const show = list => { if (parse().id !== id || !$('#tipsL')) return; $('#tipsL').innerHTML = list.length ? list.map(t => `<div class="tip-c${t.status !== 'approved' ? ' pend' : ''}"><p>${esc(t.text)}</p><small>${esc(t.name || 'A traveller')}${t.status !== 'approved' ? ' · waiting for review' : ''}</small></div>`).join('') : '<p class="fine l">No tips yet. Be the first.</p>'; };
+  if (TIPS[id]) show(TIPS[id]);
+  getCloud().then(async c => { const [pub, mine] = await Promise.all([c.tips(id), ME ? c.myTips(ME.uid, id).catch(() => []) : []]); const all = [...pub, ...mine.filter(m => m.status !== 'approved')]; TIPS[id] = all.sort((a, b) => tsOf(b.createdAt) - tsOf(a.createdAt)); show(TIPS[id]); }).catch(() => { if (!TIPS[id]) box.innerHTML = '<p class="fine l">Tips could not load. Check your connection.</p>'; });
+}
 /* full-screen photo viewer */
 function lightbox(d, start) {
   const imgs = d.imgs; if (!imgs.length) return;
@@ -261,7 +311,8 @@ V.trip = (q, id) => {
 
 V.profile = () => {
   const sv = store.saved().map(i => BY[i]).filter(Boolean), t = store.trips().length;
-  return head('Profile', false) + `<div class="pad">${ME ? `<div class="me-card">${ME.photo ? `<img src="${esc(ME.photo)}" alt="" width="56" height="56" referrerpolicy="no-referrer">` : `<span class="me-i">${esc((ME.name || ME.email || '?')[0].toUpperCase())}</span>`}<span><b>${esc(ME.name || 'Traveller')}</b><small>${esc(ME.email || '')}</small>${MEMBER && MEMBER.city ? `<small>${icon('pin')}${esc(MEMBER.city)}</small>` : ''}</span></div>` : ''}<div class="stats"><a href="#/saved"><b>${sv.length}</b><span>Saved places</span></a><div><b>${t}</b><span>Trips</span></div></div>
+  return head('Profile', false) + `<div class="pad">${ME ? `<div class="me-card">${ME.photo ? `<img src="${esc(ME.photo)}" alt="" width="56" height="56" referrerpolicy="no-referrer">` : `<span class="me-i">${esc((ME.name || ME.email || '?')[0].toUpperCase())}</span>`}<span><b>${esc(ME.name || 'Traveller')}</b><small>${esc(ME.email || '')}</small>${MEMBER && MEMBER.city ? `<small>${icon('pin')}${esc(MEMBER.city)}</small>` : ''}</span></div>` : ''}<div class="stats"><a href="#/saved"><b>${sv.length}</b><span>Saved places</span></a><div><b>${t}</b><span>Trips</span></div><div><b>${store.been().filter(i => BY[i]).length}</b><span>Been here</span></div><div><b>${Object.entries(store.quiz()).filter(([k, v]) => BY[k] && v >= 3).length}</b><span>Quiz badges</span></div></div>
+    ${(() => { const b = store.been().map(i => BY[i]).filter(Boolean); return b.length ? `<h2 class="h3">Places you have been</h2><div class="rail minis">${b.map(mini).join('')}</div>` : ''; })()}
     <p class="fine l">Saved places and trips sync to your account, so they follow you to any phone.</p></div>
   <div class="pad"><h2 class="h2 serif" style="margin-top:28px">Settings</h2><div class="pick">
     <button class="pick-r" data-editme><b>Your details</b><small>City, gender, date of birth, interests</small></button>
@@ -342,6 +393,12 @@ document.addEventListener('click', e => {
   const d = t.dataset;
   if ('close' in d) return closeSheet();
   if ('lbx' in d) return closeLB();
+  if (d.ptab) { PT.tab = d.ptab; document.querySelectorAll('[data-ptab]').forEach(b => { const on = b.dataset.ptab === d.ptab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); document.querySelectorAll('[data-pan]').forEach(p => p.hidden = p.dataset.pan !== d.ptab); const tb = $('.ptabs'); if (tb) scrollTo({ top: scrollY + tb.getBoundingClientRect().top + 1, behavior: reduce() ? 'auto' : 'smooth' }); t.scrollIntoView({ block: 'nearest', inline: 'center' }); if (d.ptab === 'tips') loadTips(parse().id); return; }
+  if ('more' in d) { const st = $('#story'); st.classList.toggle('clamp'); t.textContent = st.classList.contains('clamp') ? 'Read the full story' : 'Show less'; return; }
+  if (d.been) { const on = store.toggleBeen(d.been); buzz(12); t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); t.innerHTML = icon(on ? 'heart' : 'pin', on ? 'fill' : '') + `<span>${on ? 'Been here' : 'Been here?'}</span>`; toast(on ? `Added ${BY[d.been].name} to places you have been` : 'Removed from places you have been'); pushUser(); return; }
+  if (d.qa) { const id = parse().id, [i, j] = d.qa.split(':').map(Number); (QA[id] = QA[id] || [])[i] = j; const qs = quizFor(BY[id]); if (QA[id].filter(x => x != null).length === qs.length) { const n = QA[id].filter((x, k) => x != null && qs[k].o[x].ok).length; store.setQuiz(id, n); if (n === qs.length) { buzz(30); pushUser(); } } $('#quizB').innerHTML = quizHTML(BY[id]); return; }
+  if ('qreset' in d) { QA[parse().id] = []; $('#quizB').innerHTML = quizHTML(BY[parse().id]); return; }
+  if (d.pair) { const [a, b] = d.pair.split(':'); const tr = store.newTrip(`${BY[a].name} and ${BY[b].name}`, [[a], [b]]); toast('Trip created'); location.hash = `#/trip/${tr.id}`; return; }
   if (d.lb != null && t.classList.contains('gal-i')) { const pd = BY[parse().id]; if (pd) lightbox(pd, +d.lb); return; }
   if ('back' in d) { history.length > 1 ? history.back() : (location.hash = '#/'); return; }
   if (d.save) {
@@ -379,10 +436,13 @@ document.addEventListener('click', e => {
   if (d.adel) return sheet(`<h2 class="serif">Delete this ${d.adel}?</h2><p>It disappears from the app for everyone. Trips that already include it on someone's phone will skip it.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn danger" data-adelok="${d.adel}" data-id="${esc(d.id)}">Delete</button></div>`, 'Delete');
   if (d.adelok) { getCloud().then(c => d.adelok === 'place' ? c.deletePlace(d.id) : c.deleteJourney(d.id)).then(() => { const k = d.adelok === 'place' ? 'places' : 'journeys'; A.data[k] = A.data[k].filter(x => x.id !== d.id); useLive(A.data.places, A.data.journeys); closeSheet(); toast('Deleted'); location.hash = '#/admin?t=' + k; }).catch(err => toast('Could not delete: ' + (err.code || err.message))); return; }
   if ('csv' in d) return downloadCSV();
+  if (d.tipset) { const [id, st] = d.tipset.split(':'); getCloud().then(c => c.setTip(id, st)).then(() => { const x = A.tips.find(y => y.id === id); if (x) x.status = st; toast(st === 'approved' ? 'Tip approved' : 'Tip hidden'); render(true); }).catch(e => toast('Could not update: ' + (e.code || e.message))); return; }
+  if (d.tipdel) { getCloud().then(c => c.deleteTip(d.tipdel)).then(() => { A.tips = A.tips.filter(y => y.id !== d.tipdel); toast('Tip deleted'); render(true); }).catch(e => toast('Could not delete: ' + (e.code || e.message))); return; }
   if (d.tilerm) { const [k, id] = d.tilerm.split(':'); delete A.home[k][id]; getCloud().then(c => c.saveHome(A.home)).then(() => { HOMECFG = JSON.parse(JSON.stringify(A.home)); try { localStorage.setItem('goirl.home', JSON.stringify(HOMECFG)); } catch {} toast('Photo removed'); render(true); }).catch(err => toast('Could not save: ' + (err.code || err.message))); return; }
   if ('astopadd' in d) { $('#astops').insertAdjacentHTML('beforeend', stopRow({ days: 2 }, [...A.data.places].sort((a, b) => a.name.localeCompare(b.name)))); return; }
   if ('pickstop' in d) { A.stopBtn = t; const places = [...A.data.places].sort((a, b) => a.name.localeCompare(b.name)); return sheet(`<h2 class="serif">Choose a stop</h2><input class="ain" type="search" placeholder="Search places" data-stopq style="width:100%;margin-bottom:8px"><div class="pick" id="stopL">${places.map(x => `<button type="button" class="pick-r" data-stopval="${esc(x.id)}" data-n="${esc((x.name + ' ' + x.state).toLowerCase())}"><b>${esc(x.name)}</b><small>${esc(x.state)}</small></button>`).join('')}</div>`, 'Choose a stop'); }
   if (d.stopval) { const p = A.data.places.find(x => x.id === d.stopval), b = A.stopBtn; if (b && p) { b.innerHTML = `${esc(p.name)}, ${esc(p.state)}${icon('down')}`; b.nextElementSibling.value = p.id; } closeSheet(); return; }
+  if (d.mcyc != null) { const h = f0(t).elements.months, a = [...h.value]; a[+d.mcyc] = String((+a[+d.mcyc] + 1) % 3); h.value = a.join(''); t.className = 'm' + a[+d.mcyc]; return; }
   if (d.grm != null) { syncCredits(); A.imgs.splice(+d.grm, 1); $('#gxs').innerHTML = galEdit(); return; }
   if (d.gcover != null) { syncCredits(); const [im] = A.imgs.splice(+d.gcover, 1); A.imgs.unshift(im); $('#gxs').innerHTML = galEdit(); return; }
   if ('astoprm' in d) { t.closest('.astop').remove(); return; }
@@ -395,6 +455,8 @@ document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
   if (f.dataset.newt) { const pid = f.dataset.newt, name = $('#ntn').value.trim(); if (!name) return; const tr = store.newTrip(name, [[pid]]); closeSheet(); buzz(16); toast(`Added ${BY[pid].name} to ${tr.name}`, { href: `#/trip/${tr.id}`, label: 'Open trip' }); return; }
   if (f.dataset.aform) { adminSave(f); return; }
+  if (f.dataset.tipf) { const text = f.elements.t.value.trim(), id = f.dataset.tipf, btn = f.querySelector('button'); if (text.length < 10) return toast('Write at least a short sentence.'); if (!ME) return; btn.disabled = true;
+    getCloud().then(c => c.addTip({ place: id, text: text.slice(0, 280), name: (ME.name || 'Traveller').split(' ')[0].slice(0, 60), uid: ME.uid })).then(() => { f.reset(); toast('Thanks! Your tip will appear after review.'); delete TIPS[id]; loadTips(id); }).catch(err => toast('Could not send: ' + (err.code || err.message))).finally(() => btn.disabled = false); return; }
   if (f.dataset.onboard) { saveOnboard(f); return; }
   if ('search' in f.dataset) { const first = $('#sres a'); if (first) location.hash = first.getAttribute('href'); }
 });
@@ -448,7 +510,7 @@ V.admin = (q, sec, id) => {
   if (sec === 'place') return out.replace('<h1>Admin</h1>', `<h1>${id === 'new' ? 'New place' : 'Edit place'}</h1>`) + placeForm(id);
   if (sec === 'journey') return out.replace('<h1>Admin</h1>', `<h1>${id === 'new' ? 'New journey' : 'Edit journey'}</h1>`) + journeyForm(id);
   const tab = q.get('t') || 'overview', P = A.data.places, Jn = A.data.journeys;
-  const tabs = `<div class="atabs">${[['overview', 'Overview'], ['places', `Places · ${P.length}`], ['journeys', `Journeys · ${Jn.length}`], ['tiles', 'Home tiles'], ['users', 'Analytics']].map(([k, l]) => `<a class="${k === tab ? 'on' : ''}" href="#/admin?t=${k}">${l}</a>`).join('')}</div>`;
+  const tabs = `<div class="atabs">${[['overview', 'Overview'], ['places', `Places · ${P.length}`], ['journeys', `Journeys · ${Jn.length}`], ['tiles', 'Home tiles'], ['tips', `Tips${A.tips ? ' · ' + A.tips.filter(x => x.status === 'pending').length : ''}`], ['users', 'Analytics']].map(([k, l]) => `<a class="${k === tab ? 'on' : ''}" href="#/admin?t=${k}">${l}</a>`).join('')}</div>`;
   if (tab === 'places') {
     const qq = (q.get('q') || '').toLowerCase(), list = P.filter(p => !qq || [p.name, p.state, p.district, CL[p.category]].join(' ').toLowerCase().includes(qq)).sort((a, b) => a.name.localeCompare(b.name));
     const row = p => `<a class="mini arow-i" href="#/admin/place/${encodeURIComponent(p.id)}">${pic(p.img, { sizes: '96px', w: 330, label: p.name })}<span><b>${esc(p.name)}</b><small>${(p.imgs || (p.img ? [p.img] : [])).length} photo${(p.imgs || (p.img ? [p.img] : [])).length === 1 ? '' : 's'}${p.district ? '' : ' · no district'}</small></span>
@@ -473,6 +535,13 @@ V.admin = (q, sec, id) => {
       <h2 class="h3">Explore by region</h2><div class="alist">${REGIONS.map(r => row('regions', r.id, 'Explore ' + r.label.toLowerCase())).join('')}</div></div>`;
   }
   if (tab === 'users') return out + tabs + analytics(q);
+  if (tab === 'tips') {
+    if (!A.tips) { getCloud().then(c => c.allTips()).then(t => { A.tips = t; if (parse().q.get('t') === 'tips') render(true); }).catch(e => toast('Could not load tips: ' + (e.code || e.message))); return out + tabs + '<p class="pad lede">Loading tips…</p>'; }
+    const pend = A.tips.filter(x => x.status === 'pending'), rest = A.tips.filter(x => x.status !== 'pending'), nm = id => (BY[id] || A.data.places.find(x => x.id === id) || { name: id }).name;
+    const row = x => `<div class="atip"><p>${esc(x.text)}</p><small><b>${esc(nm(x.place))}</b> · ${esc(x.name || '')} · ${fmtD(tsOf(x.createdAt))}${x.status !== 'pending' ? ' · ' + x.status : ''}</small><div class="row">${x.status !== 'approved' ? `<button class="pill" data-tipset="${x.id}:approved">Approve</button>` : ''}${x.status !== 'hidden' ? `<button class="pill ghost" data-tipset="${x.id}:hidden">Hide</button>` : ''}<button class="pill ghost danger-t" data-tipdel="${x.id}">Delete</button></div></div>`;
+    return out + tabs + `<div class="pad"><h2 class="h3" style="margin-top:4px">Waiting for review · ${pend.length}</h2>${pend.map(row).join('') || '<p class="lede">Nothing to review.</p>'}
+      ${rest.length ? `<h2 class="h3">Reviewed</h2>${rest.sort((a, b) => tsOf(b.createdAt) - tsOf(a.createdAt)).map(row).join('')}` : ''}</div>`;
+  }
   if (tab === 'journeys') return out + tabs + `<div class="pad"><div class="arow"><span class="lede" style="flex:1;margin:0">Curated multi-stop trips shown on Discover.</span><a class="btn sm" href="#/admin/journey/new">${icon('plus')}New journey</a></div>
     <div class="alist">${Jn.map(j => `<a class="pick-r" href="#/admin/journey/${encodeURIComponent(j.id)}"><b>${esc(j.title)}</b><small>${j.stops.length} stops${j.published === false ? ' · Draft' : ''}</small></a>`).join('') || '<p class="lede">No journeys yet.</p>'}</div></div>`;
   const pub = P.filter(p => p.published !== false), cnt = f => P.filter(f).length;
@@ -528,6 +597,7 @@ function downloadCSV() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `goirl-users-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+const f0 = el => el.closest('form');
 const syncCredits = () => document.querySelectorAll('[data-gby]').forEach(x => { const im = A.imgs[+x.dataset.gby]; if (im) im.by = x.value.trim(); });
 const galEdit = () => `${A.imgs.map((im, i) => `<div class="gx">${pic(im, { sizes: '160px', w: 330, label: 'Photo' })}${i ? `<button type="button" class="pill gx-c" data-gcover="${i}">Make cover</button>` : '<i class="bd f gx-c">Cover</i>'}<button type="button" class="ib sm gx-x" data-grm="${i}" aria-label="Remove photo ${i + 1}">${icon('x')}</button><input class="ain gx-by" data-gby="${i}" value="${esc(im.by || '')}" placeholder="Photo credit"></div>`).join('')}`;
 function placeForm(id) {
@@ -557,6 +627,17 @@ function placeForm(id) {
     ${field('Good to know', `<textarea name="tips" rows="3" maxlength="800">${esc((p.tips || []).join('\n'))}</textarea>`, 'Closed days, permits, safety. One per line.')}
     <div class="two">${field('Best time', `<input name="season" maxlength="80" value="${esc(p.season || '')}" placeholder="October to March">`)}${field('Time to spend', `<input name="dur" maxlength="40" value="${esc(p.dur || '')}" placeholder="Half a day">`)}</div>
     ${field('Difficulty', `<input name="diff" maxlength="40" value="${esc(p.diff || '')}" placeholder="For treks, e.g. Moderate">`)}
+    <details class="tree xtra"><summary><b>Extras on the place page</b><span>months, food, events, spots, trek, quiz</span></summary><div class="pad0">
+    <fieldset class="fld"><legend>Best months</legend><div class="mstrip edit" id="medit">${[...'JFMAMJJASOND'].map((l, i) => `<button type="button" class="m${(p.months || '111111111111')[i]}" data-mcyc="${i}" title="${MONTHS[i]}">${l}</button>`).join('')}</div><input type="hidden" name="months" value="${esc(p.months || '111111111111')}"><small>Tap a month to cycle: green best, sand fine, pale avoid.</small></fieldset>
+    ${field('Local food', `<textarea name="food" rows="3" maxlength="800">${esc((p.food || []).join('\n'))}</textarea>`, 'One per line: dish, short description.')}
+    ${field('Festivals and events', `<textarea name="fest" rows="2" maxlength="600">${esc((p.fest || []).map(x => x.n + ' | ' + x.w).join('\n'))}</textarea>`, 'One per line: name | when.')}
+    ${field('Photo spots', `<textarea name="spots" rows="2" maxlength="600">${esc((p.spots || []).map(x => x.n + ' | ' + x.t).join('\n'))}</textarea>`, 'One per line: spot | what to shoot. Each opens a Google Maps search.')}
+    <div class="two">${field('Trek starts from', `<input name="tbase" maxlength="60" value="${esc(p.trek && p.trek.base || '')}" placeholder="Base village">`)}${field('Climb time', `<input name="tup" maxlength="60" value="${esc(p.trek && p.trek.up || '')}" placeholder="2 to 3 hours up">`)}</div>
+    ${field('Water and safety note', `<input name="twater" maxlength="160" value="${esc(p.trek && p.trek.water || '')}">`, 'Leave the trek fields empty for places that are not treks.')}
+    ${field('Quiz question', `<input name="qq" maxlength="120" value="${esc(p.quiz && p.quiz.q || '')}">`, 'Two more questions are made automatically from the district and best months.')}
+    <div class="two">${field('Right answer', `<input name="qa" maxlength="80" value="${esc(p.quiz && p.quiz.o[p.quiz.a] || '')}">`)}${field('Wrong answer 1', `<input name="qb" maxlength="80" value="${esc(p.quiz && p.quiz.o.filter((_, i) => i !== p.quiz.a)[0] || '')}">`)}</div>
+    ${field('Wrong answer 2', `<input name="qc" maxlength="80" value="${esc(p.quiz && p.quiz.o.filter((_, i) => i !== p.quiz.a)[1] || '')}">`)}
+    </div></details>
     <div class="tgls">${toggle('published', 'Published (visible in the app)', p.published !== false)}${toggle('featured', 'Show in "Worth the journey"', p.featured)}${toggle('gem', 'Show in "Hidden gems"', p.gem)}</div>
     <p class="err" id="aerr" hidden></p>
     <div class="trip-act"><button class="btn" type="submit">Save place</button>${isNew ? '' : `<button class="btn line danger-t" type="button" data-adel="place" data-id="${esc(p.id)}">Delete</button>`}</div>
@@ -595,7 +676,7 @@ async function adminSave(f) {
     const lines = n => v(n).split('\n').map(x => x.trim()).filter(Boolean), r = [...f.querySelectorAll('[name=category]:checked')][0];
     f.querySelectorAll('[data-gby]').forEach(x => { const im = A.imgs[+x.dataset.gby]; if (im) im.by = x.value.trim(); });
     const imgs = A.imgs.map(x => ({ ...x })), kmv = v('cityKm');
-    const p = { id, name: v('name'), state: v('state'), district: v('district'), category: r ? r.value : '', lat: ll[0], lng: ll[1], interests: ints, tagline: v('tagline'), intro: v('intro'), story: v('story'), todo: lines('todo'), facts: lines('facts'), tips: lines('tips'), season: v('season'), dur: v('dur'), diff: v('diff'), city: v('city'), cityKm: v('city') && kmv && isFinite(+kmv) ? Math.round(+kmv) : null, region: v('region'), featured: ch('featured'), gem: ch('gem'), published: ch('published'), imgs, img: imgs[0] || null };
+    const p = { id, name: v('name'), state: v('state'), district: v('district'), category: r ? r.value : '', lat: ll[0], lng: ll[1], interests: ints, tagline: v('tagline'), intro: v('intro'), story: v('story'), todo: lines('todo'), facts: lines('facts'), tips: lines('tips'), season: v('season'), dur: v('dur'), diff: v('diff'), city: v('city'), cityKm: v('city') && kmv && isFinite(+kmv) ? Math.round(+kmv) : null, months: /^[012]{12}$/.test(v('months')) ? v('months') : '', food: lines('food'), fest: lines('fest').map(x => { const [n, w] = x.split('|'); return { n: n.trim(), w: (w || '').trim() }; }), spots: lines('spots').map(x => { const [n, t] = x.split('|'); return { n: n.trim(), t: (t || '').trim() }; }), trek: v('tbase') ? { base: v('tbase'), up: v('tup'), water: v('twater') } : null, quiz: v('qq') && v('qa') && v('qb') && v('qc') ? { q: v('qq'), o: [v('qa'), v('qb'), v('qc')], a: 0 } : null, region: v('region'), featured: ch('featured'), gem: ch('gem'), published: ch('published'), imgs, img: imgs[0] || null };
     btn.disabled = true; btn.textContent = 'Saving…';
     try { await c.savePlace(p); const i = A.data.places.findIndex(x => x.id === id); i < 0 ? A.data.places.push(p) : (A.data.places[i] = p); useLive(A.data.places, A.data.journeys); toast(`Saved ${p.name}`); location.hash = '#/admin?t=places'; }
     catch (e) { btn.disabled = false; btn.textContent = 'Save place'; err('Could not save: ' + (e.code || e.message) + (e.code === 'permission-denied' ? '. Publish the new Firestore rules first.' : '')); }

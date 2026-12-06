@@ -41,10 +41,10 @@ export const cloud = {
   /* each user's saved places and trips: users/{uid}/data/app (Firestore can't nest arrays, so days are { stops: [...] }) */
   async loadUser(uid) {
     const s = await getDoc(doc(db, 'users', uid, 'data', 'app')); if (!s.exists()) return null;
-    const d = s.data(); return { saved: d.saved || [], trips: (d.trips || []).map(t => ({ ...t, days: (t.days || []).map(x => x.stops || []) })) };
+    const d = s.data(); return { saved: d.saved || [], been: d.been || [], quiz: d.quiz || {}, trips: (d.trips || []).map(t => ({ ...t, days: (t.days || []).map(x => x.stops || []) })) };
   },
-  saveUser(uid, { saved, trips }) {
-    return setDoc(doc(db, 'users', uid, 'data', 'app'), { saved: saved.slice(0, 300),
+  saveUser(uid, { saved, trips, been = [], quiz = {} }) {
+    return setDoc(doc(db, 'users', uid, 'data', 'app'), { saved: saved.slice(0, 300), been: been.slice(0, 500), quiz: Object.fromEntries(Object.entries(quiz).slice(0, 500)),
       trips: trips.slice(0, 50).map(t => ({ id: t.id, name: String(t.name || 'My trip').slice(0, 60), created: t.created || 0, updated: t.updated || 0, days: t.days.slice(0, 60).map(x => ({ stops: x.slice(0, 40) })) })),
       updatedAt: serverTimestamp() });
   },
@@ -84,6 +84,13 @@ export const cloud = {
     await this.importAll(places, journeys);
     return { removed: gone.length };
   },
+  /* visitor tips: anyone signed in can suggest one; it shows after the admin approves it */
+  async tips(place) { const s = await getDocs(query(collection(db, 'tips'), where('place', '==', place), where('status', '==', 'approved'))); return rows(s); },
+  async myTips(uid, place) { const s = await getDocs(query(collection(db, 'tips'), where('uid', '==', uid), where('place', '==', place))); return rows(s); },
+  addTip(t) { return setDoc(doc(collection(db, 'tips')), { place: t.place, text: t.text, name: t.name, uid: t.uid, status: 'pending', createdAt: serverTimestamp() }); },
+  async allTips() { return rows(await getDocs(collection(db, 'tips'))); },
+  setTip(id, status) { return updateDoc(doc(db, 'tips', id), { status }); },
+  deleteTip(id) { return deleteDoc(doc(db, 'tips', id)); },
   async importAll(places, journeys) {
     const b = writeBatch(db);
     places.forEach(({ id, ...d }) => b.set(doc(db, 'destinations', id), clean({ ...d, published: true, updatedAt: serverTimestamp() })));

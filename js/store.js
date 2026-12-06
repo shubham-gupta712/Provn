@@ -1,5 +1,5 @@
 /* Saved places and trips. Kept in localStorage on the phone and synced to the signed-in account (see app.js). */
-const K = { saved: 'goirl.saved', trips: 'goirl.trips', recent: 'goirl.recent' };
+const K = { saved: 'goirl.saved', trips: 'goirl.trips', recent: 'goirl.recent', been: 'goirl.been', quiz: 'goirl.quiz' };
 const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
 let ok = true;
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); ok = true; } catch { ok = false; } };
@@ -28,10 +28,18 @@ export const store = {
   deleteTrip(id) { write(K.trips, read(K.trips, []).filter(t => t.id !== id)); emit(); },
   tripHas(t, pid) { return t.days.some(d => d.includes(pid)); },
   addToTrip(tid, pid) { const t = this.trip(tid); if (!t) return null; if (this.tripHas(t, pid)) return t; t.days[t.days.length - 1].push(pid); return this.saveTrip(t); },
-  snapshot() { return { saved: this.saved(), trips: read(K.trips, []) }; },
+  /* places the user has visited, and quiz results { placeId: best score out of 3 } */
+  been() { return read(K.been, []); },
+  isBeen(id) { return this.been().includes(id); },
+  toggleBeen(id) { const s = this.been(), on = !s.includes(id); write(K.been, on ? [id, ...s] : s.filter(x => x !== id)); emit(); return on; },
+  quiz() { return read(K.quiz, {}); },
+  setQuiz(id, n) { const q = this.quiz(); if ((q[id] || 0) < n) { q[id] = n; write(K.quiz, q); emit(); } },
+  snapshot() { return { saved: this.saved(), trips: read(K.trips, []), been: this.been(), quiz: this.quiz() }; },
   merge(c) { /* on sign-in: union of this phone and the account; newer trip wins */
     const m = new Map(); [...(c.trips || []), ...read(K.trips, [])].forEach(t => { const o = m.get(t.id); if (!o || (t.updated || 0) > (o.updated || 0)) m.set(t.id, t); });
-    write(K.saved, [...new Set([...(c.saved || []), ...this.saved()])]); write(K.trips, [...m.values()]); emit();
+    write(K.saved, [...new Set([...(c.saved || []), ...this.saved()])]); write(K.trips, [...m.values()]);
+    write(K.been, [...new Set([...(c.been || []), ...this.been()])]);
+    const q = { ...(c.quiz || {}) }; Object.entries(this.quiz()).forEach(([k, v]) => { if ((q[k] || 0) < v) q[k] = v; }); write(K.quiz, q); emit();
   },
   clearAll() { Object.values(K).forEach(k => { try { localStorage.removeItem(k); } catch {} }); emit(); }
 };

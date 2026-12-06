@@ -1,4 +1,4 @@
-/* goIRL content: Maharashtra, batch 1. Edit here or in the admin dashboard. Photos: Wikimedia Commons, credited on each place page.
+/* goIRL content: Maharashtra, batches 1 and 2. Edit here or in the admin dashboard. Photos: Wikimedia Commons, credited on each place page.
    Distances (cityKm) are straight-line kilometres to the nearest major city. */
 export const DESTINATIONS=[
 {
@@ -75,6 +75,37 @@ export const DESTINATIONS=[
 "by": "Vyacheslav Argenberg",
 "w": 3072,
 "h": 2048
+},
+"months": "222100111222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [
+{
+"n": "Ellora Ajanta festival of music and dance",
+"w": "held in some winters; check MTDC"
+}
+],
+"spots": [
+{
+"n": "Ajanta viewpoint",
+"t": "the whole horseshoe at once"
+},
+{
+"n": "Cave 1 facade",
+"t": "morning light"
+}
+],
+"quiz": {
+"q": "Who rediscovered Ajanta in 1819?",
+"o": [
+"A British cavalry officer out hunting",
+"A Mughal prince",
+"A French archaeologist"
+],
+"a": 0
 }
 },
 {
@@ -152,6 +183,37 @@ export const DESTINATIONS=[
 "by": "Vyacheslav Argenberg",
 "w": 3072,
 "h": 2048
+},
+"months": "222100011222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [
+{
+"n": "Ellora Ajanta festival of music and dance",
+"w": "held in some winters; check MTDC"
+}
+],
+"spots": [
+{
+"n": "Kailasa temple rim path",
+"t": "look down into the temple"
+},
+{
+"n": "Cave 10 Vishwakarma",
+"t": "the ribbed ceiling"
+}
+],
+"quiz": {
+"q": "How was the Kailasa temple made?",
+"o": [
+"Carved downward out of one rock",
+"Built from stone blocks",
+"Cast in lime concrete"
+],
+"a": 0
 }
 },
 {
@@ -227,6 +289,37 @@ export const DESTINATIONS=[
 "by": "Aak.jain54",
 "w": 3919,
 "h": 2352
+},
+"months": "222100011222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [
+{
+"n": "Chand Minar",
+"t": "from the entrance lawn"
+},
+{
+"n": "Summit pavilion",
+"t": "the plain at sunset"
+}
+],
+"trek": {
+"base": "Fort entrance",
+"up": "About 1 hour to the top",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "What was Daulatabad called before 1327?",
+"o": [
+"Devagiri",
+"Raigad",
+"Bijapur"
+],
+"a": 0
 }
 },
 {
@@ -297,6 +390,50 @@ export const DESTINATIONS=[
 "by": "Gbaadkar",
 "w": 4320,
 "h": 2432
+},
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [
+{
+"n": "Shivrajyabhishek Din",
+"w": "coronation anniversary, early June"
+},
+{
+"n": "Shiv Jayanti",
+"w": "19 February, celebrated on forts with flags and processions"
+}
+],
+"spots": [
+{
+"n": "Takmak Tok",
+"t": "the valley drop"
+},
+{
+"n": "Maha Darwaja",
+"t": "from the path below"
+},
+{
+"n": "Holi cha Maal",
+"t": "the throne area"
+}
+],
+"trek": {
+"base": "Pachad or Chitt Darwaja",
+"up": "1.5 to 2 hours on foot, or the ropeway",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "What happened at Raigad in 1674?",
+"o": [
+"Shivaji Maharaj's coronation",
+"A great earthquake",
+"The British took the fort"
+],
+"a": 0
 }
 },
 {
@@ -371,6 +508,41 @@ export const DESTINATIONS=[
 "by": "Vasukrishnan57",
 "w": 3264,
 "h": 2448
+},
+"months": "222100011222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [
+{
+"n": "Ganeshotsav",
+"w": "August or September"
+},
+{
+"n": "Sawai Gandharva music festival",
+"w": "December, in Pune"
+}
+],
+"spots": [
+{
+"n": "Dilli Darwaja",
+"t": "the spiked gate"
+},
+{
+"n": "Lotus fountain",
+"t": "inside the walls"
+}
+],
+"quiz": {
+"q": "What destroyed most of Shaniwar Wada in 1828?",
+"o": [
+"A fire",
+"A flood",
+"An earthquake"
+],
+"a": 0
 }
 },
 {
@@ -439,6 +611,33 @@ export const DESTINATIONS=[
 "by": "Plokhande",
 "w": 4320,
 "h": 3240
+},
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [
+{
+"n": "Rajapuri jetty",
+"t": "the fort across the water"
+},
+{
+"n": "Ramparts",
+"t": "cannons facing the sea"
+}
+],
+"quiz": {
+"q": "Who held Janjira for centuries?",
+"o": [
+"The Siddis",
+"The Portuguese",
+"The Dutch"
+],
+"a": 0
 }
 },
 {
@@ -514,6 +713,38 @@ export const DESTINATIONS=[
 "by": "Aparnavenugopal",
 "w": 3696,
 "h": 2448
+},
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [
+{
+"n": "Shiv Jayanti",
+"w": "19 February, celebrated on forts with flags and processions"
+}
+],
+"spots": [
+{
+"n": "Malvan jetty",
+"t": "the fort from the shore"
+},
+{
+"n": "Ramparts",
+"t": "reef and clear water"
+}
+],
+"quiz": {
+"q": "When was Sindhudurg built?",
+"o": [
+"1664 to 1667",
+"1857",
+"Around 900 CE"
+],
+"a": 0
 }
 },
 {
@@ -580,6 +811,41 @@ export const DESTINATIONS=[
 "by": "Jawahar Soneji",
 "w": 4000,
 "h": 3000
+},
+"months": "222110000122",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [
+{
+"n": "Elephanta and Kala Ghoda festivals",
+"w": "February"
+},
+{
+"n": "Ganeshotsav",
+"w": "August or September"
+}
+],
+"spots": [
+{
+"n": "Apollo Bunder promenade",
+"t": "the arch with the Taj behind"
+},
+{
+"n": "Ferry deck",
+"t": "the arch from the water"
+}
+],
+"quiz": {
+"q": "Which royal visit was the Gateway built to mark?",
+"o": [
+"King George V and Queen Mary, 1911",
+"Queen Victoria, 1877",
+"The Prince of Wales, 1921"
+],
+"a": 0
 }
 },
 {
@@ -653,6 +919,37 @@ export const DESTINATIONS=[
 "by": "Sailko",
 "w": 4624,
 "h": 3032
+},
+"months": "222111111222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [
+{
+"n": "Ganeshotsav",
+"w": "August or September"
+}
+],
+"spots": [
+{
+"n": "Road divider opposite the facade",
+"t": "the full building"
+},
+{
+"n": "After dark",
+"t": "the coloured lights"
+}
+],
+"quiz": {
+"q": "What was CSMT called first?",
+"o": [
+"Victoria Terminus",
+"Bombay Central",
+"Bori Bunder Palace"
+],
+"a": 0
 }
 },
 {
@@ -727,6 +1024,37 @@ export const DESTINATIONS=[
 "by": "Bernard Gagnon",
 "w": 4580,
 "h": 3005
+},
+"months": "222111111222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [
+{
+"n": "Kala Ghoda Arts Festival",
+"w": "February, next door"
+}
+],
+"spots": [
+{
+"n": "Front lawn",
+"t": "the dome and garden"
+},
+{
+"n": "Central atrium",
+"t": "looking up"
+}
+],
+"quiz": {
+"q": "What was the museum building used as before it opened?",
+"o": [
+"A military hospital",
+"A railway office",
+"A palace"
+],
+"a": 0
 }
 },
 {
@@ -803,6 +1131,42 @@ export const DESTINATIONS=[
 "by": "DesiBoy101",
 "w": 4000,
 "h": 3000
+},
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [
+{
+"n": "Shiv Jayanti",
+"w": "19 February, celebrated on forts with flags and processions"
+}
+],
+"spots": [
+{
+"n": "Kalyan Darwaza",
+"t": "the old gate"
+},
+{
+"n": "Zunjar Buruj",
+"t": "the Sahyadri ridges"
+}
+],
+"trek": {
+"base": "Atkarwadi or Kondhanpur",
+"up": "1.5 to 2 hours on foot",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "Who died recapturing Sinhagad in 1670?",
+"o": [
+"Tanaji Malusare",
+"Baji Prabhu Deshpande",
+"Afzal Khan"
+],
+"a": 0
 }
 },
 {
@@ -878,6 +1242,42 @@ export const DESTINATIONS=[
 "by": "Rox-zee",
 "w": 4096,
 "h": 3072
+},
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [
+{
+"n": "Navratri at the summit shrine",
+"w": "September or October"
+}
+],
+"spots": [
+{
+"n": "Summit shrine",
+"t": "sunrise"
+},
+{
+"n": "Iron ladders",
+"t": "the climbers on the rock"
+}
+],
+"trek": {
+"base": "Bari village",
+"up": "3 to 4 hours up",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "How high is Kalsubai?",
+"o": [
+"About 1,646 m",
+"About 900 m",
+"About 2,500 m"
+],
+"a": 0
 }
 },
 {
@@ -954,6 +1354,41 @@ export const DESTINATIONS=[
 "by": "Vikram Bhimbar",
 "w": 2592,
 "h": 1944
+},
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [
+{
+"n": "Konkan Kada",
+"t": "sunset off the cliff"
+},
+{
+"n": "Kedareshwar cave",
+"t": "the linga in water"
+},
+{
+"n": "Taramati peak",
+"t": "the whole plateau"
+}
+],
+"trek": {
+"base": "Pachnai (easiest) or Khireshwar",
+"up": "3 to 4 hours up",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "What is Konkan Kada?",
+"o": [
+"A huge overhanging cliff",
+"A waterfall",
+"A temple gate"
+],
+"a": 0
 }
 },
 {
@@ -1028,6 +1463,37 @@ export const DESTINATIONS=[
 "by": "Ccmarathe",
 "w": 2675,
 "h": 1792
+},
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [
+{
+"n": "Carved staircase",
+"t": "from directly below"
+},
+{
+"n": "Summit",
+"t": "the Trimbak range"
+}
+],
+"trek": {
+"base": "Harshewadi or Nirgudpada",
+"up": "1.5 to 2 hours up",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "What is Harihar famous for?",
+"o": [
+"Steps carved almost straight up a rock face",
+"A sea gate",
+"Painted caves"
+],
+"a": 0
 }
 },
 {
@@ -1103,6 +1569,37 @@ export const DESTINATIONS=[
 "by": "Koushik 7",
 "w": 6000,
 "h": 4000
+},
+"months": "000000012100",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [
+{
+"n": "The bloom itself",
+"w": "late August to early October"
+}
+],
+"spots": [
+{
+"n": "Main flower meadows",
+"t": "early morning light"
+},
+{
+"n": "Kumudini lake",
+"t": "water lilies"
+}
+],
+"quiz": {
+"q": "When is Kaas in bloom?",
+"o": [
+"Late August to early October",
+"April and May",
+"December"
+],
+"a": 0
 }
 },
 {
@@ -1174,6 +1671,32 @@ export const DESTINATIONS=[
 "by": "",
 "w": 3264,
 "h": 1836
+},
+"months": "110002222111",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [
+{
+"n": "Main viewing gallery",
+"t": "the tallest falls"
+},
+{
+"n": "Chalkewadi plateau",
+"t": "windmills in the clouds"
+}
+],
+"quiz": {
+"q": "What feeds the Thoseghar falls?",
+"o": [
+"Monsoon rain",
+"A glacier",
+"A dam release"
+],
+"a": 0
 }
 },
 {
@@ -1256,6 +1779,32 @@ export const DESTINATIONS=[
 "by": "NASA",
 "w": 6048,
 "h": 4032
+},
+"months": "221000111222",
+"food": [
+"Shev bhaji",
+"Zunka bhakar",
+"Vidarbha-style spicy dal"
+],
+"fest": [],
+"spots": [
+{
+"n": "Rim viewpoint",
+"t": "the full circle of the crater"
+},
+{
+"n": "Daitya Sudan temple",
+"t": "carved walls"
+}
+],
+"quiz": {
+"q": "How was Lonar lake formed?",
+"o": [
+"A meteorite impact",
+"A volcano",
+"A dam"
+],
+"a": 0
 }
 },
 {
@@ -1331,6 +1880,37 @@ export const DESTINATIONS=[
 "by": "",
 "w": 3600,
 "h": 2400
+},
+"months": "110002222111",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [
+{
+"n": "Firefly season",
+"w": "around late May to June"
+}
+],
+"spots": [
+{
+"n": "Umbrella Falls",
+"t": "when the gates are open"
+},
+{
+"n": "Arthur Lake shore",
+"t": "sunset over the hills"
+}
+],
+"quiz": {
+"q": "What glows in the Bhandardara forests before the monsoon?",
+"o": [
+"Fireflies",
+"Mushrooms",
+"Plankton"
+],
+"a": 0
 }
 },
 {
@@ -1406,6 +1986,33 @@ export const DESTINATIONS=[
 "by": "Viraj J Narkar",
 "w": 4096,
 "h": 2304
+},
+"months": "110002222111",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [
+{
+"n": "Amboli waterfall",
+"t": "right by the road"
+},
+{
+"n": "Sunset Point",
+"t": "the valley in mist"
+}
+],
+"quiz": {
+"q": "Amboli is known among naturalists for its...",
+"o": [
+"Frogs and endemic species",
+"Snow leopards",
+"Coral reefs"
+],
+"a": 0
 }
 },
 {
@@ -1480,6 +2087,33 @@ export const DESTINATIONS=[
 "by": "Asifkhan31416",
 "w": 5184,
 "h": 3456
+},
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [
+{
+"n": "Devbagh sangam",
+"t": "river meets sea"
+},
+{
+"n": "Tarkarli beach",
+"t": "sunset"
+}
+],
+"quiz": {
+"q": "What makes Tarkarli special on this coast?",
+"o": [
+"Clear water for diving",
+"Black sand",
+"Glaciers"
+],
+"a": 0
 }
 },
 {
@@ -1554,6 +2188,43 @@ export const DESTINATIONS=[
 "by": "Vaibhav Dautkhani",
 "w": 5184,
 "h": 3456
+},
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings",
+"Ratnagiri Alphonso mangoes in April and May"
+],
+"fest": [
+{
+"n": "Ganeshotsav",
+"w": "August or September"
+},
+{
+"n": "Maghi Ganesh Jayanti",
+"w": "January or February"
+}
+],
+"spots": [
+{
+"n": "Temple from the beach",
+"t": "evening light"
+},
+{
+"n": "Hill pradakshina path",
+"t": "the sea from above"
+}
+],
+"quiz": {
+"q": "The Ganesha idol here is said to face which way?",
+"o": [
+"West",
+"North",
+"East"
+],
+"a": 0
 }
 },
 {
@@ -1619,6 +2290,29 @@ export const DESTINATIONS=[
 "by": "Mayur.thakare",
 "w": 2816,
 "h": 2112
+},
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [
+{
+"n": "Kashid beach",
+"t": "sunset through the casuarinas"
+}
+],
+"quiz": {
+"q": "How can you reach the Kashid coast from Mumbai besides the road?",
+"o": [
+"Ferry to Mandwa",
+"A cable car",
+"A seaplane only"
+],
+"a": 0
 }
 },
 {
@@ -1694,6 +2388,32 @@ export const DESTINATIONS=[
 "by": "Ajinkya Vishwekar",
 "w": 4611,
 "h": 2978
+},
+"months": "222221000122",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [
+{
+"n": "Tadoba lake",
+"t": "crocodiles and birds"
+},
+{
+"n": "Telia lake",
+"t": "tigers at the water"
+}
+],
+"quiz": {
+"q": "When did Tadoba become a national park?",
+"o": [
+"1955",
+"1995",
+"2010"
+],
+"a": 0
 }
 },
 {
@@ -1770,6 +2490,32 @@ export const DESTINATIONS=[
 "by": "Rishabh Tatiraju",
 "w": 3648,
 "h": 2432
+},
+"months": "222220001222",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [
+{
+"n": "Arthur's Seat",
+"t": "the deep valley"
+},
+{
+"n": "Venna Lake",
+"t": "sunset boating"
+}
+],
+"quiz": {
+"q": "Which great river begins at Mahabaleshwar?",
+"o": [
+"Krishna",
+"Godavari",
+"Narmada"
+],
+"a": 0
 }
 },
 {
@@ -1845,6 +2591,32 @@ export const DESTINATIONS=[
 "by": "Anurag Singh",
 "w": 4896,
 "h": 3672
+},
+"months": "110002222111",
+"food": [
+"Chikki, nut and jaggery brittle",
+"Fudge",
+"Vada pav at the ghat stalls"
+],
+"fest": [],
+"spots": [
+{
+"n": "Tiger's Point",
+"t": "clouds filling the valley"
+},
+{
+"n": "Karla chaitya",
+"t": "inside the hall"
+}
+],
+"quiz": {
+"q": "Lonavala is famous for which sweet?",
+"o": [
+"Chikki",
+"Rasgulla",
+"Petha"
+],
+"a": 0
 }
 },
 {
@@ -1912,6 +2684,1961 @@ export const DESTINATIONS=[
 "by": "Puneets26",
 "w": 5464,
 "h": 3070
+},
+"months": "222100000122",
+"food": [
+"Local wines and grape juice",
+"Nashik misal",
+"Sabudana vada"
+],
+"fest": [
+{
+"n": "SulaFest",
+"w": "usually early in the year"
+},
+{
+"n": "Grape harvest",
+"w": "January to March"
+}
+],
+"spots": [
+{
+"n": "Vineyard rows",
+"t": "golden hour"
+},
+{
+"n": "Godavari ghats",
+"t": "evening aarti"
+}
+],
+"quiz": {
+"q": "Nashik is often called India's...",
+"o": [
+"Wine capital",
+"Tea capital",
+"Silk capital"
+],
+"a": 0
+}
+},
+{
+"id": "karla-caves",
+"name": "Karla Caves",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "heritage",
+"lat": 18.7834,
+"lng": 73.4708,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "The grandest Buddhist prayer hall cut in rock",
+"intro": "Buddhist caves on a hill near Lonavala, crowned by a vast chaitya hall with its original wooden ribs still in the roof.",
+"story": "Monks and merchants on the trade route through the Bor Ghat paid for these caves around 2,000 years ago. The Great Chaitya, finished around 120 CE, is the largest rock-cut prayer hall of its kind in India.\n\nAt the entrance stands the temple of Ekvira Devi, the family goddess of Maharashtra's Koli fishing community, so the hill is busy with pilgrims too.",
+"todo": [
+"Walk the length of the Great Chaitya to the stupa",
+"Look up at the teak ribs in the vaulted ceiling",
+"Find the carved couples and elephants on the facade",
+"Visit the Ekvira Devi temple at the entrance"
+],
+"facts": [
+"The wooden ribs inside the hall are believed to be original, close to 2,000 years old.",
+"Inscriptions on the pillars name the donors, including traders described as Yavanas, a word for Greeks and other westerners."
+],
+"tips": [
+"About 350 steps lead up from the parking.",
+"Bhaja Caves are across the valley; see both in a morning."
+],
+"season": "October to March",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 50,
+"imgs": [
+{
+"f": "Karla_caves.jpg",
+"p": "4/48/Karla_caves.jpg",
+"by": "Mrig123",
+"w": 4885,
+"h": 3378
+},
+{
+"f": "026_Chaitya,_Columns_and_Roofing_(33693015845).jpg",
+"p": "3/36/026_Chaitya,_Columns_and_Roofing_(33693015845).jpg",
+"by": "",
+"w": 5842,
+"h": 3895
+},
+{
+"f": "007_Viharas,_Chaitya_and_Pillar_(33536804462).jpg",
+"p": "e/ee/007_Viharas,_Chaitya_and_Pillar_(33536804462).jpg",
+"by": "",
+"w": 5605,
+"h": 3737
+},
+{
+"f": "101_Inside_the_Chaitya_Hall_(32879689183).jpg",
+"p": "a/ad/101_Inside_the_Chaitya_Hall_(32879689183).jpg",
+"by": "",
+"w": 5660,
+"h": 2830
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Karla_caves.jpg",
+"p": "4/48/Karla_caves.jpg",
+"by": "Mrig123",
+"w": 4885,
+"h": 3378
+},
+"months": "222100011222",
+"food": [
+"Chikki",
+"Vada pav at the ghat stalls",
+"Pithla bhakri"
+],
+"fest": [
+{
+"n": "Ekvira Devi yatra",
+"w": "Chaitra, around March or April"
+},
+{
+"n": "Navratri",
+"w": "September or October"
+}
+],
+"spots": [
+{
+"n": "Chaitya entrance",
+"t": "the carved facade"
+},
+{
+"n": "Inside the hall",
+"t": "the wooden ribs"
+}
+],
+"quiz": {
+"q": "What is unusual about the Karla chaitya roof?",
+"o": [
+"Its teak ribs are about 2,000 years old",
+"It is made of glass",
+"It was added in 1950"
+],
+"a": 0
+}
+},
+{
+"id": "lohagad",
+"name": "Lohagad",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "forts",
+"lat": 18.7106,
+"lng": 73.4859,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "The Iron Fort and its scorpion's tail",
+"intro": "A big, easy-to-reach hill fort near Lonavala with four grand gates and a long, narrow ridge called the Scorpion's Tail.",
+"story": "Lohagad means Iron Fort. Shivaji Maharaj captured it in 1648, had to hand it to the Mughals under the Treaty of Purandar in 1665, and took it back in 1670.\n\nIn the late 18th century the Peshwa minister Nana Phadnavis lived here for a time and built a large water tank and a stepwell on the fort.",
+"todo": [
+"Walk through the four gates on the climb",
+"Follow the ridge out to Vinchu Kata, the Scorpion's Tail",
+"Look across at Visapur fort and Pawna lake",
+"Combine with Bhaja Caves on the way up"
+],
+"facts": [
+"Its four gates are named Ganesh, Narayan, Hanuman and Maha Darwaja.",
+"Visapur, the fort next door, sits higher and was built to keep an eye on Lohagad."
+],
+"tips": [
+"One of the easiest forts for first-timers.",
+"Very crowded on monsoon weekends."
+],
+"season": "June to February",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Pune",
+"cityKm": 44,
+"imgs": [
+{
+"f": "Top_view_of_Lohagad_Fort.jpg",
+"p": "a/a5/Top_view_of_Lohagad_Fort.jpg",
+"by": "Chincholkar",
+"w": 5184,
+"h": 3888
+},
+{
+"f": "Lohagad_Fort,_A_view_from_Top.jpg",
+"p": "c/c0/Lohagad_Fort,_A_view_from_Top.jpg",
+"by": "Swayamjeet201",
+"w": 4032,
+"h": 3024
+},
+{
+"f": "Lohagad_fort.jpg",
+"p": "4/4a/Lohagad_fort.jpg",
+"by": "Deepak kaushik",
+"w": 3264,
+"h": 2448
+},
+{
+"f": "Bastions_of_Lohagad_Fort_2.jpg",
+"p": "c/ce/Bastions_of_Lohagad_Fort_2.jpg",
+"by": "",
+"w": 4928,
+"h": 3264
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Top_view_of_Lohagad_Fort.jpg",
+"p": "a/a5/Top_view_of_Lohagad_Fort.jpg",
+"by": "Chincholkar",
+"w": 5184,
+"h": 3888
+},
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish",
+"Chikki in Lonavala"
+],
+"fest": [
+{
+"n": "Shiv Jayanti",
+"w": "19 February, celebrated on forts with flags and processions"
+}
+],
+"spots": [
+{
+"n": "Vinchu Kata",
+"t": "the ridge from above"
+},
+{
+"n": "Maha Darwaja",
+"t": "the gates in a row"
+}
+],
+"trek": {
+"base": "Lohagadwadi (or Malavli station)",
+"up": "1 hour from Lohagadwadi",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "What does Lohagad mean?",
+"o": [
+"Iron Fort",
+"Lion Fort",
+"Sea Fort"
+],
+"a": 0
+}
+},
+{
+"id": "torna",
+"name": "Torna Fort",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "forts",
+"lat": 18.2764,
+"lng": 73.6228,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "The first fort of the Maratha kingdom",
+"intro": "The highest fort in Pune district and the first one Shivaji Maharaj captured, as a teenager, around 1646.",
+"story": "Torna, also called Prachandagad, sits on a long, sharp ridge above the Velhe valley. Capturing it was the first step in building the Maratha kingdom.\n\nLegend says treasure was found while repairing the fort, and it was used to build Rajgad on the neighbouring hill.",
+"todo": [
+"Climb from Velhe through the Bini and Kothi gates",
+"Look out from Budhla Machi, the pot-shaped spur",
+"See Zunjar Machi from above; only experienced climbers go down",
+"Trek on to Rajgad along the ridge if you have two days"
+],
+"facts": [
+"Torna stands about 1,400 m high, the highest fort in Pune district.",
+"Shivaji Maharaj was about 16 when he took it."
+],
+"tips": [
+"The last stretch has rock patches with railings.",
+"Start early; there is little shade."
+],
+"season": "July to February",
+"dur": "A full day",
+"diff": "Moderate to hard",
+"city": "Pune",
+"cityKm": 37,
+"imgs": [
+{
+"f": "Torna_fort1.jpg",
+"p": "8/8b/Torna_fort1.jpg",
+"by": "Bhuppigraphy",
+"w": 5511,
+"h": 3674
+},
+{
+"f": "View_While_Climbing_Torna_Fort.jpg",
+"p": "b/be/View_While_Climbing_Torna_Fort.jpg",
+"by": "Vaibhavthegreat",
+"w": 3766,
+"h": 2022
+},
+{
+"f": "A_view_of_torna_fort_from_Zunjar_machi.jpg",
+"p": "7/77/A_view_of_torna_fort_from_Zunjar_machi.jpg",
+"by": "Pushpak14795",
+"w": 4160,
+"h": 2340
+},
+{
+"f": "Torna_fort_gate.jpg",
+"p": "4/46/Torna_fort_gate.jpg",
+"by": "Dheelar khan",
+"w": 4320,
+"h": 3240
+}
+],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": {
+"f": "Torna_fort1.jpg",
+"p": "8/8b/Torna_fort1.jpg",
+"by": "Bhuppigraphy",
+"w": 5511,
+"h": 3674
+},
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [
+{
+"n": "Shiv Jayanti",
+"w": "19 February, celebrated on forts with flags and processions"
+}
+],
+"spots": [
+{
+"n": "Budhla Machi",
+"t": "the long ridge"
+},
+{
+"n": "Summit",
+"t": "Rajgad across the valley"
+}
+],
+"trek": {
+"base": "Velhe village",
+"up": "2 to 3 hours up",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "Why is Torna special?",
+"o": [
+"It was the first fort Shivaji Maharaj captured",
+"It is on an island",
+"It has painted caves"
+],
+"a": 0
+}
+},
+{
+"id": "rajgad",
+"name": "Rajgad",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "forts",
+"lat": 18.2463,
+"lng": 73.6823,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "The first capital of the Marathas, on three ridges",
+"intro": "A huge fort spread over three spurs and a central citadel. It was Shivaji Maharaj's capital for about 26 years before Raigad.",
+"story": "Rajgad, the King's Fort, was the seat of the young Maratha state from the 1640s until the court moved to Raigad in 1674. Shivaji Maharaj's son Rajaram was born here, and his first queen Saibai's samadhi is on the fort.\n\nThree long machis (spurs), Padmavati, Suvela and Sanjeevani, branch out from the Balekilla, the steep citadel in the middle.",
+"todo": [
+"Climb to the Balekilla, the citadel, for 360-degree views",
+"Walk out along Sanjeevani Machi and its double walls",
+"See the Padmavati temple and lake",
+"Camp overnight; sunrise over Torna is famous"
+],
+"facts": [
+"Sanjeevani Machi has two rows of walls with a passage between them, a rare design.",
+"From the top you can see Torna, Sinhagad and Purandar on a clear day."
+],
+"tips": [
+"The Balekilla climb has exposed rock sections.",
+"Stay in the temple or carry a tent; there are no hotels."
+],
+"season": "July to February",
+"dur": "1 to 2 days",
+"diff": "Moderate to hard",
+"city": "Pune",
+"cityKm": 36,
+"imgs": [
+{
+"f": "Bali_Khila_Rajgad_Maharashtra.jpg",
+"p": "7/73/Bali_Khila_Rajgad_Maharashtra.jpg",
+"by": "Cj.samson",
+"w": 4746,
+"h": 2471
+},
+{
+"f": "Rajagad_fort_bale_killa.jpg",
+"p": "c/cd/Rajagad_fort_bale_killa.jpg",
+"by": "Ganesh suresh salunke",
+"w": 4000,
+"h": 3000
+},
+{
+"f": "Rajgad_Fort_01.jpg",
+"p": "a/a5/Rajgad_Fort_01.jpg",
+"by": "",
+"w": 4896,
+"h": 3672
+},
+{
+"f": "Rajgad_Fort_Maharashtra.jpg",
+"p": "f/fe/Rajgad_Fort_Maharashtra.jpg",
+"by": "Sachinshelar486",
+"w": 3264,
+"h": 2448
+}
+],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Bali_Khila_Rajgad_Maharashtra.jpg",
+"p": "7/73/Bali_Khila_Rajgad_Maharashtra.jpg",
+"by": "Cj.samson",
+"w": 4746,
+"h": 2471
+},
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [
+{
+"n": "Shiv Jayanti",
+"w": "19 February, celebrated on forts with flags and processions"
+}
+],
+"spots": [
+{
+"n": "Balekilla",
+"t": "sunrise over Torna"
+},
+{
+"n": "Sanjeevani Machi",
+"t": "the double walls"
+}
+],
+"trek": {
+"base": "Gunjavane or Pali village",
+"up": "2.5 to 3.5 hours up",
+"water": "Carry at least 2 litres; water on top comes from old rock cisterns and is not always safe to drink."
+},
+"quiz": {
+"q": "Rajgad was the Maratha capital for about how long?",
+"o": [
+"26 years",
+"2 years",
+"100 years"
+],
+"a": 0
+}
+},
+{
+"id": "bhimashankar",
+"name": "Bhimashankar",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "spiritual",
+"lat": 19.0719,
+"lng": 73.5357,
+"interests": [
+"spirituality",
+"nature",
+"adventure"
+],
+"tagline": "A Jyotirlinga in the forest, home of the giant squirrel",
+"intro": "One of the twelve Jyotirlinga temples of Shiva, deep in a wildlife sanctuary at the source of the Bhima river.",
+"story": "The stone temple sits in a hollow on the Sahyadri crest. It shows the Nagara style, with an 18th-century hall added in the Peshwa era.\n\nAround it lies the Bhimashankar Wildlife Sanctuary, a stronghold of the Indian giant squirrel, or shekru, Maharashtra's state animal.",
+"todo": [
+"Visit the temple early, before the queues",
+"Walk to Gupt Bhimashankar, where the Bhima river begins",
+"Look for the giant squirrel in the forest canopy",
+"Trek up from Khandas village if you are fit"
+],
+"facts": [
+"The Indian giant squirrel can be close to a metre long, tail included.",
+"The Bhima river that starts here flows past Pandharpur."
+],
+"tips": [
+"Mondays and Mahashivratri bring huge crowds.",
+"Roads are misty and slow in the monsoon."
+],
+"season": "Open all year; August to February is best",
+"dur": "Half a day to a full day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 69,
+"imgs": [
+{
+"f": "Bhimashankar_temple_front.jpg",
+"p": "0/09/Bhimashankar_temple_front.jpg",
+"by": "Mechatron00",
+"w": 4896,
+"h": 3672
+},
+{
+"f": "Bhimashankar_temple.JPG",
+"p": "1/17/Bhimashankar_temple.JPG",
+"by": "Pradeep245",
+"w": 3072,
+"h": 2304
+},
+{
+"f": "Bhimashankar_temple,_Maharashtra.JPG",
+"p": "a/a7/Bhimashankar_temple,_Maharashtra.JPG",
+"by": "",
+"w": 2592,
+"h": 1944
+},
+{
+"f": "Pune_bhimashankar_way_10.jpg",
+"p": "d/d9/Pune_bhimashankar_way_10.jpg",
+"by": "Sumit Sarswat",
+"w": 4864,
+"h": 2736
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Bhimashankar_temple_front.jpg",
+"p": "0/09/Bhimashankar_temple_front.jpg",
+"by": "Mechatron00",
+"w": 4896,
+"h": 3672
+},
+"months": "222111122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [
+{
+"n": "Mahashivratri",
+"w": "February or March"
+},
+{
+"n": "Shravan Mondays",
+"w": "July or August"
+}
+],
+"spots": [
+{
+"n": "Temple courtyard",
+"t": "the stone spire"
+},
+{
+"n": "Forest trail",
+"t": "giant squirrels in the canopy"
+}
+],
+"quiz": {
+"q": "Which animal is Bhimashankar's forest known for?",
+"o": [
+"Indian giant squirrel",
+"Snow leopard",
+"Asiatic lion"
+],
+"a": 0
+}
+},
+{
+"id": "aga-khan-palace",
+"name": "Aga Khan Palace",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "museums",
+"lat": 18.5524,
+"lng": 73.9015,
+"interests": [
+"heritage"
+],
+"tagline": "Where Gandhi was held during Quit India",
+"intro": "An arched Italianate palace in Pune that became a prison for Mahatma Gandhi and is now a memorial to him and Kasturba.",
+"story": "Sultan Muhammed Shah Aga Khan III built the palace in 1892. During the Quit India movement in 1942, the British held Gandhi, Kasturba Gandhi and Gandhi's secretary Mahadev Desai here.\n\nBoth Kasturba and Mahadev Desai died during the detention, and their memorials stand in the garden. The palace was given to India in 1969.",
+"todo": [
+"See the rooms where Gandhi stayed, kept as they were",
+"Visit the memorials of Kasturba Gandhi and Mahadev Desai",
+"Walk the gardens and the arched verandas",
+"Browse the khadi shop on the grounds"
+],
+"facts": [
+"Part of Gandhi's ashes is kept in a memorial here.",
+"The palace is said to have been built to give work to people hit by famine."
+],
+"tips": [
+"Allow an hour; it is in the city, near Yerawada."
+],
+"season": "Open all year",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 6,
+"imgs": [
+{
+"f": "Aga_Khan_Palace_,Pune.jpg",
+"p": "6/6e/Aga_Khan_Palace_,Pune.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
+{
+"f": "Aagakhan_Palace.jpg",
+"p": "7/77/Aagakhan_Palace.jpg",
+"by": "",
+"w": 4752,
+"h": 3168
+},
+{
+"f": "Aga_Khan_Palace_Front_View.jpg",
+"p": "2/28/Aga_Khan_Palace_Front_View.jpg",
+"by": "Astrofile",
+"w": 3046,
+"h": 2422
+},
+{
+"f": "Aaga_Khan_Palace_Pune_By_Neha_Shrivastava_01.JPG",
+"p": "1/14/Aaga_Khan_Palace_Pune_By_Neha_Shrivastava_01.JPG",
+"by": "Neha Shrivastava",
+"w": 3072,
+"h": 2048
+}
+],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Aga_Khan_Palace_,Pune.jpg",
+"p": "6/6e/Aga_Khan_Palace_,Pune.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
+"months": "222111111222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [
+{
+"n": "Gandhi Jayanti",
+"w": "2 October"
+},
+{
+"n": "Martyrs' Day",
+"w": "30 January"
+}
+],
+"spots": [
+{
+"n": "Front lawn",
+"t": "the arched facade"
+},
+{
+"n": "Veranda",
+"t": "the long arches"
+}
+],
+"quiz": {
+"q": "Who was held here during Quit India?",
+"o": [
+"Mahatma Gandhi",
+"Shivaji Maharaj",
+"Rabindranath Tagore"
+],
+"a": 0
+}
+},
+{
+"id": "pratapgad",
+"name": "Pratapgad",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "forts",
+"lat": 17.9361,
+"lng": 73.5772,
+"interests": [
+"heritage",
+"mountains"
+],
+"tagline": "The fort of the famous 1659 duel",
+"intro": "A mountain fort near Mahabaleshwar where Shivaji Maharaj defeated the Bijapur general Afzal Khan in 1659.",
+"story": "Shivaji Maharaj had Pratapgad built in 1656 to guard the routes between the Konkan and the Deccan. Three years later, Afzal Khan marched against him and the two met below the fort.\n\nShivaji Maharaj killed Afzal Khan at the meeting and his army routed the Bijapur forces in the forests around, a turning point in his rise.",
+"todo": [
+"Climb the steps through the main gate",
+"Visit the Bhavani temple and the statue of Shivaji Maharaj",
+"Walk the ramparts that snake along the hill edge",
+"Combine with Mahabaleshwar the same day"
+],
+"facts": [
+"Pratapgad means Fort of Valour.",
+"The fort stands about 1,080 m above sea level."
+],
+"tips": [
+"A road goes close to the top; the final walk is short."
+],
+"season": "October to May",
+"dur": "2 to 3 hours",
+"diff": "Easy",
+"city": "Pune",
+"cityKm": 71,
+"imgs": [
+{
+"f": "Pratapgad_Fort.JPG",
+"p": "0/09/Pratapgad_Fort.JPG",
+"by": "Shreenath",
+"w": 4320,
+"h": 3240
+},
+{
+"f": "Pratapgad_The_Fort_of_Valour.jpg",
+"p": "c/ca/Pratapgad_The_Fort_of_Valour.jpg",
+"by": "Poorposer",
+"w": 3008,
+"h": 2000
+},
+{
+"f": "Pratapgad_Fort2.JPG",
+"p": "0/01/Pratapgad_Fort2.JPG",
+"by": "Shreenath",
+"w": 4320,
+"h": 3240
+},
+{
+"f": "Massive_Pratapgad_Fort.jpg",
+"p": "3/30/Massive_Pratapgad_Fort.jpg",
+"by": "Sharvarism",
+"w": 3600,
+"h": 5400
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Pratapgad_Fort.JPG",
+"p": "0/09/Pratapgad_Fort.JPG",
+"by": "Shreenath",
+"w": 4320,
+"h": 3240
+},
+"months": "222210001222",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [
+{
+"n": "Shiv Jayanti",
+"w": "19 February, celebrated on forts with flags and processions"
+},
+{
+"n": "Shivpratap Din",
+"w": "anniversary of the 1659 victory, around November"
+}
+],
+"spots": [
+{
+"n": "Ramparts",
+"t": "walls snaking along the hill"
+},
+{
+"n": "Bhavani temple",
+"t": "the old shrine"
+}
+],
+"trek": {
+"base": "Parking below the fort",
+"up": "20 to 30 minutes of steps",
+"water": "Water and snacks are sold near the top."
+},
+"quiz": {
+"q": "Who did Shivaji Maharaj defeat at Pratapgad?",
+"o": [
+"Afzal Khan",
+"Aurangzeb",
+"Tipu Sultan"
+],
+"a": 0
+}
+},
+{
+"id": "panhala",
+"name": "Panhala",
+"state": "Maharashtra",
+"district": "Kolhapur",
+"category": "forts",
+"lat": 16.8095,
+"lng": 74.1096,
+"interests": [
+"heritage",
+"mountains",
+"roadtrips"
+],
+"tagline": "A hill-town fort and an epic night escape",
+"intro": "A large fort with a small town inside, near Kolhapur. It was built around 1200 and later starred in one of Maratha history's great escapes.",
+"story": "The Shilahara king Bhoja II built Panhala between 1178 and 1209. In 1660 Shivaji Maharaj was trapped here by a long siege, and escaped on a rainy night towards Vishalgad.\n\nHis general Baji Prabhu Deshpande held the narrow pass of Ghod Khind behind him with a small force until the guns of Vishalgad signalled that Shivaji Maharaj was safe. Baji Prabhu died there, and the pass is now called Pavan Khind.",
+"todo": [
+"See the Teen Darwaza gate and the huge Ambarkhana granaries",
+"Look out from Sajja Kothi, a pavilion over the valley",
+"Visit the Baji Prabhu Deshpande statue",
+"Walk the Panhala to Pavan Khind trek route in the monsoon (organised groups)"
+],
+"facts": [
+"Panhala means \"home of serpents\", after its winding shape.",
+"One granary, the Ganga Kothi, could hold thousands of tonnes of grain."
+],
+"tips": [
+"Panhala town is a pleasant overnight stop.",
+"The Pavan Khind walk is about 2 days; go with a group."
+],
+"season": "June to February",
+"dur": "Half a day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 18,
+"imgs": [
+{
+"f": "Ambarkhana_of_Fort_Panhala.jpg",
+"p": "4/46/Ambarkhana_of_Fort_Panhala.jpg",
+"by": "Sharvarism",
+"w": 5400,
+"h": 3600
+},
+{
+"f": "Sajja_Kothi_of_Panhala_Fort.jpg",
+"p": "6/61/Sajja_Kothi_of_Panhala_Fort.jpg",
+"by": "Sharvarism",
+"w": 3600,
+"h": 5400
+},
+{
+"f": "A_view_from_Fort_Panhala.jpg",
+"p": "2/24/A_view_from_Fort_Panhala.jpg",
+"by": "",
+"w": 4912,
+"h": 1080
+},
+{
+"f": "Bajiprabhu_Deshpande_Statue_in_Panhala_Fort.JPG",
+"p": "f/fb/Bajiprabhu_Deshpande_Statue_in_Panhala_Fort.JPG",
+"by": "",
+"w": 4320,
+"h": 3240
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Ambarkhana_of_Fort_Panhala.jpg",
+"p": "4/46/Ambarkhana_of_Fort_Panhala.jpg",
+"by": "Sharvarism",
+"w": 5400,
+"h": 3600
+},
+"months": "221001122222",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [
+{
+"n": "Panhala–Pavan Khind trek",
+"w": "July, in memory of the 1660 escape"
+}
+],
+"spots": [
+{
+"n": "Sajja Kothi",
+"t": "the valley view"
+},
+{
+"n": "Teen Darwaza",
+"t": "the triple gate"
+}
+],
+"quiz": {
+"q": "Who held Ghod Khind so Shivaji Maharaj could escape?",
+"o": [
+"Baji Prabhu Deshpande",
+"Tanaji Malusare",
+"Kanhoji Angre"
+],
+"a": 0
+}
+},
+{
+"id": "mahalakshmi-kolhapur",
+"name": "Mahalakshmi Temple",
+"state": "Maharashtra",
+"district": "Kolhapur",
+"category": "spiritual",
+"lat": 16.6949,
+"lng": 74.2244,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "Kolhapur's ancient goddess, touched by the sun",
+"intro": "The temple of Ambabai, Kolhapur's presiding goddess, with Chalukya-era stone carving in the heart of the old city.",
+"story": "Mahalakshmi, known locally as Ambabai, is one of the most important goddess temples in Maharashtra and counted among the Shakti Peethas. The black stone temple has grown over many centuries around an old core with Chalukya-era carvings.\n\nOn a few days each year the setting sun shines through a window straight onto the idol, an event called Kiranotsav.",
+"todo": [
+"Join the evening aarti",
+"See the carved outer walls and the lamp tower",
+"Walk to Rankala lake for sunset",
+"Eat a Kolhapuri thali nearby"
+],
+"facts": [
+"During Kiranotsav the sun's rays move from the goddess's feet up to her face over three days."
+],
+"tips": [
+"Bags and phones may need to be deposited at the entrance.",
+"Weekends and Navratri are very crowded."
+],
+"season": "Open all year; October to February is coolest",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 2,
+"imgs": [
+{
+"f": "Mahalaxmi_Temple,_Kolhapur.jpg",
+"p": "5/53/Mahalaxmi_Temple,_Kolhapur.jpg",
+"by": "Lovelitjadhav",
+"w": 4608,
+"h": 3456
+},
+{
+"f": "Mahalakshmi_temple,_Kolhapur.jpg",
+"p": "e/e9/Mahalakshmi_temple,_Kolhapur.jpg",
+"by": "",
+"w": 3264,
+"h": 2448
+},
+{
+"f": "Mandap,_Mahalaxmi_temple,_Kolhapur_01.JPG",
+"p": "d/d0/Mandap,_Mahalaxmi_temple,_Kolhapur_01.JPG",
+"by": "Dharmadhyaksha",
+"w": 3072,
+"h": 2304
+},
+{
+"f": "Deepstambh,_Mahalaxmi_temple,_Kolhapur.JPG",
+"p": "c/cc/Deepstambh,_Mahalaxmi_temple,_Kolhapur.JPG",
+"by": "Dharmadhyaksha",
+"w": 3072,
+"h": 2304
+}
+],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Mahalaxmi_Temple,_Kolhapur.jpg",
+"p": "5/53/Mahalaxmi_Temple,_Kolhapur.jpg",
+"by": "Lovelitjadhav",
+"w": 4608,
+"h": 3456
+},
+"months": "222111111222",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [
+{
+"n": "Kiranotsav",
+"w": "late January to early February, and November"
+},
+{
+"n": "Navratri",
+"w": "September or October"
+}
+],
+"spots": [
+{
+"n": "Outer walls",
+"t": "the carvings"
+},
+{
+"n": "Rankala lake",
+"t": "sunset nearby"
+}
+],
+"quiz": {
+"q": "What is Kiranotsav?",
+"o": [
+"Sun rays falling on the goddess",
+"A boat race",
+"A harvest fair"
+],
+"a": 0
+}
+},
+{
+"id": "elephanta",
+"name": "Elephanta Caves",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "heritage",
+"lat": 18.9633,
+"lng": 72.9315,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "An island of Shiva carvings in Mumbai harbour",
+"intro": "Rock-cut Shiva temples on Gharapuri island, an hour by ferry from the Gateway of India, and a UNESCO World Heritage Site.",
+"story": "The main cave was carved around the 6th century and is a vast hall filled with panels showing stories of Shiva. Its centrepiece is the Trimurti, a giant three-faced bust about 6 m high.\n\nPortuguese sailors named the island after a large stone elephant near the landing. The elephant now stands in Mumbai's Jijamata Udyan.",
+"todo": [
+"Take the ferry from the Gateway of India",
+"Stand before the three-faced Trimurti in Cave 1",
+"Find the panels of Shiva as Nataraja and as Ardhanarishvara",
+"Walk up to the cannon on Cannon Hill"
+],
+"facts": [
+"The caves were listed by UNESCO in 1987.",
+"Locals call the island Gharapuri, \"city of caves\"."
+],
+"tips": [
+"Closed on Mondays.",
+"Ferries stop in rough weather and during the monsoon."
+],
+"season": "November to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 14,
+"imgs": [
+{
+"f": "Trimurti,_Cave_No._1,_Elephanta_Caves_-_1.jpg",
+"p": "9/96/Trimurti,_Cave_No._1,_Elephanta_Caves_-_1.jpg",
+"by": "Ronakshah1990",
+"w": 4950,
+"h": 3456
+},
+{
+"f": "Shiva_Trimurti_@_Elephanta_Caves.jpg",
+"p": "d/de/Shiva_Trimurti_@_Elephanta_Caves.jpg",
+"by": "Ricardo Martins",
+"w": 4272,
+"h": 2848
+},
+{
+"f": "Elephanta,_grotta_1,_rilievi_riferibili_al_400-550_dc_ca.,_parete_sud_con_Ardhanarishvara,_trimurti_e_gangadhara_07_shiva_e_tre_teste.jpg",
+"p": "c/c2/Elephanta,_grotta_1,_rilievi_riferibili_al_400-550_dc_ca.,_parete_sud_con_Ardhanarishvara,_trimurti_e_gangadhara_07_shiva_e_tre_teste.jpg",
+"by": "Sailko",
+"w": 5040,
+"h": 3648
+},
+{
+"f": "Elephanta_Caves_(27804449706).jpg",
+"p": "d/de/Elephanta_Caves_(27804449706).jpg",
+"by": "",
+"w": 3660,
+"h": 2059
+}
+],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Trimurti,_Cave_No._1,_Elephanta_Caves_-_1.jpg",
+"p": "9/96/Trimurti,_Cave_No._1,_Elephanta_Caves_-_1.jpg",
+"by": "Ronakshah1990",
+"w": 4950,
+"h": 3456
+},
+"months": "222210000122",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [
+{
+"n": "Elephanta Festival",
+"w": "February, when held"
+}
+],
+"spots": [
+{
+"n": "Trimurti",
+"t": "the three faces"
+},
+{
+"n": "Cannon Hill",
+"t": "harbour view"
+}
+],
+"quiz": {
+"q": "Why was the island called Elephanta?",
+"o": [
+"A stone elephant near the landing",
+"Wild elephants lived there",
+"Its shape"
+],
+"a": 0
+}
+},
+{
+"id": "matheran",
+"name": "Matheran",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "hills",
+"lat": 18.9866,
+"lng": 73.2707,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "The hill station with no cars",
+"intro": "A small, forested hill station near Mumbai where motor vehicles are banned. You walk, ride a horse or take the toy train.",
+"story": "Matheran was developed as a hill resort by the British in the 1850s. A narrow-gauge railway from Neral opened in 1907 and still climbs the hill.\n\nVehicles are banned in town, so the red-earth paths through the forest are quiet apart from horses and hand-pulled rickshaws.",
+"todo": [
+"Ride the toy train from Neral, when running",
+"Walk to viewpoints like Panorama, Louisa and Echo Point",
+"Watch sunset at Porcupine Point",
+"Buy chikki and fudge in the bazaar"
+],
+"facts": [
+"It is often called Asia's only automobile-free hill station.",
+"The name is usually explained as \"forest on the head\"."
+],
+"tips": [
+"Cars stop at Dasturi; walk or ride from there.",
+"The toy train is often suspended in the monsoon."
+],
+"season": "October to May; June to September for mist",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 42,
+"imgs": [
+{
+"f": "Hill_top_of_matheran.jpg",
+"p": "7/74/Hill_top_of_matheran.jpg",
+"by": "",
+"w": 5152,
+"h": 3864
+},
+{
+"f": "Lord's_ViewPoint_Matheran.jpg",
+"p": "d/de/Lord's_ViewPoint_Matheran.jpg",
+"by": "",
+"w": 4624,
+"h": 3472
+},
+{
+"f": "MHR_train_at_Matheran_Station.jpg",
+"p": "6/6a/MHR_train_at_Matheran_Station.jpg",
+"by": "",
+"w": 8160,
+"h": 4592
+},
+{
+"f": "Matheran_railway_station.jpg",
+"p": "2/26/Matheran_railway_station.jpg",
+"by": "Abhijitsathe",
+"w": 3200,
+"h": 2368
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Hill_top_of_matheran.jpg",
+"p": "7/74/Hill_top_of_matheran.jpg",
+"by": "",
+"w": 5152,
+"h": 3864
+},
+"months": "222220022222",
+"food": [
+"Chikki and fudge",
+"Corn on the cob in the rains",
+"Vada pav at Neral"
+],
+"fest": [],
+"spots": [
+{
+"n": "Panorama Point",
+"t": "sunrise"
+},
+{
+"n": "Louisa Point",
+"t": "the cliffs"
+},
+{
+"n": "Toy train",
+"t": "curves on the line"
+}
+],
+"quiz": {
+"q": "What is banned in Matheran?",
+"o": [
+"Motor vehicles",
+"Horses",
+"Bicycles only"
+],
+"a": 0
+}
+},
+{
+"id": "kolaba-fort",
+"name": "Kolaba Fort",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "forts",
+"lat": 18.6345,
+"lng": 72.8667,
+"interests": [
+"heritage",
+"beaches"
+],
+"tagline": "A sea fort you can walk to at low tide",
+"intro": "A fort on a rock just off Alibag beach. At low tide you can walk across the sand; at high tide it becomes an island.",
+"story": "Shivaji Maharaj ordered Kolaba fortified in 1680, and it later became the main base of Kanhoji Angre, admiral of the Maratha navy, who challenged British, Dutch and Portuguese ships along this coast.\n\nInside are temples, including a Siddhivinayak shrine, and a freshwater well.",
+"todo": [
+"Walk across the sand at low tide",
+"Visit the temples inside the walls",
+"Watch the sunset from Alibag beach",
+"Ride a horse cart along the shore"
+],
+"facts": [
+"The fort has a sweet-water well even though it sits in the sea."
+],
+"tips": [
+"Check the tide timings; the water returns fast.",
+"Reach Alibag by ferry from the Gateway of India to Mandwa."
+],
+"season": "October to May",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 49,
+"imgs": [
+{
+"f": "Kolaba_Fort_-_Alibag.JPG",
+"p": "e/e6/Kolaba_Fort_-_Alibag.JPG",
+"by": "Chirag Upadhyay",
+"w": 4272,
+"h": 2848
+},
+{
+"f": "Alibag_Fort1.JPG",
+"p": "5/59/Alibag_Fort1.JPG",
+"by": "Rakesh Ayilliath",
+"w": 3264,
+"h": 2448
+},
+{
+"f": "Beach_in_alibaug.jpg",
+"p": "8/89/Beach_in_alibaug.jpg",
+"by": "",
+"w": 4160,
+"h": 3120
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Kolaba_Fort_-_Alibag.JPG",
+"p": "e/e6/Kolaba_Fort_-_Alibag.JPG",
+"by": "Chirag Upadhyay",
+"w": 4272,
+"h": 2848
+},
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [
+{
+"n": "Alibag beach",
+"t": "the fort at sunset"
+},
+{
+"n": "Low-tide walk",
+"t": "the fort across the sand"
+}
+],
+"quiz": {
+"q": "How can you reach Kolaba Fort on foot?",
+"o": [
+"Across the sand at low tide",
+"By a bridge",
+"Through a tunnel"
+],
+"a": 0
+}
+},
+{
+"id": "kanheri",
+"name": "Kanheri Caves",
+"state": "Maharashtra",
+"district": "Mumbai Suburban",
+"category": "heritage",
+"lat": 19.2058,
+"lng": 72.9067,
+"interests": [
+"heritage",
+"nature"
+],
+"tagline": "A Buddhist monastery hidden in Mumbai's forest",
+"intro": "More than a hundred rock-cut Buddhist caves inside Sanjay Gandhi National Park, on the edge of Mumbai.",
+"story": "Kanheri was a large monastery for centuries, with caves, water cisterns, stairways and a big chaitya hall. Its carvings, paintings and inscriptions date from about the 1st to the 10th century CE.\n\nThe name comes from the Sanskrit Krishnagiri, \"black mountain\".",
+"todo": [
+"See the chaitya hall of Cave 3 with its giant Buddhas",
+"Climb to the hilltop above the caves for views",
+"Look for the stone benches and water channels",
+"Walk or cycle through the national park"
+],
+"facts": [
+"The monks cut a system of channels and tanks to collect rainwater."
+],
+"tips": [
+"The national park is closed on Mondays.",
+"Go early; it gets hot by noon."
+],
+"season": "October to March; July to September is green",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 15,
+"imgs": [
+{
+"f": "Kanheri_caves1.jpg",
+"p": "7/72/Kanheri_caves1.jpg",
+"by": "",
+"w": 4190,
+"h": 3104
+},
+{
+"f": "Kanheri_Caves_-_cave_n°1.jpg",
+"p": "5/59/Kanheri_Caves_-_cave_n°1.jpg",
+"by": "Patrice78500",
+"w": 4320,
+"h": 3240
+},
+{
+"f": "Kanheri_Caves_1.jpg",
+"p": "4/48/Kanheri_Caves_1.jpg",
+"by": "Nithesh Yashodhar Rai",
+"w": 5184,
+"h": 3456
+},
+{
+"f": "Mumbai_03-2016_91_Kanheri_Caves.jpg",
+"p": "6/65/Mumbai_03-2016_91_Kanheri_Caves.jpg",
+"by": "A.Savin",
+"w": 3648,
+"h": 4560
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Kanheri_caves1.jpg",
+"p": "7/72/Kanheri_caves1.jpg",
+"by": "",
+"w": 4190,
+"h": 3104
+},
+"months": "222100122222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [
+{
+"n": "Buddha Purnima",
+"w": "April or May"
+}
+],
+"spots": [
+{
+"n": "Cave 3 chaitya",
+"t": "the giant Buddhas"
+},
+{
+"n": "Hilltop",
+"t": "the forest and city"
+}
+],
+"quiz": {
+"q": "Where are the Kanheri Caves?",
+"o": [
+"Inside Sanjay Gandhi National Park",
+"On an island",
+"Under the sea"
+],
+"a": 0
+}
+},
+{
+"id": "vijaydurg",
+"name": "Vijaydurg",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "forts",
+"lat": 16.5614,
+"lng": 73.3333,
+"interests": [
+"heritage",
+"beaches"
+],
+"tagline": "The Maratha navy's sea fortress",
+"intro": "A massive sea fort on a headland, the oldest on the Sindhudurg coast and once the base of the Maratha fleet.",
+"story": "Vijaydurg was first built by the Shilahara kings, and Shivaji Maharaj strengthened it with three rows of walls and many towers. Under Kanhoji Angre it was the home port of the Maratha navy.\n\nIts strength earned it the nickname \"Gibraltar of the East\". The British and the Peshwa took it in 1756.",
+"todo": [
+"Walk the triple line of walls",
+"See the cannon balls and the old darbar",
+"Look out over the creek and the beach",
+"Eat Devgad Alphonso mangoes in season"
+],
+"facts": [
+"Local accounts describe an underwater wall off the fort that tore open the hulls of enemy ships."
+],
+"tips": [
+"It is remote; combine with Devgad or Kunkeshwar."
+],
+"season": "October to May",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 98,
+"imgs": [
+{
+"f": "Vijaydurg_Fort_02.jpg",
+"p": "d/d6/Vijaydurg_Fort_02.jpg",
+"by": "",
+"w": 5344,
+"h": 3006
+},
+{
+"f": "Entrance_of_Fort_Vijaydurga.jpg",
+"p": "a/a5/Entrance_of_Fort_Vijaydurga.jpg",
+"by": "",
+"w": 4080,
+"h": 3072
+},
+{
+"f": "Clear_blue_water_surrounding_Vijaydurg_Fort.jpg",
+"p": "2/23/Clear_blue_water_surrounding_Vijaydurg_Fort.jpg",
+"by": "",
+"w": 2304,
+"h": 4096
+}
+],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": {
+"f": "Vijaydurg_Fort_02.jpg",
+"p": "d/d6/Vijaydurg_Fort_02.jpg",
+"by": "",
+"w": 5344,
+"h": 3006
+},
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings",
+"Devgad Alphonso mangoes in April and May"
+],
+"fest": [],
+"spots": [
+{
+"n": "Triple walls",
+"t": "from the headland"
+},
+{
+"n": "Creek side",
+"t": "the fort and boats"
+}
+],
+"quiz": {
+"q": "What was Vijaydurg nicknamed?",
+"o": [
+"Gibraltar of the East",
+"Venice of India",
+"Rome of the Deccan"
+],
+"a": 0
+}
+},
+{
+"id": "jaigad",
+"name": "Jaigad Fort",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "forts",
+"lat": 17.2955,
+"lng": 73.221,
+"interests": [
+"heritage",
+"beaches"
+],
+"tagline": "A cliff fort where the river meets the sea",
+"intro": "A 16th-century fort on a cliff at the mouth of the Shastri river, with a lighthouse nearby and views across the creek.",
+"story": "Jaigad guarded the creek mouth and the trade into the Shastri river. Its walls drop straight to the sea on one side.\n\nIt makes an easy side trip from Ganpatipule, with the Jaigad lighthouse a short walk away.",
+"todo": [
+"Walk the cliff-edge walls",
+"Visit the Jaigad lighthouse",
+"Take the ferry across the creek to Tavsal",
+"Continue to Ganpatipule for the evening"
+],
+"facts": [
+"The fort has a Ganesh temple inside its walls."
+],
+"tips": [
+"Little shade; go in the morning."
+],
+"season": "October to May",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 127,
+"imgs": [
+{
+"f": "Jaigad-Fort-Ratnagiri.JPG",
+"p": "a/a2/Jaigad-Fort-Ratnagiri.JPG",
+"by": "Pradeep717",
+"w": 3648,
+"h": 2736
+},
+{
+"f": "Jaigad_fort_tower.jpg",
+"p": "5/5d/Jaigad_fort_tower.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
+{
+"f": "Temple-Jaigad-Ratnagiri.JPG",
+"p": "1/11/Temple-Jaigad-Ratnagiri.JPG",
+"by": "Pradeep717",
+"w": 3648,
+"h": 2736
+},
+{
+"f": "Jaigad_Fort_-_panoramio_(1).jpg",
+"p": "0/07/Jaigad_Fort_-_panoramio_(1).jpg",
+"by": "",
+"w": 3264,
+"h": 2448
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Jaigad-Fort-Ratnagiri.JPG",
+"p": "a/a2/Jaigad-Fort-Ratnagiri.JPG",
+"by": "Pradeep717",
+"w": 3648,
+"h": 2736
+},
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [
+{
+"n": "Cliff walls",
+"t": "the creek mouth"
+},
+{
+"n": "Jaigad lighthouse",
+"t": "the coast"
+}
+],
+"quiz": {
+"q": "Which river meets the sea at Jaigad?",
+"o": [
+"Shastri",
+"Godavari",
+"Krishna"
+],
+"a": 0
+}
+},
+{
+"id": "trimbakeshwar",
+"name": "Trimbakeshwar",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "spiritual",
+"lat": 19.9322,
+"lng": 73.5306,
+"interests": [
+"spirituality",
+"heritage",
+"mountains"
+],
+"tagline": "The Jyotirlinga at the source of the Godavari",
+"intro": "A black stone Shiva temple, one of the twelve Jyotirlingas, below the Brahmagiri hill where the Godavari river begins.",
+"story": "The present temple was rebuilt in the 18th century by the Peshwa Balaji Bajirao. Its linga is unusual: a hollow holding three small lingas for Brahma, Vishnu and Shiva.\n\nTrimbak is also one of the four sites of the Kumbh Mela, held here once every 12 years at the Kushavarta tank.",
+"todo": [
+"Visit the temple and its carved stone spire",
+"Take a dip or see the Kushavarta kund",
+"Climb Brahmagiri to the source of the Godavari",
+"Pair it with Harihar Fort nearby"
+],
+"facts": [
+"The Godavari, India's second longest river, starts on the hill above the temple."
+],
+"tips": [
+"Expect queues; special-entry passes are sold at the temple.",
+"The next Simhastha Kumbh at Nashik and Trimbak is expected in 2027."
+],
+"season": "Open all year; July to February is greenest",
+"dur": "Half a day",
+"diff": "",
+"city": "Nashik",
+"cityKm": 28,
+"imgs": [
+{
+"f": "Trimbakeshwar_Temple-Nashik-Maharashtra-1.jpg",
+"p": "1/12/Trimbakeshwar_Temple-Nashik-Maharashtra-1.jpg",
+"by": "Abhideo21",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Trimbakeshwar_Temple-Nashik-Maharashtra-2.jpg",
+"p": "e/e6/Trimbakeshwar_Temple-Nashik-Maharashtra-2.jpg",
+"by": "Abhideo21",
+"w": 3899,
+"h": 5848
+},
+{
+"f": "Trimbak_(6362138643).jpg",
+"p": "5/59/Trimbak_(6362138643).jpg",
+"by": "",
+"w": 4272,
+"h": 2848
+},
+{
+"f": "Trimbak_city_in_the_backdrop_of_Brahmagiri_hill.jpg",
+"p": "0/0e/Trimbak_city_in_the_backdrop_of_Brahmagiri_hill.jpg",
+"by": "",
+"w": 2958,
+"h": 1665
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Trimbakeshwar_Temple-Nashik-Maharashtra-1.jpg",
+"p": "1/12/Trimbakeshwar_Temple-Nashik-Maharashtra-1.jpg",
+"by": "Abhideo21",
+"w": 6000,
+"h": 4000
+},
+"months": "222111222222",
+"food": [
+"Sabudana khichdi and vada",
+"Nashik misal",
+"Fresh grapes in season"
+],
+"fest": [
+{
+"n": "Mahashivratri",
+"w": "February or March"
+},
+{
+"n": "Simhastha Kumbh Mela",
+"w": "once every 12 years, next expected 2027"
+}
+],
+"spots": [
+{
+"n": "Temple spire",
+"t": "from the street"
+},
+{
+"n": "Brahmagiri",
+"t": "the town below"
+}
+],
+"quiz": {
+"q": "Which river begins near Trimbakeshwar?",
+"o": [
+"Godavari",
+"Krishna",
+"Bhima"
+],
+"a": 0
+}
+},
+{
+"id": "pandharpur",
+"name": "Pandharpur",
+"state": "Maharashtra",
+"district": "Solapur",
+"category": "spiritual",
+"lat": 17.6787,
+"lng": 75.3311,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "Where the great walking pilgrimage ends",
+"intro": "The town of Vithoba, or Vitthal, on the Chandrabhaga river, and the goal of the Wari, one of the world's great foot pilgrimages.",
+"story": "For centuries the Warkari saints of Maharashtra, Dnyaneshwar, Namdev, Tukaram and others, sang of Vitthal of Pandharpur. Every year before Ashadhi Ekadashi, processions carrying their sandals walk here from Alandi and Dehu.\n\nOn the riverbank stands the temple of Pundalik, the devotee for whom Vitthal is said to have stood waiting on a brick.",
+"todo": [
+"Visit the Vitthal-Rukmini temple",
+"Walk the ghats on the Chandrabhaga river",
+"See the Pundalik temple in the river",
+"Join a day of the Wari if you visit in June or July"
+],
+"facts": [
+"Vitthal is shown standing with his hands on his hips, on a brick, because he was told to wait.",
+"The Wari walk from Alandi takes about three weeks."
+],
+"tips": [
+"Ashadhi and Kartiki Ekadashi draw enormous crowds; book stays early."
+],
+"season": "Open all year; June to July for the Wari",
+"dur": "Half a day to a full day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 158,
+"imgs": [
+{
+"f": "Bhakt_Pundhalik_Temple,Pandharpur.jpg",
+"p": "a/a6/Bhakt_Pundhalik_Temple,Pandharpur.jpg",
+"by": "Rahul godase",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Pandurang_vitthal_Temple,_Pandharpur,_Maharashtra_01.jpg",
+"p": "f/f0/Pandurang_vitthal_Temple,_Pandharpur,_Maharashtra_01.jpg",
+"by": "",
+"w": 4160,
+"h": 3120
+},
+{
+"f": "Pandurang_vitthal_Temple,_Pandharpur,_Maharashtra_02.jpg",
+"p": "f/f9/Pandurang_vitthal_Temple,_Pandharpur,_Maharashtra_02.jpg",
+"by": "",
+"w": 4160,
+"h": 3120
+},
+{
+"f": "Pandharpur_2013_Ashad_-_panoramio_(4).jpg",
+"p": "b/b6/Pandharpur_2013_Ashad_-_panoramio_(4).jpg",
+"by": "",
+"w": 4088,
+"h": 2000
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Bhakt_Pundhalik_Temple,Pandharpur.jpg",
+"p": "a/a6/Bhakt_Pundhalik_Temple,Pandharpur.jpg",
+"by": "Rahul godase",
+"w": 6000,
+"h": 4000
+},
+"months": "111112111211",
+"food": [
+"Shenga chutney, Solapur's peanut chutney",
+"Kadak bhakri",
+"Pithla bhakri"
+],
+"fest": [
+{
+"n": "Ashadhi Ekadashi and the Wari",
+"w": "June or July"
+},
+{
+"n": "Kartiki Ekadashi",
+"w": "October or November"
+}
+],
+"spots": [
+{
+"n": "Chandrabhaga ghats",
+"t": "pilgrims at dawn"
+},
+{
+"n": "Pundalik temple",
+"t": "in the river"
+}
+],
+"quiz": {
+"q": "What does Vitthal stand on?",
+"o": [
+"A brick",
+"A lotus",
+"A tortoise"
+],
+"a": 0
+}
+},
+{
+"id": "malshej-ghat",
+"name": "Malshej Ghat",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "nature",
+"lat": 19.3333,
+"lng": 73.7833,
+"interests": [
+"nature",
+"mountains",
+"roadtrips"
+],
+"tagline": "A monsoon road of a hundred waterfalls",
+"intro": "A mountain pass on the Kalyan to Ahilyanagar road that turns into a world of clouds and waterfalls in the rains.",
+"story": "The road climbs the Sahyadri wall in tight bends, with sheer cliffs above and the Konkan below. In the monsoon, water pours off almost every rock face.\n\nThe pass is a gateway to Harishchandragad, Shivneri fort, Shivaji Maharaj's birthplace near Junnar, and the Naneghat trade route.",
+"todo": [
+"Stop at the viewpoints along the ghat road",
+"Visit Pimpalgaon Joga dam",
+"Day trip to Shivneri fort at Junnar",
+"Watch for birds on the plateau"
+],
+"facts": [
+"Flamingos are sometimes seen on the waters near Malshej in the monsoon."
+],
+"tips": [
+"Landslides can close the road in heavy rain; check before driving.",
+"Do not stop under overhanging cliffs."
+],
+"season": "June to October",
+"dur": "A full day",
+"diff": "",
+"city": "Nashik",
+"cityKm": 74,
+"imgs": [
+{
+"f": "Malshej_Ghat_(51545521166).jpg",
+"p": "5/56/Malshej_Ghat_(51545521166).jpg",
+"by": "",
+"w": 5472,
+"h": 3648
+},
+{
+"f": "Malshej_Ghat_(51546139549).jpg",
+"p": "f/f0/Malshej_Ghat_(51546139549).jpg",
+"by": "",
+"w": 5472,
+"h": 3648
+},
+{
+"f": "Malshej_Ghat_from_the_top.jpg",
+"p": "f/f4/Malshej_Ghat_from_the_top.jpg",
+"by": "",
+"w": 4160,
+"h": 3120
+},
+{
+"f": "Along_Malshej_Ghat_(51546335250).jpg",
+"p": "7/7f/Along_Malshej_Ghat_(51546335250).jpg",
+"by": "",
+"w": 5472,
+"h": 3648
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Malshej_Ghat_(51545521166).jpg",
+"p": "5/56/Malshej_Ghat_(51545521166).jpg",
+"by": "",
+"w": 5472,
+"h": 3648
+},
+"months": "110002222111",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [
+{
+"n": "Ghat viewpoints",
+"t": "waterfalls on the cliffs"
+},
+{
+"n": "Pimpalgaon Joga dam",
+"t": "misty water"
+}
+],
+"quiz": {
+"q": "Which fort near Malshej is Shivaji Maharaj's birthplace?",
+"o": [
+"Shivneri",
+"Raigad",
+"Sinhagad"
+],
+"a": 0
 }
 }
 ];
@@ -2011,5 +4738,77 @@ export const JOURNEYS=[
 }
 ],
 "note": "All three are within walking distance of each other."
+},
+{
+"id": "shivaji-forts",
+"title": "The Shivaji Maharaj fort trail",
+"sub": "From his first fort to the duel of Pratapgad.",
+"stops": [
+{
+"id": "torna",
+"days": 1
+},
+{
+"id": "rajgad",
+"days": 2
+},
+{
+"id": "sinhagad",
+"days": 1
+},
+{
+"id": "pratapgad",
+"days": 1
+}
+],
+"note": "Torna and Rajgad are a classic two-day ridge trek; go with a guide if new to it."
+},
+{
+"id": "mumbai-escapes",
+"title": "Weekend escapes from Mumbai",
+"sub": "Island caves, a forest monastery, a car-free hill and a sea fort.",
+"stops": [
+{
+"id": "elephanta",
+"days": 1
+},
+{
+"id": "kanheri",
+"days": 1
+},
+{
+"id": "matheran",
+"days": 1
+},
+{
+"id": "kolaba-fort",
+"days": 1
+}
+],
+"note": "Elephanta is closed on Mondays and Kanheri's national park too."
+},
+{
+"id": "pilgrim-trail",
+"title": "Temples of Maharashtra",
+"sub": "Two Jyotirlingas, Vitthal of Pandharpur and Kolhapur's goddess.",
+"stops": [
+{
+"id": "trimbakeshwar",
+"days": 1
+},
+{
+"id": "bhimashankar",
+"days": 1
+},
+{
+"id": "pandharpur",
+"days": 1
+},
+{
+"id": "mahalakshmi-kolhapur",
+"days": 1
+}
+],
+"note": "Long drives between stops; festival days bring big crowds."
 }
 ];
