@@ -1,4 +1,4 @@
-/* goIRL content: Maharashtra, batches 1 and 2. Edit here or in the admin dashboard. Photos: Wikimedia Commons, credited on each place page.
+/* goIRL content: Maharashtra, batches 1 to 3. Edit here or in the admin dashboard. Photos: Wikimedia Commons, credited on each place page.
    Distances (cityKm) are straight-line kilometres to the nearest major city. */
 export const DESTINATIONS=[
 {
@@ -4640,6 +4640,1033 @@ export const DESTINATIONS=[
 ],
 "a": 0
 }
+},
+{
+"id": "deekshabhoomi",
+"name": "Deekshabhoomi",
+"state": "Maharashtra",
+"district": "Nagpur",
+"category": "spiritual",
+"lat": 21.1283,
+"lng": 79.0669,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "Where Ambedkar embraced Buddhism",
+"intro": "A great white stupa in Nagpur marking the place where Dr B. R. Ambedkar and hundreds of thousands of followers became Buddhists in 1956.",
+"story": "On 14 October 1956, Dr Babasaheb Ambedkar, the chief architect of India's Constitution, took the Buddhist faith here and then administered it to a vast crowd of his followers. It was one of the largest religious conversions in history.\n\nThe hollow, dome-shaped stupa built at the site is among the largest in Asia. Some of Ambedkar's ashes are kept inside.",
+"todo": [
+"Walk inside the great dome and see the Buddha statue",
+"Sit under the Bodhi tree in the grounds",
+"Read the 22 vows Ambedkar gave his followers",
+"Visit during Dhammachakra Pravartan Din for the huge gathering"
+],
+"facts": [
+"The stupa is hollow: you can walk inside the dome.",
+"Pilgrims come from across India every October to mark the anniversary."
+],
+"tips": [
+"Remove shoes before entering the stupa.",
+"Dhammachakra Pravartan Din brings very large crowds."
+],
+"season": "October to March",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 3,
+"imgs": [
+{
+"f": "Deekshabhumi_Nagpur.jpg",
+"p": "6/6e/Deekshabhumi_Nagpur.jpg",
+"by": "",
+"w": 5184,
+"h": 3456
+},
+{
+"f": "Deekshabhoomi,_Nagpur_in_India.jpg",
+"p": "d/de/Deekshabhoomi,_Nagpur_in_India.jpg",
+"by": "Prakash Lokhande",
+"w": 4160,
+"h": 3120
+},
+{
+"f": "Under_the_Bodhi_Tree,_Deekshabhoomi,_Nagpur.jpg",
+"p": "7/79/Under_the_Bodhi_Tree,_Deekshabhoomi,_Nagpur.jpg",
+"by": "",
+"w": 4032,
+"h": 2268
+},
+{
+"f": "Dhammachakra_Pravantan_Din_celebration_at_Deekshabhoomi,_Nagpur_(1).jpg",
+"p": "4/4b/Dhammachakra_Pravantan_Din_celebration_at_Deekshabhoomi,_Nagpur_(1).jpg",
+"by": "",
+"w": 4160,
+"h": 3120
+}
+],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Deekshabhumi_Nagpur.jpg",
+"p": "6/6e/Deekshabhumi_Nagpur.jpg",
+"by": "",
+"w": 5184,
+"h": 3456
+},
+"months": "222111111222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [
+{
+"n": "Dhammachakra Pravartan Din",
+"w": "October, on Vijayadashami and 14 October"
+},
+{
+"n": "Buddha Purnima",
+"w": "April or May"
+}
+],
+"spots": [
+{
+"n": "Stupa from the garden",
+"t": "the white dome"
+},
+{
+"n": "Inside the dome",
+"t": "the Buddha statue"
+}
+],
+"quiz": {
+"q": "What happened at Deekshabhoomi in 1956?",
+"o": [
+"Dr Ambedkar and his followers embraced Buddhism",
+"India's Constitution was signed",
+"A tiger reserve was declared"
+],
+"a": 0
+}
+},
+{
+"id": "pench",
+"name": "Pench Tiger Reserve",
+"state": "Maharashtra",
+"district": "Nagpur",
+"category": "wildlife",
+"lat": 21.66,
+"lng": 79.24,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "Teak forests on the Maharashtra side of Jungle Book country",
+"intro": "A tiger reserve of teak forest and the Pench river, shared between Maharashtra and Madhya Pradesh, a short drive north of Nagpur.",
+"story": "Pench takes its name from the river that winds through it and divides the reserve between the two states. Open teak and bamboo forest makes animals easier to see than in denser jungles.\n\nThe Seoni hills of this region are widely linked to the landscapes in Rudyard Kipling's The Jungle Book.",
+"todo": [
+"Book a jeep safari from the Sillari or Khursapar gate",
+"Look for tigers, leopards, wild dogs and gaur",
+"Watch birds along the Pench river and reservoir",
+"Try a buffer-zone night safari where offered"
+],
+"facts": [
+"The reserve straddles two states, with separate entry gates on each side."
+],
+"tips": [
+"Book safaris early on the official portal.",
+"Core zones close during the monsoon."
+],
+"season": "October to June",
+"dur": "2 days",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 59,
+"imgs": [
+{
+"f": "Pench_National_Park_habitat_shot.jpg",
+"p": "a/a5/Pench_National_Park_habitat_shot.jpg",
+"by": "Drashokk",
+"w": 6048,
+"h": 4024
+},
+{
+"f": "PENCH_TIGER_RESERVE5.jpg",
+"p": "0/07/PENCH_TIGER_RESERVE5.jpg",
+"by": "AK2000G",
+"w": 4320,
+"h": 3240
+},
+{
+"f": "Tiger_at_Pench_Tiger_Reserve.jpg",
+"p": "d/d4/Tiger_at_Pench_Tiger_Reserve.jpg",
+"by": "",
+"w": 4896,
+"h": 3672
+},
+{
+"f": "Day_Of_The_Jackal.jpg",
+"p": "5/5f/Day_Of_The_Jackal.jpg",
+"by": "Ankit Bansod",
+"w": 4944,
+"h": 3160
+}
+],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Pench_National_Park_habitat_shot.jpg",
+"p": "a/a5/Pench_National_Park_habitat_shot.jpg",
+"by": "Drashokk",
+"w": 6048,
+"h": 4024
+},
+"months": "222221000122",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [
+{
+"n": "Pench river",
+"t": "birds and crocodiles"
+},
+{
+"n": "Teak forest tracks",
+"t": "early morning light"
+}
+],
+"quiz": {
+"q": "Which famous book is linked to the forests of this region?",
+"o": [
+"The Jungle Book",
+"Robinson Crusoe",
+"Treasure Island"
+],
+"a": 0
+}
+},
+{
+"id": "ramtek",
+"name": "Ramtek",
+"state": "Maharashtra",
+"district": "Nagpur",
+"category": "spiritual",
+"lat": 21.395,
+"lng": 79.32,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "A hilltop of Rama temples and a 1,600-year-old shrine",
+"intro": "A temple town on a hill near Nagpur, linked by legend to Lord Rama and to the poet Kalidasa, with some of Maharashtra's oldest temples.",
+"story": "Tradition says Rama rested on this hill during his exile, and the fort-like complex of Rama temples crowns its top. Many also identify the hill with Ramagiri, where Kalidasa set his poem Meghaduta.\n\nOn the same hill stands the small Kevala Narasimha temple, with an inscription from about 425 to 450 CE, among the oldest temples in the state.",
+"todo": [
+"Climb to the Rama temple complex on top",
+"Find the Kevala Narasimha and Varaha temples",
+"Visit the Kalidas memorial",
+"Walk around Ambala lake at the foot of the hill"
+],
+"facts": [
+"The Kevala Narasimha temple dates from the Vakataka era, about 1,600 years ago."
+],
+"tips": [
+"Combine with Pench, about an hour away."
+],
+"season": "October to March",
+"dur": "Half a day",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 37,
+"imgs": [
+{
+"f": "0101821_Rama_temples_complex,_Ramgiri_hill,_Ramtek_Maharashtra_009.jpg",
+"p": "6/61/0101821_Rama_temples_complex,_Ramgiri_hill,_Ramtek_Maharashtra_009.jpg",
+"by": "",
+"w": 4030,
+"h": 3022
+},
+{
+"f": "0101821_Kevala_Narasimha_Temple,_Ramtek_Maharashtra_149.jpg",
+"p": "2/25/0101821_Kevala_Narasimha_Temple,_Ramtek_Maharashtra_149.jpg",
+"by": "",
+"w": 3300,
+"h": 4400
+},
+{
+"f": "0101822_Varaha_Temple,_Ramtek_Maharashtra_001.jpg",
+"p": "8/81/0101822_Varaha_Temple,_Ramtek_Maharashtra_001.jpg",
+"by": "",
+"w": 4101,
+"h": 3076
+},
+{
+"f": "0101821_Rama_temples_complex,_Ramgiri_hill,_Ramtek_Maharashtra_018.jpg",
+"p": "3/33/0101821_Rama_temples_complex,_Ramgiri_hill,_Ramtek_Maharashtra_018.jpg",
+"by": "",
+"w": 4187,
+"h": 3140
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "0101821_Rama_temples_complex,_Ramgiri_hill,_Ramtek_Maharashtra_009.jpg",
+"p": "6/61/0101821_Rama_temples_complex,_Ramgiri_hill,_Ramtek_Maharashtra_009.jpg",
+"by": "",
+"w": 4030,
+"h": 3022
+},
+"months": "222111111222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [
+{
+"n": "Ram Navami",
+"w": "March or April"
+},
+{
+"n": "Kartik Purnima fair",
+"w": "November"
+}
+],
+"spots": [
+{
+"n": "Hilltop temples",
+"t": "from Ambala lake"
+},
+{
+"n": "Kevala Narasimha temple",
+"t": "the old sandstone shrine"
+}
+],
+"quiz": {
+"q": "Which poet is linked to Ramtek?",
+"o": [
+"Kalidasa",
+"Tulsidas",
+"Tagore"
+],
+"a": 0
+}
+},
+{
+"id": "sevagram",
+"name": "Sevagram Ashram",
+"state": "Maharashtra",
+"district": "Wardha",
+"category": "heritage",
+"lat": 20.7361,
+"lng": 78.6625,
+"interests": [
+"heritage"
+],
+"tagline": "Gandhi's simple home in the heart of India",
+"intro": "The ashram where Mahatma Gandhi lived from 1936, kept as it was: mud huts, a spinning wheel and a quiet prayer ground.",
+"story": "Gandhi chose the village of Sevagram, near Wardha, in 1936 because it lay close to the centre of India. It became his home and a hub of the freedom movement, with leaders travelling here to meet him.\n\nThe huts are simple and built from local mud and bamboo, and you can still see his room, his spectacles and his desk.",
+"todo": [
+"See Bapu Kuti, Gandhi's own hut",
+"Join the evening prayer",
+"Visit Ba Kuti, Kasturba Gandhi's hut",
+"See Vinoba Bhave's Paunar ashram nearby"
+],
+"facts": [
+"A model of Gandhi's spectacles is among the things kept in Bapu Kuti."
+],
+"tips": [
+"Dress modestly; it is a working ashram."
+],
+"season": "October to February",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 63,
+"imgs": [
+{
+"f": "A_Hut_at_Bapu_Kuti,_Sevagram_-_panoramio.jpg",
+"p": "d/d4/A_Hut_at_Bapu_Kuti,_Sevagram_-_panoramio.jpg",
+"by": "",
+"w": 4480,
+"h": 3260
+},
+{
+"f": "Bapu_Kuti_in_Sevagram_Ashram1-Wardha-Maharashtra.jpg",
+"p": "6/68/Bapu_Kuti_in_Sevagram_Ashram1-Wardha-Maharashtra.jpg",
+"by": "Subodh Kulkarni",
+"w": 2048,
+"h": 1536
+},
+{
+"f": "Sewagram_Ashram_01.jpg",
+"p": "1/14/Sewagram_Ashram_01.jpg",
+"by": "",
+"w": 4032,
+"h": 3024
+},
+{
+"f": "Prayer_Ground_and_Adi_Nivas,_Bapu_Kuti,_Sevagram_-_panoramio.jpg",
+"p": "b/b0/Prayer_Ground_and_Adi_Nivas,_Bapu_Kuti,_Sevagram_-_panoramio.jpg",
+"by": "",
+"w": 3264,
+"h": 2448
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "A_Hut_at_Bapu_Kuti,_Sevagram_-_panoramio.jpg",
+"p": "d/d4/A_Hut_at_Bapu_Kuti,_Sevagram_-_panoramio.jpg",
+"by": "",
+"w": 4480,
+"h": 3260
+},
+"months": "222100000222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [
+{
+"n": "Gandhi Jayanti",
+"w": "2 October"
+},
+{
+"n": "Martyrs' Day",
+"w": "30 January"
+}
+],
+"spots": [
+{
+"n": "Bapu Kuti",
+"t": "the mud hut"
+},
+{
+"n": "Prayer ground",
+"t": "evening prayer"
+}
+],
+"quiz": {
+"q": "When did Gandhi start living at Sevagram?",
+"o": [
+"1936",
+"1915",
+"1947"
+],
+"a": 0
+}
+},
+{
+"id": "gawilghur",
+"name": "Gawilghur and Chikhaldara",
+"state": "Maharashtra",
+"district": "Amravati",
+"category": "forts",
+"lat": 21.38,
+"lng": 77.327,
+"interests": [
+"heritage",
+"mountains",
+"nature"
+],
+"tagline": "A lost hill fort above Vidarbha's only hill station",
+"intro": "A huge ruined fort on the Satpura hills next to Chikhaldara, a quiet hill station on the edge of the Melghat tiger forests.",
+"story": "Gawilghur was built in the 15th century and guarded the passes of the Satpura range. In 1803, during the Second Anglo-Maratha War, British forces under Arthur Wellesley stormed it.\n\nToday its gates and walls lie half-hidden in forest. Chikhaldara, a short drive away, is a small hill station with viewpoints over deep valleys and the Melghat Tiger Reserve.",
+"todo": [
+"Explore the gates and walls of Gawilghur",
+"Watch the valley from Bhimkund and Hurricane Point",
+"Drive into the Melghat forests",
+"Stay overnight in Chikhaldara for the cool air"
+],
+"facts": [
+"The fort sits at about 1,100 m, high above the plains of Vidarbha."
+],
+"tips": [
+"Facilities are basic; carry water and snacks."
+],
+"season": "July to February",
+"dur": "1 to 2 days",
+"diff": "Easy walk",
+"city": "Nagpur",
+"cityKm": 184,
+"imgs": [
+{
+"f": "Govilgarh_fort.jpg",
+"p": "e/e9/Govilgarh_fort.jpg",
+"by": "",
+"w": 4608,
+"h": 2592
+},
+{
+"f": "Gawilgarh_Fort_(2).jpg",
+"p": "0/07/Gawilgarh_Fort_(2).jpg",
+"by": "",
+"w": 3264,
+"h": 2448
+},
+{
+"f": "First_entry_gate_at_Gawilgarh_Fort.jpg",
+"p": "4/40/First_entry_gate_at_Gawilgarh_Fort.jpg",
+"by": "Vivek Bhavsar",
+"w": 2288,
+"h": 1712
+}
+],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": {
+"f": "Govilgarh_fort.jpg",
+"p": "e/e9/Govilgarh_fort.jpg",
+"by": "",
+"w": 4608,
+"h": 2592
+},
+"months": "221002222222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [
+{
+"n": "Gawilghur gates",
+"t": "the ruined walls"
+},
+{
+"n": "Bhimkund point",
+"t": "the deep valley"
+}
+],
+"trek": {
+"base": "Chikhaldara town",
+"up": "Short walks around the fort",
+"water": "Carry water; there are few shops at the fort."
+},
+"quiz": {
+"q": "Who stormed Gawilghur in 1803?",
+"o": [
+"British forces under Arthur Wellesley",
+"The Mughal army",
+"The Portuguese"
+],
+"a": 0
+}
+},
+{
+"id": "bibi-ka-maqbara",
+"name": "Bibi Ka Maqbara",
+"state": "Maharashtra",
+"district": "Chhatrapati Sambhajinagar",
+"category": "heritage",
+"lat": 19.9015,
+"lng": 75.3205,
+"interests": [
+"heritage"
+],
+"tagline": "The Taj of the Deccan",
+"intro": "A white marble and stucco mausoleum in Chhatrapati Sambhajinagar, built in the 1660s and closely modelled on the Taj Mahal.",
+"story": "The tomb was built for Dilras Banu Begum, the first wife of the Mughal emperor Aurangzeb, by their son Azam Shah. Its design follows the Taj Mahal, with a central dome, four minarets and a long garden with water channels.\n\nOn a smaller budget, the builders used marble for the dome and plaster for much of the rest.",
+"todo": [
+"Walk the garden axis to the main tomb",
+"Look for the brass door with floral designs",
+"Come at sunset for warm light on the dome",
+"Pair with Ellora and Daulatabad"
+],
+"facts": [
+"It is nicknamed the \"Taj of the Deccan\".",
+"Its builders worked on a fraction of the Taj Mahal's budget."
+],
+"tips": [
+"Mornings are quieter and cooler."
+],
+"season": "October to March",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 4,
+"imgs": [
+{
+"f": "Bibi_Ka_Maqbara_in_the_morning_hours,_Aurangabad,_Maharashtra,_India_01.jpg",
+"p": "a/a8/Bibi_Ka_Maqbara_in_the_morning_hours,_Aurangabad,_Maharashtra,_India_01.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Bibi_Ka_Maqbara_Aurangabad-01.jpg",
+"p": "8/84/Bibi_Ka_Maqbara_Aurangabad-01.jpg",
+"by": "",
+"w": 5472,
+"h": 3648
+},
+{
+"f": "Aurangabad,_Bibi_Ka_Maqbara,_mausoleo_per_la_prima_moglie_di_aurangzaeb_Dilras_Banu_Begum,_1660-69_ca.,_corpo_centrale_e_minareti_04.jpg",
+"p": "0/02/Aurangabad,_Bibi_Ka_Maqbara,_mausoleo_per_la_prima_moglie_di_aurangzaeb_Dilras_Banu_Begum,_1660-69_ca.,_corpo_centrale_e_minareti_04.jpg",
+"by": "Sailko",
+"w": 5064,
+"h": 3304
+},
+{
+"f": "Bibi_ka_Maqbara,_Aurangabad,_Maharashtra,_India.jpg",
+"p": "0/02/Bibi_ka_Maqbara,_Aurangabad,_Maharashtra,_India.jpg",
+"by": "IAshishTripathi",
+"w": 4160,
+"h": 3120
+}
+],
+"inCity": true,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Bibi_Ka_Maqbara_in_the_morning_hours,_Aurangabad,_Maharashtra,_India_01.jpg",
+"p": "a/a8/Bibi_Ka_Maqbara_in_the_morning_hours,_Aurangabad,_Maharashtra,_India_01.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+},
+"months": "222100011222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [
+{
+"n": "Garden axis",
+"t": "the tomb and its reflection"
+},
+{
+"n": "Minaret corner",
+"t": "sunset on the dome"
+}
+],
+"quiz": {
+"q": "Bibi Ka Maqbara is nicknamed the...",
+"o": [
+"Taj of the Deccan",
+"Red Fort of the South",
+"Golden Temple of the West"
+],
+"a": 0
+}
+},
+{
+"id": "grishneshwar",
+"name": "Grishneshwar",
+"state": "Maharashtra",
+"district": "Chhatrapati Sambhajinagar",
+"category": "spiritual",
+"lat": 20.0247,
+"lng": 75.1697,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "The twelfth Jyotirlinga, next to Ellora",
+"intro": "A red-stone Shiva temple in Verul village, a short walk from the Ellora caves, counted as the last of the twelve Jyotirlingas.",
+"story": "Grishneshwar has been rebuilt several times. Its present form owes much to the 18th-century queen Ahilyabai Holkar, who restored many temples across India.\n\nThe red basalt walls are covered in carvings of gods, dancers and animals.",
+"todo": [
+"See the carved red-stone walls",
+"Visit early, then walk to the Ellora caves",
+"See the Shivalaya tank nearby"
+],
+"facts": [
+"By local custom, men remove their shirts before entering the inner shrine."
+],
+"tips": [
+"Mondays and Mahashivratri are very crowded."
+],
+"season": "Open all year; October to March is coolest",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 25,
+"imgs": [
+{
+"f": "Grishneshwar_temple,_Jyotirlinga_shrine,_at_Aurangabad_Maharashtra.jpg",
+"p": "8/8c/Grishneshwar_temple,_Jyotirlinga_shrine,_at_Aurangabad_Maharashtra.jpg",
+"by": "",
+"w": 4320,
+"h": 3240
+},
+{
+"f": "Grishneshwar,_Ellora_-_panoramio.jpg",
+"p": "7/75/Grishneshwar,_Ellora_-_panoramio.jpg",
+"by": "",
+"w": 4592,
+"h": 3056
+},
+{
+"f": "Ghrishneshwar_Jyotirling.JPG",
+"p": "3/32/Ghrishneshwar_Jyotirling.JPG",
+"by": "",
+"w": 3000,
+"h": 4000
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Grishneshwar_temple,_Jyotirlinga_shrine,_at_Aurangabad_Maharashtra.jpg",
+"p": "8/8c/Grishneshwar_temple,_Jyotirlinga_shrine,_at_Aurangabad_Maharashtra.jpg",
+"by": "",
+"w": 4320,
+"h": 3240
+},
+"months": "222111111222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [
+{
+"n": "Mahashivratri",
+"w": "February or March"
+},
+{
+"n": "Shravan Mondays",
+"w": "July or August"
+}
+],
+"spots": [
+{
+"n": "Temple courtyard",
+"t": "the carved red walls"
+}
+],
+"quiz": {
+"q": "Which queen restored Grishneshwar in the 18th century?",
+"o": [
+"Ahilyabai Holkar",
+"Rani Lakshmibai",
+"Jijabai"
+],
+"a": 0
+}
+},
+{
+"id": "hazur-sahib",
+"name": "Hazur Sahib",
+"state": "Maharashtra",
+"district": "Nanded",
+"category": "spiritual",
+"lat": 19.1522,
+"lng": 77.3195,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "One of the five Takhts of Sikhism, on the Godavari",
+"intro": "The gurdwara in Nanded where Guru Gobind Singh, the tenth Sikh Guru, spent his last days. It is one of the five Takhts, the seats of Sikh authority.",
+"story": "Guru Gobind Singh came to Nanded in 1708 and died here later that year. Before his death he declared the Guru Granth Sahib the eternal Guru of the Sikhs.\n\nThe gold-domed gurdwara standing today was built in the 1830s under Maharaja Ranjit Singh of Punjab.",
+"todo": [
+"Visit the main shrine and the evening ceremony",
+"Eat at the langar, the free community kitchen",
+"Walk to the Godavari ghats",
+"See the other historic gurdwaras around Nanded"
+],
+"facts": [
+"Hazur Sahib is one of only five Takhts in Sikhism, and one of two outside Punjab."
+],
+"tips": [
+"Cover your head and remove shoes; scarves are available."
+],
+"season": "October to March",
+"dur": "Half a day",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 222,
+"imgs": [
+{
+"f": "Hazur_Sahib,_Nanded,_Maharashtra,_September_2012.jpg",
+"p": "3/3d/Hazur_Sahib,_Nanded,_Maharashtra,_September_2012.jpg",
+"by": "Jaspal singh",
+"w": 4608,
+"h": 3456
+},
+{
+"f": "Hazur_Sahib.jpg",
+"p": "6/6f/Hazur_Sahib.jpg",
+"by": "Subhag Singh",
+"w": 2592,
+"h": 1944
+},
+{
+"f": "Photograph_of_Takht_Hazur_Sahib,_circa_1880.jpg",
+"p": "9/9a/Photograph_of_Takht_Hazur_Sahib,_circa_1880.jpg",
+"by": "",
+"w": 5952,
+"h": 4275
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Hazur_Sahib,_Nanded,_Maharashtra,_September_2012.jpg",
+"p": "3/3d/Hazur_Sahib,_Nanded,_Maharashtra,_September_2012.jpg",
+"by": "Jaspal singh",
+"w": 4608,
+"h": 3456
+},
+"months": "222110000122",
+"food": [
+"Langar at the gurdwara",
+"Nanded-style mutton curry",
+"Jowar bhakri"
+],
+"fest": [
+{
+"n": "Guru Gobind Singh Jayanti",
+"w": "December or January"
+},
+{
+"n": "Hola Mohalla",
+"w": "March"
+},
+{
+"n": "Dussehra",
+"w": "September or October"
+}
+],
+"spots": [
+{
+"n": "Main gurdwara",
+"t": "the gold dome at night"
+},
+{
+"n": "Godavari ghats",
+"t": "sunset"
+}
+],
+"quiz": {
+"q": "Hazur Sahib is one of how many Takhts in Sikhism?",
+"o": [
+"Five",
+"Twelve",
+"Three"
+],
+"a": 0
+}
+},
+{
+"id": "aundha-nagnath",
+"name": "Aundha Nagnath",
+"state": "Maharashtra",
+"district": "Hingoli",
+"category": "spiritual",
+"lat": 19.5374,
+"lng": 77.0414,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "A richly carved Jyotirlinga in Marathwada",
+"intro": "An ornate stone Shiva temple in Hingoli district, counted by many as one of the twelve Jyotirlingas.",
+"story": "The present temple is linked to the Yadava kings of Devagiri and dates to around the 13th century. Its outer walls are covered with dense carvings, though many were damaged over the centuries.\n\nA popular story says the temple turned to face the saint Namdev when he was told to sing at its back.",
+"todo": [
+"Walk around the carved outer walls",
+"Go down to the sanctum below floor level",
+"See Narsi Namdev, the saint Namdev's birthplace, in the same district"
+],
+"facts": [
+"Its walls hold hundreds of carved figures, from gods to dancers."
+],
+"tips": [
+"Facilities are limited; plan meals in Hingoli or Nanded."
+],
+"season": "October to March",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 182,
+"imgs": [
+{
+"f": "Aundha_Nagnath_temple.jpg",
+"p": "4/42/Aundha_Nagnath_temple.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
+{
+"f": "Aundha_Nagnath.jpg",
+"p": "0/0c/Aundha_Nagnath.jpg",
+"by": "",
+"w": 3678,
+"h": 5128
+},
+{
+"f": "Aundha_Nagnath_Temple.jpg",
+"p": "d/d8/Aundha_Nagnath_Temple.jpg",
+"by": "",
+"w": 3120,
+"h": 4160
+},
+{
+"f": "Damaged_Stone_carvings_(Aundha_Nagnath_temple).jpg",
+"p": "9/96/Damaged_Stone_carvings_(Aundha_Nagnath_temple).jpg",
+"by": "",
+"w": 3000,
+"h": 4000
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Aundha_Nagnath_temple.jpg",
+"p": "4/42/Aundha_Nagnath_temple.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
+"months": "222111111222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [
+{
+"n": "Mahashivratri",
+"w": "February or March"
+}
+],
+"spots": [
+{
+"n": "Outer walls",
+"t": "the carvings in side light"
+}
+],
+"quiz": {
+"q": "Which dynasty is linked to the present Aundha Nagnath temple?",
+"o": [
+"The Yadavas of Devagiri",
+"The Mughals",
+"The British"
+],
+"a": 0
+}
+},
+{
+"id": "pandavleni",
+"name": "Pandavleni Caves",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "heritage",
+"lat": 19.9419,
+"lng": 73.7486,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "Two-thousand-year-old monasteries above Nashik",
+"intro": "A row of Buddhist caves cut into Trirashmi hill on the edge of Nashik, with inscriptions from India's early kingdoms.",
+"story": "Monks carved these caves between about the 1st century BCE and the 2nd century CE. Kings, queens and merchants recorded their gifts in inscriptions that are key sources for this period of history.\n\nThe local name, Pandavleni, links them to the Pandavas of the Mahabharata, although the caves are Buddhist.",
+"todo": [
+"Climb the steps to the caves",
+"See the chaitya hall and the carved Buddhas",
+"Read the inscription panels in Caves 3 and 10",
+"Visit the Dadasaheb Phalke memorial at the foot of the hill"
+],
+"facts": [
+"There are about two dozen caves on the hill.",
+"Stone game boards are scratched into some cave floors."
+],
+"tips": [
+"About 200 steps; go early in summer."
+],
+"season": "July to March",
+"dur": "2 hours",
+"diff": "",
+"city": "Nashik",
+"cityKm": 8,
+"imgs": [
+{
+"f": "Buddhist_monks_at_the_Pandavleni_Caves_near_Nashik_city.jpg",
+"p": "5/5c/Buddhist_monks_at_the_Pandavleni_Caves_near_Nashik_city.jpg",
+"by": "Prashant Kharote",
+"w": 5646,
+"h": 3489
+},
+{
+"f": "Pandavleni_Caves_Nashik.jpg",
+"p": "5/52/Pandavleni_Caves_Nashik.jpg",
+"by": "Katyare",
+"w": 3456,
+"h": 2592
+},
+{
+"f": "Beautifully_carved_ceiling_of_Pandav_Leni.jpg",
+"p": "e/e4/Beautifully_carved_ceiling_of_Pandav_Leni.jpg",
+"by": "",
+"w": 5400,
+"h": 3600
+},
+{
+"f": "Pandavleni_caves.jpg",
+"p": "7/71/Pandavleni_caves.jpg",
+"by": "",
+"w": 4032,
+"h": 3024
+}
+],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Buddhist_monks_at_the_Pandavleni_Caves_near_Nashik_city.jpg",
+"p": "5/5c/Buddhist_monks_at_the_Pandavleni_Caves_near_Nashik_city.jpg",
+"by": "Prashant Kharote",
+"w": 5646,
+"h": 3489
+},
+"months": "221001122222",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [
+{
+"n": "Buddha Purnima",
+"w": "April or May"
+}
+],
+"spots": [
+{
+"n": "Cave terrace",
+"t": "Nashik city below"
+},
+{
+"n": "Chaitya hall",
+"t": "the carved facade"
+}
+],
+"quiz": {
+"q": "Pandavleni caves are...",
+"o": [
+"Buddhist",
+"Jain",
+"Mughal"
+],
+"a": 0
+}
 }
 ];
 export const JOURNEYS=[
@@ -4810,5 +5837,53 @@ export const JOURNEYS=[
 }
 ],
 "note": "Long drives between stops; festival days bring big crowds."
+},
+{
+"id": "vidarbha",
+"title": "Vidarbha: tigers, temples and Gandhi",
+"sub": "Nagpur's stupa, Ramtek's hill, Pench forests and Sevagram.",
+"stops": [
+{
+"id": "deekshabhoomi",
+"days": 1
+},
+{
+"id": "ramtek",
+"days": 1
+},
+{
+"id": "pench",
+"days": 2
+},
+{
+"id": "sevagram",
+"days": 1
+}
+],
+"note": "Pench core zones close in the monsoon."
+},
+{
+"id": "marathwada",
+"title": "Marathwada temples and tombs",
+"sub": "The Taj of the Deccan, a Jyotirlinga trail and Hazur Sahib.",
+"stops": [
+{
+"id": "bibi-ka-maqbara",
+"days": 1
+},
+{
+"id": "grishneshwar",
+"days": 1
+},
+{
+"id": "aundha-nagnath",
+"days": 1
+},
+{
+"id": "hazur-sahib",
+"days": 1
+}
+],
+"note": "Long drives between Hingoli and Nanded; start early."
 }
 ];
