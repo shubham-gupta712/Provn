@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 /* content: built-in file first, then the live published content from the admin dashboard (cached on the phone) */
 let DESTINATIONS = BUILTIN, JOURNEYS = BUILTIN_J, BY = {};
 function setContent(places, journeys) {
-  DESTINATIONS = places.filter(p => p && p.id && p.name && isFinite(p.lat) && isFinite(p.lng));
+  DESTINATIONS = places.filter(p => p && p.id && p.name && isFinite(p.lat) && isFinite(p.lng)).map(p => { const imgs = (Array.isArray(p.imgs) && p.imgs.length ? p.imgs : p.img ? [p.img] : []).filter(i => i && (i.url || i.p)); return { ...p, imgs, img: imgs[0] || p.img || null, todo: p.todo || p.highlights || [], facts: p.facts || [], tips: p.tips || [] }; });
   JOURNEYS = journeys.filter(j => j && j.id && Array.isArray(j.stops)).map(j => ({ ...j, stops: j.stops.filter(s => s && s.id) }));
   BY = Object.fromEntries(DESTINATIONS.map(d => [d.id, d]));
   JOURNEYS = JOURNEYS.filter(j => j.stops.length && j.stops.every(s => BY[s.id]));
@@ -29,6 +29,21 @@ export const REGIONS = [
   { id: 'north', label: 'North', sub: 'Himalaya, rivers and old cities' }, { id: 'south', label: 'South', sub: 'Backwaters, temples and hills' },
   { id: 'east', label: 'East', sub: 'Tea gardens, rhinos and islands' }, { id: 'west', label: 'West', sub: 'Deserts, forts and beaches' }];
 const RL = Object.fromEntries(REGIONS.map(r => [r.id, r.label]));
+/* place categories, used for the State -> District -> Category structure */
+export const CATS = [
+  { id: 'forts', label: 'Forts & treks', icon: 'boot' }, { id: 'nature', label: 'Waterfalls & nature', icon: 'leaf' }, { id: 'beaches', label: 'Beaches & coast', icon: 'wave' },
+  { id: 'heritage', label: 'Heritage & architecture', icon: 'arch' }, { id: 'museums', label: 'Museums & galleries', icon: 'info' }, { id: 'wildlife', label: 'Wildlife & safaris', icon: 'compass' },
+  { id: 'hills', label: 'Hill stations', icon: 'mountain' }, { id: 'luxury', label: 'Luxury & leisure', icon: 'bowl' }, { id: 'spiritual', label: 'Spiritual', icon: 'lamp' }, { id: 'family', label: 'Family & amusement', icon: 'heart' }];
+const CL = Object.fromEntries(CATS.map(c => [c.id, c.label]));
+/* major cities used for "distance from the nearest mainstream city" when a place has none stored */
+const HUBS = [['Mumbai', 19.0760, 72.8777], ['Pune', 18.5204, 73.8567], ['Nashik', 19.9975, 73.7898], ['Chhatrapati Sambhajinagar', 19.8762, 75.3433], ['Nagpur', 21.1458, 79.0882], ['Kolhapur', 16.7050, 74.2433],
+  ['Delhi', 28.6139, 77.2090], ['Bengaluru', 12.9716, 77.5946], ['Chennai', 13.0827, 80.2707], ['Kolkata', 22.5726, 88.3639], ['Hyderabad', 17.3850, 78.4867], ['Ahmedabad', 23.0225, 72.5714], ['Jaipur', 26.9124, 75.7873], ['Kochi', 9.9312, 76.2673], ['Goa', 15.4909, 73.8278], ['Guwahati', 26.1445, 91.7362], ['Chandigarh', 30.7333, 76.7794], ['Lucknow', 26.8467, 80.9462]];
+function fromCity(d) {
+  if (d.city && d.cityKm != null && d.cityKm !== '') return { city: d.city, km: +d.cityKm, inCity: !!d.inCity };
+  let best = null; HUBS.forEach(([c, lat, lng]) => { const k = km(d, { lat, lng }); if (!best || k < best.km) best = { city: c, km: Math.round(k) }; });
+  return { ...best, inCity: best.km < 5 };
+}
+const place = d => [d.district, d.state].filter(Boolean).join(', ');
 const REGION_OF = {};
 [['north', 'Jammu and Kashmir,Ladakh,Himachal Pradesh,Punjab,Haryana,Chandigarh,Delhi,Uttarakhand,Uttar Pradesh,Madhya Pradesh'],
  ['south', 'Kerala,Karnataka,Tamil Nadu,Andhra Pradesh,Telangana,Puducherry,Lakshadweep'],
@@ -55,7 +70,9 @@ function pic(img, { sizes = '100vw', w = 960, eager = false, alt = '', cls = '',
   if (!img || !(img.url || img.p)) return `<figure class="ph err ${cls}" data-label="${esc(label)}"></figure>`;
   return `<figure class="ph ${cls}" data-label="${esc(label)}"><img src="${src(img, w)}" srcset="${srcset(img)}" sizes="${sizes}" alt="${esc(alt)}" width="${img.w || 960}" height="${img.h || 640}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`;
 }
-const credit = img => !img ? '' : img.url ? (img.by ? `<p class="credit">Photo: ${esc(img.by)}</p>` : '') : `<a class="credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img.f)}" target="_blank" rel="noopener">Photo: ${esc(img.by)} / Wikimedia Commons</a>`;
+const byOf = img => img.by || (img.url ? '' : 'Wikimedia Commons contributor');
+const creditLink = img => img.url ? esc(img.by || 'goIRL') : `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img.f)}" target="_blank" rel="noopener">${esc(byOf(img))}</a>`;
+const credits = imgs => imgs && imgs.length ? `<p class="credit">Photos: ${imgs.map(creditLink).join(', ')}${imgs.some(i => !i.url) ? ' / Wikimedia Commons (free licences; tap a name for details)' : ''}</p>` : '';
 document.addEventListener('error', e => { const f = e.target.closest && e.target.closest('figure.ph'); if (e.target.tagName === 'IMG' && f) f.classList.add('err'); }, true);
 document.addEventListener('load', e => { const f = e.target.closest && e.target.closest('figure.ph'); if (e.target.tagName === 'IMG' && f) f.classList.add('ok'); }, true);
 
@@ -86,11 +103,11 @@ function closeSheet() {
 /* ---------- shared pieces ---------- */
 const saveBtn = (id, cls = '') => { const on = store.isSaved(id); return `<button class="save ${cls}${on ? ' on' : ''}" data-save="${id}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'} ${esc(BY[id].name)}">${icon('heart')}</button>`; };
 function card(d, kind = 'p', sizes = '50vw') {
-  return `<article class="card k-${kind}"><a href="#/place/${d.id}" class="card-a" aria-label="${esc(d.name)}, ${esc(d.state)}">
-    ${pic(d.img, { sizes, alt: '', label: d.name })}<div class="card-t"><h3>${esc(d.name)}</h3><p>${esc(d.state)}</p></div></a>
+  return `<article class="card k-${kind}"><a href="#/place/${d.id}" class="card-a" aria-label="${esc(d.name)}, ${esc(place(d))}">
+    ${pic(d.img, { sizes, alt: '', label: d.name })}<div class="card-t"><h3>${esc(d.name)}</h3><p>${esc(d.district || d.state)}</p></div></a>
     ${saveBtn(d.id)}${kind === 'l' || kind === 'w' ? `<p class="card-sub">${esc(d.tagline)}</p>` : ''}</article>`;
 }
-const mini = d => `<a class="mini" href="#/place/${d.id}">${pic(d.img, { sizes: '96px', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(d.state)}</small></span></a>`;
+const mini = d => `<a class="mini" href="#/place/${d.id}">${pic(d.img, { sizes: '96px', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(place(d))}</small></span></a>`;
 const head = (title, back, extra = '') => `<header class="vh${back ? ' has-back' : ''}">${back ? `<button class="ib back" data-back aria-label="Back">${icon('left')}</button>` : ''}<h1>${title}</h1>${extra}</header>`;
 const empty = (ic, title, text, cta) => `<div class="empty">${icon(ic)}<h3>${title}</h3><p>${text}</p>${cta || ''}</div>`;
 
@@ -112,8 +129,9 @@ V.home = () => {
   </section>
   <section class="sx"><h2 class="h2">Explore by interest</h2>
     <div class="rail tiles">${INTERESTS.map(i => `<a class="tile" href="#/discover?i=${i.id}">${tileArt('tiles', i.id)}<span>${i.label}</span></a>`).join('')}</div></section>
-  <section class="sx"><h2 class="h2 serif">Explore by region</h2>
-    <div class="regions">${REGIONS.map(r => { const n = DESTINATIONS.filter(d => regionOf(d) === r.id).length; return `<a class="rtile" href="#/discover?r=${r.id}">${tileArt('regions', r.id)}<span><b>Explore ${r.label.toLowerCase()}</b><small>${esc(r.sub)} · ${n} place${n === 1 ? '' : 's'}</small></span></a>`; }).join('')}</div></section>
+  ${(() => { const rs = REGIONS.map(r => [r, DESTINATIONS.filter(d => regionOf(d) === r.id).length]).filter(([, n]) => n); return rs.length < 2 ? '' : `<section class="sx"><h2 class="h2 serif">Explore by region</h2>
+    <div class="regions">${rs.map(([r, n]) => { return `<a class="rtile" href="#/discover?r=${r.id}">${tileArt('regions', r.id)}<span><b>Explore ${r.label.toLowerCase()}</b><small>${esc(r.sub)} · ${n} place${n === 1 ? '' : 's'}</small></span></a>`; }).join('')}</div></section>`; })()}
+  ${(() => { const cs = CATS.filter(c => DESTINATIONS.some(d => d.category === c.id)); return cs.length > 1 ? `<section class="sx"><h2 class="h2 serif">What are you in the mood for?</h2><div class="chips">${cs.map(c => `<a class="chip" href="#/discover?c=${c.id}">${icon(c.icon)}${c.label}</a>`).join('')}</div></section>` : ''; })()}
   <section class="sx journeys"><div class="h2row"><h2 class="h2 serif">Plan a journey</h2></div>
     <div class="rail jr">${JOURNEYS.map(journeyCard).join('')}</div></section>
   <section class="sx"><div class="h2row"><h2 class="h2 serif">Worth the journey</h2><a class="more" href="#/discover">View all</a></div>
@@ -142,12 +160,12 @@ function tripRow(t) {
 
 /* discovery view with multi-select interests and a state filter */
 V.discover = q => {
-  const sel = (q.get('i') || '').split(',').filter(x => IL[x]), st = q.get('s') || '', rg = RL[q.get('r')] ? q.get('r') : '';
-  const list = DESTINATIONS.filter(d => (!sel.length || sel.some(i => d.interests.includes(i))) && (!st || d.state === st) && (!rg || regionOf(d) === rg));
-  const title = rg && !sel.length && !st ? `Explore ${RL[rg].toLowerCase()}` : sel.length === 1 && !st && !rg ? IL[sel[0]] : st && !sel.length ? esc(st) : 'Discover';
+  const sel = (q.get('i') || '').split(',').filter(x => IL[x]), st = q.get('s') || '', rg = RL[q.get('r')] ? q.get('r') : '', ct = CL[q.get('c')] ? q.get('c') : '', ds = q.get('d') || '';
+  const list = DESTINATIONS.filter(d => (!sel.length || sel.some(i => d.interests.includes(i))) && (!st || d.state === st) && (!rg || regionOf(d) === rg) && (!ct || d.category === ct) && (!ds || d.district === ds));
+  const title = ds ? esc(ds) : ct && !sel.length ? CL[ct] : rg && !sel.length && !st ? `Explore ${RL[rg].toLowerCase()}` : sel.length === 1 && !st && !rg ? IL[sel[0]] : st && !sel.length ? esc(st) : 'Discover';
   return head(title, true) + `
   <div class="chips sticky" role="group" aria-label="Interests">${INTERESTS.map(i => `<button class="chip${sel.includes(i.id) ? ' on' : ''}" data-int="${i.id}" aria-pressed="${sel.includes(i.id)}">${icon(i.icon)}${i.label}</button>`).join('')}</div>
-  <div class="fbar"><span>${list.length} place${list.length === 1 ? '' : 's'}</span><button class="pill" data-state>${icon('pin')}${st ? esc(st) : 'All states'}</button>${rg ? `<span class="pill">${icon('compass')}${RL[rg]}</span>` : ''}${sel.length || st || rg ? '<a class="pill ghost" href="#/discover">Clear</a>' : ''}</div>
+  <div class="fbar"><span>${list.length} place${list.length === 1 ? '' : 's'}</span><button class="pill" data-state>${icon('pin')}${st ? esc(st) : 'All states'}</button>${rg ? `<span class="pill">${icon('compass')}${RL[rg]}</span>` : ''}${ct ? `<span class="pill">${CL[ct]}</span>` : ''}${ds ? `<span class="pill">${esc(ds)}</span>` : ''}${sel.length || st || rg || ct || ds ? '<a class="pill ghost" href="#/discover">Clear</a>' : ''}</div>
   ${list.length ? `<div class="grid">${list.map(d => card(d, 'p', '50vw')).join('')}</div>` : empty('search', 'Nothing matches yet', 'Try fewer interests or another state.', '<a class="btn" href="#/discover">Clear filters</a>')}`;
 };
 
@@ -156,24 +174,49 @@ V.place = (q, id) => {
   store.seen(id); trackView(id);
   const near = DESTINATIONS.filter(x => x.id !== id).map(x => [x, km(d, x)]).sort((a, b) => a[1] - b[1]).slice(0, 4);
   const inJ = JOURNEYS.filter(j => j.stops.some(s => s.id === id));
-  const rel = DESTINATIONS.filter(x => x.id !== id && x.interests.some(i => d.interests.includes(i)) && !near.some(([n]) => n === x)).slice(0, 6);
+  const rel = DESTINATIONS.filter(x => x.id !== id && (x.category === d.category || x.interests.some(i => d.interests.includes(i))) && !near.some(([n]) => n === x)).sort((a, b) => (b.category === d.category) - (a.category === d.category)).slice(0, 6);
+  const imgs = d.imgs.length ? d.imgs : [null], fc = fromCity(d), cat = CATS.find(c => c.id === d.category);
+  const tile = (ic, big, small, cls = '') => `<div class="it ${cls}">${icon(ic)}<b>${big}</b><small>${small}</small></div>`;
   return `<article class="pd">
-  <div class="pd-hero">${pic(d.img, { sizes: '100vw', w: 1280, eager: true, alt: d.name, label: d.name })}
+  <div class="pd-hero gal" data-gal>
+    <div class="gal-s" id="galS">${imgs.map((im, i) => `<button class="gal-i" data-lb="${i}" aria-label="Photo ${i + 1} of ${imgs.length}, open full screen">${pic(im, { sizes: '100vw', w: 1280, eager: !i, alt: i ? '' : d.name, label: d.name })}</button>`).join('')}</div>
+    ${imgs.length > 1 ? `<span class="gal-n" id="galN">1 / ${imgs.length}</span><div class="gal-d" id="galD">${imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
     <button class="ib back glass" data-back aria-label="Back">${icon('left')}</button>${saveBtn(d.id, 'glass big')}</div>
-  <div class="pd-b"><p class="kicker">${esc(d.state)}</p><h1 class="serif">${esc(d.name)}</h1><p class="pd-tag">${esc(d.tagline)}</p>
-    <div class="chips flat">${d.interests.map(i => `<a class="chip" href="#/discover?i=${i}">${esc(IL[i])}</a>`).join('')}</div>
+  <div class="pd-b"><p class="kicker">${esc(place(d))}</p><h1 class="serif">${esc(d.name)}</h1><p class="pd-tag">${esc(d.tagline)}</p>
+    <div class="chips flat tags">${d.state ? `<a class="chip" href="#/discover?s=${encodeURIComponent(d.state)}">${icon('pin')}${esc(d.state)}</a>` : ''}${d.district ? `<a class="chip" href="#/discover?d=${encodeURIComponent(d.district)}">${esc(d.district)}</a>` : ''}${cat ? `<a class="chip hot" href="#/discover?c=${cat.id}">${icon(cat.icon)}${cat.label}</a>` : ''}</div>
+    <div class="itiles">
+      ${tile('road', fc.inCity ? `In ${esc(fc.city)}` : `${fc.km} km`, fc.inCity ? 'Right in the city' : `from ${esc(fc.city)}, as the crow flies`, d.dur ? '' : 'wide')}
+      ${d.dur ? tile('route', esc(d.dur), 'Time to spend') : ''}
+      ${d.season ? tile('cal', esc(d.season), 'Best time to go', 'wide') : ''}
+      ${cat ? tile(cat.icon, esc(cat.label), 'Category', d.diff ? '' : 'wide') : ''}${d.diff ? tile('boot', esc(d.diff), 'Difficulty', cat ? '' : 'wide') : ''}
+    </div>
     <p class="pd-intro">${esc(d.intro)}</p>
-    <h2 class="h3">Highlights</h2><ul class="hl">${d.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-    <h2 class="h3">Practical</h2><dl class="facts">
-      ${d.season ? `<div><dt>${icon('cal')}Usually best</dt><dd>${esc(d.season)}<small>General guidance. Check current weather and road conditions before you go.</small></dd></div>` : ''}
-      <div><dt>${icon('pin')}Location</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Open in Google Maps</a></dd></div></dl>
-    <h2 class="h3">Nearby</h2><div class="nearL">${near.map(([n, k]) => `<a class="mini" href="#/place/${n.id}">${pic(n.img, { sizes: '96px', w: 330, label: n.name })}<span><b>${esc(n.name)}</b><small>${esc(n.state)} · about ${fmtKm(k)} away in a straight line</small></span></a>`).join('')}</div>
+    ${d.story ? `<h2 class="h3">The story</h2><div class="story">${d.story.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
+    ${d.todo.length ? `<h2 class="h3">What to do</h2><ol class="todo">${d.todo.map(h => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}
+    ${d.facts.length ? `<h2 class="h3">Fun facts</h2><div class="rail factr">${d.facts.map((f, i) => `<div class="fact f${i % 3}"><span>Did you know?</span><p>${esc(f)}</p></div>`).join('')}</div>` : ''}
+    <h2 class="h3">Good to know</h2><dl class="facts">
+      ${d.tips.map(t => `<div><dt>${icon('info')}${esc(t)}</dt></div>`).join('')}
+      <div><dt>${icon('pin')}Location</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Open in Google Maps</a><small>Distances on this page are straight-line guides, not road distances. Timings and rules change, so check before you go.</small></dd></div></dl>
+    <h2 class="h3">Nearby</h2><div class="nearL">${near.map(([n, k]) => `<a class="mini" href="#/place/${n.id}">${pic(n.img, { sizes: '96px', w: 330, label: n.name })}<span><b>${esc(n.name)}</b><small>${esc(n.district || n.state)} · about ${fmtKm(k)} away</small></span></a>`).join('')}</div>
     ${inJ.length ? `<h2 class="h3">Part of these journeys</h2><div class="rail jr">${inJ.map(journeyCard).join('')}</div>` : ''}
     ${rel.length ? `<h2 class="h3">If you like ${esc(d.name)}</h2><div class="rail gems">${rel.map(x => card(x, 'g', '60vw')).join('')}</div>` : ''}
-    ${credit(d.img)}
+    ${credits(d.imgs)}
   </div></article>
   <div class="actbar"><button class="btn line" data-save="${d.id}" data-label>${store.isSaved(d.id) ? icon('heart', 'fill') + 'Saved' : icon('heart') + 'Save'}</button><button class="btn" data-addtrip="${d.id}">${icon('plus')}Add to trip</button></div>`;
 };
+V.place.after = () => {
+  const s = $('#galS'), n = $('#galN'), dots = $('#galD'); if (!s || !n) return;
+  s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / s.clientWidth); n.textContent = `${i + 1} / ${s.children.length}`; [...dots.children].forEach((x, j) => x.classList.toggle('on', j === i)); }, { passive: true });
+};
+/* full-screen photo viewer */
+function lightbox(d, start) {
+  const imgs = d.imgs; if (!imgs.length) return;
+  const el = document.createElement('div'); el.id = 'lb'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `${d.name} photos`);
+  el.innerHTML = `<div class="lb-s">${imgs.map(im => `<figure><img src="${src(im, 1280)}" srcset="${srcset(im)}${im.w > 1280 && !im.url ? `, ${src(im, 1920)} 1920w` : ''}" sizes="100vw" alt=""><figcaption>${creditLink(im)}</figcaption></figure>`).join('')}</div><button class="ib glass lb-x" data-lbx aria-label="Close">${icon('x')}</button>`;
+  document.body.appendChild(el); document.body.classList.add('lbon');
+  const s = el.firstChild; s.scrollLeft = start * s.clientWidth; el.querySelector('.lb-x').focus();
+}
+const closeLB = () => { const el = $('#lb'); if (el) { el.remove(); document.body.classList.remove('lbon'); } };
 
 V.journey = (q, id) => {
   const j = JOURNEYS.find(x => x.id === id); if (!j) return notFound();
@@ -182,7 +225,7 @@ V.journey = (q, id) => {
   return `<article class="pd"><div class="pd-hero short">${pic(stops[0][0].img, { sizes: '100vw', w: 1280, eager: true, label: '' })}<button class="ib back glass" data-back aria-label="Back">${icon('left')}</button></div>
   <div class="pd-b"><p class="kicker">Curated journey · ${stops.length} stops</p><h1 class="serif">${esc(j.title)}</h1><p class="pd-tag">${esc(j.sub)}</p>
   <p class="dur big">${icon('cal')}Suggested pace: ${days} days, plus travel between stops</p>
-  <ol class="tl">${stops.map(([d, n], i) => { leg = i ? `<span class="leg">about ${fmtKm(km(stops[i - 1][0], d))} from ${esc(stops[i - 1][0].name)} in a straight line</span>` : ''; return `<li>${leg}<a class="tl-c" href="#/place/${d.id}">${pic(d.img, { sizes: '30vw', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(d.state)} · ${n} day${n > 1 ? 's' : ''}</small><em>${esc(d.tagline)}</em></span></a></li>`; }).join('')}</ol>
+  <ol class="tl">${stops.map(([d, n], i) => { leg = i ? `<span class="leg">about ${fmtKm(km(stops[i - 1][0], d))} from ${esc(stops[i - 1][0].name)} in a straight line</span>` : ''; return `<li>${leg}<a class="tl-c" href="#/place/${d.id}">${pic(d.img, { sizes: '30vw', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(d.district || d.state)} · ${n} day${n > 1 ? 's' : ''}</small><em>${esc(d.tagline)}</em></span></a></li>`; }).join('')}</ol>
   ${j.note ? `<p class="note">${icon('info')}${esc(j.note)}</p>` : ''}
   <p class="note">${icon('info')}Distances are straight-line guides, not road distances. Check routes and travel times before booking.</p></div></article>
   <div class="actbar"><button class="btn" data-plan="${j.id}">${icon('route')}Plan this trip</button></div>`;
@@ -209,7 +252,7 @@ V.trip = (q, id) => {
       ${t.days.length > 1 && !day.length ? `<button class="pill ghost" data-delday="${di}">Remove day</button>` : ''}</div>
     ${day.length ? `<ol class="stops">${day.map((pid, si) => { const d = BY[pid]; if (!d) return ''; const leg = prev ? `<span class="leg">about ${fmtKm(km(prev, d))} from ${esc(prev.name)}</span>` : ''; prev = d;
       const first = di === 0 && si === 0, last = di === t.days.length - 1 && si === day.length - 1;
-      return `<li class="stop" data-k="${pid}">${leg}<div class="stop-r"><a href="#/place/${pid}" class="stop-a">${pic(d.img, { sizes: '64px', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(d.state)}</small></span></a>
+      return `<li class="stop" data-k="${pid}">${leg}<div class="stop-r"><a href="#/place/${pid}" class="stop-a">${pic(d.img, { sizes: '64px', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(d.district || d.state)}</small></span></a>
         <div class="stop-c"><button class="ib sm" data-mv="-1" data-pid="${pid}" ${first ? 'disabled' : ''} aria-label="Move ${esc(d.name)} earlier">${icon('up')}</button><button class="ib sm" data-mv="1" data-pid="${pid}" ${last ? 'disabled' : ''} aria-label="Move ${esc(d.name)} later">${icon('down')}</button><button class="ib sm" data-rm="${pid}" aria-label="Remove ${esc(d.name)}">${icon('x')}</button></div></div></li>`; }).join('')}</ol>`
       : `<p class="dayempty">Nothing planned yet. Use the arrows on a stop to move it here.</p>`}</section>`).join('')}
   <div class="trip-act"><button class="btn line" data-addday>${icon('plus')}Add a day</button><a class="btn line" href="#/discover">${icon('search')}Add places</a></div>
@@ -259,11 +302,11 @@ function flip(fn) { /* positional animation for reordering */
 function search(qs) {
   const r = $('#sres'); if (!r) return; const q = qs.trim().toLowerCase();
   if (!q) { r.hidden = true; r.innerHTML = ''; return; }
-  const ds = DESTINATIONS.filter(d => [d.name, d.state, d.tagline, ...d.highlights, ...d.interests.map(i => IL[i])].join(' ').toLowerCase().includes(q)).slice(0, 6);
+  const ds = DESTINATIONS.filter(d => [d.name, d.state, d.district, CL[d.category], d.tagline, ...d.todo, ...d.interests.map(i => IL[i])].join(' ').toLowerCase().includes(q)).slice(0, 6);
   const ss = states().filter(s => s.toLowerCase().includes(q)).slice(0, 3), is = INTERESTS.filter(i => i.label.toLowerCase().includes(q) || i.id.includes(q));
   r.innerHTML = (ds.length ? `<h3>Places</h3>${ds.map(mini).join('')}` : '') + (is.length ? `<h3>Experiences</h3><div class="chips flat">${is.map(i => `<a class="chip" href="#/discover?i=${i.id}">${icon(i.icon)}${i.label}</a>`).join('')}</div>` : '')
     + (ss.length ? `<h3>States</h3><div class="chips flat">${ss.map(s => `<a class="chip" href="#/discover?s=${encodeURIComponent(s)}">${icon('pin')}${esc(s)}</a>`).join('')}</div>` : '')
-    || `<p class="none">No places match “${esc(qs)}” yet. Try a state, like Kerala, or an experience, like beaches.</p>`;
+    || `<p class="none">No places match “${esc(qs)}” yet. Try a district, like Pune, or an experience, like beaches.</p>`;
   r.hidden = false;
 }
 
@@ -278,7 +321,7 @@ function render(keepScroll) {
   const view = $('#view'), v = V[r.name];
   if (cur) scrollMem[cur] = scrollY;
   const prevName = cur.split('?')[0].split('/')[1] || 'home';
-  closeSheet();
+  closeSheet(); closeLB();
   view.className = 'view v-' + r.name; view.innerHTML = v(r.q, r.id, r.sub);
   document.body.dataset.view = r.name;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.nav === NAV[r.name]; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
@@ -298,6 +341,8 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (!t) return;
   const d = t.dataset;
   if ('close' in d) return closeSheet();
+  if ('lbx' in d) return closeLB();
+  if (d.lb != null && t.classList.contains('gal-i')) { const pd = BY[parse().id]; if (pd) lightbox(pd, +d.lb); return; }
   if ('back' in d) { history.length > 1 ? history.back() : (location.hash = '#/'); return; }
   if (d.save) {
     e.preventDefault(); const on = store.toggleSave(d.save); buzz(12);
@@ -328,6 +373,8 @@ document.addEventListener('click', e => {
   if ('obclose' in d) { gate('off'); return; }
   if ('areload' in d) { A.err = ''; render(true); adminLoad(); return; }
   if ('aimport' in d) return sheet(`<h2 class="serif">Import built-in content?</h2><p>This copies the ${BUILTIN.length} built-in places and ${BUILTIN_J.length} journeys into the live content. Any of them you have already edited will be overwritten.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn" data-aimportok>Import</button></div>`, 'Import');
+  if ('areplace' in d) return sheet(`<h2 class="serif">Replace all live content?</h2><p>This deletes every live place and journey that is not in the built-in set, then publishes the ${BUILTIN.length} built-in places and ${BUILTIN_J.length} journeys. Visitors see the change right away. It cannot be undone.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn danger" data-areplaceok>Replace</button></div>`, 'Replace content');
+  if ('areplaceok' in d) { t.disabled = true; t.textContent = 'Replacing…'; getCloud().then(c => c.replaceAll(BUILTIN, BUILTIN_J)).then(r => { closeSheet(); toast(`Done: ${BUILTIN.length} places live, ${r.removed} old items removed`); A.data = null; adminLoad(); syncLive(); }).catch(err => { t.disabled = false; t.textContent = 'Replace'; toast('Replace failed: ' + (err.code || err.message)); }); return; }
   if ('aimportok' in d) { t.disabled = true; getCloud().then(c => c.importAll(BUILTIN, BUILTIN_J)).then(() => { closeSheet(); toast('Imported'); A.data = null; adminLoad(); syncLive(); }).catch(err => { t.disabled = false; toast('Import failed: ' + (err.code || err.message)); }); return; }
   if (d.adel) return sheet(`<h2 class="serif">Delete this ${d.adel}?</h2><p>It disappears from the app for everyone. Trips that already include it on someone's phone will skip it.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn danger" data-adelok="${d.adel}" data-id="${esc(d.id)}">Delete</button></div>`, 'Delete');
   if (d.adelok) { getCloud().then(c => d.adelok === 'place' ? c.deletePlace(d.id) : c.deleteJourney(d.id)).then(() => { const k = d.adelok === 'place' ? 'places' : 'journeys'; A.data[k] = A.data[k].filter(x => x.id !== d.id); useLive(A.data.places, A.data.journeys); closeSheet(); toast('Deleted'); location.hash = '#/admin?t=' + k; }).catch(err => toast('Could not delete: ' + (err.code || err.message))); return; }
@@ -336,11 +383,13 @@ document.addEventListener('click', e => {
   if ('astopadd' in d) { $('#astops').insertAdjacentHTML('beforeend', stopRow({ days: 2 }, [...A.data.places].sort((a, b) => a.name.localeCompare(b.name)))); return; }
   if ('pickstop' in d) { A.stopBtn = t; const places = [...A.data.places].sort((a, b) => a.name.localeCompare(b.name)); return sheet(`<h2 class="serif">Choose a stop</h2><input class="ain" type="search" placeholder="Search places" data-stopq style="width:100%;margin-bottom:8px"><div class="pick" id="stopL">${places.map(x => `<button type="button" class="pick-r" data-stopval="${esc(x.id)}" data-n="${esc((x.name + ' ' + x.state).toLowerCase())}"><b>${esc(x.name)}</b><small>${esc(x.state)}</small></button>`).join('')}</div>`, 'Choose a stop'); }
   if (d.stopval) { const p = A.data.places.find(x => x.id === d.stopval), b = A.stopBtn; if (b && p) { b.innerHTML = `${esc(p.name)}, ${esc(p.state)}${icon('down')}`; b.nextElementSibling.value = p.id; } closeSheet(); return; }
+  if (d.grm != null) { syncCredits(); A.imgs.splice(+d.grm, 1); $('#gxs').innerHTML = galEdit(); return; }
+  if (d.gcover != null) { syncCredits(); const [im] = A.imgs.splice(+d.gcover, 1); A.imgs.unshift(im); $('#gxs').innerHTML = galEdit(); return; }
   if ('astoprm' in d) { t.closest('.astop').remove(); return; }
   if ('profile' in d) { location.hash = '#/profile'; return; }
   if ('clearall' in d) return sheet(`<h2 class="serif">Clear everything?</h2><p>This deletes your saved places and trips from this phone. It cannot be undone.</p><div class="row"><button class="btn line" data-close>Cancel</button><button class="btn danger" data-clearok>Clear</button></div>`, 'Clear data');
   if ('clearok' in d) { store.clearAll(); closeSheet(); toast('Cleared'); render(true); return; }
-  if ('credits' in d) return sheet(`<h2 class="serif">Photo credits</h2><p>All photos come from Wikimedia Commons under their authors' free licences. Tap a name to see the photo, its author and its licence.</p><ul class="credits">${DESTINATIONS.map(x => x.img).map(i => `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(i.f)}" target="_blank" rel="noopener">${esc(i.f.replace(/_/g, ' ').replace(/\.\w+$/, ''))}</a> — ${esc(i.by)}</li>`).join('')}</ul>`, 'Photo credits');
+  if ('credits' in d) return sheet(`<h2 class="serif">Photo credits</h2><p>All photos come from Wikimedia Commons under their authors' free licences. Tap a name to see the photo, its author and its licence.</p><ul class="credits">${DESTINATIONS.flatMap(x => x.imgs).filter(i => i && i.f).map(i => `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(i.f)}" target="_blank" rel="noopener">${esc(i.f.replace(/_/g, ' ').replace(/\.\w+$/, ''))}</a> — ${esc(byOf(i))}</li>`).join('')}</ul>`, 'Photo credits');
 });
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
@@ -356,7 +405,7 @@ document.addEventListener('input', e => {
   if ('asearch' in e.target.dataset) { clearTimeout(e.target._t); const v = e.target.value; e.target._t = setTimeout(() => { history.replaceState(null, '', '#/admin?t=places' + (v ? '&q=' + encodeURIComponent(v) : '')); const pos = e.target.selectionStart; render(true); const i = $('[data-asearch]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }, 250); }
   if (e.target.dataset.tname) { const tr = store.trip(e.target.dataset.tname); if (tr) { tr.name = e.target.value.trim() || 'My trip'; store.saveTrip(tr); } }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#sheet').hidden) closeSheet(); else if ($('#sres') && !$('#sres').hidden) { $('#sres').hidden = true; } } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#lb')) closeLB(); else if (!$('#sheet').hidden) closeSheet(); else if ($('#sres') && !$('#sres').hidden) { $('#sres').hidden = true; } } });
 
 
 /* ---------- live content + admin dashboard ---------- */
@@ -379,7 +428,7 @@ function syncLive() {
   }).catch(() => {});
 }
 
-const A = { user: undefined, data: null, err: '', unsub: null, img: undefined };
+const A = { user: undefined, data: null, err: '', unsub: null, imgs: [] };
 const slug = t => t.toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 40);
 async function adminLoad() {
   try { const c = await getCloud(); const [all, home] = await Promise.all([c.all(), c.home().catch(() => ({}))]); A.data = all; A.home = { tiles: home.tiles || {}, regions: home.regions || {} }; A.err = ''; } catch (e) { A.err = 'Could not load content: ' + (e.code || e.message); }
@@ -401,10 +450,19 @@ V.admin = (q, sec, id) => {
   const tab = q.get('t') || 'overview', P = A.data.places, Jn = A.data.journeys;
   const tabs = `<div class="atabs">${[['overview', 'Overview'], ['places', `Places · ${P.length}`], ['journeys', `Journeys · ${Jn.length}`], ['tiles', 'Home tiles'], ['users', 'Analytics']].map(([k, l]) => `<a class="${k === tab ? 'on' : ''}" href="#/admin?t=${k}">${l}</a>`).join('')}</div>`;
   if (tab === 'places') {
-    const qq = (q.get('q') || '').toLowerCase(), list = P.filter(p => !qq || (p.name + ' ' + p.state).toLowerCase().includes(qq)).sort((a, b) => a.name.localeCompare(b.name));
-    return out + tabs + `<div class="pad"><div class="arow"><input class="ain" type="search" placeholder="Search places" value="${esc(q.get('q') || '')}" data-asearch><a class="btn sm" href="#/admin/place/new">${icon('plus')}New place</a></div>
-      <div class="alist">${list.map(p => `<a class="mini arow-i" href="#/admin/place/${encodeURIComponent(p.id)}">${pic(p.img, { sizes: '96px', w: 330, label: p.name })}<span><b>${esc(p.name)}</b><small>${esc(p.state)}</small></span>
-        <span class="badges">${p.published === false ? '<i class="bd d">Draft</i>' : ''}${p.featured ? '<i class="bd f">Featured</i>' : ''}${p.gem ? '<i class="bd g">Gem</i>' : ''}${!p.img || !(p.img.url || p.img.p) ? '<i class="bd w">No photo</i>' : ''}</span></a>`).join('') || '<p class="lede">No places yet.</p>'}</div></div>`;
+    const qq = (q.get('q') || '').toLowerCase(), list = P.filter(p => !qq || [p.name, p.state, p.district, CL[p.category]].join(' ').toLowerCase().includes(qq)).sort((a, b) => a.name.localeCompare(b.name));
+    const row = p => `<a class="mini arow-i" href="#/admin/place/${encodeURIComponent(p.id)}">${pic(p.img, { sizes: '96px', w: 330, label: p.name })}<span><b>${esc(p.name)}</b><small>${(p.imgs || (p.img ? [p.img] : [])).length} photo${(p.imgs || (p.img ? [p.img] : [])).length === 1 ? '' : 's'}${p.district ? '' : ' · no district'}</small></span>
+        <span class="badges">${p.published === false ? '<i class="bd d">Draft</i>' : ''}${p.featured ? '<i class="bd f">Featured</i>' : ''}${p.gem ? '<i class="bd g">Gem</i>' : ''}${!p.img || !(p.img.url || p.img.p) ? '<i class="bd w">No photo</i>' : ''}${(p.imgs || []).length && (p.imgs || []).length < 3 ? '<i class="bd w">Under 3 photos</i>' : ''}</span></a>`;
+    const group = (arr, key) => { const m = new Map(); arr.forEach(p => { const k = key(p) || '—'; m.has(k) || m.set(k, []); m.get(k).push(p); }); return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])); };
+    const newIn = (st, di) => `#/admin/place/new?s=${encodeURIComponent(st)}${di ? '&d=' + encodeURIComponent(di) : ''}`;
+    const tree = group(list, p => p.state).map(([st, ps]) => `<details class="tree st" ${qq || group(list, p => p.state).length === 1 ? 'open' : ''}><summary><b>${esc(st)}</b><span>${ps.length} place${ps.length === 1 ? '' : 's'}</span></summary>
+      ${group(ps, p => p.district).map(([di, ds]) => `<details class="tree di" ${qq ? 'open' : ''}><summary><b>${esc(di)}</b><span>${ds.length}</span></summary>
+        ${group(ds, p => CL[p.category] || 'No category').map(([c, cs]) => `<h4 class="tcat">${esc(c)} · ${cs.length}</h4>${cs.map(row).join('')}`).join('')}
+        <a class="pill ghost tadd" href="${newIn(st, di === '—' ? '' : di)}">${icon('plus')}Add a place in ${esc(di === '—' ? st : di)}</a></details>`).join('')}
+      <a class="pill ghost tadd" href="${newIn(st)}">${icon('plus')}Add a place in a new district</a></details>`).join('');
+    return out + tabs + `<div class="pad"><div class="arow"><input class="ain" type="search" placeholder="Search name, district or category" value="${esc(q.get('q') || '')}" data-asearch><a class="btn sm" href="#/admin/place/new">${icon('plus')}New place</a></div>
+      <p class="fine l" style="margin:0 0 10px">Sorted by state, then district, then category.</p>
+      <div class="alist">${tree || '<p class="lede">No places yet.</p>'}</div></div>`;
   }
   if (tab === 'tiles') {
     const row = (kind, id, label) => { const u = A.home[kind][id] && A.home[kind][id].url; return `<div class="trow atile"><div class="atile-p">${u ? `<img src="${esc(u.replace('/image/upload/', '/image/upload/f_auto,q_auto,c_fill,w_160,h_200/'))}" alt="">` : scene(id)}</div>
@@ -423,7 +481,9 @@ V.admin = (q, sec, id) => {
     <div class="astats">${[['Published places', pub.length], ['Drafts', P.length - pub.length], ['Featured', cnt(p => p.featured)], ['Hidden gems', cnt(p => p.gem)], ['Without a photo', cnt(p => !p.img || !(p.img.url || p.img.p))], ['Journeys', Jn.length]].map(([l, n]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
     <h2 class="h3">Places by interest</h2><div class="abars">${ALL_INTERESTS.map(i => { const n = pub.filter(p => (p.interests || []).includes(i.id)).length, m = Math.max(1, pub.length); return `<div><span>${i.label}</span><i style="--w:${Math.round(100 * n / m)}%"></i><b>${n}</b></div>`; }).join('')}</div>
     <h2 class="h3">Places by state</h2><div class="chips flat">${[...new Set(pub.map(p => p.state))].sort().map(st => `<span class="chip">${esc(st)} · ${pub.filter(p => p.state === st).length}</span>`).join('')}</div>
-    ${P.length ? `<p class="fine l" style="margin-top:22px">Visitors' saved places and trips stay on their own phones, so they are not counted here.</p><button class="pill ghost" data-aimport style="margin-top:12px">Re-import built-in content</button>` : ''}
+    <h2 class="h3">Places by category</h2><div class="abars">${CATS.map(c => { const n = pub.filter(p => p.category === c.id).length, m = Math.max(1, pub.length); return `<div><span>${c.label}</span><i style="--w:${Math.round(100 * n / m)}%"></i><b>${n}</b></div>`; }).join('')}</div>
+    ${P.length ? `<p class="fine l" style="margin-top:22px">Visitors' saved places and trips stay on their own phones, so they are not counted here.</p><div class="tip" style="margin-top:14px">${icon('info')}<div><p><b>Built-in set:</b> ${BUILTIN.length} places and ${BUILTIN_J.length} journeys (${[...new Set(BUILTIN.map(p => p.state))].join(', ')}). Replacing removes every live place and journey that is not in it, then publishes the set.</p><button class="btn sm" data-areplace style="margin-top:10px">Replace live content with built-in set</button></div></div>
+    <button class="pill ghost" data-aimport style="margin-top:12px">Add or refresh built-in places only</button>` : ''}
     <p class="fine l">Signed in as ${esc(A.user.email)}</p></div>`;
 };
 
@@ -468,24 +528,35 @@ function downloadCSV() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = `goirl-users-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+const syncCredits = () => document.querySelectorAll('[data-gby]').forEach(x => { const im = A.imgs[+x.dataset.gby]; if (im) im.by = x.value.trim(); });
+const galEdit = () => `${A.imgs.map((im, i) => `<div class="gx">${pic(im, { sizes: '160px', w: 330, label: 'Photo' })}${i ? `<button type="button" class="pill gx-c" data-gcover="${i}">Make cover</button>` : '<i class="bd f gx-c">Cover</i>'}<button type="button" class="ib sm gx-x" data-grm="${i}" aria-label="Remove photo ${i + 1}">${icon('x')}</button><input class="ain gx-by" data-gby="${i}" value="${esc(im.by || '')}" placeholder="Photo credit"></div>`).join('')}`;
 function placeForm(id) {
-  const isNew = id === 'new', p = isNew ? { interests: [], highlights: [], published: true } : A.data.places.find(x => x.id === id);
+  const isNew = id === 'new', pq = parse().q, p = isNew ? { interests: [], todo: [], facts: [], tips: [], published: true, state: pq.get('s') || '', district: pq.get('d') || '' } : A.data.places.find(x => x.id === id);
   if (!p) return empty('compass', 'Place not found', 'It may have been deleted.', '<a class="btn" href="#/admin?t=places">Back to places</a>');
-  A.img = p.img || null;
+  A.imgs = (p.imgs && p.imgs.length ? p.imgs : p.img ? [p.img] : []).map(x => ({ ...x }));
+  const fc = p.lat != null ? fromCity({ ...p, city: '' }) : null;
   return `<form class="pad aform" data-aform="place" data-id="${esc(isNew ? '' : p.id)}" novalidate>
-    <div class="aphoto" id="aphoto">${pic(p.img, { sizes: '100vw', w: 960, label: 'No photo yet' })}</div>
-    <div class="arow"><label class="btn line sm upl">${icon('plus')}${p.img ? 'Replace photo' : 'Upload photo'}<input type="file" accept="image/*" data-aupload hidden></label><span class="lede" id="aup" style="margin:0"></span></div>
-    ${field('Photo credit', `<input name="credit" value="${esc(p.img && p.img.by || '')}" placeholder="Photographer or source">`, p.img && p.img.p ? 'Current photo is from Wikimedia Commons.' : 'Shown under the photo on the place page.')}
+    <fieldset class="fld"><legend>Photos (3 to 5 work best) *</legend><div class="gxs" id="gxs">${galEdit()}</div>
+      <div class="arow"><label class="btn line sm upl">${icon('plus')}Add photos<input type="file" accept="image/*" multiple data-aupload hidden></label><span class="lede" id="aup" style="margin:0"></span></div>
+      <small>The first photo is the cover. Landscape photos at least 2000 px wide look sharpest; every tile size crops from the centre.</small></fieldset>
     ${field('Name *', `<input name="name" required maxlength="60" value="${esc(p.name || '')}">`)}
     ${isNew ? field('Address name', `<input name="id" maxlength="40" placeholder="made from the name" pattern="[a-z0-9-]+">`, 'Lower-case letters, numbers and dashes. Used in links; cannot change later.') : ''}
     ${field('State or union territory *', `<input name="state" required maxlength="40" autocomplete="off" value="${esc(p.state || '')}" data-suggest="states"><div class="sugg" hidden></div>`)}
-    <fieldset class="fld"><legend>Region</legend><div class="chips flat">${[['', 'Automatic'], ...REGIONS.map(r => [r.id, r.label])].map(([v, l]) => `<label class="chk"><input type="radio" name="region" value="${v}" ${(p.region || '') === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div><small>Automatic uses the state. Used by the Explore north, south, east and west tiles.</small></fieldset>
-    ${field('Location *', `<input name="ll" required inputmode="decimal" value="${p.lat != null ? `${p.lat}, ${p.lng}` : ''}" placeholder="10.0889, 77.0595">`, 'In Google Maps, long-press the spot and copy the two numbers.')}
+    ${field('District *', `<input name="district" required maxlength="40" autocomplete="off" value="${esc(p.district || '')}" data-suggest="districts"><div class="sugg" hidden></div>`, 'Use the current official name, for example Chhatrapati Sambhajinagar.')}
+    <fieldset class="fld"><legend>Category *</legend><div class="chips flat">${CATS.map(c => `<label class="chk"><input type="radio" name="category" value="${c.id}" ${p.category === c.id ? 'checked' : ''}><span>${c.label}</span></label>`).join('')}</div></fieldset>
+    <fieldset class="fld"><legend>Region</legend><div class="chips flat">${[['', 'Automatic'], ...REGIONS.map(r => [r.id, r.label])].map(([v, l]) => `<label class="chk"><input type="radio" name="region" value="${v}" ${(p.region || '') === v ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div><small>Automatic uses the state.</small></fieldset>
+    ${field('Location *', `<input name="ll" required inputmode="decimal" value="${p.lat != null ? `${p.lat}, ${p.lng}` : ''}" placeholder="18.2340, 73.4400">`, 'In Google Maps, long-press the spot and copy the two numbers.')}
+    <div class="two">${field('Nearest major city', `<input name="city" maxlength="40" value="${esc(p.city || '')}" placeholder="${esc(fc ? fc.city : 'Worked out for you')}">`)}${field('Distance (km)', `<input name="cityKm" inputmode="numeric" maxlength="5" value="${p.cityKm != null ? esc(p.cityKm) : ''}" placeholder="${fc ? fc.km : 'auto'}">`)}</div>
+    <small class="fine l" style="margin:-8px 0 14px;display:block">Leave both empty to use the straight-line distance to the nearest major city.</small>
     <fieldset class="fld"><legend>Interests *</legend><div class="chips flat">${ALL_INTERESTS.map(i => `<label class="chk"><input type="checkbox" name="int" value="${i.id}" ${(p.interests || []).includes(i.id) ? 'checked' : ''}><span>${i.label}</span></label>`).join('')}</div></fieldset>
     ${field('Tagline *', `<input name="tagline" required maxlength="80" value="${esc(p.tagline || '')}">`, 'One short line, shown on cards.')}
-    ${field('Introduction *', `<textarea name="intro" required rows="4" maxlength="600">${esc(p.intro || '')}</textarea>`)}
-    ${field('Highlights', `<textarea name="hl" rows="4" maxlength="600">${esc((p.highlights || []).join('\n'))}</textarea>`, 'One per line.')}
-    ${field('Usually best', `<input name="season" maxlength="60" value="${esc(p.season || '')}" placeholder="October to March">`)}
+    ${field('Introduction *', `<textarea name="intro" required rows="3" maxlength="400">${esc(p.intro || '')}</textarea>`, 'Two sentences: what it is and why go.')}
+    ${field('The story', `<textarea name="story" rows="6" maxlength="2000">${esc(p.story || '')}</textarea>`, 'History and background. Leave a blank line between paragraphs.')}
+    ${field('What to do', `<textarea name="todo" rows="4" maxlength="1200">${esc((p.todo || p.highlights || []).join('\n'))}</textarea>`, 'One per line.')}
+    ${field('Fun facts', `<textarea name="facts" rows="3" maxlength="1200">${esc((p.facts || []).join('\n'))}</textarea>`, 'One per line. Only facts you have checked.')}
+    ${field('Good to know', `<textarea name="tips" rows="3" maxlength="800">${esc((p.tips || []).join('\n'))}</textarea>`, 'Closed days, permits, safety. One per line.')}
+    <div class="two">${field('Best time', `<input name="season" maxlength="80" value="${esc(p.season || '')}" placeholder="October to March">`)}${field('Time to spend', `<input name="dur" maxlength="40" value="${esc(p.dur || '')}" placeholder="Half a day">`)}</div>
+    ${field('Difficulty', `<input name="diff" maxlength="40" value="${esc(p.diff || '')}" placeholder="For treks, e.g. Moderate">`)}
     <div class="tgls">${toggle('published', 'Published (visible in the app)', p.published !== false)}${toggle('featured', 'Show in "Worth the journey"', p.featured)}${toggle('gem', 'Show in "Hidden gems"', p.gem)}</div>
     <p class="err" id="aerr" hidden></p>
     <div class="trip-act"><button class="btn" type="submit">Save place</button>${isNew ? '' : `<button class="btn line danger-t" type="button" data-adel="place" data-id="${esc(p.id)}">Delete</button>`}</div>
@@ -509,18 +580,22 @@ function journeyForm(id) {
 }
 async function adminSave(f) {
   const err = m => { const e = $('#aerr'); e.textContent = m; e.hidden = false; e.scrollIntoView({ block: 'center' }); };
-  const v = n => (f.elements[n] ? f.elements[n].value : '').trim(), ch = n => f.elements[n] && f.elements[n].checked;
+  const v = n => (f.elements[n] && f.elements[n].value != null ? f.elements[n].value : '').trim(), ch = n => f.elements[n] && f.elements[n].checked;
   const c = await getCloud(), btn = f.querySelector('[type=submit]');
   if (f.dataset.aform === 'place') {
     const ll = v('ll').split(/[,\s]+/).filter(Boolean).map(Number), ints = [...f.querySelectorAll('[name=int]:checked')].map(x => x.value);
     let id = f.dataset.id || slug(v('id') || v('name'));
-    if (!v('name') || !v('state') || !v('tagline') || !v('intro')) return err('Fill in the fields marked *.');
+    if (!v('name') || !v('state') || !v('district') || !v('tagline') || !v('intro')) return err('Fill in the fields marked *.');
+    if (!v('category')) return err('Pick a category.');
+    if (!A.imgs.length) return err('Add at least one photo.');
     if (ll.length !== 2 || !ll.every(isFinite) || Math.abs(ll[0]) > 90 || Math.abs(ll[1]) > 180) return err('Location should be two numbers, like 10.0889, 77.0595.');
     if (!ints.length) return err('Pick at least one interest.');
     if (!f.dataset.id && A.data.places.some(x => x.id === id)) return err('A place with this address name already exists. Change the name or address name.');
     if (!id) return err('Add an address name using letters or numbers.');
-    const img = A.img ? { ...A.img, by: v('credit') || A.img.by || '' } : null;
-    const p = { id, name: v('name'), state: v('state'), lat: ll[0], lng: ll[1], interests: ints, tagline: v('tagline'), intro: v('intro'), highlights: v('hl').split('\n').map(x => x.trim()).filter(Boolean), season: v('season'), region: v('region'), featured: ch('featured'), gem: ch('gem'), published: ch('published'), img };
+    const lines = n => v(n).split('\n').map(x => x.trim()).filter(Boolean), r = [...f.querySelectorAll('[name=category]:checked')][0];
+    f.querySelectorAll('[data-gby]').forEach(x => { const im = A.imgs[+x.dataset.gby]; if (im) im.by = x.value.trim(); });
+    const imgs = A.imgs.map(x => ({ ...x })), kmv = v('cityKm');
+    const p = { id, name: v('name'), state: v('state'), district: v('district'), category: r ? r.value : '', lat: ll[0], lng: ll[1], interests: ints, tagline: v('tagline'), intro: v('intro'), story: v('story'), todo: lines('todo'), facts: lines('facts'), tips: lines('tips'), season: v('season'), dur: v('dur'), diff: v('diff'), city: v('city'), cityKm: v('city') && kmv && isFinite(+kmv) ? Math.round(+kmv) : null, region: v('region'), featured: ch('featured'), gem: ch('gem'), published: ch('published'), imgs, img: imgs[0] || null };
     btn.disabled = true; btn.textContent = 'Saving…';
     try { await c.savePlace(p); const i = A.data.places.findIndex(x => x.id === id); i < 0 ? A.data.places.push(p) : (A.data.places[i] = p); useLive(A.data.places, A.data.journeys); toast(`Saved ${p.name}`); location.hash = '#/admin?t=places'; }
     catch (e) { btn.disabled = false; btn.textContent = 'Save place'; err('Could not save: ' + (e.code || e.message) + (e.code === 'permission-denied' ? '. Publish the new Firestore rules first.' : '')); }
@@ -547,14 +622,18 @@ document.addEventListener('change', async e => {
     catch (err) { st.textContent = ''; toast('Could not upload: ' + (err.code || err.message)); }
     t.value = ''; return;
   }
-  if (!('aupload' in t.dataset) || !t.files[0]) return;
-  const file = t.files[0], st = $('#aup');
-  if (!/^image\//.test(file.type)) return toast('Choose an image file.');
-  if (file.size > 10 * 1024 * 1024) return toast('That photo is over 10 MB. Choose a smaller one.');
-  try { const c = await getCloud(); st.textContent = 'Uploading 0%'; const r = await c.upload(file, x => st.textContent = `Uploading ${Math.round(x * 100)}%`);
-    A.img = { url: r.url, w: r.w, h: r.h, by: '' }; $('#aphoto').innerHTML = pic(A.img, { sizes: '100vw', w: 960, label: '' }); st.textContent = 'Uploaded. Save the place to keep it.'; }
-  catch (err) { st.textContent = ''; toast(err.message || 'Upload failed'); }
-  t.value = '';
+  if (!('aupload' in t.dataset) || !t.files.length) return;
+  const files = [...t.files], st = $('#aup'); t.value = '';
+  if (files.some(x => !/^image\//.test(x.type))) return toast('Choose image files only.');
+  if (files.some(x => x.size > 10 * 1024 * 1024)) return toast('Each photo must be under 10 MB.');
+  if (A.imgs.length + files.length > 8) return toast('Keep it to 8 photos or fewer per place.');
+  const c = await getCloud().catch(() => null); if (!c) return toast('Could not connect. Try again.');
+  for (let i = 0; i < files.length; i++) {
+    try { st.textContent = `Uploading ${i + 1} of ${files.length}: 0%`; const r = await c.upload(files[i], x => st.textContent = `Uploading ${i + 1} of ${files.length}: ${Math.round(x * 100)}%`);
+      A.imgs.push({ url: r.url, w: r.w, h: r.h, by: '' }); $('#gxs').innerHTML = galEdit(); }
+    catch (err) { toast(err.message || 'Upload failed'); }
+  }
+  st.textContent = 'Uploaded. Add credits, then save the place.';
 });
 
 /* ---------- accounts: everyone signs in; saved places and trips sync to the account ---------- */
@@ -579,6 +658,7 @@ function gate(state, msg) {
 const pushUser = () => { if (!ME) return; clearTimeout(pushT); pushT = setTimeout(() => getCloud().then(async c => { const snap = store.snapshot(); await c.saveUser(ME.uid, snap); if (MEMBER) c.counts(ME.uid, snap.saved.length, snap.trips.length).catch(() => {}); }).catch(() => toast('Could not sync. Your changes are kept on this phone.')), 1200); };
 function trackView(id) { if (!ME || !MEMBER || VIEWED.has(id)) return; VIEWED.add(id); getCloud().then(c => c.view(ME.uid, id)).catch(() => {}); }
 const CITIES = ['Ahmedabad', 'Bengaluru', 'Bhopal', 'Bhubaneswar', 'Chandigarh', 'Chennai', 'Coimbatore', 'Dehradun', 'Delhi', 'Goa', 'Gurugram', 'Guwahati', 'Hyderabad', 'Indore', 'Jaipur', 'Kanpur', 'Kochi', 'Kolkata', 'Lucknow', 'Ludhiana', 'Mumbai', 'Mysuru', 'Nagpur', 'Noida', 'Patna', 'Pune', 'Raipur', 'Ranchi', 'Surat', 'Thiruvananthapuram', 'Vadodara', 'Varanasi', 'Visakhapatnam'];
+const MH_DISTRICTS = ['Ahilyanagar', 'Akola', 'Amravati', 'Beed', 'Bhandara', 'Buldhana', 'Chandrapur', 'Chhatrapati Sambhajinagar', 'Dharashiv', 'Dhule', 'Gadchiroli', 'Gondia', 'Hingoli', 'Jalgaon', 'Jalna', 'Kolhapur', 'Latur', 'Mumbai City', 'Mumbai Suburban', 'Nagpur', 'Nanded', 'Nandurbar', 'Nashik', 'Palghar', 'Parbhani', 'Pune', 'Raigad', 'Ratnagiri', 'Sangli', 'Satara', 'Sindhudurg', 'Solapur', 'Thane', 'Wardha', 'Washim', 'Yavatmal'];
 const GENDERS = ['Female', 'Male'], TRAVEL = ['Rarely', '1–2 trips a year', '3–5 trips a year', '6 or more a year'];
 /* three-column scroll wheel for date of birth (replaces the phone's date pop-up) */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -607,7 +687,8 @@ document.addEventListener('click', e => { const it = e.target.closest && e.targe
 document.addEventListener('input', e => {
   const t = e.target, k = t.dataset && t.dataset.suggest; if (!k) return;
   const box = t.parentElement.querySelector('.sugg'), q = t.value.trim().toLowerCase();
-  const src = k === 'cities' ? CITIES : [...new Set([...(A.data ? A.data.places : []), ...DESTINATIONS].map(x => x.state).concat(Object.keys(REGION_OF)))].sort();
+  const stv = (t.form && t.form.elements.state ? t.form.elements.state.value : '').trim().toLowerCase();
+  const src = k === 'districts' ? [...new Set([...(A.data ? A.data.places : []), ...DESTINATIONS].filter(x => !stv || (x.state || '').toLowerCase() === stv).map(x => x.district).filter(Boolean).concat(stv === 'maharashtra' ? MH_DISTRICTS : []))].sort() : k === 'cities' ? CITIES : [...new Set([...(A.data ? A.data.places : []), ...DESTINATIONS].map(x => x.state).concat(Object.keys(REGION_OF)))].sort();
   const hits = q ? src.filter(x => x.toLowerCase().startsWith(q) || x.toLowerCase().includes(' ' + q)).filter(x => x.toLowerCase() !== q).slice(0, 6) : [];
   box.innerHTML = hits.map(x => `<button type="button" class="chip" data-sugg="${esc(x)}">${esc(x)}</button>`).join(''); box.hidden = !hits.length;
 });

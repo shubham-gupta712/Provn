@@ -75,6 +75,15 @@ export const cloud = {
   deletePlace(id) { return deleteDoc(doc(db, 'destinations', id)); },
   saveJourney(j) { const { id, ...d } = j; return setDoc(doc(db, 'journeys', id), clean({ ...d, updatedAt: serverTimestamp() })); },
   deleteJourney(id) { return deleteDoc(doc(db, 'journeys', id)); },
+  /* make the live content exactly the built-in set: delete what is not in it, then write it */
+  async replaceAll(places, journeys) {
+    const [p, j] = await Promise.all([getDocs(collection(db, 'destinations')), getDocs(collection(db, 'journeys'))]);
+    const keepP = new Set(places.map(x => x.id)), keepJ = new Set(journeys.map(x => x.id));
+    const gone = [...p.docs.filter(d => !keepP.has(d.id)), ...j.docs.filter(d => !keepJ.has(d.id))];
+    for (let i = 0; i < gone.length; i += 400) { const b = writeBatch(db); gone.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit(); }
+    await this.importAll(places, journeys);
+    return { removed: gone.length };
+  },
   async importAll(places, journeys) {
     const b = writeBatch(db);
     places.forEach(({ id, ...d }) => b.set(doc(db, 'destinations', id), clean({ ...d, published: true, updatedAt: serverTimestamp() })));

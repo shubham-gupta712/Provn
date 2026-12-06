@@ -1,6 +1,6 @@
 # goIRL
 
-Discover places across India and plan trips. A mobile-first web app (plain HTML, CSS and ES modules, no build step), served by GitHub Pages: https://shubham-gupta712.github.io/Provn/
+Discover places in India, starting with Maharashtra and plan trips. A mobile-first web app (plain HTML, CSS and ES modules, no build step), served by GitHub Pages: https://shubham-gupta712.github.io/Provn/
 
 ## Screens
 - **Discover** (`#/`): hero, search, interests, "Worth the journey", map preview, curated journeys, saved and recent places, hidden gems.
