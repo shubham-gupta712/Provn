@@ -480,13 +480,23 @@ const strip = o => { const { updatedAt, published, ...r } = o; return r; };
 function useLive(places, journeys) {
   const P = places.filter(p => p.published !== false).map(strip), J = journeys.filter(j => j.published !== false).map(strip);
   if (!P.length) return false;
-  try { localStorage.setItem('goirl.content', JSON.stringify({ places: P, journeys: J })); } catch {}
+  try { localStorage.removeItem('goirl.content'); localStorage.setItem('goirl.content', JSON.stringify({ places: P, journeys: J })); } catch {}
   const before = JSON.stringify([DESTINATIONS, JOURNEYS]); setContent(P, J);
   return JSON.stringify([DESTINATIONS, JOURNEYS]) !== before;
 }
 function syncLive() {
-  getCloud().then(async c => { const [content, home] = await Promise.all([c.content(), c.home().catch(() => null)]); return { ...content, home }; }).then(({ places, journeys, home }) => {
-    let changed = useLive(places, journeys);
+  getCloud().then(async c => {
+    /* skip the full download when the content version matches what this phone already has */
+    const v = await (c.contentVersion ? c.contentVersion() : Promise.resolve(0)).catch(() => 0);
+    let fresh = false; try { fresh = !!v && localStorage.getItem('goirl.cv') === String(v) && !!localStorage.getItem('goirl.content'); } catch {}
+    const [content, home] = await Promise.all([fresh ? null : c.content(), c.home().catch(() => null)]);
+    return { content, home, v };
+  }).then(({ content, home, v }) => {
+    let changed = false;
+    if (content) {
+      changed = useLive(content.places, content.journeys);
+      try { if (v && content.places.length && localStorage.getItem('goirl.content')) localStorage.setItem('goirl.cv', String(v)); else localStorage.removeItem('goirl.cv'); } catch {}
+    }
     if (home) { const h = { tiles: home.tiles || {}, regions: home.regions || {} }; if (JSON.stringify(h) !== JSON.stringify(HOMECFG)) { HOMECFG = h; changed = true; try { localStorage.setItem('goirl.home', JSON.stringify(h)); } catch {} } }
     const busy = /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '') || !$('#sheet').hidden || document.body.dataset.view === 'admin';
     if (changed && !busy) render(true);

@@ -22,6 +22,10 @@ const rows = snap => snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
 export const cloud = {
   /* public content */
+  /* a single version number in config/content that the admin bumps on every content change,
+     so visitors read one document instead of every place when nothing has changed */
+  async contentVersion() { const s = await getDoc(doc(db, 'config', 'content')); return s.exists() ? (s.data().v || 0) : 0; },
+  bump() { return setDoc(doc(db, 'config', 'content'), { v: Date.now() }); },
   async content() {
     const [p, j] = await Promise.all([
       getDocs(query(collection(db, 'destinations'), where('published', '==', true))),
@@ -71,10 +75,10 @@ export const cloud = {
     const [p, j] = await Promise.all([getDocs(collection(db, 'destinations')), getDocs(collection(db, 'journeys'))]);
     return { places: rows(p), journeys: rows(j) };
   },
-  savePlace(p) { const { id, ...d } = p; return setDoc(doc(db, 'destinations', id), clean({ ...d, updatedAt: serverTimestamp() })); },
-  deletePlace(id) { return deleteDoc(doc(db, 'destinations', id)); },
-  saveJourney(j) { const { id, ...d } = j; return setDoc(doc(db, 'journeys', id), clean({ ...d, updatedAt: serverTimestamp() })); },
-  deleteJourney(id) { return deleteDoc(doc(db, 'journeys', id)); },
+  async savePlace(p) { const { id, ...d } = p; await setDoc(doc(db, 'destinations', id), clean({ ...d, updatedAt: serverTimestamp() })); await this.bump(); },
+  async deletePlace(id) { await deleteDoc(doc(db, 'destinations', id)); await this.bump(); },
+  async saveJourney(j) { const { id, ...d } = j; await setDoc(doc(db, 'journeys', id), clean({ ...d, updatedAt: serverTimestamp() })); await this.bump(); },
+  async deleteJourney(id) { await deleteDoc(doc(db, 'journeys', id)); await this.bump(); },
   /* make the live content exactly the built-in set: delete what is not in it, then write it */
   async replaceAll(places, journeys) {
     const [p, j] = await Promise.all([getDocs(collection(db, 'destinations')), getDocs(collection(db, 'journeys'))]);
@@ -91,11 +95,15 @@ export const cloud = {
   async allTips() { return rows(await getDocs(collection(db, 'tips'))); },
   setTip(id, status) { return updateDoc(doc(db, 'tips', id), { status }); },
   deleteTip(id) { return deleteDoc(doc(db, 'tips', id)); },
+  /* Firestore allows at most 500 writes per batch, so write in chunks */
   async importAll(places, journeys) {
-    const b = writeBatch(db);
-    places.forEach(({ id, ...d }) => b.set(doc(db, 'destinations', id), clean({ ...d, published: true, updatedAt: serverTimestamp() })));
-    journeys.forEach(({ id, ...d }) => b.set(doc(db, 'journeys', id), clean({ ...d, published: true, updatedAt: serverTimestamp() })));
-    return b.commit();
+    const all = [...places.map(p => ['destinations', p]), ...journeys.map(j => ['journeys', j])];
+    for (let i = 0; i < all.length; i += 400) {
+      const b = writeBatch(db);
+      all.slice(i, i + 400).forEach(([c, { id, ...d }]) => b.set(doc(db, c, id), clean({ ...d, published: true, updatedAt: serverTimestamp() })));
+      await b.commit();
+    }
+    await this.bump();
   },
 
   /* photo upload to Cloudinary (unsigned preset); returns the image URL */
