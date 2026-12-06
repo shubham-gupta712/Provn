@@ -160,13 +160,63 @@ function tripRow(t) {
     <span><b>${esc(t.name)}</b><small>${n} place${n === 1 ? '' : 's'} · ${t.days.length} day${t.days.length === 1 ? '' : 's'}</small></span>${icon('right', 'chev')}</a>`;
 }
 
+/* a tile picture: a real photo of a place from the set (featured first), else that place's illustration */
+const hasPhoto = d => d.img && (d.img.p || d.img.url);
+function repArt(list, fallback) {
+  const ph = list.find(d => d.featured && hasPhoto(d)) || list.find(hasPhoto);
+  if (ph) return `<img class="art" src="${src(ph.img, 330)}" alt="" loading="lazy" decoding="async">`;
+  const a = list.find(d => d.img && d.img.art);
+  return scene(a ? a.img.art : fallback);
+}
+/* state capitals, for "distance from the capital" on state pages */
+const CAPITALS = { 'Andhra Pradesh': ['Amaravati', 16.5150, 80.5160], 'Arunachal Pradesh': ['Itanagar', 27.0844, 93.6053], 'Assam': ['Dispur', 26.1433, 91.7898], 'Bihar': ['Patna', 25.5941, 85.1376],
+  'Chhattisgarh': ['Raipur', 21.2514, 81.6296], 'Goa': ['Panaji', 15.4909, 73.8278], 'Gujarat': ['Gandhinagar', 23.2156, 72.6369], 'Haryana': ['Chandigarh', 30.7333, 76.7794],
+  'Himachal Pradesh': ['Shimla', 31.1048, 77.1734], 'Jharkhand': ['Ranchi', 23.3441, 85.3096], 'Karnataka': ['Bengaluru', 12.9716, 77.5946], 'Kerala': ['Thiruvananthapuram', 8.5241, 76.9366],
+  'Madhya Pradesh': ['Bhopal', 23.2599, 77.4126], 'Maharashtra': ['Mumbai', 19.0760, 72.8777], 'Manipur': ['Imphal', 24.8170, 93.9368], 'Meghalaya': ['Shillong', 25.5788, 91.8933],
+  'Mizoram': ['Aizawl', 23.7271, 92.7176], 'Nagaland': ['Kohima', 25.6751, 94.1086], 'Odisha': ['Bhubaneswar', 20.2961, 85.8245], 'Punjab': ['Chandigarh', 30.7333, 76.7794],
+  'Rajasthan': ['Jaipur', 26.9124, 75.7873], 'Sikkim': ['Gangtok', 27.3389, 88.6065], 'Tamil Nadu': ['Chennai', 13.0827, 80.2707], 'Telangana': ['Hyderabad', 17.3850, 78.4867],
+  'Tripura': ['Agartala', 23.8315, 91.2868], 'Uttar Pradesh': ['Lucknow', 26.8467, 80.9462], 'Uttarakhand': ['Dehradun', 30.3165, 78.0322], 'West Bengal': ['Kolkata', 22.5726, 88.3639],
+  'Andaman and Nicobar Islands': ['Sri Vijaya Puram', 11.6234, 92.7265], 'Andaman & Nicobar Islands': ['Sri Vijaya Puram', 11.6234, 92.7265], 'Chandigarh': ['Chandigarh', 30.7333, 76.7794],
+  'Dadra and Nagar Haveli and Daman and Diu': ['Daman', 20.3974, 72.8328], 'Delhi': ['New Delhi', 28.6139, 77.2090], 'Jammu and Kashmir': ['Srinagar', 34.0837, 74.7973],
+  'Ladakh': ['Leh', 34.1526, 77.5771], 'Lakshadweep': ['Kavaratti', 10.5593, 72.6358], 'Puducherry': ['Puducherry', 11.9416, 79.8083] };
+function fromCapital(d) {
+  const c = CAPITALS[d.state]; if (!c || d.lat == null) return '';
+  const k = Math.round(km(d, { lat: c[1], lng: c[2] }));
+  return k < 8 ? `In ${c[0]}` : `${k.toLocaleString('en-IN')} km from ${c[0]}`;
+}
+const stateHref = st => `#/state/${encodeURIComponent(st)}`;
+/* a direction page: experiences, then states, each as a sideways-scrolling row of picture tiles */
+function regionHome(rg) {
+  const inR = DESTINATIONS.filter(d => regionOf(d) === rg);
+  const ints = INTERESTS.map(i => [i, inR.filter(d => d.interests.includes(i.id))]).filter(([, l]) => l.length);
+  const sts = [...new Set(inR.map(d => d.state))].sort().map(st => [st, inR.filter(d => d.state === st)]);
+  return head(`Explore ${RL[rg].toLowerCase()}`, true) + `
+  <p class="lede rsub">${esc(REGIONS.find(r => r.id === rg).sub)} · ${inR.length} places</p>
+  <section class="sx"><h2 class="h2">Experiences</h2>
+    <div class="rail tiles big">${ints.map(([i, l]) => `<a class="tile" href="#/discover?r=${rg}&i=${i.id}">${repArt(l, i.id)}<span>${i.label}<small>${l.length} places</small></span></a>`).join('')}</div></section>
+  <section class="sx"><h2 class="h2">States</h2>
+    <div class="rail tiles big st">${sts.map(([st, l]) => `<a class="tile" href="${stateHref(st)}">${repArt(l, rg)}<span>${esc(st)}<small>${l.length} place${l.length === 1 ? '' : 's'}</small></span></a>`).join('')}</div></section>`;
+}
+/* a state page: every place as a staggered, two-column wall of picture tiles */
+const RATIOS = ['3/4', '1/1', '4/5', '2/3', '5/6', '3/4'];
+V.state = (q, id) => {
+  const st = id, list = DESTINATIONS.filter(d => d.state === st);
+  if (!list.length) return head('State', true) + empty('pin', 'No places yet', 'This state has no places in the directory yet.', '<a class="btn" href="#/discover">Browse all places</a>');
+  const c = CAPITALS[st], dist = d => c && d.lat != null ? km(d, { lat: c[1], lng: c[2] }) : 1e9;
+  const sorted = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || dist(a) - dist(b));
+  return head(esc(st), true) + `
+  <p class="lede rsub">${list.length} place${list.length === 1 ? '' : 's'}${c ? ` · distances from ${esc(c[0])}` : ''}</p>
+  <div class="mason">${sorted.map((d, i) => `<a class="mtile" href="#/place/${d.id}" style="--ar:${RATIOS[hashN(d.id) % RATIOS.length]}">
+    ${pic(d.img, { sizes: '50vw', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${icon('pin')}${esc(fromCapital(d) || d.district || '')}</small></span></a>`).join('')}</div>`;
+};
+
 /* discovery view with multi-select interests and a state filter */
 V.discover = q => {
   const sel = (q.get('i') || '').split(',').filter(x => IL[x]), st = q.get('s') || '', rg = RL[q.get('r')] ? q.get('r') : '', ct = CL[q.get('c')] ? q.get('c') : '', ds = q.get('d') || '';
   const list = DESTINATIONS.filter(d => (!sel.length || sel.some(i => d.interests.includes(i))) && (!st || d.state === st) && (!rg || regionOf(d) === rg) && (!ct || d.category === ct) && (!ds || d.district === ds));
-  const title = ds ? esc(ds) : ct && !sel.length ? CL[ct] : rg && !sel.length && !st ? `Explore ${RL[rg].toLowerCase()}` : sel.length === 1 && !st && !rg ? IL[sel[0]] : st && !sel.length ? esc(st) : 'Discover';
+  if (rg && !sel.length && !st && !ct && !ds) return regionHome(rg);
+  const title = ds ? esc(ds) : ct && !sel.length ? CL[ct] : rg && sel.length === 1 && !st ? `${IL[sel[0]]} in the ${RL[rg].toLowerCase()}` : sel.length === 1 && !st && !rg ? IL[sel[0]] : st && !sel.length ? esc(st) : 'Discover';
   return head(title, true) + `
-  <div class="chips sticky" role="group" aria-label="Interests">${INTERESTS.map(i => `<button class="chip${sel.includes(i.id) ? ' on' : ''}" data-int="${i.id}" aria-pressed="${sel.includes(i.id)}">${icon(i.icon)}${i.label}</button>`).join('')}</div>
   <div class="fbar"><span>${list.length} place${list.length === 1 ? '' : 's'}</span><button class="pill" data-state>${icon('pin')}${st ? esc(st) : 'All states'}</button>${rg ? `<span class="pill">${icon('compass')}${RL[rg]}</span>` : ''}${ct ? `<span class="pill">${CL[ct]}</span>` : ''}${ds ? `<span class="pill">${esc(ds)}</span>` : ''}${sel.length || st || rg || ct || ds ? '<a class="pill ghost" href="#/discover">Clear</a>' : ''}</div>
   ${list.length ? `<div class="grid">${list.map(d => card(d, 'p', '50vw')).join('')}</div>` : empty('search', 'Nothing matches yet', 'Try fewer interests or another state.', '<a class="btn" href="#/discover">Clear filters</a>')}`;
 };
@@ -359,7 +409,7 @@ function search(qs) {
   const ds = DESTINATIONS.filter(d => [d.name, d.state, d.district, CL[d.category], d.tagline, ...d.todo, ...d.interests.map(i => IL[i])].join(' ').toLowerCase().includes(q)).slice(0, 6);
   const ss = states().filter(s => s.toLowerCase().includes(q)).slice(0, 3), is = INTERESTS.filter(i => i.label.toLowerCase().includes(q) || i.id.includes(q));
   r.innerHTML = (ds.length ? `<h3>Places</h3>${ds.map(mini).join('')}` : '') + (is.length ? `<h3>Experiences</h3><div class="chips flat">${is.map(i => `<a class="chip" href="#/discover?i=${i.id}">${icon(i.icon)}${i.label}</a>`).join('')}</div>` : '')
-    + (ss.length ? `<h3>States</h3><div class="chips flat">${ss.map(s => `<a class="chip" href="#/discover?s=${encodeURIComponent(s)}">${icon('pin')}${esc(s)}</a>`).join('')}</div>` : '')
+    + (ss.length ? `<h3>States</h3><div class="chips flat">${ss.map(s => `<a class="chip" href="${stateHref(s)}">${icon('pin')}${esc(s)}</a>`).join('')}</div>` : '')
     || `<p class="none">No places match “${esc(qs)}” yet. Try a district, like Pune, or an experience, like beaches.</p>`;
   r.hidden = false;
 }
@@ -368,7 +418,7 @@ function search(qs) {
 const scrollMem = {};
 let cur = '';
 function parse() { const h = location.hash.slice(1) || '/'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', sub: parts[2] ? decodeURIComponent(parts[2]) : '', q: new URLSearchParams(qs || ''), key: h }; }
-const NAV = { home: 'discover', discover: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'saved', admin: 'profile' };
+const NAV = { home: 'discover', discover: 'discover', state: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'saved', admin: 'profile' };
 function render(keepScroll) {
   let r = parse();
   if (!V[r.name]) { history.replaceState(null, '', '#/'); r = parse(); } /* old or mistyped addresses go to Discover */
