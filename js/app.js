@@ -8,7 +8,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 /* content: built-in file first, then the live published content from the admin dashboard (cached on the phone) */
 let DESTINATIONS = BUILTIN, JOURNEYS = BUILTIN_J, BY = {};
 function setContent(places, journeys) {
-  DESTINATIONS = places.filter(p => p && p.id && p.name && isFinite(p.lat) && isFinite(p.lng)).map(p => { const imgs = (Array.isArray(p.imgs) && p.imgs.length ? p.imgs : p.img ? [p.img] : []).filter(i => i && (i.url || i.p)); return { ...p, imgs, img: imgs[0] || p.img || null, todo: p.todo || p.highlights || [], facts: p.facts || [], tips: p.tips || [], food: p.food || [], fest: p.fest || [], spots: p.spots || [] }; });
+  DESTINATIONS = places.filter(p => p && p.id && p.name && isFinite(p.lat) && isFinite(p.lng)).map(p => { const imgs = (Array.isArray(p.imgs) && p.imgs.length ? p.imgs : p.img ? [p.img] : []).filter(i => i && (i.url || i.p)); const art = { forts: 'mountains', hills: 'mountains', nature: 'nature', wildlife: 'nature', beaches: 'beaches', heritage: 'heritage', museums: 'heritage', spiritual: 'spirituality', luxury: 'roadtrips', family: 'adventure' }[p.category] || (p.interests || [])[0] || 'mountains';
+    return { ...p, imgs, img: imgs[0] || (p.img && (p.img.url || p.img.p) ? p.img : { art }), todo: p.todo || p.highlights || [], facts: p.facts || [], tips: p.tips || [], food: p.food || [], fest: p.fest || [], spots: p.spots || [] }; });
   JOURNEYS = journeys.filter(j => j && j.id && Array.isArray(j.stops)).map(j => ({ ...j, stops: j.stops.filter(s => s && s.id) }));
   BY = Object.fromEntries(DESTINATIONS.map(d => [d.id, d]));
   JOURNEYS = JOURNEYS.filter(j => j.stops.length && j.stops.every(s => BY[s.id]));
@@ -67,6 +68,7 @@ function src(img, w) {
 }
 const srcset = img => img.url && !img.url.includes('/image/upload/') ? '' : W.filter(w => w < img.w).map(w => `${src(img, w)} ${w}w`).join(', ');
 function pic(img, { sizes = '100vw', w = 960, eager = false, alt = '', cls = '', label = '' } = {}) {
+  if (img && img.art) return `<figure class="ph ok drawn ${cls}" data-label="${esc(label)}">${scene(img.art)}</figure>`;
   if (!img || !(img.url || img.p)) return `<figure class="ph err ${cls}" data-label="${esc(label)}"></figure>`;
   return `<figure class="ph ${cls}" data-label="${esc(label)}"><img src="${src(img, w)}" srcset="${srcset(img)}" sizes="${sizes}" alt="${esc(alt)}" width="${img.w || 960}" height="${img.h || 640}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`;
 }
@@ -189,6 +191,7 @@ function quizFor(d) {
   const zero = d.months ? [...d.months].map((v, i) => v === '0' ? MONTHS[i] : '').filter(Boolean) : [];
   if (d.months && d.months.includes('2') && zero.length >= 2) { const bests = [...d.months].map((v, i) => v === '2' ? MONTHS[i] : '').filter(Boolean), z = shuffle(zero, d.id + 'z'); qs.push({ q: `Which is one of the best months to visit ${d.name}?`, o: [shuffle(bests, d.id + 'b')[0], z[0], z[1]], a: 0 }); }
   else { const cs = CATS.filter(c => c.id !== d.category); if (CL[d.category]) qs.push({ q: `What kind of place is ${d.name}?`, o: [CL[d.category], ...shuffle(cs.map(c => c.label), d.id).slice(0, 2)], a: 0 }); }
+  if (qs.length < 3 && CL[d.category] && !qs.some(x => x.q.startsWith('What kind'))) { const cs = CATS.filter(c => c.id !== d.category); qs.push({ q: `What kind of place is ${d.name}?`, o: [CL[d.category], ...shuffle(cs.map(c => c.label), d.id).slice(0, 2)], a: 0 }); }
   return qs.slice(0, 3).map((x, i) => { const o = shuffle(x.o.map((t, j) => ({ t, ok: j === x.a })), d.id + i); return { q: x.q, o }; });
 }
 const QA = {}; /* answers given in this session, per place */
@@ -210,7 +213,7 @@ V.place = (q, id) => {
   if (PT.id !== id) PT = { id, tab: 'about' };
   const near = DESTINATIONS.filter(x => x.id !== id).map(x => [x, km(d, x)]).sort((a, b) => a[1] - b[1]).slice(0, 3);
   const inJ = JOURNEYS.filter(j => j.stops.some(s => s.id === id));
-  const imgs = d.imgs.length ? d.imgs : [null], fc = fromCity(d), cat = CATS.find(c => c.id === d.category), been = store.isBeen(id), badge = (store.quiz()[id] || 0) >= 3;
+  const imgs = d.imgs.length ? d.imgs : [d.img], fc = fromCity(d), cat = CATS.find(c => c.id === d.category), been = store.isBeen(id), badge = (store.quiz()[id] || 0) >= 3;
   const qi = (ic, big, small) => `<div class="qi">${icon(ic)}<span><b>${big}</b><small>${small}</small></span></div>`;
   const pan = (k, html) => `<section class="ppan" data-pan="${k}" ${PT.tab === k ? '' : 'hidden'}>${html}</section>`;
   return `<article class="pd">
@@ -603,7 +606,7 @@ const galEdit = () => `${A.imgs.map((im, i) => `<div class="gx">${pic(im, { size
 function placeForm(id) {
   const isNew = id === 'new', pq = parse().q, p = isNew ? { interests: [], todo: [], facts: [], tips: [], published: true, state: pq.get('s') || '', district: pq.get('d') || '' } : A.data.places.find(x => x.id === id);
   if (!p) return empty('compass', 'Place not found', 'It may have been deleted.', '<a class="btn" href="#/admin?t=places">Back to places</a>');
-  A.imgs = (p.imgs && p.imgs.length ? p.imgs : p.img ? [p.img] : []).map(x => ({ ...x }));
+  A.imgs = (p.imgs && p.imgs.length ? p.imgs : p.img && (p.img.url || p.img.p) ? [p.img] : []).map(x => ({ ...x }));
   const fc = p.lat != null ? fromCity({ ...p, city: '' }) : null;
   return `<form class="pad aform" data-aform="place" data-id="${esc(isNew ? '' : p.id)}" novalidate>
     <fieldset class="fld"><legend>Photos (3 to 5 work best) *</legend><div class="gxs" id="gxs">${galEdit()}</div>
@@ -668,7 +671,6 @@ async function adminSave(f) {
     let id = f.dataset.id || slug(v('id') || v('name'));
     if (!v('name') || !v('state') || !v('district') || !v('tagline') || !v('intro')) return err('Fill in the fields marked *.');
     if (!v('category')) return err('Pick a category.');
-    if (!A.imgs.length) return err('Add at least one photo.');
     if (ll.length !== 2 || !ll.every(isFinite) || Math.abs(ll[0]) > 90 || Math.abs(ll[1]) > 180) return err('Location should be two numbers, like 10.0889, 77.0595.');
     if (!ints.length) return err('Pick at least one interest.');
     if (!f.dataset.id && A.data.places.some(x => x.id === id)) return err('A place with this address name already exists. Change the name or address name.');

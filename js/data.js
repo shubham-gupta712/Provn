@@ -5667,6 +5667,6454 @@ export const DESTINATIONS=[
 ],
 "a": 0
 }
+},
+{
+"id": "visapur",
+"name": "Visapur Fort",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "forts",
+"lat": 18.7208,
+"lng": 73.4878,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "Lohagad's bigger, wilder twin",
+"intro": "A large plateau fort right next to Lohagad, known for its monsoon waterfalls on the stone steps and its broad, quiet top.",
+"story": "Visapur was built in the early 18th century by the Peshwa Balaji Vishwanath, higher than Lohagad, so it could watch over its neighbour.",
+"todo": [
+"Climb the waterfall route in the monsoon with a guide",
+"Explore the ruined walls and water tanks on top",
+"Look across at Lohagad and Pawna lake"
+],
+"facts": [],
+"tips": [
+"The waterfall route is slippery; stay on the main path in heavy rain."
+],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Pune",
+"cityKm": 45,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Bhaje or Malavli",
+"up": "About 1.5 hours up",
+"water": "Carry water."
+},
+"quiz": {
+"q": "Which fort sits right next to Visapur?",
+"o": [
+"Lohagad",
+"Raigad",
+"Panhala"
+],
+"a": 0
+}
+},
+{
+"id": "andharban",
+"name": "Andharban",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "nature",
+"lat": 18.43,
+"lng": 73.4,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "The \"dark forest\" trail of the Sahyadris",
+"intro": "A forest trek along the edge of the Sahyadris near Tamhini, so dense in places that it stays dim in daylight, with waterfalls and valley views down to the Konkan.",
+"story": "",
+"todo": [
+"Walk the forest trail with an organised group",
+"Stop at the waterfalls along the route",
+"Look down over the Kundalika valley"
+],
+"facts": [],
+"tips": [
+"Entry is controlled by the forest department; go with an authorised group."
+],
+"season": "Jun to Sep",
+"dur": "A full day",
+"diff": "Moderate",
+"city": "Pune",
+"cityKm": 49,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What does Andharban mean?",
+"o": [
+"Dark forest",
+"Golden valley",
+"River of stones"
+],
+"a": 0
+}
+},
+{
+"id": "korigad",
+"name": "Korigad",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "forts",
+"lat": 18.617,
+"lng": 73.387,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "An easy fort walk near Aamby Valley",
+"intro": "A gentle fort with an almost intact wall running round its flat top, a short climb from Peth Shahapur near Lonavala.",
+"story": "",
+"todo": [
+"Walk the full circuit of the walls",
+"See the two lakes and the Korai Devi temple on top",
+"Watch the clouds over the Aamby valley"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Pune",
+"cityKm": 51,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Peth Shahapur",
+"up": "About 1 hour up",
+"water": "Carry water."
+},
+"quiz": null
+},
+{
+"id": "tikona",
+"name": "Tikona Fort",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "forts",
+"lat": 18.633,
+"lng": 73.512,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "The triangle-shaped fort above Pawna lake",
+"intro": "A pyramid-shaped hill fort beside Pawna lake, named for its three-cornered shape.",
+"story": "",
+"todo": [
+"Climb the steep rock-cut steps near the top",
+"See the Trimbakeshwar Mahadev temple on the summit",
+"Look out over Pawna lake"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Easy to moderate",
+"city": "Pune",
+"cityKm": 38,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Tikona Peth village",
+"up": "About 1 hour up",
+"water": "Carry water."
+},
+"quiz": {
+"q": "Tikona is named for its...",
+"o": [
+"Triangular shape",
+"Three gates",
+"Three rivers"
+],
+"a": 0
+}
+},
+{
+"id": "tung",
+"name": "Tung Fort",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "forts",
+"lat": 18.658,
+"lng": 73.474,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "A sharp cone above Pawna lake",
+"intro": "A small, steep conical fort on the edge of Pawna lake, also called Kathingad, with sweeping views from its narrow top.",
+"story": "",
+"todo": [
+"Climb to the narrow summit",
+"Look across at Tikona, Lohagad and Visapur"
+],
+"facts": [],
+"tips": [
+"The upper section is steep; avoid it in heavy rain."
+],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Pune",
+"cityKm": 43,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "rajmachi",
+"name": "Rajmachi",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "forts",
+"lat": 18.829,
+"lng": 73.399,
+"interests": [
+"mountains",
+"adventure",
+"heritage",
+"nature"
+],
+"tagline": "Twin forts, a quiet village and monsoon fireflies",
+"intro": "Two forts, Shrivardhan and Manaranjan, rising above a small village between Lonavala and Karjat, reached by a long forest trail.",
+"story": "",
+"todo": [
+"Walk the trail from Lonavala or climb from Kondivade",
+"Climb both Shrivardhan and Manaranjan forts",
+"Camp in the village and see fireflies before the monsoon"
+],
+"facts": [],
+"tips": [
+"The village has homestays; book ahead on weekends."
+],
+"season": "Aug to Feb",
+"dur": "1 to 2 days",
+"diff": "Easy to moderate",
+"city": "Pune",
+"cityKm": 59,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Lonavala (long trail) or Kondivade (steep climb)",
+"up": "4 to 5 hours walk from Lonavala",
+"water": "Water and food are available in the village."
+},
+"quiz": {
+"q": "How many forts make up Rajmachi?",
+"o": [
+"Two",
+"One",
+"Five"
+],
+"a": 0
+}
+},
+{
+"id": "tamhini-ghat",
+"name": "Tamhini Ghat",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "nature",
+"lat": 18.445,
+"lng": 73.43,
+"interests": [
+"nature",
+"roadtrips",
+"mountains"
+],
+"tagline": "A monsoon drive through waterfalls and mist",
+"intro": "A mountain pass between Mulshi and the Konkan, full of roadside waterfalls and green valleys in the rains.",
+"story": "",
+"todo": [
+"Drive slowly and stop at the safe viewpoints",
+"See Mulshi lake on the way",
+"Combine with Devkund waterfall"
+],
+"facts": [],
+"tips": [
+"Do not enter streams or stand under overhangs in heavy rain."
+],
+"season": "Jun to Sep",
+"dur": "A full day",
+"diff": "",
+"city": "Pune",
+"cityKm": 46,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "panshet-varasgaon",
+"name": "Panshet and Varasgaon",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "nature",
+"lat": 18.38,
+"lng": 73.61,
+"interests": [
+"nature",
+"roadtrips"
+],
+"tagline": "Twin reservoirs for a lakeside day out from Pune",
+"intro": "Two large reservoirs in the hills south-west of Pune, popular for drives, picnics and water sports.",
+"story": "The Panshet dam burst in 1961, flooding large parts of Pune; it was later rebuilt.",
+"todo": [
+"Picnic on the lakeshore",
+"Try water sports at Panshet when operating",
+"Drive on towards Torna and Rajgad"
+],
+"facts": [
+"The 1961 Panshet dam failure flooded much of Pune."
+],
+"tips": [],
+"season": "Aug to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Pune",
+"cityKm": 30,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100122222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What happened at Panshet in 1961?",
+"o": [
+"The dam burst and flooded Pune",
+"A new fort was built",
+"A tiger reserve opened"
+],
+"a": 0
+}
+},
+{
+"id": "mulshi-lake",
+"name": "Mulshi Lake",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "luxury",
+"lat": 18.5,
+"lng": 73.42,
+"interests": [
+"nature",
+"roadtrips"
+],
+"tagline": "Lakeside resorts in the hills west of Pune",
+"intro": "A large reservoir on the Mula river surrounded by hills, resorts and farm stays, an easy escape from Pune.",
+"story": "",
+"todo": [
+"Stay at a lakeside resort",
+"Drive on to Tamhini Ghat",
+"Watch sunrise over the water"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Mar",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Pune",
+"cityKm": 46,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100122222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bhuleshwar",
+"name": "Bhuleshwar Temple",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "heritage",
+"lat": 18.278,
+"lng": 74.329,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "A hilltop Shiva temple full of carvings",
+"intro": "An old Shiva temple on a hill south-east of Pune, known for its carved friezes and its fort-like outer walls.",
+"story": "",
+"todo": [
+"Look for the carved friezes inside the temple",
+"Enjoy the view over the countryside"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 57,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "pataleshwar",
+"name": "Pataleshwar Cave Temple",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "heritage",
+"lat": 18.527,
+"lng": 73.85,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "An 8th-century rock-cut temple in the middle of Pune",
+"intro": "A rock-cut Shiva cave temple on Jangli Maharaj Road, with a round Nandi pavilion carved from the same rock.",
+"story": "The cave was cut around the 8th century and has stayed in use as a temple.",
+"todo": [
+"See the circular Nandi mandapa",
+"Walk inside the cave shrine"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Pune",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kelkar-museum",
+"name": "Raja Dinkar Kelkar Museum",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "museums",
+"lat": 18.51,
+"lng": 73.856,
+"interests": [
+"heritage"
+],
+"tagline": "One man's collection of everyday Indian art",
+"intro": "A museum in central Pune built from the personal collection of Dinkar Kelkar: lamps, musical instruments, locks, nutcrackers, textiles and more.",
+"story": "",
+"todo": [
+"See the lamp and nutcracker galleries",
+"Look for the reconstructed Mastani Mahal"
+],
+"facts": [],
+"tips": [
+"Allow at least two hours."
+],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mahatma-phule-museum",
+"name": "Mahatma Phule Museum",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "museums",
+"lat": 18.527,
+"lng": 73.853,
+"interests": [
+"heritage"
+],
+"tagline": "One of Pune's oldest museums",
+"intro": "A museum in Pune with sections on natural history, arts, industry and agriculture, named after the reformer Jyotirao Phule.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "war-memorial-pune",
+"name": "National War Memorial (Southern Command)",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "museums",
+"lat": 18.509,
+"lng": 73.893,
+"interests": [
+"heritage"
+],
+"tagline": "A memorial to India's soldiers in Pune Cantonment",
+"intro": "A memorial in the Pune Cantonment honouring soldiers who died in India's wars since independence.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Pune",
+"cityKm": 4,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "abhay-prabhavana",
+"name": "Abhay Prabhavana",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "museums",
+"lat": 18.77,
+"lng": 73.66,
+"interests": [
+"heritage"
+],
+"tagline": "A museum of Indian thought in Maval",
+"intro": "A museum in the Maval area near Pune presenting Indian philosophy and heritage.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [
+"Check opening days before visiting."
+],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 35,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "della-adventure",
+"name": "Della Adventure Park",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "family",
+"lat": 18.78,
+"lng": 73.36,
+"interests": [
+"adventure"
+],
+"tagline": "Outdoor adventures near Lonavala",
+"intro": "An adventure park near Lonavala offering outdoor activities for families and groups.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [
+"Check activities, age limits and tickets before going."
+],
+"season": "Oct to Mar",
+"dur": "A full day",
+"diff": "",
+"city": "Pune",
+"cityKm": 60,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110001222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "wet-n-joy",
+"name": "Wet n Joy",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "family",
+"lat": 18.76,
+"lng": 73.4,
+"interests": [
+"adventure"
+],
+"tagline": "A water park in the Lonavala hills",
+"intro": "A large water park near Lonavala with slides, wave pools and family rides.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [
+"Check opening days; some rides close in the monsoon."
+],
+"season": "Oct to May",
+"dur": "A full day",
+"diff": "",
+"city": "Pune",
+"cityKm": 55,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222220000222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "pawna-lake",
+"name": "Pawna Lake",
+"state": "Maharashtra",
+"district": "Pune",
+"category": "nature",
+"lat": 18.68,
+"lng": 73.49,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "Lakeside camping under the forts",
+"intro": "A reservoir near Lonavala ringed by Tikona, Tung, Lohagad and Visapur, popular for overnight camping and stargazing.",
+"story": "",
+"todo": [
+"Camp by the lake at a licensed campsite",
+"Look for stars on a clear night",
+"Hike Tikona or Tung in the morning"
+],
+"facts": [],
+"tips": [
+"Use registered campsites only."
+],
+"season": "Aug to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Pune",
+"cityKm": 43,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100122222",
+"food": [
+"Misal pav, spicy sprouts curry with bread",
+"Mastani, a thick milkshake topped with ice cream",
+"Bakarwadi, crunchy spiced rolls"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ratangad",
+"name": "Ratangad",
+"state": "Maharashtra",
+"district": "Ahilyanagar",
+"category": "forts",
+"lat": 19.505,
+"lng": 73.709,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "The jewel fort with a needle's eye",
+"intro": "A fort above the Bhandardara reservoir with a natural rock window called Nedhe and the Amruteshwar temple at its base.",
+"story": "",
+"todo": [
+"Climb through Nedhe, the needle's eye",
+"See the carved Amruteshwar temple at Ratanwadi",
+"Look across at Kalsubai and Alang, Madan, Kulang"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Moderate",
+"city": "Nashik",
+"cityKm": 55,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Ratanwadi",
+"up": "About 3 hours up",
+"water": "Carry water."
+},
+"quiz": {
+"q": "What is Nedhe on Ratangad?",
+"o": [
+"A natural rock window",
+"A waterfall",
+"A palace"
+],
+"a": 0
+}
+},
+{
+"id": "sandhan-valley",
+"name": "Sandhan Valley",
+"state": "Maharashtra",
+"district": "Ahilyanagar",
+"category": "nature",
+"lat": 19.505,
+"lng": 73.68,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "The valley of shadows",
+"intro": "A deep, narrow canyon near Samrad village where the walls rise so close that little sunlight reaches the floor.",
+"story": "",
+"todo": [
+"Walk and wade through the canyon with a guide",
+"Rappel the drops at the end on an organised trek",
+"Camp under the stars at Samrad"
+],
+"facts": [],
+"tips": [
+"Closed in the monsoon because of flash floods. Go with an experienced organiser."
+],
+"season": "Oct to Mar",
+"dur": "1 to 2 days",
+"diff": "Moderate to hard",
+"city": "Nashik",
+"cityKm": 56,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100000222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Why is Sandhan called the valley of shadows?",
+"o": [
+"Its walls are so close that little sun reaches the floor",
+"It is always foggy",
+"It only opens at night"
+],
+"a": 0
+}
+},
+{
+"id": "randha-falls",
+"name": "Randha Falls",
+"state": "Maharashtra",
+"district": "Ahilyanagar",
+"category": "nature",
+"lat": 19.54,
+"lng": 73.79,
+"interests": [
+"nature"
+],
+"tagline": "The Pravara river's big drop near Bhandardara",
+"intro": "A powerful waterfall on the Pravara river a short drive from Bhandardara, best in and just after the monsoon.",
+"story": "",
+"todo": [
+"Watch from the viewing area",
+"Combine with Bhandardara and Umbrella Falls"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "1 hour",
+"diff": "",
+"city": "Nashik",
+"cityKm": 51,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "shirdi",
+"name": "Shirdi",
+"state": "Maharashtra",
+"district": "Ahilyanagar",
+"category": "spiritual",
+"lat": 19.766,
+"lng": 74.477,
+"interests": [
+"spirituality"
+],
+"tagline": "The town of Sai Baba",
+"intro": "The town where the saint Sai Baba lived until 1918, now one of India's busiest pilgrimage centres.",
+"story": "Sai Baba lived in Shirdi for decades and taught a message that drew Hindus and Muslims alike. His samadhi lies in the main temple.",
+"todo": [
+"Visit the Samadhi Mandir",
+"See Dwarkamai, the old mosque where he lived",
+"See the Chavadi and Gurusthan"
+],
+"facts": [],
+"tips": [
+"Book darshan passes online on busy days."
+],
+"season": "Oct to Mar",
+"dur": "Half a day to a full day",
+"diff": "",
+"city": "Nashik",
+"cityKm": 76,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [
+{
+"n": "Ram Navami",
+"w": "March or April"
+},
+{
+"n": "Guru Purnima",
+"w": "July"
+},
+{
+"n": "Vijayadashami",
+"w": "October"
+}
+],
+"spots": [],
+"quiz": {
+"q": "Whose town is Shirdi known as?",
+"o": [
+"Sai Baba",
+"Sant Tukaram",
+"Guru Nanak"
+],
+"a": 0
+}
+},
+{
+"id": "ahmednagar-fort",
+"name": "Ahmednagar Fort",
+"state": "Maharashtra",
+"district": "Ahilyanagar",
+"category": "heritage",
+"lat": 19.095,
+"lng": 74.748,
+"interests": [
+"heritage"
+],
+"tagline": "Where Nehru wrote The Discovery of India",
+"intro": "A large ground fort with a moat in Ahilyanagar, built by the Nizam Shahi rulers in the 16th century.",
+"story": "During the Quit India movement, the British held Jawaharlal Nehru and other leaders here, and Nehru wrote The Discovery of India in the fort.",
+"todo": [
+"Walk the walls and moat",
+"See the room where Nehru was held"
+],
+"facts": [
+"Nehru wrote The Discovery of India while imprisoned here."
+],
+"tips": [
+"Part of the fort is used by the army; check which areas are open."
+],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 107,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Which book did Nehru write at Ahmednagar Fort?",
+"o": [
+"The Discovery of India",
+"Wings of Fire",
+"Hind Swaraj"
+],
+"a": 0
+}
+},
+{
+"id": "chand-bibi-mahal",
+"name": "Chand Bibi Mahal",
+"state": "Maharashtra",
+"district": "Ahilyanagar",
+"category": "heritage",
+"lat": 19.03,
+"lng": 74.81,
+"interests": [
+"heritage"
+],
+"tagline": "A three-storey tomb on a hill",
+"intro": "A stone tomb on a hilltop near Ahilyanagar, popularly named after the warrior queen Chand Bibi.",
+"story": "",
+"todo": [
+"Climb to the hilltop for wide views"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 109,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "shani-shingnapur",
+"name": "Shani Shingnapur",
+"state": "Maharashtra",
+"district": "Ahilyanagar",
+"category": "spiritual",
+"lat": 19.397,
+"lng": 74.816,
+"interests": [
+"spirituality"
+],
+"tagline": "The village without doors",
+"intro": "A village famous for its open-air shrine to Shani, a black stone on a platform, and for houses traditionally built without doors.",
+"story": "",
+"todo": [
+"Visit the open-air Shani shrine",
+"See the village houses"
+],
+"facts": [
+"Local tradition holds that Shani protects the village, so many homes were built without doors."
+],
+"tips": [
+"Saturdays are very crowded."
+],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 77,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Pithla bhakri, gram-flour curry with millet flatbread",
+"Kanda bhaji, onion fritters at the summit stalls",
+"Mirchi thecha, a fiery green chilli relish"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Shani Shingnapur is famous for houses without...",
+"o": [
+"Doors",
+"Roofs",
+"Windows"
+],
+"a": 0
+}
+},
+{
+"id": "sudhagad",
+"name": "Sudhagad",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "forts",
+"lat": 18.54,
+"lng": 73.32,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "A huge forest fort near Pali",
+"intro": "A large, forested hill fort near Pali with a broad top, old gates and a Bhorai Devi temple.",
+"story": "",
+"todo": [
+"Climb through the old gates",
+"See the Bhorai Devi temple",
+"Visit the Ballaleshwar Ganpati temple in Pali"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Moderate",
+"city": "Pune",
+"cityKm": 57,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sarasgad",
+"name": "Sarasgad",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "forts",
+"lat": 18.542,
+"lng": 73.228,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "A rock fort above Pali town",
+"intro": "A small, rocky fort rising straight above Pali, with rock-cut steps and water cisterns.",
+"story": "",
+"todo": [
+"Climb the rock-cut steps",
+"Look down over Pali and the Ballaleshwar temple"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Pune",
+"cityKm": 66,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "prabalgad",
+"name": "Prabalgad",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "forts",
+"lat": 18.905,
+"lng": 73.205,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "A plateau fort between Panvel and Matheran",
+"intro": "A large plateau fort near Panvel, next to the steep pinnacle of Kalavantin Durg.",
+"story": "",
+"todo": [
+"Walk across the forested plateau",
+"Look across at Kalavantin and Matheran"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Moderate",
+"city": "Mumbai",
+"cityKm": 39,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Prabalmachi village",
+"up": "About 2 hours to Prabalmachi",
+"water": "Water and food in Prabalmachi."
+},
+"quiz": null
+},
+{
+"id": "kalavantin",
+"name": "Kalavantin Durg",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "forts",
+"lat": 18.899,
+"lng": 73.22,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A rock pinnacle with steps carved up its side",
+"intro": "A steep rock pinnacle beside Prabalgad, climbed by narrow steps cut into the rock with no railings.",
+"story": "",
+"todo": [
+"Climb the rock-cut steps with a guide",
+"Watch the sunset from the top"
+],
+"facts": [],
+"tips": [
+"Very exposed; not for anyone uneasy with heights. Avoid in rain and on crowded weekends."
+],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Hard",
+"city": "Mumbai",
+"cityKm": 41,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Prabalmachi village",
+"up": "About 3 hours to the top",
+"water": "Carry water."
+},
+"quiz": null
+},
+{
+"id": "devkund",
+"name": "Devkund Waterfall",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "nature",
+"lat": 18.36,
+"lng": 73.39,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "A plunge pool in the forest near Bhira",
+"intro": "A waterfall dropping into a clear pool, reached by a forest walk from Bhira village near Tamhini.",
+"story": "",
+"todo": [
+"Walk the forest trail from Bhira",
+"See the pool from the bank"
+],
+"facts": [],
+"tips": [
+"Swimming is banned and access can be closed in heavy rain. Go with local guides."
+],
+"season": "Jun to Sep",
+"dur": "A full day",
+"diff": "Easy to moderate",
+"city": "Pune",
+"cityKm": 52,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kundalika-valley",
+"name": "Kundalika Valley",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "nature",
+"lat": 18.4,
+"lng": 73.35,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "River rafting below the Sahyadris",
+"intro": "The valley of the Kundalika river near Kolad, known for river rafting and green hillsides.",
+"story": "",
+"todo": [
+"Go river rafting with a licensed operator",
+"Stay at a riverside camp"
+],
+"facts": [],
+"tips": [
+"Rafting depends on dam releases; check timings."
+],
+"season": "Jul to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Pune",
+"cityKm": 55,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111222222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "alibaug",
+"name": "Alibaug Beach",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "beaches",
+"lat": 18.64,
+"lng": 72.87,
+"interests": [
+"beaches"
+],
+"tagline": "Mumbai's beach getaway across the harbour",
+"intro": "A coastal town across the harbour from Mumbai, with beaches, Kolaba Fort offshore and many villas and homestays.",
+"story": "",
+"todo": [
+"Walk to Kolaba Fort at low tide",
+"Stay in a beach villa",
+"Visit Nagaon and Kihim beaches nearby"
+],
+"facts": [],
+"tips": [
+"Reach by ferry to Mandwa from the Gateway of India."
+],
+"season": "Nov to Mar",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 48,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nagaon",
+"name": "Nagaon Beach",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "beaches",
+"lat": 18.6,
+"lng": 72.88,
+"interests": [
+"beaches"
+],
+"tagline": "A clean beach lined with palm groves",
+"intro": "A long beach south of Alibaug backed by coconut and betel-nut groves, with water sports in season.",
+"story": "",
+"todo": [
+"Try water sports in season",
+"Walk through the palm groves"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 53,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "murud-beach",
+"name": "Murud Beach",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "beaches",
+"lat": 18.327,
+"lng": 72.96,
+"interests": [
+"beaches",
+"heritage"
+],
+"tagline": "A quiet beach facing Janjira",
+"intro": "A calm beach at Murud town with views of the sea forts and the old Nawab palace on the hill.",
+"story": "",
+"todo": [
+"Take a boat to Murud-Janjira",
+"See the Nawab's palace from outside",
+"Walk the beach at sunset"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 84,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "diveagar",
+"name": "Diveagar",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "beaches",
+"lat": 18.173,
+"lng": 72.991,
+"interests": [
+"beaches"
+],
+"tagline": "A quiet beach village in the Konkan",
+"intro": "A peaceful beach village with a long sandy shore, casuarina groves and homestays.",
+"story": "",
+"todo": [
+"Walk the long beach",
+"Stay in a village homestay",
+"Visit Shrivardhan and Harihareshwar nearby"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Pune",
+"cityKm": 99,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "shrivardhan",
+"name": "Shrivardhan",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "beaches",
+"lat": 18.045,
+"lng": 73.017,
+"interests": [
+"beaches",
+"heritage"
+],
+"tagline": "The Peshwas' home town by the sea",
+"intro": "A coastal town with a wide beach, known as the ancestral home of the Peshwa family.",
+"story": "",
+"todo": [
+"Walk the beach",
+"Visit the Peshwa memorial"
+],
+"facts": [
+"The first Peshwa of the Bhat family, Balaji Vishwanath, came from Shrivardhan."
+],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Pune",
+"cityKm": 103,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "harihareshwar",
+"name": "Harihareshwar",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "spiritual",
+"lat": 17.995,
+"lng": 73.022,
+"interests": [
+"beaches",
+"spirituality"
+],
+"tagline": "A seaside temple town at the river mouth",
+"intro": "A temple town where the Savitri river meets the sea, with the Harihareshwar temple and a rocky shoreline walk.",
+"story": "",
+"todo": [
+"Visit the Harihareshwar temple",
+"Walk the pradakshina path along the rocks",
+"Take the ferry to Bankot"
+],
+"facts": [],
+"tips": [
+"The rocky path can be dangerous at high tide."
+],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Pune",
+"cityKm": 106,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "imagicaa",
+"name": "Imagicaa",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "family",
+"lat": 18.772,
+"lng": 73.295,
+"interests": [
+"adventure"
+],
+"tagline": "A theme park on the Mumbai–Pune road",
+"intro": "A large theme park at Khopoli with rides, shows, a water park and a snow park.",
+"story": "",
+"todo": [
+"Spend a day on the rides",
+"Visit the water park in summer"
+],
+"facts": [],
+"tips": [
+"Check opening days and tickets before going."
+],
+"season": "Oct to May",
+"dur": "A full day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 55,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222220001222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sajjangad",
+"name": "Sajjangad",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "spiritual",
+"lat": 17.655,
+"lng": 73.93,
+"interests": [
+"spirituality",
+"heritage",
+"mountains"
+],
+"tagline": "The fort of saint Ramdas",
+"intro": "A hill fort near Satara where the saint Samarth Ramdas spent his last years; his samadhi is here.",
+"story": "",
+"todo": [
+"Visit the samadhi of Samarth Ramdas",
+"Look out over the Urmodi reservoir"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Pune",
+"cityKm": 97,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "vasota",
+"name": "Vasota Fort",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "forts",
+"lat": 17.56,
+"lng": 73.715,
+"interests": [
+"mountains",
+"adventure",
+"nature"
+],
+"tagline": "A jungle fort reached by boat",
+"intro": "A forest fort deep in the Koyna wildlife sanctuary, reached by a boat ride across the Shivsagar reservoir and a forest trek.",
+"story": "",
+"todo": [
+"Cross the Shivsagar lake by boat",
+"Trek through the forest to the fort"
+],
+"facts": [],
+"tips": [
+"Forest permits are needed; go with an authorised group."
+],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Moderate",
+"city": "Pune",
+"cityKm": 108,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ajinkyatara",
+"name": "Ajinkyatara",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "forts",
+"lat": 17.675,
+"lng": 73.995,
+"interests": [
+"heritage",
+"mountains"
+],
+"tagline": "The fort above Satara city",
+"intro": "A hill fort overlooking Satara, once an important Maratha capital fort.",
+"story": "",
+"todo": [
+"Drive or walk up for city views",
+"See the old gates and walls"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Pune",
+"cityKm": 95,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "vajrai",
+"name": "Vajrai Waterfall",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "nature",
+"lat": 17.64,
+"lng": 73.83,
+"interests": [
+"nature"
+],
+"tagline": "A tall, multi-tier monsoon waterfall",
+"intro": "A tall waterfall near Bhambavli, falling in several tiers off the Sahyadri plateau.",
+"story": "",
+"todo": [
+"See it from the viewpoint",
+"Combine with Kaas plateau"
+],
+"facts": [],
+"tips": [
+"Stay behind the barriers."
+],
+"season": "Jun to Sep",
+"dur": "2 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 98,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "lingmala",
+"name": "Lingmala Waterfall",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "nature",
+"lat": 17.92,
+"lng": 73.7,
+"interests": [
+"nature"
+],
+"tagline": "A waterfall near Mahabaleshwar",
+"intro": "A waterfall on the road from Mahabaleshwar towards Panchgani, flowing strongly in the monsoon.",
+"story": "",
+"todo": [
+"Walk to the viewing point"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 69,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chalkewadi",
+"name": "Chalkewadi Plateau",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "nature",
+"lat": 17.61,
+"lng": 73.82,
+"interests": [
+"nature",
+"roadtrips"
+],
+"tagline": "A windmill plateau in the clouds",
+"intro": "A high, open plateau near Thoseghar lined with wind turbines, covered in flowers after the monsoon.",
+"story": "",
+"todo": [
+"Drive across the plateau",
+"Combine with Thoseghar falls"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Pune",
+"cityKm": 101,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "wai",
+"name": "Wai",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "heritage",
+"lat": 17.95,
+"lng": 73.89,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "A temple town on the Krishna ghats",
+"intro": "A small town on the Krishna river with old stone ghats and temples, including the Dholya Ganpati temple.",
+"story": "",
+"todo": [
+"Walk the Menavali and Wai ghats",
+"Visit the Dholya Ganpati temple"
+],
+"facts": [
+"Wai's ghats are often used as film locations."
+],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Pune",
+"cityKm": 64,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "panchgani",
+"name": "Panchgani",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "hills",
+"lat": 17.925,
+"lng": 73.801,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "Table Land and old boarding schools",
+"intro": "A hill town near Mahabaleshwar known for its Table Land plateau, old boarding schools and views over the Krishna valley.",
+"story": "",
+"todo": [
+"Walk on Table Land",
+"See Sydney Point and Parsi Point",
+"Combine with Mahabaleshwar"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Pune",
+"cityKm": 66,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222220001222",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "koyna",
+"name": "Koyna Wildlife Sanctuary",
+"state": "Maharashtra",
+"district": "Satara",
+"category": "wildlife",
+"lat": 17.5,
+"lng": 73.75,
+"interests": [
+"nature"
+],
+"tagline": "Forests around the Koyna reservoir",
+"intro": "A protected forest around the Shivsagar reservoir, part of the Sahyadri Tiger Reserve.",
+"story": "",
+"todo": [
+"Take a boat on Shivsagar lake",
+"Trek to Vasota with permits"
+],
+"facts": [],
+"tips": [
+"Permits are required; check with the forest department."
+],
+"season": "Nov to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 103,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Strawberries and cream in season",
+"Corn pattice and fudge",
+"Kandi pedha, a Satara milk sweet"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "anjaneri",
+"name": "Anjaneri",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "forts",
+"lat": 19.92,
+"lng": 73.58,
+"interests": [
+"mountains",
+"spirituality",
+"adventure"
+],
+"tagline": "Hanuman's birthplace, by legend",
+"intro": "A hill near Trimbakeshwar believed to be the birthplace of Hanuman, with a lake and a temple on the plateau.",
+"story": "",
+"todo": [
+"Hike to the Anjani Mata temple and lake",
+"Look out over Trimbak and Brahmagiri"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Nashik",
+"cityKm": 24,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Anjaneri is believed to be the birthplace of...",
+"o": [
+"Hanuman",
+"Ganesha",
+"Krishna"
+],
+"a": 0
+}
+},
+{
+"id": "brahmagiri",
+"name": "Brahmagiri",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "forts",
+"lat": 19.93,
+"lng": 73.51,
+"interests": [
+"mountains",
+"spirituality"
+],
+"tagline": "The hill where the Godavari begins",
+"intro": "The hill above Trimbakeshwar where the Godavari river begins, climbed by steps to the source shrines.",
+"story": "",
+"todo": [
+"Climb to the source of the Godavari",
+"Visit Gangadwar on the way"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Nashik",
+"cityKm": 30,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ramshej",
+"name": "Ramshej Fort",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "forts",
+"lat": 20.08,
+"lng": 73.73,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "The small fort that held out for years",
+"intro": "A small hill fort near Nashik known for holding out against a long Mughal siege in the 1680s.",
+"story": "",
+"todo": [
+"Hike to the top for views over Nashik"
+],
+"facts": [
+"A small Maratha garrison here resisted a large Mughal army for years."
+],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Nashik",
+"cityKm": 11,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gangapur-dam",
+"name": "Gangapur Dam",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "nature",
+"lat": 20.03,
+"lng": 73.68,
+"interests": [
+"nature"
+],
+"tagline": "A reservoir on the Godavari near the vineyards",
+"intro": "A reservoir on the Godavari just outside Nashik, close to the vineyards, with boating and sunset views.",
+"story": "",
+"todo": [
+"Watch sunset over the water",
+"Combine with a vineyard visit"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Nashik",
+"cityKm": 12,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100122222",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "dugarwadi",
+"name": "Dugarwadi Waterfall",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "nature",
+"lat": 19.94,
+"lng": 73.46,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "A forest waterfall near Trimbak",
+"intro": "A waterfall in the forest near Trimbakeshwar, reached by a walk through the hills in the monsoon.",
+"story": "",
+"todo": [
+"Walk to the falls with a local guide"
+],
+"facts": [],
+"tips": [
+"Streams rise quickly in heavy rain."
+],
+"season": "Jun to Sep",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Nashik",
+"cityKm": 35,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gargoti",
+"name": "Gargoti Mineral Museum",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "museums",
+"lat": 19.86,
+"lng": 74.0,
+"interests": [
+"heritage"
+],
+"tagline": "Sparkling crystals from the Deccan rocks",
+"intro": "A museum at Sinnar displaying zeolites and other minerals found in the basalt of the Deccan.",
+"story": "",
+"todo": [
+"See the crystal and mineral displays"
+],
+"facts": [
+"The Deccan basalt hides some of the world's finest zeolite crystals."
+],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Nashik",
+"cityKm": 27,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nandur-madhmeshwar",
+"name": "Nandur Madhmeshwar Bird Sanctuary",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "wildlife",
+"lat": 20.01,
+"lng": 74.1,
+"interests": [
+"nature"
+],
+"tagline": "Maharashtra's Bharatpur",
+"intro": "A wetland bird sanctuary near Niphad where migratory birds gather each winter.",
+"story": "",
+"todo": [
+"Watch winter migrants from the hides",
+"Bring binoculars"
+],
+"facts": [
+"It is a Ramsar wetland of international importance."
+],
+"tips": [
+"Winter mornings are best."
+],
+"season": "Nov to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Nashik",
+"cityKm": 32,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100000122",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "igatpuri",
+"name": "Igatpuri",
+"state": "Maharashtra",
+"district": "Nashik",
+"category": "luxury",
+"lat": 19.695,
+"lng": 73.56,
+"interests": [
+"nature",
+"mountains"
+],
+"tagline": "Lakeside resorts and meditation in the hills",
+"intro": "A hill town on the Mumbai–Nashik route with lakes, resorts and the Vipassana meditation centre.",
+"story": "",
+"todo": [
+"Stay at a lakeside resort",
+"See the Bhatsa river valley",
+"Visit the Vipassana centre grounds"
+],
+"facts": [],
+"tips": [],
+"season": "Jul to Mar",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nashik",
+"cityKm": 41,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100222222",
+"food": [
+"Nashik misal",
+"Sabudana vada",
+"Fresh grapes in season"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mahuli",
+"name": "Mahuli Fort",
+"state": "Maharashtra",
+"district": "Thane",
+"category": "forts",
+"lat": 19.49,
+"lng": 73.27,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "The highest point in Thane district",
+"intro": "A rugged fort near Shahapur with rock pinnacles, known as the highest point in Thane district.",
+"story": "",
+"todo": [
+"Climb through the forest to the top",
+"See the rock pinnacles called Navra-Navri"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Moderate to hard",
+"city": "Mumbai",
+"cityKm": 62,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "peb",
+"name": "Peb Fort (Vikatgad)",
+"state": "Maharashtra",
+"district": "Raigad",
+"category": "forts",
+"lat": 19.0,
+"lng": 73.29,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A fort beside the Matheran railway",
+"intro": "A small fort near Neral and Matheran, climbed by ladders and a narrow trail.",
+"story": "",
+"todo": [
+"Climb the iron ladder section",
+"Look across at Matheran"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Mumbai",
+"cityKm": 44,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gorakhgad",
+"name": "Gorakhgad",
+"state": "Maharashtra",
+"district": "Thane",
+"category": "forts",
+"lat": 19.24,
+"lng": 73.66,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A rock-cut fort with caves",
+"intro": "A steep pinnacle fort near Murbad with rock-cut steps and caves near the top.",
+"story": "",
+"todo": [
+"Climb the rock-cut steps",
+"Stay in the caves with a group"
+],
+"facts": [],
+"tips": [
+"The final steps are steep and exposed."
+],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Moderate to hard",
+"city": "Pune",
+"cityKm": 83,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tansa",
+"name": "Tansa Lake",
+"state": "Maharashtra",
+"district": "Thane",
+"category": "nature",
+"lat": 19.57,
+"lng": 73.27,
+"interests": [
+"nature"
+],
+"tagline": "A forest lake that feeds Mumbai",
+"intro": "A reservoir in the Tansa wildlife sanctuary that is one of Mumbai's water sources.",
+"story": "",
+"todo": [
+"Walk in the sanctuary forest",
+"Watch birds by the lake"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 69,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tungareshwar",
+"name": "Tungareshwar",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "nature",
+"lat": 19.41,
+"lng": 72.92,
+"interests": [
+"nature",
+"spirituality"
+],
+"tagline": "A forest temple near Vasai",
+"intro": "A wildlife sanctuary near Vasai with a Shiva temple, forest trails and monsoon streams.",
+"story": "",
+"todo": [
+"Walk the forest trail to the temple",
+"Visit in the monsoon for streams"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Mumbai",
+"cityKm": 37,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tikuji-ni-wadi",
+"name": "Tikuji-ni-Wadi",
+"state": "Maharashtra",
+"district": "Thane",
+"category": "family",
+"lat": 19.24,
+"lng": 72.97,
+"interests": [
+"adventure"
+],
+"tagline": "A family fun park in Thane",
+"intro": "A family resort in Thane with water slides, rides and a dinosaur park.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [
+"Check timings and tickets."
+],
+"season": "Oct to May",
+"dur": "A full day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 21,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222220000222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "yeoor-hills",
+"name": "Yeoor Hills",
+"state": "Maharashtra",
+"district": "Thane",
+"category": "nature",
+"lat": 19.23,
+"lng": 72.95,
+"interests": [
+"nature"
+],
+"tagline": "Thane's forest walks",
+"intro": "Forested hills on the edge of Thane, part of the Sanjay Gandhi National Park, popular for morning walks and birding.",
+"story": "",
+"todo": [
+"Take an early morning walk",
+"Look for birds and butterflies"
+],
+"facts": [],
+"tips": [],
+"season": "Jul to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 19,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111222222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kohoj",
+"name": "Kohoj Fort",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "forts",
+"lat": 19.66,
+"lng": 73.07,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A rock-topped fort near Wada",
+"intro": "A hill fort near Wada with a distinctive rock formation on top and views over the Palghar plains.",
+"story": "",
+"todo": [
+"Hike to the summit rock formations"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Mumbai",
+"cityKm": 68,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "takmak",
+"name": "Takmak Fort",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "forts",
+"lat": 19.57,
+"lng": 72.99,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A small hill fort near Vasai",
+"intro": "A small hill fort in Palghar district with wide views over the plains.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Mumbai",
+"cityKm": 56,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tandulwadi",
+"name": "Tandulwadi Fort",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "forts",
+"lat": 19.61,
+"lng": 72.86,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A ridge fort by the Vaitarna river",
+"intro": "A fort on a long ridge near Safale, above the Vaitarna river.",
+"story": "",
+"todo": [
+"Walk the ridge to the top"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Mumbai",
+"cityKm": 59,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "jawhar",
+"name": "Jawhar",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "hills",
+"lat": 19.91,
+"lng": 73.23,
+"interests": [
+"nature",
+"heritage"
+],
+"tagline": "A small hill town of Warli art and old palaces",
+"intro": "A small hill town in tribal Palghar, known for the Jai Vilas palace, waterfalls and Warli painting.",
+"story": "",
+"todo": [
+"See the Jai Vilas palace from outside",
+"Visit Dabhosa and Kal Mandavi waterfalls",
+"Look for Warli paintings in villages"
+],
+"facts": [
+"Jawhar was the seat of a small princely state."
+],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nashik",
+"cityKm": 59,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "dabhosa",
+"name": "Dabhosa Waterfall",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "nature",
+"lat": 19.97,
+"lng": 73.26,
+"interests": [
+"nature"
+],
+"tagline": "A tall waterfall near Jawhar",
+"intro": "One of the tallest waterfalls in the region, near Jawhar, at its best in the monsoon.",
+"story": "",
+"todo": [
+"See it from the viewpoints",
+"Combine with Jawhar"
+],
+"facts": [],
+"tips": [
+"Do not go near the edge or the pool in heavy flow."
+],
+"season": "Jun to Sep",
+"dur": "2 hours",
+"diff": "",
+"city": "Nashik",
+"cityKm": 55,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bordi",
+"name": "Bordi Beach",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "beaches",
+"lat": 20.12,
+"lng": 72.73,
+"interests": [
+"beaches"
+],
+"tagline": "A quiet beach among chikoo orchards",
+"intro": "A peaceful beach near the Gujarat border, backed by chikoo orchards and old Parsi homes.",
+"story": "",
+"todo": [
+"Walk the long beach",
+"Visit a chikoo farm",
+"Stay in a farm homestay"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nashik",
+"cityKm": 112,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "dahanu",
+"name": "Dahanu Beach",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "beaches",
+"lat": 19.97,
+"lng": 72.71,
+"interests": [
+"beaches"
+],
+"tagline": "Beach, fort and chikoo country",
+"intro": "A long beach town known for its chikoo orchards, Warli villages and a small fort.",
+"story": "",
+"todo": [
+"Walk the beach",
+"Taste fresh chikoo",
+"See Dahanu fort"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 101,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kelwa",
+"name": "Kelwa Beach",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "beaches",
+"lat": 19.61,
+"lng": 72.73,
+"interests": [
+"beaches",
+"heritage"
+],
+"tagline": "A long beach with old forts",
+"intro": "A long casuarina-lined beach near Palghar, with the ruins of Kelwa fort nearby.",
+"story": "",
+"todo": [
+"Walk the beach",
+"See the Kelwa fort ruins"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 61,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "shirgaon",
+"name": "Shirgaon Beach",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "beaches",
+"lat": 19.69,
+"lng": 72.71,
+"interests": [
+"beaches",
+"heritage"
+],
+"tagline": "A beach with a seaside fort",
+"intro": "A quiet beach near Palghar with a small fort close to the shore.",
+"story": "",
+"todo": [
+"See Shirgaon fort",
+"Walk the beach"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 71,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "vasai-fort",
+"name": "Vasai Fort",
+"state": "Maharashtra",
+"district": "Palghar",
+"category": "heritage",
+"lat": 19.33,
+"lng": 72.81,
+"interests": [
+"heritage"
+],
+"tagline": "Portuguese ruins on the edge of Mumbai",
+"intro": "The ruins of a Portuguese fortified town, with churches and walls overgrown with trees.",
+"story": "The Portuguese held Vasai (Bassein) for about two centuries until the Marathas under Chimaji Appa captured it in 1739.",
+"todo": [
+"Walk through the ruined churches",
+"See the sea gate"
+],
+"facts": [
+"The Marathas captured the fort in 1739 after a long siege."
+],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 29,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Chikoo from Dahanu and Gholvad",
+"Fresh fish curry and rice",
+"Ukadiche modak"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Who captured Vasai Fort from the Portuguese in 1739?",
+"o": [
+"The Marathas",
+"The British",
+"The Mughals"
+],
+"a": 0
+}
+},
+{
+"id": "vishalgad",
+"name": "Vishalgad",
+"state": "Maharashtra",
+"district": "Kolhapur",
+"category": "forts",
+"lat": 16.88,
+"lng": 73.76,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "The fort Shivaji Maharaj escaped to",
+"intro": "A forest fort west of Kolhapur, the destination of Shivaji Maharaj's escape from Panhala in 1660.",
+"story": "",
+"todo": [
+"Visit the fort and the shrines on top",
+"Combine with Pavan Khind"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Easy to moderate",
+"city": "Kolhapur",
+"cityKm": 55,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bhudargad",
+"name": "Bhudargad",
+"state": "Maharashtra",
+"district": "Kolhapur",
+"category": "forts",
+"lat": 16.36,
+"lng": 74.13,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "A plateau fort with a lake and temple",
+"intro": "A fort in southern Kolhapur district with a lake and a Bhairavnath temple on top.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Kolhapur",
+"cityKm": 40,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "new-palace-kolhapur",
+"name": "New Palace, Kolhapur",
+"state": "Maharashtra",
+"district": "Kolhapur",
+"category": "museums",
+"lat": 16.713,
+"lng": 74.245,
+"interests": [
+"heritage"
+],
+"tagline": "The Chhatrapatis' palace and museum",
+"intro": "A black-stone palace in Kolhapur, still home to the royal family, with a museum on the ground floor.",
+"story": "",
+"todo": [
+"See the museum of royal objects",
+"Walk the palace grounds"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "radhanagari",
+"name": "Radhanagari and Dajipur",
+"state": "Maharashtra",
+"district": "Kolhapur",
+"category": "wildlife",
+"lat": 16.41,
+"lng": 73.98,
+"interests": [
+"nature"
+],
+"tagline": "Gaur country in the southern Sahyadris",
+"intro": "Forests around the Radhanagari reservoir and Dajipur, known for the Indian bison (gaur) and rich birdlife.",
+"story": "",
+"todo": [
+"Look for gaur at dawn",
+"Walk the forest trails with a guide",
+"See the Radhanagari dam"
+],
+"facts": [
+"The sanctuary is often called the Dajipur bison sanctuary."
+],
+"tips": [
+"Permits and guides are needed for forest trails."
+],
+"season": "Nov to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 43,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "amba-ghat",
+"name": "Amba Ghat",
+"state": "Maharashtra",
+"district": "Kolhapur",
+"category": "nature",
+"lat": 16.97,
+"lng": 73.77,
+"interests": [
+"nature",
+"roadtrips"
+],
+"tagline": "A misty pass between Kolhapur and Ratnagiri",
+"intro": "A mountain pass on the Kolhapur–Ratnagiri road, full of mist and waterfalls in the monsoon.",
+"story": "",
+"todo": [
+"Stop at the viewpoints on the ghat"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "Half a day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 58,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mahadevgad",
+"name": "Mahadev Gad",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "forts",
+"lat": 15.95,
+"lng": 73.99,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "A viewpoint fort at Amboli",
+"intro": "A small fort near Amboli on the edge of the Sahyadri cliffs, with views down to the Konkan.",
+"story": "",
+"todo": [
+"Walk to the edge for the view"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "1 to 2 hours",
+"diff": "Easy",
+"city": "Kolhapur",
+"cityKm": 88,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "narendra-dongar",
+"name": "Narendra Dongar",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "nature",
+"lat": 15.9,
+"lng": 73.83,
+"interests": [
+"nature"
+],
+"tagline": "A hilltop view over Sawantwadi",
+"intro": "A hill near Sawantwadi with forest trails and views over the town and lake.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Kolhapur",
+"cityKm": 100,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "devbag",
+"name": "Devbag",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "beaches",
+"lat": 16.0,
+"lng": 73.48,
+"interests": [
+"beaches",
+"adventure"
+],
+"tagline": "Where the Karli river meets the sea",
+"intro": "A narrow strip of land between the Karli river and the sea, with beaches, backwaters and dolphin trips.",
+"story": "",
+"todo": [
+"Take a boat to the sangam",
+"Join an authorised dolphin-watching trip"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 113,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "malvan",
+"name": "Malvan",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "beaches",
+"lat": 16.06,
+"lng": 73.47,
+"interests": [
+"beaches",
+"heritage"
+],
+"tagline": "The Konkan's seafood capital",
+"intro": "A fishing town known for Malvani cuisine, Sindhudurg Fort just offshore and snorkelling trips.",
+"story": "",
+"todo": [
+"Eat a Malvani fish thali",
+"Take the boat to Sindhudurg Fort",
+"Go snorkelling with a licensed operator"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 109,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nivati",
+"name": "Nivati Beach",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "beaches",
+"lat": 15.96,
+"lng": 73.51,
+"interests": [
+"beaches",
+"heritage"
+],
+"tagline": "A hidden cove below a fort",
+"intro": "A secluded beach below the ruins of Nivati fort, with a lighthouse and rocky headlands.",
+"story": "",
+"todo": [
+"See the Nivati fort ruins",
+"Walk the quiet beach"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 114,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "vengurla",
+"name": "Vengurla",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "beaches",
+"lat": 15.86,
+"lng": 73.63,
+"interests": [
+"beaches"
+],
+"tagline": "Cashews, mangoes and a long beach",
+"intro": "A coastal town with a long beach, a lighthouse, a jetty and orchards of cashew and mango.",
+"story": "",
+"todo": [
+"Walk the beach and see the lighthouse",
+"Visit a cashew processing unit",
+"See the Vengurla rocks offshore"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 115,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bhogwe",
+"name": "Bhogwe Beach",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "beaches",
+"lat": 16.0,
+"lng": 73.47,
+"interests": [
+"beaches"
+],
+"tagline": "A clean, quiet beach near Devbag",
+"intro": "A clean and quiet beach near Devbag with views of the sangam and Nivati.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 114,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kunkeshwar",
+"name": "Kunkeshwar",
+"state": "Maharashtra",
+"district": "Sindhudurg",
+"category": "spiritual",
+"lat": 16.33,
+"lng": 73.38,
+"interests": [
+"beaches",
+"spirituality"
+],
+"tagline": "A seaside Shiva temple near Devgad",
+"intro": "An old Shiva temple standing right on the beach near Devgad.",
+"story": "",
+"todo": [
+"Visit the temple on the sand",
+"Walk the beach"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 101,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [
+{
+"n": "Mahashivratri fair",
+"w": "February or March"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mahipatgad",
+"name": "Mahipatgad",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "forts",
+"lat": 17.86,
+"lng": 73.58,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A remote hill fort in Khed",
+"intro": "A remote, forested hill fort near Khed, often trekked together with Sumargad.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Moderate",
+"city": "Pune",
+"cityKm": 79,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sumargad",
+"name": "Sumargad",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "forts",
+"lat": 17.85,
+"lng": 73.6,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A steep fort in the Khed hills",
+"intro": "A steep, little-visited fort in the hills near Khed.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [
+"Go with a local guide; the route is not well marked."
+],
+"season": "Aug to Feb",
+"dur": "A full day",
+"diff": "Hard",
+"city": "Pune",
+"cityKm": 79,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nangartas",
+"name": "Nangartas Waterfall",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "nature",
+"lat": 16.92,
+"lng": 73.67,
+"interests": [
+"nature"
+],
+"tagline": "A waterfall cut into a narrow gorge",
+"intro": "A waterfall near the Kolhapur–Ratnagiri road, plunging into a narrow rock gorge.",
+"story": "",
+"todo": [
+"See the falls from the bridge"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "1 hour",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 66,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "marleshwar",
+"name": "Marleshwar",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "spiritual",
+"lat": 17.09,
+"lng": 73.62,
+"interests": [
+"nature",
+"spirituality"
+],
+"tagline": "A cave temple and waterfall",
+"intro": "A Shiva cave temple near Sangameshwar with a waterfall nearby, busiest in the monsoon.",
+"story": "",
+"todo": [
+"Climb the steps to the cave temple",
+"See the waterfall"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Kolhapur",
+"cityKm": 79,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [
+{
+"n": "Makar Sankranti fair",
+"w": "January"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kumbhavade",
+"name": "Kumbhavade Waterfall",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "nature",
+"lat": 16.68,
+"lng": 73.58,
+"interests": [
+"nature"
+],
+"tagline": "A monsoon waterfall in the Ratnagiri hills",
+"intro": "A seasonal waterfall in the Ratnagiri hills, at its best in the monsoon.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 71,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "aare-ware",
+"name": "Aare-Ware Beach",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "beaches",
+"lat": 17.07,
+"lng": 73.28,
+"interests": [
+"beaches",
+"roadtrips"
+],
+"tagline": "Twin beaches seen from a coastal road",
+"intro": "Two curving beaches between Ratnagiri and Ganpatipule, best seen from the viewpoint on the coastal road.",
+"story": "",
+"todo": [
+"Stop at the viewpoint above the bays",
+"Walk on the beaches"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 110,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "guhagar",
+"name": "Guhagar",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "beaches",
+"lat": 17.48,
+"lng": 73.19,
+"interests": [
+"beaches",
+"spirituality"
+],
+"tagline": "A clean, long Konkan beach",
+"intro": "A small town with a long, clean beach and the Vyadeshwar temple.",
+"story": "",
+"todo": [
+"Walk the long beach",
+"Visit the Vyadeshwar temple"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Pune",
+"cityKm": 135,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "velneshwar",
+"name": "Velneshwar",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "beaches",
+"lat": 17.41,
+"lng": 73.2,
+"interests": [
+"beaches",
+"spirituality"
+],
+"tagline": "A temple beach among coconut groves",
+"intro": "A quiet beach village with a Shiva temple and coconut groves.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 136,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bhatye",
+"name": "Bhatye Beach",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "beaches",
+"lat": 16.97,
+"lng": 73.28,
+"interests": [
+"beaches"
+],
+"tagline": "Ratnagiri's town beach",
+"intro": "A long beach at Ratnagiri town, near the coconut research station and Ratnadurg.",
+"story": "",
+"todo": [
+"Walk the beach at sunset",
+"Visit Ratnadurg nearby"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 107,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ratnadurg",
+"name": "Ratnadurg Fort",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "forts",
+"lat": 16.995,
+"lng": 73.275,
+"interests": [
+"heritage",
+"beaches"
+],
+"tagline": "A horseshoe-shaped sea fort in Ratnagiri",
+"intro": "A fort on a headland at Ratnagiri with a Bhagwati temple and a lighthouse.",
+"story": "",
+"todo": [
+"Visit the Bhagwati temple",
+"See the lighthouse",
+"Watch the sunset over the sea"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 108,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "thibaw-palace",
+"name": "Thibaw Palace",
+"state": "Maharashtra",
+"district": "Ratnagiri",
+"category": "heritage",
+"lat": 16.99,
+"lng": 73.3,
+"interests": [
+"heritage"
+],
+"tagline": "The exile palace of Burma's last king",
+"intro": "The palace in Ratnagiri where the British kept Thibaw, the last king of Burma, in exile.",
+"story": "After the British took Burma in 1885, King Thibaw was exiled to Ratnagiri, where he lived until his death in 1916.",
+"todo": [
+"Visit the palace museum",
+"Walk to Thibaw Point for sunset"
+],
+"facts": [
+"Burma's last king lived here in exile for about three decades."
+],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 105,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Malvani fish curry with rice",
+"Sol kadhi, a pink kokum and coconut drink",
+"Kombdi vade, chicken curry with fried puris",
+"Ukadiche modak, steamed sweet dumplings"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Who lived in exile at Thibaw Palace?",
+"o": [
+"The last king of Burma",
+"A Mughal prince",
+"A Portuguese governor"
+],
+"a": 0
+}
+},
+{
+"id": "kala-ghoda",
+"name": "Fort Precinct and Kala Ghoda",
+"state": "Maharashtra",
+"district": "Mumbai City",
+"category": "heritage",
+"lat": 18.931,
+"lng": 72.832,
+"interests": [
+"heritage"
+],
+"tagline": "Mumbai's art district among Victorian buildings",
+"intro": "The old Fort area of South Mumbai, full of Gothic and Art Deco buildings, galleries and cafés.",
+"story": "Mumbai's Victorian Gothic and Art Deco ensembles are a UNESCO World Heritage Site.",
+"todo": [
+"Take a heritage walk",
+"Visit Jehangir Art Gallery and the museums",
+"See the Rajabai Clock Tower and the High Court from the Oval Maidan"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 17,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [
+{
+"n": "Kala Ghoda Arts Festival",
+"w": "February"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "asiatic-society",
+"name": "Asiatic Society Town Hall",
+"state": "Maharashtra",
+"district": "Mumbai City",
+"category": "heritage",
+"lat": 18.931,
+"lng": 72.836,
+"interests": [
+"heritage"
+],
+"tagline": "The white steps of the old Town Hall",
+"intro": "A neoclassical Town Hall with a grand flight of steps, home to the Asiatic Society library.",
+"story": "",
+"todo": [
+"Sit on the famous steps",
+"See the building from Horniman Circle"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 17,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mahakali-caves",
+"name": "Mahakali Caves",
+"state": "Maharashtra",
+"district": "Mumbai Suburban",
+"category": "heritage",
+"lat": 19.13,
+"lng": 72.87,
+"interests": [
+"heritage"
+],
+"tagline": "Buddhist caves in Andheri",
+"intro": "A group of Buddhist rock-cut caves in Andheri East, among the older cave sites around Mumbai.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 6,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bandra",
+"name": "Bandra Heritage Walk",
+"state": "Maharashtra",
+"district": "Mumbai Suburban",
+"category": "heritage",
+"lat": 19.05,
+"lng": 72.82,
+"interests": [
+"heritage"
+],
+"tagline": "Old villages, a sea fort and a hill church",
+"intro": "Bandra's old village lanes, Bandstand promenade, Castella de Aguada fort and Mount Mary Church.",
+"story": "",
+"todo": [
+"Walk the old village lanes of Ranwar",
+"See Castella de Aguada",
+"Visit Mount Mary Church"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 7,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [
+{
+"n": "Bandra Fair",
+"w": "September"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gorai",
+"name": "Gorai Beach",
+"state": "Maharashtra",
+"district": "Mumbai Suburban",
+"category": "beaches",
+"lat": 19.25,
+"lng": 72.79,
+"interests": [
+"beaches"
+],
+"tagline": "A quieter beach on Mumbai's edge",
+"intro": "A beach on the north-western edge of Mumbai, reached by ferry or road, near the Global Vipassana Pagoda.",
+"story": "",
+"todo": [
+"Visit the Global Vipassana Pagoda",
+"Walk the beach"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 21,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "juhu",
+"name": "Juhu Beach",
+"state": "Maharashtra",
+"district": "Mumbai Suburban",
+"category": "beaches",
+"lat": 19.098,
+"lng": 72.826,
+"interests": [
+"beaches"
+],
+"tagline": "Mumbai's favourite evening beach",
+"intro": "A long city beach lined with food stalls, busy with families at sunset.",
+"story": "",
+"todo": [
+"Walk at sunset",
+"Eat pav bhaji and bhel at the stalls"
+],
+"facts": [],
+"tips": [
+"The sea is not safe for swimming."
+],
+"season": "Nov to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 6,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "girgaon-chowpatty",
+"name": "Girgaon Chowpatty",
+"state": "Maharashtra",
+"district": "Mumbai City",
+"category": "beaches",
+"lat": 18.954,
+"lng": 72.813,
+"interests": [
+"beaches"
+],
+"tagline": "The beach at the end of Marine Drive",
+"intro": "A city beach at the north end of Marine Drive, famous for snack stalls and Ganesh immersions.",
+"story": "",
+"todo": [
+"Eat bhel puri and kulfi",
+"Watch the Ganesh immersions during the festival"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 15,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [
+{
+"n": "Ganesh Visarjan",
+"w": "August or September"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "marine-drive",
+"name": "Marine Drive",
+"state": "Maharashtra",
+"district": "Mumbai City",
+"category": "heritage",
+"lat": 18.944,
+"lng": 72.823,
+"interests": [
+"heritage"
+],
+"tagline": "The Queen's Necklace",
+"intro": "A curving seafront promenade lined with Art Deco buildings, glowing like a necklace at night.",
+"story": "",
+"todo": [
+"Walk the promenade at sunset",
+"See the lights from Malabar Hill"
+],
+"facts": [
+"Its street lights at night earned it the nickname \"Queen's Necklace\"."
+],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 16,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110000122",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What is Marine Drive nicknamed?",
+"o": [
+"The Queen's Necklace",
+"The Golden Mile",
+"The Silver Strand"
+],
+"a": 0
+}
+},
+{
+"id": "bhau-daji-lad",
+"name": "Dr. Bhau Daji Lad Museum",
+"state": "Maharashtra",
+"district": "Mumbai City",
+"category": "museums",
+"lat": 18.979,
+"lng": 72.834,
+"interests": [
+"heritage"
+],
+"tagline": "Mumbai's oldest museum",
+"intro": "A restored Victorian museum in Byculla telling the story of Mumbai, inside the Jijamata Udyan gardens.",
+"story": "",
+"todo": [
+"See the restored gilded interior",
+"See the Elephanta stone elephant in the gardens"
+],
+"facts": [
+"The stone elephant that gave Elephanta its name stands in the garden outside."
+],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 12,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "cinema-museum",
+"name": "National Museum of Indian Cinema",
+"state": "Maharashtra",
+"district": "Mumbai City",
+"category": "museums",
+"lat": 18.967,
+"lng": 72.809,
+"interests": [
+"heritage"
+],
+"tagline": "A century of Indian cinema",
+"intro": "A museum on Pedder Road about the history of Indian cinema, from silent films to today.",
+"story": "",
+"todo": [
+"See early film equipment and posters"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 14,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nehru-science-centre",
+"name": "Nehru Science Centre",
+"state": "Maharashtra",
+"district": "Mumbai City",
+"category": "museums",
+"lat": 18.99,
+"lng": 72.818,
+"interests": [
+"adventure"
+],
+"tagline": "Hands-on science for families",
+"intro": "An interactive science centre in Worli with hands-on exhibits and a science park.",
+"story": "",
+"todo": [
+"Try the hands-on galleries",
+"Explore the outdoor science park"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 11,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ngma-mumbai",
+"name": "National Gallery of Modern Art, Mumbai",
+"state": "Maharashtra",
+"district": "Mumbai City",
+"category": "museums",
+"lat": 18.927,
+"lng": 72.831,
+"interests": [
+"heritage"
+],
+"tagline": "Modern Indian art in Kala Ghoda",
+"intro": "A gallery of modern and contemporary Indian art in the old Sir Cowasji Jehangir Hall.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 17,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "water-kingdom",
+"name": "Water Kingdom",
+"state": "Maharashtra",
+"district": "Mumbai Suburban",
+"category": "family",
+"lat": 19.23,
+"lng": 72.81,
+"interests": [
+"adventure"
+],
+"tagline": "Mumbai's big water park",
+"intro": "A large water park at Gorai with slides, pools and family rides.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [
+"Check opening days and tickets."
+],
+"season": "Oct to May",
+"dur": "A full day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 19,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222220000222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sgnp",
+"name": "Sanjay Gandhi National Park",
+"state": "Maharashtra",
+"district": "Mumbai Suburban",
+"category": "wildlife",
+"lat": 19.22,
+"lng": 72.91,
+"interests": [
+"nature"
+],
+"tagline": "A forest inside the city",
+"intro": "A large forest within Mumbai, home to leopards, deer and birds, and the Kanheri Caves.",
+"story": "",
+"todo": [
+"Walk or cycle the forest roads",
+"Visit Kanheri Caves",
+"Take the lion and tiger safari when running"
+],
+"facts": [
+"Leopards live within the park, inside one of the world's biggest cities."
+],
+"tips": [
+"Closed on Mondays."
+],
+"season": "Aug to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Mumbai",
+"cityKm": 16,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100122222",
+"food": [
+"Vada pav, Mumbai's potato burger",
+"Pav bhaji",
+"Bun maska and chai at an Irani cafe"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Which big cat lives in Sanjay Gandhi National Park?",
+"o": [
+"Leopard",
+"Snow leopard",
+"Cheetah"
+],
+"a": 0
+}
+},
+{
+"id": "dharashiv-caves",
+"name": "Dharashiv Caves",
+"state": "Maharashtra",
+"district": "Dharashiv",
+"category": "heritage",
+"lat": 18.17,
+"lng": 76.03,
+"interests": [
+"heritage"
+],
+"tagline": "Old caves on the edge of Dharashiv",
+"intro": "A group of old rock-cut caves near Dharashiv town, with Buddhist and Jain links.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 203,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "naldurg",
+"name": "Naldurg Fort",
+"state": "Maharashtra",
+"district": "Dharashiv",
+"category": "forts",
+"lat": 17.82,
+"lng": 76.29,
+"interests": [
+"heritage"
+],
+"tagline": "A fort with a waterfall dam inside",
+"intro": "A large fort on the Bori river, known for its stone dam, the Pani Mahal, that turns into a waterfall in the monsoon.",
+"story": "",
+"todo": [
+"See the Pani Mahal dam",
+"Walk the long walls"
+],
+"facts": [
+"Water pours over the dam inside the fort in the monsoon."
+],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 249,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tuljapur",
+"name": "Tuljapur",
+"state": "Maharashtra",
+"district": "Dharashiv",
+"category": "spiritual",
+"lat": 18.01,
+"lng": 76.07,
+"interests": [
+"spirituality"
+],
+"tagline": "Bhavani, the goddess of the Marathas",
+"intro": "The temple of Tulja Bhavani, the family goddess of many Maharashtrians and of Shivaji Maharaj's family.",
+"story": "",
+"todo": [
+"Visit the Tulja Bhavani temple"
+],
+"facts": [
+"Tradition says the goddess gave Shivaji Maharaj his sword, Bhavani."
+],
+"tips": [
+"Navratri brings huge crowds."
+],
+"season": "Oct to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 221,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [
+{
+"n": "Navratri",
+"w": "September or October"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kandhar-fort",
+"name": "Kandhar Fort",
+"state": "Maharashtra",
+"district": "Nanded",
+"category": "forts",
+"lat": 18.88,
+"lng": 77.19,
+"interests": [
+"heritage"
+],
+"tagline": "A big moated fort in Nanded district",
+"intro": "A large fort with a moat at Kandhar, with roots in the Rashtrakuta period.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 223,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "udgir-fort",
+"name": "Udgir Fort",
+"state": "Maharashtra",
+"district": "Latur",
+"category": "forts",
+"lat": 18.39,
+"lng": 77.11,
+"interests": [
+"heritage"
+],
+"tagline": "The fort of the 1760 battle of Udgir",
+"intro": "A fort in Udgir town, known for the battle of 1760 between the Marathas and the Nizam.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 249,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ausa-fort",
+"name": "Ausa Fort",
+"state": "Maharashtra",
+"district": "Latur",
+"category": "forts",
+"lat": 18.25,
+"lng": 76.5,
+"interests": [
+"heritage"
+],
+"tagline": "A low fort hidden in a hollow",
+"intro": "A fort at Ausa built in a dip of the land so it is hard to see from a distance.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 218,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "jintur",
+"name": "Jintur (Nemgiri)",
+"state": "Maharashtra",
+"district": "Parbhani",
+"category": "spiritual",
+"lat": 19.62,
+"lng": 76.69,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "Jain cave temples on a hill",
+"intro": "A Jain pilgrimage site near Jintur with temples cut into the hill at Nemgiri.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 144,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "rajur-ganpati",
+"name": "Rajur Ganpati",
+"state": "Maharashtra",
+"district": "Jalna",
+"category": "spiritual",
+"lat": 20.1,
+"lng": 75.89,
+"interests": [
+"spirituality"
+],
+"tagline": "A hilltop Ganesha temple",
+"intro": "A hilltop Ganesha temple near Bhokardan, one of Marathwada's main Ganpati shrines.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 62,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [
+{
+"n": "Angarki Chaturthi",
+"w": "several times a year"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "parli-vaijnath",
+"name": "Parli Vaijnath",
+"state": "Maharashtra",
+"district": "Beed",
+"category": "spiritual",
+"lat": 18.85,
+"lng": 76.53,
+"interests": [
+"spirituality"
+],
+"tagline": "A Jyotirlinga temple in Beed",
+"intro": "A stone Shiva temple at Parli, counted by many among the twelve Jyotirlingas.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 169,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [
+{
+"n": "Mahashivratri",
+"w": "February or March"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kankaleshwar",
+"name": "Kankaleshwar Temple",
+"state": "Maharashtra",
+"district": "Beed",
+"category": "heritage",
+"lat": 18.99,
+"lng": 75.76,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "A carved temple in the middle of a tank",
+"intro": "An old stone temple in Beed standing in the middle of a water tank.",
+"story": "",
+"todo": [
+"See the carved walls from the causeway"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 108,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sautada",
+"name": "Sautada Waterfall",
+"state": "Maharashtra",
+"district": "Beed",
+"category": "nature",
+"lat": 18.67,
+"lng": 75.5,
+"interests": [
+"nature"
+],
+"tagline": "A deep gorge waterfall in Beed",
+"intro": "A waterfall dropping into a deep gorge near Patoda, best just after the monsoon.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Jun to Sep",
+"dur": "2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 135,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "110002222111",
+"food": [
+"Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
+"Zunka bhakar, thick gram-flour curry with flatbread",
+"Shev bhaji"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "siddheshwar",
+"name": "Siddheshwar Temple",
+"state": "Maharashtra",
+"district": "Solapur",
+"category": "spiritual",
+"lat": 17.67,
+"lng": 75.9,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "A lake temple in the heart of Solapur",
+"intro": "A temple of the saint Siddheshwar standing on an island in a lake in Solapur.",
+"story": "",
+"todo": [
+"Walk around the lake temple"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 206,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Shenga chutney, Solapur's peanut chutney",
+"Kadak bhakri",
+"Pithla bhakri"
+],
+"fest": [
+{
+"n": "Gadda Yatra",
+"w": "January"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bhuikot",
+"name": "Bhuikot Fort",
+"state": "Maharashtra",
+"district": "Solapur",
+"category": "forts",
+"lat": 17.67,
+"lng": 75.9,
+"interests": [
+"heritage"
+],
+"tagline": "Solapur's old ground fort",
+"intro": "An old ground fort in Solapur next to the Siddheshwar temple.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 206,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Shenga chutney, Solapur's peanut chutney",
+"Kadak bhakri",
+"Pithla bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "akkalkot",
+"name": "Akkalkot",
+"state": "Maharashtra",
+"district": "Solapur",
+"category": "spiritual",
+"lat": 17.52,
+"lng": 76.2,
+"interests": [
+"spirituality"
+],
+"tagline": "Town of Swami Samarth",
+"intro": "A pilgrimage town associated with the saint Swami Samarth.",
+"story": "",
+"todo": [
+"Visit the Vatvruksha Swami Samarth temple"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 227,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Shenga chutney, Solapur's peanut chutney",
+"Kadak bhakri",
+"Pithla bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nannaj",
+"name": "Great Indian Bustard Sanctuary",
+"state": "Maharashtra",
+"district": "Solapur",
+"category": "wildlife",
+"lat": 17.81,
+"lng": 75.87,
+"interests": [
+"nature"
+],
+"tagline": "Grasslands of a rare bird",
+"intro": "Grasslands near Nannaj protected for the critically endangered Great Indian Bustard and other grassland wildlife.",
+"story": "",
+"todo": [
+"Look for blackbuck, wolves and grassland birds"
+],
+"facts": [
+"The Great Indian Bustard is one of the world's heaviest flying birds."
+],
+"tips": [
+"Sightings of the bustard are rare."
+],
+"season": "Nov to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 212,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100000122",
+"food": [
+"Shenga chutney, Solapur's peanut chutney",
+"Kadak bhakri",
+"Pithla bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sitabuldi",
+"name": "Sitabuldi Fort",
+"state": "Maharashtra",
+"district": "Nagpur",
+"category": "forts",
+"lat": 21.15,
+"lng": 79.08,
+"interests": [
+"heritage"
+],
+"tagline": "A hill fort in the middle of Nagpur",
+"intro": "A small fort on a hill in central Nagpur, site of the 1817 battle between the British and the Bhonsles.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [
+"It is used by the army; public entry is limited to certain days."
+],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "melghat",
+"name": "Melghat Tiger Reserve",
+"state": "Maharashtra",
+"district": "Amravati",
+"category": "wildlife",
+"lat": 21.45,
+"lng": 77.19,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "Wild Satpura forests and Gugamal",
+"intro": "A large tiger reserve in the Satpura hills, including Gugamal National Park, among Maharashtra's first tiger reserves.",
+"story": "",
+"todo": [
+"Take a safari with the forest department",
+"Stay at Semadoh or Kolkas",
+"See Chikhaldara nearby"
+],
+"facts": [
+"Melghat was among the first nine tiger reserves of Project Tiger in 1973."
+],
+"tips": [],
+"season": "Nov to May",
+"dur": "2 days",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 200,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Melghat was part of which 1973 programme?",
+"o": [
+"Project Tiger",
+"Project Elephant",
+"Green India"
+],
+"a": 0
+}
+},
+{
+"id": "ambadevi",
+"name": "Ambadevi Temple",
+"state": "Maharashtra",
+"district": "Amravati",
+"category": "spiritual",
+"lat": 20.93,
+"lng": 77.76,
+"interests": [
+"spirituality"
+],
+"tagline": "The goddess who gave Amravati its name",
+"intro": "The temple of the goddess Amba in Amravati city, linked by legend to the story of Rukmini.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 140,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [
+{
+"n": "Navratri",
+"w": "September or October"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "narnala",
+"name": "Narnala Fort",
+"state": "Maharashtra",
+"district": "Akola",
+"category": "forts",
+"lat": 21.25,
+"lng": 77.02,
+"interests": [
+"heritage",
+"mountains"
+],
+"tagline": "A great Satpura hill fort",
+"intro": "A large hill fort in the Satpura range north of Akola, with many gates and water tanks.",
+"story": "",
+"todo": [
+"See the Shahnur gate",
+"Walk among the old tanks"
+],
+"facts": [],
+"tips": [],
+"season": "Jun to Feb",
+"dur": "Half a day",
+"diff": "Easy to moderate",
+"city": "Nagpur",
+"cityKm": 215,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221002222222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "balapur",
+"name": "Balapur Fort",
+"state": "Maharashtra",
+"district": "Akola",
+"category": "forts",
+"lat": 20.66,
+"lng": 76.77,
+"interests": [
+"heritage"
+],
+"tagline": "A Mughal-era fort by two rivers",
+"intro": "A fort at Balapur near Akola, built where two rivers meet.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 172,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "katepurna",
+"name": "Katepurna Wildlife Sanctuary",
+"state": "Maharashtra",
+"district": "Akola",
+"category": "wildlife",
+"lat": 20.53,
+"lng": 77.13,
+"interests": [
+"nature"
+],
+"tagline": "A small forest near Akola",
+"intro": "A small wildlife sanctuary around the Katepurna reservoir.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Nov to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 200,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sindkhed-raja",
+"name": "Sindkhed Raja",
+"state": "Maharashtra",
+"district": "Buldhana",
+"category": "heritage",
+"lat": 19.96,
+"lng": 76.13,
+"interests": [
+"heritage"
+],
+"tagline": "Birthplace of Jijabai",
+"intro": "The town where Jijabai, mother of Shivaji Maharaj, was born, with her father Lakhuji Jadhav's palace.",
+"story": "",
+"todo": [
+"See Rajwada, the Jadhav palace"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 83,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [
+{
+"n": "Jijau Jayanti",
+"w": "12 January"
+}
+],
+"spots": [],
+"quiz": {
+"q": "Who was born at Sindkhed Raja?",
+"o": [
+"Jijabai",
+"Ahilyabai Holkar",
+"Rani Lakshmibai"
+],
+"a": 0
+}
+},
+{
+"id": "patnadevi",
+"name": "Patnadevi",
+"state": "Maharashtra",
+"district": "Jalgaon",
+"category": "heritage",
+"lat": 20.35,
+"lng": 74.87,
+"interests": [
+"heritage",
+"spirituality",
+"nature"
+],
+"tagline": "A forest temple of the astronomer Bhaskaracharya",
+"intro": "A temple of the goddess Chandika in the forest near Chalisgaon, linked to the astronomer Bhaskaracharya.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 72,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Wangyache bharit, Khandeshi smoky brinjal",
+"Shev bhaji",
+"Kalni bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "yawal",
+"name": "Yawal Wildlife Sanctuary",
+"state": "Maharashtra",
+"district": "Jalgaon",
+"category": "wildlife",
+"lat": 21.35,
+"lng": 75.85,
+"interests": [
+"nature"
+],
+"tagline": "Forests of the Satpura foothills",
+"intro": "A wildlife sanctuary in the Satpura foothills north of Jalgaon.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Nov to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 172,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Wangyache bharit, Khandeshi smoky brinjal",
+"Shev bhaji",
+"Kalni bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "laling",
+"name": "Laling Fort",
+"state": "Maharashtra",
+"district": "Dhule",
+"category": "forts",
+"lat": 20.86,
+"lng": 74.75,
+"interests": [
+"heritage",
+"mountains"
+],
+"tagline": "A hill fort near Dhule",
+"intro": "A ruined hill fort just south of Dhule city.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "Half a day",
+"diff": "Easy to moderate",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 126,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Wangyache bharit, Khandeshi smoky brinjal",
+"Shev bhaji",
+"Kalni bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "songir",
+"name": "Songir Fort",
+"state": "Maharashtra",
+"district": "Dhule",
+"category": "forts",
+"lat": 21.08,
+"lng": 74.78,
+"interests": [
+"heritage"
+],
+"tagline": "A small fort north of Dhule",
+"intro": "A small hill fort at Songir village north of Dhule.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Aug to Feb",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 146,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "221001122222",
+"food": [
+"Wangyache bharit, Khandeshi smoky brinjal",
+"Shev bhaji",
+"Kalni bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "aner-dam",
+"name": "Aner Dam Wildlife Sanctuary",
+"state": "Maharashtra",
+"district": "Dhule",
+"category": "wildlife",
+"lat": 21.28,
+"lng": 74.89,
+"interests": [
+"nature"
+],
+"tagline": "Dry forests in the Satpura foothills",
+"intro": "A wildlife sanctuary around the Aner dam in northern Dhule district.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Nov to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 163,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Wangyache bharit, Khandeshi smoky brinjal",
+"Shev bhaji",
+"Kalni bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "toranmal",
+"name": "Toranmal",
+"state": "Maharashtra",
+"district": "Nandurbar",
+"category": "hills",
+"lat": 21.89,
+"lng": 74.47,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "A quiet hill station in the Satpuras",
+"intro": "A small hill station on a Satpura plateau with Yashwant lake and wide views.",
+"story": "",
+"todo": [
+"Boat on Yashwant lake",
+"See Sita Khai and the Gorakhnath temple"
+],
+"facts": [],
+"tips": [],
+"season": "Aug to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nashik",
+"cityKm": 222,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222220022222",
+"food": [
+"Wangyache bharit, Khandeshi smoky brinjal",
+"Shev bhaji",
+"Kalni bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "prakasha",
+"name": "Prakasha",
+"state": "Maharashtra",
+"district": "Nandurbar",
+"category": "spiritual",
+"lat": 21.51,
+"lng": 74.36,
+"interests": [
+"spirituality"
+],
+"tagline": "A river temple town on the Tapi",
+"intro": "A temple town on the Tapi river, sometimes called the Kashi of the south.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Nashik",
+"cityKm": 178,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Wangyache bharit, Khandeshi smoky brinjal",
+"Shev bhaji",
+"Kalni bhakri"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "balaji-washim",
+"name": "Balaji Temple, Washim",
+"state": "Maharashtra",
+"district": "Washim",
+"category": "spiritual",
+"lat": 20.11,
+"lng": 77.13,
+"interests": [
+"spirituality"
+],
+"tagline": "Washim's old Balaji temple",
+"intro": "An old Balaji temple in Washim town.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Chhatrapati Sambhajinagar",
+"cityKm": 188,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tipeshwar",
+"name": "Tipeshwar Wildlife Sanctuary",
+"state": "Maharashtra",
+"district": "Yavatmal",
+"category": "wildlife",
+"lat": 19.9,
+"lng": 78.5,
+"interests": [
+"nature"
+],
+"tagline": "A small sanctuary with big tiger sightings",
+"intro": "A compact wildlife sanctuary in Yavatmal district known for tiger sightings.",
+"story": "",
+"todo": [
+"Book a safari with the forest department"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 151,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "paunar",
+"name": "Paunar Ashram",
+"state": "Maharashtra",
+"district": "Wardha",
+"category": "heritage",
+"lat": 20.78,
+"lng": 78.68,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "Vinoba Bhave's riverside ashram",
+"intro": "The ashram of Acharya Vinoba Bhave on the Dham river near Wardha.",
+"story": "",
+"todo": [
+"Visit the ashram and Vinoba's samadhi"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 59,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100000222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chandrapur-fort",
+"name": "Chandrapur Fort",
+"state": "Maharashtra",
+"district": "Chandrapur",
+"category": "forts",
+"lat": 19.95,
+"lng": 79.3,
+"interests": [
+"heritage"
+],
+"tagline": "The Gond kings' walled city",
+"intro": "The walls and gates around old Chandrapur, built by the Gond kings.",
+"story": "",
+"todo": [
+"See the city gates"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 135,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mahakali-chandrapur",
+"name": "Mahakali Temple, Chandrapur",
+"state": "Maharashtra",
+"district": "Chandrapur",
+"category": "spiritual",
+"lat": 19.94,
+"lng": 79.3,
+"interests": [
+"spirituality"
+],
+"tagline": "Chandrapur's goddess temple",
+"intro": "A temple of the goddess Mahakali in Chandrapur, built in the Gond period.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 136,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [
+{
+"n": "Mahakali Yatra",
+"w": "April"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "navegaon",
+"name": "Navegaon National Park",
+"state": "Maharashtra",
+"district": "Gondia",
+"category": "wildlife",
+"lat": 20.93,
+"lng": 80.1,
+"interests": [
+"nature"
+],
+"tagline": "A lake, forest and birds",
+"intro": "A national park around Navegaon lake with forest, birdlife and boating.",
+"story": "",
+"todo": [
+"Take a forest safari",
+"Boat on the lake",
+"Watch winter birds"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 108,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nagzira",
+"name": "Nagzira Wildlife Sanctuary",
+"state": "Maharashtra",
+"district": "Gondia",
+"category": "wildlife",
+"lat": 21.24,
+"lng": 80.07,
+"interests": [
+"nature"
+],
+"tagline": "A quiet forest in eastern Vidarbha",
+"intro": "A forest sanctuary between Gondia and Bhandara, part of the Navegaon-Nagzira tiger reserve.",
+"story": "",
+"todo": [
+"Take a safari with the forest department"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 102,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ambagad",
+"name": "Ambagad Fort",
+"state": "Maharashtra",
+"district": "Bhandara",
+"category": "forts",
+"lat": 21.38,
+"lng": 79.63,
+"interests": [
+"heritage"
+],
+"tagline": "A hill fort in Bhandara",
+"intro": "A fort on a hill near Tumsar in Bhandara district.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Nagpur",
+"cityKm": 62,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100011222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ambhora",
+"name": "Ambhora",
+"state": "Maharashtra",
+"district": "Bhandara",
+"category": "spiritual",
+"lat": 21.13,
+"lng": 79.59,
+"interests": [
+"nature",
+"spirituality"
+],
+"tagline": "A temple where rivers meet",
+"intro": "A temple site at the meeting of the Wainganga and other rivers, with riverside views.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 52,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "markanda",
+"name": "Markanda Temple",
+"state": "Maharashtra",
+"district": "Gadchiroli",
+"category": "heritage",
+"lat": 19.68,
+"lng": 79.79,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "The Khajuraho of Vidarbha",
+"intro": "A group of carved stone temples on the Wainganga river, often called the Khajuraho of Vidarbha.",
+"story": "",
+"todo": [
+"See the carved temple walls"
+],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 179,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [
+{
+"n": "Mahashivratri fair",
+"w": "February or March"
+}
+],
+"spots": [],
+"quiz": {
+"q": "Markanda is often called the Khajuraho of...",
+"o": [
+"Vidarbha",
+"Konkan",
+"Khandesh"
+],
+"a": 0
+}
+},
+{
+"id": "chaprala",
+"name": "Chaprala Wildlife Sanctuary",
+"state": "Maharashtra",
+"district": "Gadchiroli",
+"category": "wildlife",
+"lat": 19.3,
+"lng": 79.9,
+"interests": [
+"nature"
+],
+"tagline": "Remote forests on the Wardha and Pranhita",
+"intro": "A remote forest sanctuary in Gadchiroli district.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [
+"Check access and safety advisories before travelling."
+],
+"season": "Nov to May",
+"dur": "1 day",
+"diff": "",
+"city": "Nagpur",
+"cityKm": 222,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Saoji curry, a dark, spicy Vidarbha curry",
+"Tarri poha, flattened rice with spicy gravy",
+"Nagpur oranges in winter"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sagareshwar",
+"name": "Sagareshwar Wildlife Sanctuary",
+"state": "Maharashtra",
+"district": "Sangli",
+"category": "wildlife",
+"lat": 17.12,
+"lng": 74.33,
+"interests": [
+"nature"
+],
+"tagline": "A man-made forest with deer",
+"intro": "A small sanctuary near Kadegaon planted on a hillside, home to deer.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Nov to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 47,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000122",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "audumbar",
+"name": "Audumbar",
+"state": "Maharashtra",
+"district": "Sangli",
+"category": "spiritual",
+"lat": 16.99,
+"lng": 74.58,
+"interests": [
+"spirituality"
+],
+"tagline": "A Datta shrine on the Krishna",
+"intro": "A pilgrimage village on the Krishna river associated with Dattatreya.",
+"story": "",
+"todo": [],
+"facts": [],
+"tips": [],
+"season": "Oct to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Kolhapur",
+"cityKm": 48,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222111111222",
+"food": [
+"Kolhapuri misal, famously fiery",
+"Tambda and pandhra rassa, red and white mutton broths",
+"Kolhapuri thali"
+],
+"fest": [],
+"spots": [],
+"quiz": null
 }
 ];
 export const JOURNEYS=[
@@ -5885,5 +12333,81 @@ export const JOURNEYS=[
 }
 ],
 "note": "Long drives between Hingoli and Nanded; start early."
+},
+{
+"id": "konkan-beaches-south",
+"title": "Hidden Konkan beaches",
+"sub": "Quiet beaches from Guhagar to Vengurla.",
+"stops": [
+{
+"id": "guhagar",
+"days": 1
+},
+{
+"id": "aare-ware",
+"days": 1
+},
+{
+"id": "malvan",
+"days": 1
+},
+{
+"id": "nivati",
+"days": 1
+},
+{
+"id": "vengurla",
+"days": 1
+}
+],
+"note": "Long coastal drives; boats stop in the monsoon."
+},
+{
+"id": "monsoon-waterfalls",
+"title": "Best monsoon waterfalls",
+"sub": "Ghat roads and falls from Pune to Satara.",
+"stops": [
+{
+"id": "tamhini-ghat",
+"days": 1
+},
+{
+"id": "devkund",
+"days": 1
+},
+{
+"id": "thoseghar",
+"days": 1
+},
+{
+"id": "vajrai",
+"days": 1
+}
+],
+"note": "Check rain alerts and closures before going."
+},
+{
+"id": "pune-weekend-treks",
+"title": "Weekend treks near Pune",
+"sub": "Easy-to-moderate forts around Lonavala and Pawna.",
+"stops": [
+{
+"id": "korigad",
+"days": 1
+},
+{
+"id": "tikona",
+"days": 1
+},
+{
+"id": "tung",
+"days": 1
+},
+{
+"id": "rajmachi",
+"days": 1
+}
+],
+"note": "Start early and carry water."
 }
 ];

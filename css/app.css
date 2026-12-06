@@ -684,3 +684,8 @@ body.lbon{overflow:hidden}
 .been.add{background:var(--g);color:#fff;box-shadow:none}.been.add .i{color:#fff}
 .v-place .pans{padding-bottom:calc(var(--nav-h) + 40px)}
 .v-place .pans{min-height:calc(100vh - 60px)}
+.ph.drawn{background:none}.ph.drawn .art{position:absolute;inset:0;width:100%;height:100%}
+.ph.drawn:after{content:attr(data-label);position:absolute;left:12px;right:12px;bottom:10px;font:600 15px/1.2 var(--serif);color:#fff;text-shadow:0 1px 8px rgba(40,20,50,.5)}
+.mini .ph.drawn:after,.stack .ph.drawn:after,.pday .ph.drawn:after,.gx .ph.drawn:after{display:none}
+.card .ph.drawn:after{display:none}
+.pd-hero .ph.drawn:after{display:none}
