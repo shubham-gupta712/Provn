@@ -1,4 +1,4 @@
-/* goIRL content: Maharashtra, batches 1 to 3. Edit here or in the admin dashboard. Photos: Wikimedia Commons, credited on each place page.
+/* goIRL content: Maharashtra, Himachal Pradesh and Uttarakhand. Edit here or in the admin dashboard. Photos: Wikimedia Commons, credited on each place page.
    Distances (cityKm) are straight-line kilometres to the nearest major city. */
 export const DESTINATIONS=[
 {
@@ -5783,11 +5783,39 @@ export const DESTINATIONS=[
 "diff": "Moderate",
 "city": "Pune",
 "cityKm": 49,
-"imgs": [],
+"imgs": [
+{
+"f": "Andharban_Forest_Trek.jpg",
+"p": "a/a2/Andharban_Forest_Trek.jpg",
+"by": "",
+"w": 4624,
+"h": 3468
+},
+{
+"f": "Andharban_Forest.jpg",
+"p": "6/60/Andharban_Forest.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
+{
+"f": "Andharban_Jungle_Pune.jpg",
+"p": "c/c9/Andharban_Jungle_Pune.jpg",
+"by": "",
+"w": 4032,
+"h": 3024
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Andharban_Forest_Trek.jpg",
+"p": "a/a2/Andharban_Forest_Trek.jpg",
+"by": "",
+"w": 4624,
+"h": 3468
+},
 "months": "110002222111",
 "food": [
 "Misal pav, spicy sprouts curry with bread",
@@ -6725,11 +6753,25 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Pune",
 "cityKm": 55,
-"imgs": [],
+"imgs": [
+{
+"f": "Wet_n_joy.jpg",
+"p": "e/e1/Wet_n_joy.jpg",
+"by": "Aashish.mogul",
+"w": 1600,
+"h": 700
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Wet_n_joy.jpg",
+"p": "e/e1/Wet_n_joy.jpg",
+"by": "Aashish.mogul",
+"w": 1600,
+"h": 700
+},
 "months": "222220000222",
 "food": [
 "Misal pav, spicy sprouts curry with bread",
@@ -7477,11 +7519,39 @@ export const DESTINATIONS=[
 "diff": "Moderate",
 "city": "Mumbai",
 "cityKm": 39,
-"imgs": [],
+"imgs": [
+{
+"f": "..._Prabalgad_from_Prabal_Machi_(6781301873).jpg",
+"p": "1/18/..._Prabalgad_from_Prabal_Machi_(6781301873).jpg",
+"by": "Dinesh Valke",
+"w": 4000,
+"h": 2248
+},
+{
+"f": "..._a_fortified_ridge_of_Prabalgad_(6780789345).jpg",
+"p": "f/fb/..._a_fortified_ridge_of_Prabalgad_(6780789345).jpg",
+"by": "Dinesh Valke",
+"w": 4000,
+"h": 2248
+},
+{
+"f": "..._a_view_from_Prabalgad_(6780791877).jpg",
+"p": "d/d8/..._a_view_from_Prabalgad_(6780791877).jpg",
+"by": "Dinesh Valke",
+"w": 4000,
+"h": 2248
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "..._Prabalgad_from_Prabal_Machi_(6781301873).jpg",
+"p": "1/18/..._Prabalgad_from_Prabal_Machi_(6781301873).jpg",
+"by": "Dinesh Valke",
+"w": 4000,
+"h": 2248
+},
 "months": "221001122222",
 "food": [
 "Malvani fish curry with rice",
@@ -7596,11 +7666,32 @@ export const DESTINATIONS=[
 "diff": "Easy to moderate",
 "city": "Pune",
 "cityKm": 52,
-"imgs": [],
+"imgs": [
+{
+"f": "Maharashtra,_Devkund.jpg",
+"p": "0/08/Maharashtra,_Devkund.jpg",
+"by": "",
+"w": 6000,
+"h": 3714
+},
+{
+"f": "Devkund_waterfalls.jpg",
+"p": "2/2c/Devkund_waterfalls.jpg",
+"by": "Kautuk1",
+"w": 2304,
+"h": 4096
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Maharashtra,_Devkund.jpg",
+"p": "0/08/Maharashtra,_Devkund.jpg",
+"by": "",
+"w": 6000,
+"h": 3714
+},
 "months": "110002222111",
 "food": [
 "Malvani fish curry with rice",
@@ -8238,11 +8329,39 @@ export const DESTINATIONS=[
 "diff": "Easy",
 "city": "Pune",
 "cityKm": 95,
-"imgs": [],
+"imgs": [
+{
+"f": "Ajinkyatara_fort,_Satara.jpg",
+"p": "5/57/Ajinkyatara_fort,_Satara.jpg",
+"by": "Pratishkhedekar",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Ajinkyatara_Fort_from_Char_Bhinti_Memorial-Satara-Maharashtra.jpg",
+"p": "5/52/Ajinkyatara_Fort_from_Char_Bhinti_Memorial-Satara-Maharashtra.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Ajinkyatara_fort_and_Satara_city_from_National_Highway.jpg",
+"p": "5/50/Ajinkyatara_fort_and_Satara_city_from_National_Highway.jpg",
+"by": "Pratishkhedekar",
+"w": 6000,
+"h": 4000
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Ajinkyatara_fort,_Satara.jpg",
+"p": "5/57/Ajinkyatara_fort,_Satara.jpg",
+"by": "Pratishkhedekar",
+"w": 6000,
+"h": 4000
+},
 "months": "221001122222",
 "food": [
 "Strawberries and cream in season",
@@ -8280,11 +8399,32 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Pune",
 "cityKm": 98,
-"imgs": [],
+"imgs": [
+{
+"f": "Vajrai_Waterfall.jpg",
+"p": "8/8d/Vajrai_Waterfall.jpg",
+"by": "",
+"w": 1024,
+"h": 577
+},
+{
+"f": "Vajrai.jpg",
+"p": "d/d0/Vajrai.jpg",
+"by": "",
+"w": 1024,
+"h": 768
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Vajrai_Waterfall.jpg",
+"p": "8/8d/Vajrai_Waterfall.jpg",
+"by": "",
+"w": 1024,
+"h": 577
+},
 "months": "110002222111",
 "food": [
 "Strawberries and cream in season",
@@ -8319,11 +8459,32 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Pune",
 "cityKm": 69,
-"imgs": [],
+"imgs": [
+{
+"f": "..._Venna_valley_viewed_from_Lingmala_Falls_(21347754784).jpg",
+"p": "3/3c/..._Venna_valley_viewed_from_Lingmala_Falls_(21347754784).jpg",
+"by": "Dinesh Valke",
+"w": 4000,
+"h": 2248
+},
+{
+"f": "Lingmala.jpg",
+"p": "7/72/Lingmala.jpg",
+"by": "",
+"w": 3120,
+"h": 4160
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "..._Venna_valley_viewed_from_Lingmala_Falls_(21347754784).jpg",
+"p": "3/3c/..._Venna_valley_viewed_from_Lingmala_Falls_(21347754784).jpg",
+"by": "Dinesh Valke",
+"w": 4000,
+"h": 2248
+},
 "months": "110002222111",
 "food": [
 "Strawberries and cream in season",
@@ -8793,11 +8954,32 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Nashik",
 "cityKm": 12,
-"imgs": [],
+"imgs": [
+{
+"f": "Gangapur_dam-_Nashik.jpg",
+"p": "5/5a/Gangapur_dam-_Nashik.jpg",
+"by": "Vinitagangurde",
+"w": 5184,
+"h": 3456
+},
+{
+"f": "Gangapur_Backwaters.jpg",
+"p": "e/ee/Gangapur_Backwaters.jpg",
+"by": "Virajnene95",
+"w": 3072,
+"h": 1728
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Gangapur_dam-_Nashik.jpg",
+"p": "5/5a/Gangapur_dam-_Nashik.jpg",
+"by": "Vinitagangurde",
+"w": 5184,
+"h": 3456
+},
 "months": "222100122222",
 "food": [
 "Nashik misal",
@@ -9053,11 +9235,39 @@ export const DESTINATIONS=[
 "diff": "Moderate to hard",
 "city": "Mumbai",
 "cityKm": 62,
-"imgs": [],
+"imgs": [
+{
+"f": "Mahuli_Fort_In_Monsoon_01.jpg",
+"p": "1/14/Mahuli_Fort_In_Monsoon_01.jpg",
+"by": "",
+"w": 4608,
+"h": 3456
+},
+{
+"f": "Mahuli_Fort_From_Pivali_End.JPG",
+"p": "6/68/Mahuli_Fort_From_Pivali_End.JPG",
+"by": "Sanmukh Putran",
+"w": 3008,
+"h": 2000
+},
+{
+"f": "Mahuli_(3307318896).jpg",
+"p": "3/39/Mahuli_(3307318896).jpg",
+"by": "Dinesh Valke",
+"w": 3264,
+"h": 2448
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Mahuli_Fort_In_Monsoon_01.jpg",
+"p": "1/14/Mahuli_Fort_In_Monsoon_01.jpg",
+"by": "",
+"w": 4608,
+"h": 3456
+},
 "months": "221001122222",
 "food": [
 "Vada pav, Mumbai's potato burger",
@@ -9138,11 +9348,39 @@ export const DESTINATIONS=[
 "diff": "Moderate to hard",
 "city": "Pune",
 "cityKm": 83,
-"imgs": [],
+"imgs": [
+{
+"f": "Gorakhgad.jpg",
+"p": "8/82/Gorakhgad.jpg",
+"by": "",
+"w": 5344,
+"h": 3006
+},
+{
+"f": "Gorakhgad3.jpg",
+"p": "d/d3/Gorakhgad3.jpg",
+"by": "",
+"w": 5344,
+"h": 3006
+},
+{
+"f": "Gorakhgad6.jpg",
+"p": "2/25/Gorakhgad6.jpg",
+"by": "",
+"w": 5344,
+"h": 3006
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Gorakhgad.jpg",
+"p": "8/82/Gorakhgad.jpg",
+"by": "",
+"w": 5344,
+"h": 3006
+},
 "months": "221001122222",
 "food": [
 "Vada pav, Mumbai's potato burger",
@@ -9219,11 +9457,39 @@ export const DESTINATIONS=[
 "diff": "Easy",
 "city": "Mumbai",
 "cityKm": 37,
-"imgs": [],
+"imgs": [
+{
+"f": "Tungareshwar_Temple_at_Vasai,_Mumbai.jpg",
+"p": "c/c7/Tungareshwar_Temple_at_Vasai,_Mumbai.jpg",
+"by": "Mumbaipsytrance",
+"w": 4128,
+"h": 3096
+},
+{
+"f": "Tungareshwar_Wildlife_Sanctuary_(28882815571).jpg",
+"p": "1/1e/Tungareshwar_Wildlife_Sanctuary_(28882815571).jpg",
+"by": "Dinesh Valke",
+"w": 4576,
+"h": 2576
+},
+{
+"f": "Tungareshwar_Wildlife_Sanctuary_(3271386233).jpg",
+"p": "1/1e/Tungareshwar_Wildlife_Sanctuary_(3271386233).jpg",
+"by": "Dinesh Valke",
+"w": 3264,
+"h": 2448
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Tungareshwar_Temple_at_Vasai,_Mumbai.jpg",
+"p": "c/c7/Tungareshwar_Temple_at_Vasai,_Mumbai.jpg",
+"by": "Mumbaipsytrance",
+"w": 4128,
+"h": 3096
+},
 "months": "110002222111",
 "food": [
 "Chikoo from Dahanu and Gholvad",
@@ -9298,11 +9564,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Mumbai",
 "cityKm": 19,
-"imgs": [],
+"imgs": [
+{
+"f": "View_from_Yeoor_Hills_(51490247750).jpg",
+"p": "0/0a/View_from_Yeoor_Hills_(51490247750).jpg",
+"by": "",
+"w": 5472,
+"h": 3648
+},
+{
+"f": "At_waterfalls,_Yeoor_Hills_(48270375082).jpg",
+"p": "a/ad/At_waterfalls,_Yeoor_Hills_(48270375082).jpg",
+"by": "Dinesh Valke",
+"w": 4032,
+"h": 2268
+},
+{
+"f": "At_the_waterfalls,_Yeoor_Hills_(48278812411).jpg",
+"p": "a/a9/At_the_waterfalls,_Yeoor_Hills_(48278812411).jpg",
+"by": "Dinesh Valke",
+"w": 4032,
+"h": 2268
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "View_from_Yeoor_Hills_(51490247750).jpg",
+"p": "0/0a/View_from_Yeoor_Hills_(51490247750).jpg",
+"by": "",
+"w": 5472,
+"h": 3648
+},
 "months": "222111222222",
 "food": [
 "Vada pav, Mumbai's potato burger",
@@ -9338,11 +9632,25 @@ export const DESTINATIONS=[
 "diff": "Moderate",
 "city": "Mumbai",
 "cityKm": 68,
-"imgs": [],
+"imgs": [
+{
+"f": "Kohoj.jpg",
+"p": "d/d0/Kohoj.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Kohoj.jpg",
+"p": "d/d0/Kohoj.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
 "months": "221001122222",
 "food": [
 "Chikoo from Dahanu and Gholvad",
@@ -9416,11 +9724,39 @@ export const DESTINATIONS=[
 "diff": "Moderate",
 "city": "Mumbai",
 "cityKm": 59,
-"imgs": [],
+"imgs": [
+{
+"f": "View_from_Tandulwadi_fort.jpg",
+"p": "7/79/View_from_Tandulwadi_fort.jpg",
+"by": "Hrishikesh H. Dalvi",
+"w": 4160,
+"h": 3120
+},
+{
+"f": "Zanzorli_lake_from_Tandulwadi_Fort.jpg",
+"p": "f/fa/Zanzorli_lake_from_Tandulwadi_Fort.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
+{
+"f": "Tandulwadi_Bale_Killa.jpg",
+"p": "0/04/Tandulwadi_Bale_Killa.jpg",
+"by": "",
+"w": 4032,
+"h": 2268
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "View_from_Tandulwadi_fort.jpg",
+"p": "7/79/View_from_Tandulwadi_fort.jpg",
+"by": "Hrishikesh H. Dalvi",
+"w": 4160,
+"h": 3120
+},
 "months": "221001122222",
 "food": [
 "Chikoo from Dahanu and Gholvad",
@@ -9585,11 +9921,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Nashik",
 "cityKm": 112,
-"imgs": [],
+"imgs": [
+{
+"f": "BORDI_(2).jpg",
+"p": "0/01/BORDI_(2).jpg",
+"by": "",
+"w": 3872,
+"h": 2412
+},
+{
+"f": "Crazy_Crab_Resort,_Golvad,_Bordi_-_panoramio.jpg",
+"p": "6/64/Crazy_Crab_Resort,_Golvad,_Bordi_-_panoramio.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+},
+{
+"f": "BordiView.jpg",
+"p": "3/36/BordiView.jpg",
+"by": "",
+"w": 1400,
+"h": 933
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "BORDI_(2).jpg",
+"p": "0/01/BORDI_(2).jpg",
+"by": "",
+"w": 3872,
+"h": 2412
+},
 "months": "222110000122",
 "food": [
 "Chikoo from Dahanu and Gholvad",
@@ -9626,11 +9990,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Mumbai",
 "cityKm": 101,
-"imgs": [],
+"imgs": [
+{
+"f": "Dahanu_Beach_-_panoramio_(1).jpg",
+"p": "1/1f/Dahanu_Beach_-_panoramio_(1).jpg",
+"by": "",
+"w": 3872,
+"h": 2592
+},
+{
+"f": "Dahanu_Beach_-_panoramio.jpg",
+"p": "b/b8/Dahanu_Beach_-_panoramio.jpg",
+"by": "",
+"w": 3872,
+"h": 2592
+},
+{
+"f": "Evening_View,_Dahanu_Beach,_Dahanu_-_panoramio.jpg",
+"p": "5/59/Evening_View,_Dahanu_Beach,_Dahanu_-_panoramio.jpg",
+"by": "",
+"w": 3072,
+"h": 2304
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Dahanu_Beach_-_panoramio_(1).jpg",
+"p": "1/1f/Dahanu_Beach_-_panoramio_(1).jpg",
+"by": "",
+"w": 3872,
+"h": 2592
+},
 "months": "222110000122",
 "food": [
 "Chikoo from Dahanu and Gholvad",
@@ -9667,11 +10059,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Mumbai",
 "cityKm": 61,
-"imgs": [],
+"imgs": [
+{
+"f": "KelwaBeachPrd.jpg",
+"p": "4/4d/KelwaBeachPrd.jpg",
+"by": "",
+"w": 4608,
+"h": 2592
+},
+{
+"f": "Kelva_Beach_Palghar.jpg",
+"p": "f/fe/Kelva_Beach_Palghar.jpg",
+"by": "",
+"w": 4128,
+"h": 2322
+},
+{
+"f": "Kelva_Beach.JPG",
+"p": "8/89/Kelva_Beach.JPG",
+"by": "Suyogaerospace",
+"w": 3264,
+"h": 2448
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "KelwaBeachPrd.jpg",
+"p": "4/4d/KelwaBeachPrd.jpg",
+"by": "",
+"w": 4608,
+"h": 2592
+},
 "months": "222110000122",
 "food": [
 "Chikoo from Dahanu and Gholvad",
@@ -9708,11 +10128,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Mumbai",
 "cityKm": 71,
-"imgs": [],
+"imgs": [
+{
+"f": "Shirgaon_fort_(52714957244).jpg",
+"p": "3/39/Shirgaon_fort_(52714957244).jpg",
+"by": "Dinesh Valke",
+"w": 5472,
+"h": 3648
+},
+{
+"f": "At_Shirgaon_fort_(52714162792).jpg",
+"p": "4/4f/At_Shirgaon_fort_(52714162792).jpg",
+"by": "Dinesh Valke",
+"w": 5472,
+"h": 3648
+},
+{
+"f": "Shirgaon_beach,_Palghar_(52716950325).jpg",
+"p": "9/9b/Shirgaon_beach,_Palghar_(52716950325).jpg",
+"by": "Dinesh Valke",
+"w": 5472,
+"h": 3648
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Shirgaon_fort_(52714957244).jpg",
+"p": "3/39/Shirgaon_fort_(52714957244).jpg",
+"by": "Dinesh Valke",
+"w": 5472,
+"h": 3648
+},
 "months": "222110000122",
 "food": [
 "Chikoo from Dahanu and Gholvad",
@@ -9820,11 +10268,39 @@ export const DESTINATIONS=[
 "diff": "Easy to moderate",
 "city": "Kolhapur",
 "cityKm": 55,
-"imgs": [],
+"imgs": [
+{
+"f": "Vishalgad_Fort.jpg",
+"p": "0/0a/Vishalgad_Fort.jpg",
+"by": "",
+"w": 4080,
+"h": 3072
+},
+{
+"f": "Looking_down_Vishalgadh_(2066215428).jpg",
+"p": "8/86/Looking_down_Vishalgadh_(2066215428).jpg",
+"by": "Ankur P",
+"w": 2048,
+"h": 1536
+},
+{
+"f": "Surviving_Structure_on_Vishalgad.jpg",
+"p": "6/6c/Surviving_Structure_on_Vishalgad.jpg",
+"by": "Ankur P",
+"w": 1536,
+"h": 2048
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Vishalgad_Fort.jpg",
+"p": "0/0a/Vishalgad_Fort.jpg",
+"by": "",
+"w": 4080,
+"h": 3072
+},
 "months": "221001122222",
 "food": [
 "Kolhapuri misal, famously fiery",
@@ -10039,11 +10515,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Kolhapur",
 "cityKm": 58,
-"imgs": [],
+"imgs": [
+{
+"f": "Amba_Ghat_Mountain_Pass.jpg",
+"p": "7/7a/Amba_Ghat_Mountain_Pass.jpg",
+"by": "Phadke09",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Amba_Ghat_North_Western_Ghats_IMG002.jpg",
+"p": "c/cd/Amba_Ghat_North_Western_Ghats_IMG002.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Amba_ghat.jpg",
+"p": "a/a0/Amba_ghat.jpg",
+"by": "",
+"w": 4160,
+"h": 3120
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Amba_Ghat_Mountain_Pass.jpg",
+"p": "7/7a/Amba_Ghat_Mountain_Pass.jpg",
+"by": "Phadke09",
+"w": 6000,
+"h": 4000
+},
 "months": "110002222111",
 "food": [
 "Kolhapuri misal, famously fiery",
@@ -10079,11 +10583,25 @@ export const DESTINATIONS=[
 "diff": "Easy",
 "city": "Kolhapur",
 "cityKm": 88,
-"imgs": [],
+"imgs": [
+{
+"f": "..._descending_from_Mahadevgad_(6672886297).jpg",
+"p": "2/27/..._descending_from_Mahadevgad_(6672886297).jpg",
+"by": "Dinesh Valke",
+"w": 4000,
+"h": 2248
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "..._descending_from_Mahadevgad_(6672886297).jpg",
+"p": "2/27/..._descending_from_Mahadevgad_(6672886297).jpg",
+"by": "Dinesh Valke",
+"w": 4000,
+"h": 2248
+},
 "months": "110002222111",
 "food": [
 "Malvani fish curry with rice",
@@ -10429,11 +10947,25 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Kolhapur",
 "cityKm": 101,
-"imgs": [],
+"imgs": [
+{
+"f": "Kunkeshwar_Beach.jpg",
+"p": "9/9e/Kunkeshwar_Beach.jpg",
+"by": "Sangs28",
+"w": 4608,
+"h": 3456
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Kunkeshwar_Beach.jpg",
+"p": "9/9e/Kunkeshwar_Beach.jpg",
+"by": "Sangs28",
+"w": 4608,
+"h": 3456
+},
 "months": "222110000122",
 "food": [
 "Malvani fish curry with rice",
@@ -10596,11 +11128,32 @@ export const DESTINATIONS=[
 "diff": "Easy",
 "city": "Kolhapur",
 "cityKm": 79,
-"imgs": [],
+"imgs": [
+{
+"f": "Marleshwar_waterfall.JPG",
+"p": "c/cf/Marleshwar_waterfall.JPG",
+"by": "Pranav011",
+"w": 1632,
+"h": 1224
+},
+{
+"f": "Marleshwar_temple.JPG",
+"p": "4/45/Marleshwar_temple.JPG",
+"by": "Pranav011",
+"w": 2048,
+"h": 1536
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Marleshwar_waterfall.JPG",
+"p": "c/cf/Marleshwar_waterfall.JPG",
+"by": "Pranav011",
+"w": 1632,
+"h": 1224
+},
 "months": "110002222111",
 "food": [
 "Malvani fish curry with rice",
@@ -10681,11 +11234,32 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Kolhapur",
 "cityKm": 110,
-"imgs": [],
+"imgs": [
+{
+"f": "Aare_Ware_Beach.jpg",
+"p": "f/f5/Aare_Ware_Beach.jpg",
+"by": "Amankr3081",
+"w": 3456,
+"h": 2304
+},
+{
+"f": "The_Konkan_backwaters_at_Aare_Ware,_Maharashtra.jpg",
+"p": "9/90/The_Konkan_backwaters_at_Aare_Ware,_Maharashtra.jpg",
+"by": "",
+"w": 3456,
+"h": 2304
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Aare_Ware_Beach.jpg",
+"p": "f/f5/Aare_Ware_Beach.jpg",
+"by": "Amankr3081",
+"w": 3456,
+"h": 2304
+},
 "months": "222110000122",
 "food": [
 "Malvani fish curry with rice",
@@ -10888,11 +11462,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Kolhapur",
 "cityKm": 108,
-"imgs": [],
+"imgs": [
+{
+"f": "Bhagwati_Mandir,_Ratnagiri.jpg",
+"p": "b/bb/Bhagwati_Mandir,_Ratnagiri.jpg",
+"by": "Pratishkhedekar",
+"w": 5184,
+"h": 3456
+},
+{
+"f": "RATNAADURG_FORT_(4).jpg",
+"p": "8/8a/RATNAADURG_FORT_(4).jpg",
+"by": "",
+"w": 3872,
+"h": 2346
+},
+{
+"f": "Ratnadurg_Fort_-_panoramio.jpg",
+"p": "e/e4/Ratnadurg_Fort_-_panoramio.jpg",
+"by": "Omar AV",
+"w": 3846,
+"h": 2077
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Bhagwati_Mandir,_Ratnagiri.jpg",
+"p": "b/bb/Bhagwati_Mandir,_Ratnagiri.jpg",
+"by": "Pratishkhedekar",
+"w": 5184,
+"h": 3456
+},
 "months": "222110000122",
 "food": [
 "Malvani fish curry with rice",
@@ -11668,11 +12270,32 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Mumbai",
 "cityKm": 14,
-"imgs": [],
+"imgs": [
+{
+"f": "Partial_view_of_heritage_building,_National_Museum_of_India_Cinema,_Mumbai.jpg",
+"p": "7/77/Partial_view_of_heritage_building,_National_Museum_of_India_Cinema,_Mumbai.jpg",
+"by": "",
+"w": 3000,
+"h": 4000
+},
+{
+"f": "New_building_of_National_Museum_of_India_Cinema,_Mumbai.jpg",
+"p": "5/5c/New_building_of_National_Museum_of_India_Cinema,_Mumbai.jpg",
+"by": "",
+"w": 3000,
+"h": 4000
+}
+],
 "inCity": true,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Partial_view_of_heritage_building,_National_Museum_of_India_Cinema,_Mumbai.jpg",
+"p": "7/77/Partial_view_of_heritage_building,_National_Museum_of_India_Cinema,_Mumbai.jpg",
+"by": "",
+"w": 3000,
+"h": 4000
+},
 "months": "222111111222",
 "food": [
 "Vada pav, Mumbai's potato burger",
@@ -11951,11 +12574,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Chhatrapati Sambhajinagar",
 "cityKm": 203,
-"imgs": [],
+"imgs": [
+{
+"f": "Indien2012_1227_Osmanabad_Darashiva_Leni.jpg",
+"p": "6/60/Indien2012_1227_Osmanabad_Darashiva_Leni.jpg",
+"by": "Glasreifen",
+"w": 3872,
+"h": 2592
+},
+{
+"f": "Dharashiv_cave_main_hall_front.jpg",
+"p": "b/b6/Dharashiv_cave_main_hall_front.jpg",
+"by": "",
+"w": 4160,
+"h": 2340
+},
+{
+"f": "Dharashiv_Cave_Shiva_Temple.jpg",
+"p": "0/0d/Dharashiv_Cave_Shiva_Temple.jpg",
+"by": "Santosh Phatangare",
+"w": 4160,
+"h": 2340
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Indien2012_1227_Osmanabad_Darashiva_Leni.jpg",
+"p": "6/60/Indien2012_1227_Osmanabad_Darashiva_Leni.jpg",
+"by": "Glasreifen",
+"w": 3872,
+"h": 2592
+},
 "months": "222100011222",
 "food": [
 "Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
@@ -12127,11 +12778,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Chhatrapati Sambhajinagar",
 "cityKm": 223,
-"imgs": [],
+"imgs": [
+{
+"f": "Indien2012_1245_Kandhar_Fort.jpg",
+"p": "f/f5/Indien2012_1245_Kandhar_Fort.jpg",
+"by": "Glasreifen",
+"w": 3872,
+"h": 2592
+},
+{
+"f": "Indien2012_1249_Kandhar_Fort.jpg",
+"p": "2/2e/Indien2012_1249_Kandhar_Fort.jpg",
+"by": "Glasreifen",
+"w": 3872,
+"h": 2592
+},
+{
+"f": "Indien2012_1256_Kandhar_Fort.jpg",
+"p": "f/fb/Indien2012_1256_Kandhar_Fort.jpg",
+"by": "Glasreifen",
+"w": 3872,
+"h": 2592
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Indien2012_1245_Kandhar_Fort.jpg",
+"p": "f/f5/Indien2012_1245_Kandhar_Fort.jpg",
+"by": "Glasreifen",
+"w": 3872,
+"h": 2592
+},
 "months": "222100011222",
 "food": [
 "Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
@@ -12201,11 +12880,25 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Chhatrapati Sambhajinagar",
 "cityKm": 218,
-"imgs": [],
+"imgs": [
+{
+"f": "Ausa_Fort.jpg",
+"p": "b/b1/Ausa_Fort.jpg",
+"by": "Glasreifen",
+"w": 3872,
+"h": 2592
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Ausa_Fort.jpg",
+"p": "b/b1/Ausa_Fort.jpg",
+"by": "Glasreifen",
+"w": 3872,
+"h": 2592
+},
 "months": "222100011222",
 "food": [
 "Naan qalia, Chhatrapati Sambhajinagar's mutton curry with bread",
@@ -12591,11 +13284,25 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Kolhapur",
 "cityKm": 227,
-"imgs": [],
+"imgs": [
+{
+"f": "Shree_swami_samarth_Akkalkot.jpg",
+"p": "5/5e/Shree_swami_samarth_Akkalkot.jpg",
+"by": "Varun sakpal",
+"w": 1801,
+"h": 2352
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Shree_swami_samarth_Akkalkot.jpg",
+"p": "5/5e/Shree_swami_samarth_Akkalkot.jpg",
+"by": "Varun sakpal",
+"w": 1801,
+"h": 2352
+},
 "months": "222111111222",
 "food": [
 "Shenga chutney, Solapur's peanut chutney",
@@ -12673,11 +13380,32 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Nagpur",
 "cityKm": 1,
-"imgs": [],
+"imgs": [
+{
+"f": "Sitabuldi_fort_gate.JPG",
+"p": "4/4c/Sitabuldi_fort_gate.JPG",
+"by": "Gppande",
+"w": 3072,
+"h": 2304
+},
+{
+"f": "Nagpur_Night.jpg",
+"p": "f/fb/Nagpur_Night.jpg",
+"by": "",
+"w": 4032,
+"h": 3024
+}
+],
 "inCity": true,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Sitabuldi_fort_gate.JPG",
+"p": "4/4c/Sitabuldi_fort_gate.JPG",
+"by": "Gppande",
+"w": 3072,
+"h": 2304
+},
 "months": "222100011222",
 "food": [
 "Saoji curry, a dark, spicy Vidarbha curry",
@@ -13022,11 +13750,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Chhatrapati Sambhajinagar",
 "cityKm": 72,
-"imgs": [],
+"imgs": [
+{
+"f": "Patna_Devi_temple_alias_Chandika_Devi_temple,_Southwest_of_Chalisgaon,_Maharashtra,_India_13.jpg",
+"p": "e/ef/Patna_Devi_temple_alias_Chandika_Devi_temple,_Southwest_of_Chalisgaon,_Maharashtra,_India_13.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Patna_Devi_temple_alias_Chandika_Devi_temple,_Southwest_of_Chalisgaon,_Maharashtra,_India_01.jpg",
+"p": "c/c7/Patna_Devi_temple_alias_Chandika_Devi_temple,_Southwest_of_Chalisgaon,_Maharashtra,_India_01.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Temple_of_Chandika_Devi_-_Patan_-Maharashtra_-SGR_001.jpg",
+"p": "1/15/Temple_of_Chandika_Devi_-_Patan_-Maharashtra_-SGR_001.jpg",
+"by": "",
+"w": 4000,
+"h": 3000
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Patna_Devi_temple_alias_Chandika_Devi_temple,_Southwest_of_Chalisgaon,_Maharashtra,_India_13.jpg",
+"p": "e/ef/Patna_Devi_temple_alias_Chandika_Devi_temple,_Southwest_of_Chalisgaon,_Maharashtra,_India_13.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+},
 "months": "222111111222",
 "food": [
 "Wangyache bharit, Khandeshi smoky brinjal",
@@ -13212,11 +13968,25 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Nashik",
 "cityKm": 222,
-"imgs": [],
+"imgs": [
+{
+"f": "Yashwant_Lake_Toranmal.jpg",
+"p": "c/c0/Yashwant_Lake_Toranmal.jpg",
+"by": "",
+"w": 600,
+"h": 800
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Yashwant_Lake_Toranmal.jpg",
+"p": "c/c0/Yashwant_Lake_Toranmal.jpg",
+"by": "",
+"w": 600,
+"h": 800
+},
 "months": "222220022222",
 "food": [
 "Wangyache bharit, Khandeshi smoky brinjal",
@@ -13365,11 +14135,32 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Nagpur",
 "cityKm": 59,
-"imgs": [],
+"imgs": [
+{
+"f": "Vinoba_Bhave_Memorial,_Paunar_Ashram_-_panoramio.jpg",
+"p": "5/5c/Vinoba_Bhave_Memorial,_Paunar_Ashram_-_panoramio.jpg",
+"by": "Kailash Mohankar",
+"w": 3264,
+"h": 2448
+},
+{
+"f": "Shree_'Bharat_Ram'_Mandir,_Paunar_Ashram_-_panoramio.jpg",
+"p": "1/10/Shree_'Bharat_Ram'_Mandir,_Paunar_Ashram_-_panoramio.jpg",
+"by": "Kailash Mohankar",
+"w": 3264,
+"h": 2448
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Vinoba_Bhave_Memorial,_Paunar_Ashram_-_panoramio.jpg",
+"p": "5/5c/Vinoba_Bhave_Memorial,_Paunar_Ashram_-_panoramio.jpg",
+"by": "Kailash Mohankar",
+"w": 3264,
+"h": 2448
+},
 "months": "222100000222",
 "food": [
 "Saoji curry, a dark, spicy Vidarbha curry",
@@ -13529,11 +14320,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Nagpur",
 "cityKm": 108,
-"imgs": [],
+"imgs": [
+{
+"f": "Navegaon_bandh_National_Park_-_panoramio.jpg",
+"p": "e/e8/Navegaon_bandh_National_Park_-_panoramio.jpg",
+"by": "",
+"w": 2048,
+"h": 1536
+},
+{
+"f": "Navegaon_Bandh_National_Park_-_panoramio.jpg",
+"p": "4/46/Navegaon_Bandh_National_Park_-_panoramio.jpg",
+"by": "",
+"w": 2048,
+"h": 1536
+},
+{
+"f": "Gray_langur_at_Navegaon_Dam.jpg",
+"p": "3/32/Gray_langur_at_Navegaon_Dam.jpg",
+"by": "",
+"w": 2667,
+"h": 4000
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Navegaon_bandh_National_Park_-_panoramio.jpg",
+"p": "e/e8/Navegaon_bandh_National_Park_-_panoramio.jpg",
+"by": "",
+"w": 2048,
+"h": 1536
+},
 "months": "222221000122",
 "food": [
 "Saoji curry, a dark, spicy Vidarbha curry",
@@ -13568,11 +14387,25 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Nagpur",
 "cityKm": 102,
-"imgs": [],
+"imgs": [
+{
+"f": "Hawks_(Nagzira)_India.jpg",
+"p": "f/fe/Hawks_(Nagzira)_India.jpg",
+"by": "",
+"w": 3008,
+"h": 2000
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Hawks_(Nagzira)_India.jpg",
+"p": "f/fe/Hawks_(Nagzira)_India.jpg",
+"by": "",
+"w": 3008,
+"h": 2000
+},
 "months": "222221000122",
 "food": [
 "Saoji curry, a dark, spicy Vidarbha curry",
@@ -13683,11 +14516,39 @@ export const DESTINATIONS=[
 "diff": "",
 "city": "Nagpur",
 "cityKm": 179,
-"imgs": [],
+"imgs": [
+{
+"f": "Wainganga_river_and_Markandi_temples_ghat,_Markanda_Maharastra.jpg",
+"p": "8/89/Wainganga_river_and_Markandi_temples_ghat,_Markanda_Maharastra.jpg",
+"by": "Ms Sarah Welch",
+"w": 4390,
+"h": 2472
+},
+{
+"f": "0011823_Markandeshvara_Markanda_Rishi_temple,_Maharastra_018.jpg",
+"p": "6/60/0011823_Markandeshvara_Markanda_Rishi_temple,_Maharastra_018.jpg",
+"by": "Ms Sarah Welch",
+"w": 4624,
+"h": 2604
+},
+{
+"f": "0011823_Markandeshvara_Markanda_Rishi_temple,_Maharashtra_015.jpg",
+"p": "e/e0/0011823_Markandeshvara_Markanda_Rishi_temple,_Maharashtra_015.jpg",
+"by": "Ms Sarah Welch",
+"w": 3974,
+"h": 2604
+}
+],
 "inCity": false,
 "featured": false,
 "gem": false,
-"img": null,
+"img": {
+"f": "Wainganga_river_and_Markandi_temples_ghat,_Markanda_Maharastra.jpg",
+"p": "8/89/Wainganga_river_and_Markandi_temples_ghat,_Markanda_Maharastra.jpg",
+"by": "Ms Sarah Welch",
+"w": 4390,
+"h": 2472
+},
 "months": "222111111222",
 "food": [
 "Saoji curry, a dark, spicy Vidarbha curry",
@@ -13823,6 +14684,8169 @@ export const DESTINATIONS=[
 "fest": [],
 "spots": [],
 "quiz": null
+},
+{
+"id": "manali",
+"name": "Manali",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "hills",
+"lat": 32.2432,
+"lng": 77.1892,
+"interests": [
+"mountains",
+"adventure",
+"roadtrips"
+],
+"tagline": "The Beas valley's favourite mountain town",
+"intro": "A busy hill town at the head of the Kullu valley, the base for Solang, Rohtang, Atal Tunnel and the road to Lahaul and Spiti.",
+"story": "",
+"todo": [
+"Walk through Old Manali's cafés and lanes",
+"Visit the Hadimba Devi temple in the cedar forest",
+"Drive through the Atal Tunnel to Sissu"
+],
+"facts": [],
+"tips": [
+"Rohtang Pass needs an online permit and is closed in winter."
+],
+"season": "Sep to May",
+"dur": "2 to 4 days",
+"diff": "",
+"city": "Manali",
+"cityKm": 0,
+"imgs": [
+{
+"f": "Hidimba_Devi_Temple-Manali-Himachal_Pradesh-DSC_001.jpg",
+"p": "b/b4/Hidimba_Devi_Temple-Manali-Himachal_Pradesh-DSC_001.jpg",
+"by": "Aishik 17",
+"w": 4000,
+"h": 3000
+},
+{
+"f": "Hidamba_Temple_Dungri,_manali.jpg",
+"p": "2/2a/Hidamba_Temple_Dungri,_manali.jpg",
+"by": "Amohan41",
+"w": 5344,
+"h": 4000
+}
+],
+"inCity": true,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Hidimba_Devi_Temple-Manali-Himachal_Pradesh-DSC_001.jpg",
+"p": "b/b4/Hidimba_Devi_Temple-Manali-Himachal_Pradesh-DSC_001.jpg",
+"by": "Aishik 17",
+"w": 4000,
+"h": 3000
+},
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Hadimba Devi fair",
+"w": "May"
+},
+{
+"n": "Winter Carnival",
+"w": "January"
+}
+],
+"spots": [],
+"quiz": {
+"q": "Which river flows through Manali?",
+"o": [
+"Beas",
+"Sutlej",
+"Ravi"
+],
+"a": 0
+}
+},
+{
+"id": "old-manali",
+"name": "Old Manali",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "luxury",
+"lat": 32.258,
+"lng": 77.181,
+"interests": [
+"mountains",
+"food"
+],
+"tagline": "Riverside cafés, wooden houses and boutique stays",
+"intro": "The older village above Manali town across the Manalsu stream, full of slate-roofed houses, cafés and boutique guesthouses.",
+"story": "",
+"todo": [
+"Stay in a riverside boutique hotel or cottage",
+"Visit the Manu temple",
+"Café-hop along the main lane"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Manali",
+"cityKm": 2,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "solang",
+"name": "Solang Valley",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "family",
+"lat": 32.3166,
+"lng": 77.1559,
+"interests": [
+"adventure",
+"mountains"
+],
+"tagline": "Snow play, ropeway and paragliding near Manali",
+"intro": "A wide valley above Manali for skiing and snow play in winter and paragliding, zorbing and the ropeway in summer.",
+"story": "",
+"todo": [
+"Ride the ropeway when operating",
+"Try paragliding with a licensed operator",
+"Play in the snow in winter"
+],
+"facts": [],
+"tips": [
+"Activities depend on weather; use licensed operators only."
+],
+"season": "Sep to May",
+"dur": "A full day",
+"diff": "",
+"city": "Manali",
+"cityKm": 9,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "hampta-pass",
+"name": "Hampta Pass",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "forts",
+"lat": 32.279,
+"lng": 77.354,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "From green Kullu to stark Lahaul in a few days",
+"intro": "A classic crossing from the forests of the Kullu valley to the dry valleys of Lahaul, often finished with a visit to Chandratal.",
+"story": "",
+"todo": [
+"Camp at Jwara and Balu ka Ghera",
+"Cross the pass at about 4,270 m",
+"Add a drive to Chandratal at the end"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Sep",
+"dur": "4 to 5 days",
+"diff": "Moderate",
+"city": "Manali",
+"cityKm": 16,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Jobra, above Prini near Manali",
+"up": "About 4 days over the pass",
+"water": "Streams on the way; treat water."
+},
+"quiz": {
+"q": "Hampta Pass connects Kullu with which valley?",
+"o": [
+"Lahaul",
+"Parvati",
+"Sangla"
+],
+"a": 0
+}
+},
+{
+"id": "beas-kund",
+"name": "Beas Kund",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "forts",
+"lat": 32.338,
+"lng": 77.088,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "The glacial source of the Beas",
+"intro": "A short trek from Solang to the glacial lake believed to be the source of the Beas river, below the peaks of Hanuman Tibba and Friendship Peak.",
+"story": "",
+"todo": [
+"Camp at Bakarthach meadow",
+"Walk up to the lake and glacier"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jun to Sep",
+"dur": "3 days",
+"diff": "Easy to moderate",
+"city": "Manali",
+"cityKm": 14,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Solang Valley",
+"up": "About 2 days up",
+"water": "Streams on the way; treat water."
+},
+"quiz": null
+},
+{
+"id": "bhrigu-lake",
+"name": "Bhrigu Lake",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "forts",
+"lat": 32.295,
+"lng": 77.239,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A high meadow lake above Manali",
+"intro": "A small alpine lake at about 4,200 m reached across wide meadows from Gulaba or Vashisht.",
+"story": "",
+"todo": [
+"Camp on the meadows at Rola Kholi",
+"Reach the lake early before clouds build"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jun to Sep",
+"dur": "3 to 4 days",
+"diff": "Moderate",
+"city": "Manali",
+"cityKm": 7,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Gulaba on the Rohtang road",
+"up": "About 2 days up",
+"water": "Limited water near the top."
+},
+"quiz": null
+},
+{
+"id": "chandrakhani",
+"name": "Chandrakhani Pass",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "forts",
+"lat": 32.094,
+"lng": 77.22,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A ridge walk to Malana with Pir Panjal views",
+"intro": "A grassy pass between Naggar and the Malana valley with wide views of the Pir Panjal and Parvati ranges.",
+"story": "",
+"todo": [
+"Walk the ridge from Rumsu near Naggar",
+"Look down into the Malana valley"
+],
+"facts": [],
+"tips": [
+"Respect Malana's rules about touching buildings and people. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Sep",
+"dur": "3 days",
+"diff": "Moderate",
+"city": "Manali",
+"cityKm": 17,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Rumsu village near Naggar",
+"up": "About 2 days to the pass",
+"water": "Carry water on the ridge."
+},
+"quiz": null
+},
+{
+"id": "parvati-valley",
+"name": "Parvati Valley",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "nature",
+"lat": 32.005,
+"lng": 77.315,
+"interests": [
+"mountains",
+"adventure",
+"nature"
+],
+"tagline": "Hot springs, villages and the Kheerganga trail",
+"intro": "A deep river valley east of Bhuntar with the pilgrim town of Manikaran, riverside villages like Kasol and Tosh, and the trek to the hot springs of Kheerganga.",
+"story": "",
+"todo": [
+"Bathe in the hot springs at Manikaran",
+"Trek to Kheerganga from Barshaini",
+"Stay a night in Tosh or Kalga"
+],
+"facts": [
+"Manikaran's gurdwara cooks langar using the natural hot springs."
+],
+"tips": [],
+"season": "Mar to May, Aug to Nov",
+"dur": "2 to 4 days",
+"diff": "Easy to moderate",
+"city": "Manali",
+"cityKm": 29,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "112221122221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Barshaini",
+"up": "About 4 to 5 hours to Kheerganga",
+"water": "Food and water at the top in season."
+},
+"quiz": {
+"q": "Which hot-spring town lies in the Parvati valley?",
+"o": [
+"Manikaran",
+"Tattapani",
+"Vashisht"
+],
+"a": 0
+}
+},
+{
+"id": "jogini-falls",
+"name": "Jogini Waterfall",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "nature",
+"lat": 32.273,
+"lng": 77.188,
+"interests": [
+"nature",
+"mountains"
+],
+"tagline": "A tall waterfall above Vashisht",
+"intro": "A waterfall dropping down a cliff above Vashisht village, reached by a short walk through orchards and forest.",
+"story": "",
+"todo": [
+"Walk from Vashisht through the orchards",
+"Soak in Vashisht's hot spring baths afterwards"
+],
+"facts": [],
+"tips": [
+"Paths get slippery in the monsoon."
+],
+"season": "Mar to May, Aug to Nov",
+"dur": "2 to 3 hours",
+"diff": "Easy",
+"city": "Manali",
+"cityKm": 3,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "112221122221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "jana-falls",
+"name": "Jana Waterfall",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "nature",
+"lat": 32.17,
+"lng": 77.16,
+"interests": [
+"nature",
+"food"
+],
+"tagline": "A forest waterfall with Himachali food stalls",
+"intro": "A waterfall in the forest above Naggar, known for the small stalls serving local Himachali dishes beside it.",
+"story": "",
+"todo": [
+"Eat a plate of local food by the falls",
+"Combine with Naggar Castle"
+],
+"facts": [],
+"tips": [],
+"season": "Mar to May, Aug to Nov",
+"dur": "2 hours",
+"diff": "",
+"city": "Manali",
+"cityKm": 9,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "112221122221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tirthan",
+"name": "Tirthan Valley",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "nature",
+"lat": 31.63,
+"lng": 77.36,
+"interests": [
+"nature",
+"mountains",
+"adventure"
+],
+"tagline": "Trout streams and homestays at the park's edge",
+"intro": "A quiet river valley near the Great Himalayan National Park, known for trout fishing, riverside homestays and village walks.",
+"story": "",
+"todo": [
+"Stay in a riverside homestay",
+"Walk to Jibhi and Chehni Kothi",
+"Trek to Serolsar lake from Jalori Pass"
+],
+"facts": [],
+"tips": [],
+"season": "Mar to May, Aug to Nov",
+"dur": "2 to 4 days",
+"diff": "",
+"city": "Shimla",
+"cityKm": 61,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "112221122221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "ghnp",
+"name": "Great Himalayan National Park",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "wildlife",
+"lat": 31.76,
+"lng": 77.53,
+"interests": [
+"nature",
+"mountains",
+"adventure"
+],
+"tagline": "A UNESCO World Heritage forest wilderness",
+"intro": "A large protected area of forests, meadows and peaks in Kullu, listed by UNESCO for its biodiversity, explored on foot with guides.",
+"story": "The Great Himalayan National Park Conservation Area became a UNESCO World Heritage Site in 2014.",
+"todo": [
+"Take a guided trek from Gushaini or Sainj",
+"Look for pheasants and Himalayan wildlife",
+"Visit the park interpretation centre"
+],
+"facts": [
+"The park is a UNESCO World Heritage Site."
+],
+"tips": [
+"Entry permits and registered guides are required."
+],
+"season": "Apr to Jun, Aug to Oct",
+"dur": "3 to 8 days",
+"diff": "Moderate to hard",
+"city": "Manali",
+"cityKm": 63,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000222122210",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What status does the Great Himalayan National Park hold?",
+"o": [
+"UNESCO World Heritage Site",
+"Ramsar wetland",
+"Tiger reserve"
+],
+"a": 0
+}
+},
+{
+"id": "naggar",
+"name": "Naggar Castle",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "heritage",
+"lat": 32.115,
+"lng": 77.172,
+"interests": [
+"heritage",
+"mountains"
+],
+"tagline": "A stone-and-wood castle above the Beas",
+"intro": "A 16th-century castle of the Kullu kings in the traditional kath-kuni stone and timber style, now a heritage hotel with valley views.",
+"story": "",
+"todo": [
+"See the castle courtyard and small temple",
+"Have tea on the terrace",
+"Walk to the Roerich gallery nearby"
+],
+"facts": [
+"The castle uses kath-kuni, layers of stone and wood without mortar."
+],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 hours",
+"diff": "",
+"city": "Manali",
+"cityKm": 14,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What building style is Naggar Castle built in?",
+"o": [
+"Kath-kuni",
+"Dravidian",
+"Indo-Saracenic"
+],
+"a": 0
+}
+},
+{
+"id": "roerich",
+"name": "Nicholas Roerich Art Gallery",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "museums",
+"lat": 32.117,
+"lng": 77.175,
+"interests": [
+"heritage"
+],
+"tagline": "The Russian painter's Himalayan home",
+"intro": "The former home and estate of the Russian painter Nicholas Roerich at Naggar, with a gallery of his Himalayan paintings.",
+"story": "",
+"todo": [
+"See Roerich's mountain paintings",
+"Walk the gardens and the family memorial"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Manali",
+"cityKm": 14,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bijli-mahadev",
+"name": "Bijli Mahadev Temple",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "spiritual",
+"lat": 31.941,
+"lng": 77.161,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "The temple where lightning strikes the lingam",
+"intro": "A hilltop Shiva temple above Kullu, known for the tall staff that draws lightning and for valley views.",
+"story": "",
+"todo": [
+"Walk up from Chansari",
+"See the views over the Kullu and Parvati valleys"
+],
+"facts": [
+"Local belief holds that lightning shatters the lingam, which the priest rejoins with butter."
+],
+"tips": [],
+"season": "Apr to May, Sep to Nov",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Manali",
+"cityKm": 34,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What is said to strike Bijli Mahadev's lingam?",
+"o": [
+"Lightning",
+"Sunlight",
+"River water"
+],
+"a": 0
+}
+},
+{
+"id": "raghunath-kullu",
+"name": "Raghunath Temple",
+"state": "Himachal Pradesh",
+"district": "Kullu",
+"category": "spiritual",
+"lat": 31.958,
+"lng": 77.108,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "The presiding deity of the Kullu Dussehra",
+"intro": "A temple in Kullu town to Raghunath, the deity at the heart of the Kullu Dussehra procession.",
+"story": "",
+"todo": [
+"Visit during Kullu Dussehra",
+"See the old palace area at Sultanpur"
+],
+"facts": [],
+"tips": [
+"Kullu Dussehra begins on Vijayadashami, when Dussehra elsewhere ends."
+],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Manali",
+"cityKm": 33,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Kullu Dussehra",
+"w": "October"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mcleodganj",
+"name": "Dharamshala and McLeod Ganj",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "hills",
+"lat": 32.2426,
+"lng": 76.3213,
+"interests": [
+"mountains",
+"spirituality",
+"food"
+],
+"tagline": "Tibetan culture below the Dhauladhar",
+"intro": "The hill town that is home to the Dalai Lama and the Tibetan government in exile, with monasteries, cafés and trailheads.",
+"story": "",
+"todo": [
+"Visit the Tsuglagkhang temple complex",
+"Walk the Kora path around it",
+"Eat momos and thukpa in the market"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 to 3 days",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 3,
+"imgs": [
+{
+"f": "Mcleod_Ganj,_Dharmsala,_Gangra,_HP,_India_(44047437532).jpg",
+"p": "6/61/Mcleod_Ganj,_Dharmsala,_Gangra,_HP,_India_(44047437532).jpg",
+"by": "",
+"w": 4200,
+"h": 2800
+}
+],
+"inCity": true,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Mcleod_Ganj,_Dharmsala,_Gangra,_HP,_India_(44047437532).jpg",
+"p": "6/61/Mcleod_Ganj,_Dharmsala,_Gangra,_HP,_India_(44047437532).jpg",
+"by": "",
+"w": 4200,
+"h": 2800
+},
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Losar (Tibetan New Year)",
+"w": "February or March"
+}
+],
+"spots": [],
+"quiz": {
+"q": "Who lives in McLeod Ganj?",
+"o": [
+"The Dalai Lama",
+"The Panchen Lama",
+"The Karmapa only"
+],
+"a": 0
+}
+},
+{
+"id": "triund",
+"name": "Triund",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "forts",
+"lat": 32.262,
+"lng": 76.346,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "The most famous day hike in Himachal",
+"intro": "A grassy ridge above McLeod Ganj facing the wall of the Dhauladhar range, reached by a well-made trail.",
+"story": "",
+"todo": [
+"Hike up from Galu temple",
+"Watch the sunset over the Kangra valley",
+"Camp overnight where allowed"
+],
+"facts": [],
+"tips": [
+"Check current camping rules; carry your trash down."
+],
+"season": "Apr to May, Sep to Nov",
+"dur": "1 day",
+"diff": "Easy to moderate",
+"city": "Dharamshala",
+"cityKm": 5,
+"imgs": [
+{
+"f": "Triund_Hill.jpg",
+"p": "0/03/Triund_Hill.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+}
+],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Triund_Hill.jpg",
+"p": "0/03/Triund_Hill.jpg",
+"by": "",
+"w": 6000,
+"h": 4000
+},
+"months": "111220012221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Galu Devi temple above Dharamkot",
+"up": "About 3 hours up",
+"water": "Snack stalls in season; carry water."
+},
+"quiz": {
+"q": "Which range rises behind Triund?",
+"o": [
+"Dhauladhar",
+"Pir Panjal",
+"Zanskar"
+],
+"a": 0
+}
+},
+{
+"id": "kareri-lake",
+"name": "Kareri Lake",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "forts",
+"lat": 32.318,
+"lng": 76.282,
+"interests": [
+"mountains",
+"adventure",
+"nature"
+],
+"tagline": "A shallow glacial lake in the Dhauladhar",
+"intro": "A clear, shallow lake fed by snowmelt, reached by a riverside trail from Kareri village.",
+"story": "",
+"todo": [
+"Camp by the lake",
+"Visit the small Shiva temple on the shore"
+],
+"facts": [],
+"tips": [
+"Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Apr to May, Sep to Nov",
+"dur": "2 to 3 days",
+"diff": "Moderate",
+"city": "Dharamshala",
+"cityKm": 12,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Kareri village",
+"up": "About 6 to 7 hours to the lake",
+"water": "Streams along the trail."
+},
+"quiz": null
+},
+{
+"id": "indrahar-pass",
+"name": "Indrahar Pass",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "forts",
+"lat": 32.299,
+"lng": 76.365,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "Over the Dhauladhar from McLeod Ganj",
+"intro": "A high pass beyond Triund and Lahesh caves on the crest of the Dhauladhar, with views towards the Pir Panjal.",
+"story": "",
+"todo": [
+"Camp at Lahesh caves",
+"Cross the pass with a guide"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Jul, Sep",
+"dur": "4 to 5 days",
+"diff": "Hard",
+"city": "Dharamshala",
+"cityKm": 10,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000012212100",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bir-billing",
+"name": "Bir Billing",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "family",
+"lat": 32.045,
+"lng": 76.725,
+"interests": [
+"adventure",
+"spirituality"
+],
+"tagline": "India's paragliding capital",
+"intro": "Billing is a famous paragliding take-off site and Bir the landing site below it, a village with Tibetan monasteries and cafés.",
+"story": "",
+"todo": [
+"Fly a tandem paragliding flight",
+"Visit the monasteries in Bir",
+"Walk through the tea gardens"
+],
+"facts": [
+"Bir Billing hosted the Paragliding World Cup in 2015."
+],
+"tips": [
+"Fly only with licensed operators; flights stop in the monsoon."
+],
+"season": "Sep to May",
+"dur": "2 days",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 42,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What is Bir Billing best known for?",
+"o": [
+"Paragliding",
+"River rafting",
+"Skiing"
+],
+"a": 0
+}
+},
+{
+"id": "bhagsu",
+"name": "Bhagsu Waterfall",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "nature",
+"lat": 32.247,
+"lng": 76.333,
+"interests": [
+"nature"
+],
+"tagline": "A short walk from McLeod Ganj",
+"intro": "A waterfall above the Bhagsunag temple, an easy walk from McLeod Ganj.",
+"story": "",
+"todo": [
+"Visit the Bhagsunag temple",
+"Walk up to the falls and the café above"
+],
+"facts": [],
+"tips": [
+"Crowded on weekends; slippery in the monsoon."
+],
+"season": "Apr to May, Sep to Nov",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Dharamshala",
+"cityKm": 3,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "dal-lake-hp",
+"name": "Dal Lake (near McLeod Ganj)",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "nature",
+"lat": 32.247,
+"lng": 76.308,
+"interests": [
+"nature"
+],
+"tagline": "A small lake in the deodar forest",
+"intro": "A small lake in the forest near Naddi above McLeod Ganj. The atlas lists a Dal Lake near Chamba; this one is the well-known lake near Dharamshala.",
+"story": "",
+"todo": [
+"Walk from McLeod Ganj via Naddi",
+"See the Dhauladhar from Naddi viewpoint"
+],
+"facts": [],
+"tips": [],
+"season": "Apr to May, Sep to Nov",
+"dur": "2 hours",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 3,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "pong-dam",
+"name": "Pong Dam Lake Wildlife Sanctuary",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "wildlife",
+"lat": 32.02,
+"lng": 76.08,
+"interests": [
+"nature"
+],
+"tagline": "Thousands of winter migratory birds",
+"intro": "A large reservoir on the Beas that is a Ramsar wetland, hosting huge flocks of migratory waterbirds in winter.",
+"story": "",
+"todo": [
+"Go birdwatching from Nagrota Surian",
+"Look for bar-headed geese in winter"
+],
+"facts": [
+"Pong Dam Lake is a Ramsar site."
+],
+"tips": [
+"Carry binoculars."
+],
+"season": "Nov to Apr",
+"dur": "A full day",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 32,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222210000122",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Which birds are Pong Dam famous for in winter?",
+"o": [
+"Bar-headed geese",
+"Flamingos",
+"Penguins"
+],
+"a": 0
+}
+},
+{
+"id": "kangra-fort",
+"name": "Kangra Fort",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "heritage",
+"lat": 32.088,
+"lng": 76.265,
+"interests": [
+"heritage"
+],
+"tagline": "One of India's oldest forts",
+"intro": "A huge fort on a ridge where two rivers meet, the old seat of the Katoch rulers.",
+"story": "",
+"todo": [
+"Walk up through the gates",
+"See the Maharaja Sansar Chand Museum at the entrance"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 16,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "masroor",
+"name": "Masroor Rock-Cut Temples",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "heritage",
+"lat": 31.985,
+"lng": 76.155,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "Himachal's little Ellora",
+"intro": "A group of 8th-century temples carved from a single sandstone ridge, facing a pool that reflects them.",
+"story": "",
+"todo": [
+"See the temples reflected in the pool",
+"Look for the carvings on the doorways"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 30,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Masroor temples are carved from...",
+"o": [
+"A single rock ridge",
+"Marble blocks",
+"Timber"
+],
+"a": 0
+}
+},
+{
+"id": "brajeshwari",
+"name": "Brajeshwari Devi Temple",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "spiritual",
+"lat": 32.1,
+"lng": 76.27,
+"interests": [
+"spirituality"
+],
+"tagline": "A Shakti Peetha in Kangra town",
+"intro": "A major goddess temple in Kangra town, rebuilt after the 1905 earthquake.",
+"story": "",
+"todo": [
+"Visit at aarti time"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 14,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Navratri",
+"w": "March–April and September–October"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "jwalamukhi",
+"name": "Jwalamukhi Temple",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "spiritual",
+"lat": 31.876,
+"lng": 76.323,
+"interests": [
+"spirituality"
+],
+"tagline": "The temple of the eternal flames",
+"intro": "A goddess temple where natural gas flames burn from the rock, worshipped as the goddess Jwala.",
+"story": "",
+"todo": [
+"See the natural flames in the sanctum"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 38,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Navratri",
+"w": "March–April and September–October"
+}
+],
+"spots": [],
+"quiz": {
+"q": "What is worshipped at Jwalamukhi?",
+"o": [
+"Natural flames from the rock",
+"A hot spring",
+"A meteorite"
+],
+"a": 0
+}
+},
+{
+"id": "kangra-museum",
+"name": "Kangra Art Museum",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "museums",
+"lat": 32.219,
+"lng": 76.32,
+"interests": [
+"heritage"
+],
+"tagline": "Kangra miniatures in Dharamshala",
+"intro": "A museum in Dharamshala with Kangra miniature paintings, textiles and local crafts.",
+"story": "",
+"todo": [
+"See the Kangra miniature paintings"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 0,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "norbulingka",
+"name": "Norbulingka Institute",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "museums",
+"lat": 32.195,
+"lng": 76.36,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "Tibetan arts in Japanese-style gardens",
+"intro": "An institute near Dharamshala preserving Tibetan arts, with workshops, a temple and calm gardens.",
+"story": "",
+"todo": [
+"Watch thangka painters and woodcarvers at work",
+"Walk the gardens"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 hours",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 4,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "palampur",
+"name": "Palampur Tea Gardens",
+"state": "Himachal Pradesh",
+"district": "Kangra",
+"category": "nature",
+"lat": 32.11,
+"lng": 76.536,
+"interests": [
+"nature",
+"food"
+],
+"tagline": "Tea estates under the Dhauladhar",
+"intro": "The tea capital of north India, with rolling tea gardens below snow peaks around Palampur.",
+"story": "",
+"todo": [
+"Walk through a tea estate",
+"Visit a tea factory in season"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 23,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "khajjiar",
+"name": "Khajjiar",
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"category": "hills",
+"lat": 32.553,
+"lng": 76.059,
+"interests": [
+"nature",
+"mountains"
+],
+"tagline": "A meadow and lake ringed by deodars",
+"intro": "A wide green meadow with a small lake at its centre, surrounded by deodar forest near Dalhousie.",
+"story": "",
+"todo": [
+"Walk round the meadow",
+"Visit the Khajji Nag temple",
+"Walk the Kalatop forest nearby"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 45,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kalatop",
+"name": "Kalatop–Khajjiar Sanctuary",
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"category": "wildlife",
+"lat": 32.545,
+"lng": 76.02,
+"interests": [
+"nature"
+],
+"tagline": "Old forests between Dalhousie and Khajjiar",
+"intro": "A protected forest of deodar and blue pine with birdwatching and gentle walks.",
+"story": "",
+"todo": [
+"Walk the forest road to Kalatop",
+"Look for Himalayan birds"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Dharamshala",
+"cityKm": 46,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chamba-town",
+"name": "Chamba Heritage Town",
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"category": "heritage",
+"lat": 32.556,
+"lng": 76.125,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "A thousand-year-old capital on the Ravi",
+"intro": "An old capital on the Ravi river with stone temples, the Chaugan ground and Chamba rumal embroidery.",
+"story": "",
+"todo": [
+"See the Chaugan and old palaces",
+"Buy a Chamba rumal"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 day",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 42,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Minjar Mela",
+"w": "July–August"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "lakshmi-narayan",
+"name": "Lakshmi Narayan Temple Complex",
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"category": "heritage",
+"lat": 32.555,
+"lng": 76.127,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "Shikhara temples with wooden roofs",
+"intro": "A group of stone temples in Chamba town, some dating from the 10th century, with distinctive wooden canopies.",
+"story": "",
+"todo": [
+"See the carved stone shikharas"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 42,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bhuri-singh",
+"name": "Bhuri Singh Museum",
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"category": "museums",
+"lat": 32.557,
+"lng": 76.125,
+"interests": [
+"heritage"
+],
+"tagline": "Pahari paintings and Chamba history",
+"intro": "A museum in Chamba with Pahari miniature paintings, inscriptions, carved fountain slabs and rumals.",
+"story": "",
+"todo": [
+"See the Pahari miniatures and Chamba rumals"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 42,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bharmour",
+"name": "Bharmour",
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"category": "spiritual",
+"lat": 32.44,
+"lng": 76.533,
+"interests": [
+"spirituality",
+"heritage",
+"mountains"
+],
+"tagline": "The Chaurasi temples and the Manimahesh route",
+"intro": "An ancient capital of the Gaddi region with the Chaurasi temple complex, and the base for the Manimahesh yatra via Hadsar.",
+"story": "",
+"todo": [
+"See the Chaurasi temple complex",
+"Trek from Hadsar towards Manimahesh in season"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "2 to 4 days",
+"diff": "Moderate",
+"city": "Dharamshala",
+"cityKm": 31,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Manimahesh Yatra",
+"w": "August–September"
+}
+],
+"spots": [],
+"trek": {
+"base": "Hadsar",
+"up": "About 2 days to Manimahesh lake",
+"water": "Langars on the route during the yatra."
+},
+"quiz": null
+},
+{
+"id": "kugti-pass",
+"name": "Kugti Pass",
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"category": "forts",
+"lat": 32.6,
+"lng": 76.75,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A high crossing from Bharmour to Lahaul",
+"intro": "A demanding high-altitude pass linking the Budhil valley near Bharmour with Lahaul, used by Gaddi shepherds.",
+"story": "",
+"todo": [
+"Cross with an experienced team"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Sep",
+"dur": "5 to 6 days",
+"diff": "Hard",
+"city": "Manali",
+"cityKm": 57,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sach-pass",
+"name": "Sach Pass",
+"state": "Himachal Pradesh",
+"district": "Chamba",
+"category": "nature",
+"lat": 33.022,
+"lng": 76.21,
+"interests": [
+"roadtrips",
+"mountains",
+"adventure"
+],
+"tagline": "One of India's most dramatic mountain roads",
+"intro": "A high road pass between Chamba and the Pangi valley, open only for a few months when the snow is cleared.",
+"story": "",
+"todo": [
+"Drive the pass to Killar in Pangi"
+],
+"facts": [],
+"tips": [
+"Usually open from about June to October; check road status."
+],
+"season": "Jul to Sep",
+"dur": "2 days",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 90,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000001222100",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kaza",
+"name": "Kaza",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "hills",
+"lat": 32.227,
+"lng": 78.071,
+"interests": [
+"mountains",
+"roadtrips",
+"spirituality"
+],
+"tagline": "The base for exploring Spiti",
+"intro": "The main town of the Spiti valley, a base for monasteries, high villages and drives through the cold desert.",
+"story": "",
+"todo": [
+"Base yourself here for Key, Kibber and Langza",
+"See the Sakya Tangyud monastery"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "3 to 6 days",
+"diff": "",
+"city": "Manali",
+"cityKm": 83,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chandratal",
+"name": "Chandratal",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "nature",
+"lat": 32.475,
+"lng": 77.617,
+"interests": [
+"mountains",
+"nature",
+"adventure"
+],
+"tagline": "The moon lake below Kunzum",
+"intro": "A crescent-shaped high-altitude lake at about 4,300 m, reached from Batal near Kunzum Pass.",
+"story": "",
+"todo": [
+"Walk around the lake",
+"Camp at the campsites below the lake"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Camping is not allowed on the shore."
+],
+"season": "Jul to Sep",
+"dur": "1 to 2 days",
+"diff": "Easy",
+"city": "Manali",
+"cityKm": 48,
+"imgs": [
+{
+"f": "The_Chandrataal_Lake,_Spiti_Valley,_Himachal_Pradesh.jpg",
+"p": "6/6b/The_Chandrataal_Lake,_Spiti_Valley,_Himachal_Pradesh.jpg",
+"by": "Madhumita Das",
+"w": 2048,
+"h": 1366
+},
+{
+"f": "Chandratal_1.JPG",
+"p": "3/3a/Chandratal_1.JPG",
+"by": "Lodhra",
+"w": 2496,
+"h": 1664
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "The_Chandrataal_Lake,_Spiti_Valley,_Himachal_Pradesh.jpg",
+"p": "6/6b/The_Chandrataal_Lake,_Spiti_Valley,_Himachal_Pradesh.jpg",
+"by": "Madhumita Das",
+"w": 2048,
+"h": 1366
+},
+"months": "000001222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Chandratal means...",
+"o": [
+"Moon lake",
+"Sun lake",
+"Star lake"
+],
+"a": 0
+}
+},
+{
+"id": "suraj-tal",
+"name": "Suraj Tal",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "nature",
+"lat": 32.765,
+"lng": 77.4,
+"interests": [
+"mountains",
+"nature",
+"roadtrips"
+],
+"tagline": "The sun lake below Baralacha La",
+"intro": "A high lake beside the Manali–Leh road just below Baralacha La, the source of the Bhaga river.",
+"story": "",
+"todo": [
+"Stop at the lake on the Manali–Leh drive"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "1 hour stop",
+"diff": "",
+"city": "Manali",
+"cityKm": 61,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000001222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kunzum-pass",
+"name": "Kunzum Pass",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "nature",
+"lat": 32.399,
+"lng": 77.63,
+"interests": [
+"mountains",
+"roadtrips"
+],
+"tagline": "The gateway between Lahaul and Spiti",
+"intro": "A high pass at about 4,590 m on the road into Spiti, with a temple to Kunzum Devi and views of the Bara Shigri glacier.",
+"story": "",
+"todo": [
+"Circle the Kunzum Devi temple",
+"Look out over the peaks and glacier"
+],
+"facts": [],
+"tips": [
+"Usually open from about June to October."
+],
+"season": "Jun to Sep",
+"dur": "A short stop",
+"diff": "",
+"city": "Manali",
+"cityKm": 45,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "pin-valley",
+"name": "Pin Valley National Park",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "wildlife",
+"lat": 31.95,
+"lng": 78.05,
+"interests": [
+"nature",
+"mountains",
+"adventure"
+],
+"tagline": "Snow leopard and ibex country",
+"intro": "A cold-desert national park along the Pin river, home to ibex and snow leopard, with the village of Mud at its end.",
+"story": "",
+"todo": [
+"Drive to Mud village",
+"Walk the trails with a local guide",
+"Look for ibex on the slopes"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "2 to 3 days",
+"diff": "Moderate",
+"city": "Manali",
+"cityKm": 87,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "pin-parvati",
+"name": "Pin Parvati Pass",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "forts",
+"lat": 31.947,
+"lng": 77.84,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A serious crossing from Parvati to Spiti",
+"intro": "A high, glaciated pass linking the green Parvati valley with the dry Pin valley, for experienced trekkers.",
+"story": "",
+"todo": [
+"Cross with a professional team"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Needs prior high-altitude experience. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Sep",
+"dur": "9 to 11 days",
+"diff": "Very hard",
+"city": "Manali",
+"cityKm": 70,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "dhankar-lhalung",
+"name": "Dhankar to Lhalung Trail",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "forts",
+"lat": 32.095,
+"lng": 78.22,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A cliff-top monastery to a remote village",
+"intro": "Trails around Dhankar, including the walk up to Dhankar lake and across to the old village of Lhalung.",
+"story": "",
+"todo": [
+"Walk up to Dhankar lake",
+"Visit the Lhalung monastery"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "1 to 2 days",
+"diff": "Moderate",
+"city": "Manali",
+"cityKm": 98,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "langza",
+"name": "Langza, Hikkim and Komic",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "nature",
+"lat": 32.262,
+"lng": 78.075,
+"interests": [
+"mountains",
+"spirituality",
+"adventure"
+],
+"tagline": "Fossils, a giant Buddha and the world's highest post office",
+"intro": "Three high villages above Kaza: Langza with its Buddha statue and fossils, Hikkim with a very high post office, and Komic with its monastery.",
+"story": "",
+"todo": [
+"See the Buddha statue at Langza",
+"Send a postcard from Hikkim",
+"Visit Komic monastery"
+],
+"facts": [
+"Hikkim's post office is often called the world's highest."
+],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "1 day",
+"diff": "Easy",
+"city": "Manali",
+"cityKm": 83,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What is Hikkim famous for?",
+"o": [
+"A very high post office",
+"A glacier lake",
+"A hot spring"
+],
+"a": 0
+}
+},
+{
+"id": "key",
+"name": "Key Monastery",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "spiritual",
+"lat": 32.298,
+"lng": 78.012,
+"interests": [
+"spirituality",
+"heritage",
+"mountains"
+],
+"tagline": "A fortress-like monastery on a hill",
+"intro": "The largest monastery in Spiti, stacked up a conical hill above the Spiti river.",
+"story": "",
+"todo": [
+"Join the morning prayers",
+"Have butter tea with the monks"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "2 hours",
+"diff": "",
+"city": "Manali",
+"cityKm": 78,
+"imgs": [
+{
+"f": "Key_Monastery,_Spiti_Valley.JPG",
+"p": "e/eb/Key_Monastery,_Spiti_Valley.JPG",
+"by": "SilverBirch",
+"w": 2816,
+"h": 2112
+},
+{
+"f": "Kee_monastery_Spiti_Valley.JPG",
+"p": "7/7d/Kee_monastery_Spiti_Valley.JPG",
+"by": "Ksuryawanshi",
+"w": 3264,
+"h": 2448
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Key_Monastery,_Spiti_Valley.JPG",
+"p": "e/eb/Key_Monastery,_Spiti_Valley.JPG",
+"by": "SilverBirch",
+"w": 2816,
+"h": 2112
+},
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [
+{
+"n": "Chaam festival",
+"w": "June–July"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tabo",
+"name": "Tabo Monastery",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "spiritual",
+"lat": 32.093,
+"lng": 78.383,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "A thousand years of Buddhist art",
+"intro": "A monastery founded in 996 CE with mud-walled halls full of old murals and sculptures.",
+"story": "Tabo was founded in 996 CE and is among the oldest continuously working Buddhist monasteries in the Himalaya.",
+"todo": [
+"See the old murals in the main hall",
+"Visit the caves above the village"
+],
+"facts": [],
+"tips": [
+"Photography is not allowed inside the old halls."
+],
+"season": "Jul to Sep",
+"dur": "2 hours",
+"diff": "",
+"city": "Manali",
+"cityKm": 114,
+"imgs": [
+{
+"f": "Tabo_Monastery_-Tabo_Spiti_-Himachal_Pradesh_-D72_6869.jpg",
+"p": "1/15/Tabo_Monastery_-Tabo_Spiti_-Himachal_Pradesh_-D72_6869.jpg",
+"by": "Tagooty",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "The_stupa_at_Tabo_Monastery.JPG",
+"p": "4/4d/The_stupa_at_Tabo_Monastery.JPG",
+"by": "Aimy Dhankar",
+"w": 4608,
+"h": 3456
+}
+],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Tabo_Monastery_-Tabo_Spiti_-Himachal_Pradesh_-D72_6869.jpg",
+"p": "1/15/Tabo_Monastery_-Tabo_Spiti_-Himachal_Pradesh_-D72_6869.jpg",
+"by": "Tagooty",
+"w": 6000,
+"h": 4000
+},
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "When was Tabo Monastery founded?",
+"o": [
+"996 CE",
+"1596 CE",
+"1896 CE"
+],
+"a": 0
+}
+},
+{
+"id": "dhankar",
+"name": "Dhankar Monastery",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "spiritual",
+"lat": 32.089,
+"lng": 78.214,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "A monastery clinging to a cliff",
+"intro": "An old monastery perched on a crumbling spur above the meeting of the Spiti and Pin rivers.",
+"story": "",
+"todo": [
+"Visit the old monastery",
+"Look down on the river confluence"
+],
+"facts": [],
+"tips": [],
+"season": "Jul to Sep",
+"dur": "2 hours",
+"diff": "",
+"city": "Manali",
+"cityKm": 98,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kibber",
+"name": "Kibber Wildlife Sanctuary",
+"state": "Himachal Pradesh",
+"district": "Lahaul and Spiti",
+"category": "wildlife",
+"lat": 32.333,
+"lng": 78.008,
+"interests": [
+"nature",
+"mountains",
+"adventure"
+],
+"tagline": "Snow leopard tracking in winter",
+"intro": "A high-altitude sanctuary around Kibber village, known for winter snow leopard expeditions and blue sheep.",
+"story": "",
+"todo": [
+"Join a guided winter snow leopard expedition",
+"Walk to the Chicham bridge"
+],
+"facts": [],
+"tips": [
+"Winter visits are very cold; go with an experienced local outfit."
+],
+"season": "Jan to Feb, Jul to Sep",
+"dur": "2 to 6 days",
+"diff": "Moderate",
+"city": "Manali",
+"cityKm": 78,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "220001222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kalpa",
+"name": "Kalpa",
+"state": "Himachal Pradesh",
+"district": "Kinnaur",
+"category": "hills",
+"lat": 31.538,
+"lng": 78.256,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "Apple orchards facing Kinnaur Kailash",
+"intro": "A hill village above Reckong Peo with apple orchards and a close view of the Kinnaur Kailash range.",
+"story": "",
+"todo": [
+"Watch sunrise on Kinnaur Kailash",
+"Walk to Roghi village and the suicide point viewpoint"
+],
+"facts": [],
+"tips": [],
+"season": "Jul to Sep",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Shimla",
+"cityKm": 114,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sangla",
+"name": "Sangla Valley",
+"state": "Himachal Pradesh",
+"district": "Kinnaur",
+"category": "nature",
+"lat": 31.423,
+"lng": 78.26,
+"interests": [
+"mountains",
+"nature",
+"heritage"
+],
+"tagline": "The Baspa valley of orchards and wooden temples",
+"intro": "The valley of the Baspa river with apple orchards, wooden temples and the village of Sangla.",
+"story": "",
+"todo": [
+"Walk along the Baspa river",
+"See the Bering Nag temple"
+],
+"facts": [],
+"tips": [],
+"season": "Jul to Sep",
+"dur": "2 days",
+"diff": "",
+"city": "Shimla",
+"cityKm": 109,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kamru-fort",
+"name": "Kamru Fort",
+"state": "Himachal Pradesh",
+"district": "Kinnaur",
+"category": "heritage",
+"lat": 31.43,
+"lng": 78.262,
+"interests": [
+"heritage"
+],
+"tagline": "A wooden tower fort above Sangla",
+"intro": "A tall wood-and-stone tower in Kamru village above Sangla, the old seat of the Bushahr rulers, with a goddess temple inside.",
+"story": "",
+"todo": [
+"Climb up through Kamru village"
+],
+"facts": [],
+"tips": [
+"Wear the cap provided at the entrance as a sign of respect."
+],
+"season": "Jul to Sep",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Shimla",
+"cityKm": 110,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chitkul",
+"name": "Chitkul",
+"state": "Himachal Pradesh",
+"district": "Kinnaur",
+"category": "hills",
+"lat": 31.351,
+"lng": 78.437,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "The last village before Tibet",
+"intro": "A village of wooden houses at the end of the Sangla valley near the Tibet border, with the Mathi temple.",
+"story": "",
+"todo": [
+"See the Mathi devi temple",
+"Walk along the Baspa river",
+"Eat at the \"last dhaba of India\""
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "1 day",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 121,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "rakchham",
+"name": "Rakchham",
+"state": "Himachal Pradesh",
+"district": "Kinnaur",
+"category": "nature",
+"lat": 31.38,
+"lng": 78.35,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "Meadows and trails between Sangla and Chitkul",
+"intro": "A small village with meadows and riverside trails along the Baspa.",
+"story": "",
+"todo": [
+"Walk the riverside trails",
+"Camp in a riverside campsite"
+],
+"facts": [],
+"tips": [],
+"season": "Jul to Sep",
+"dur": "1 day",
+"diff": "Easy",
+"city": "Shimla",
+"cityKm": 116,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kinnaur-kailash",
+"name": "Kinnaur Kailash Yatra",
+"state": "Himachal Pradesh",
+"district": "Kinnaur",
+"category": "forts",
+"lat": 31.51,
+"lng": 78.36,
+"interests": [
+"mountains",
+"spirituality",
+"adventure"
+],
+"tagline": "A demanding pilgrimage to a rock pinnacle",
+"intro": "A hard pilgrimage trek around and up towards the Kinnaur Kailash Shivling rock, open for a short season.",
+"story": "",
+"todo": [
+"Join the official yatra season"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Very demanding; go only in the official season with registration."
+],
+"season": "Jul to Sep",
+"dur": "3 to 4 days",
+"diff": "Very hard",
+"city": "Shimla",
+"cityKm": 121,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000000222000",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nako",
+"name": "Nako Lake and Monastery",
+"state": "Himachal Pradesh",
+"district": "Kinnaur",
+"category": "spiritual",
+"lat": 31.88,
+"lng": 78.628,
+"interests": [
+"mountains",
+"spirituality",
+"nature"
+],
+"tagline": "A lake village on the road to Spiti",
+"intro": "A high village with a small lake and an old monastery, a common stop on the road from Kinnaur into Spiti.",
+"story": "",
+"todo": [
+"Walk round the lake",
+"See the old Nako monastery"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "Jul to Sep",
+"dur": "1 day",
+"diff": "",
+"city": "Manali",
+"cityKm": 141,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Thukpa and momos",
+"Butter tea",
+"Tsampa, roasted barley"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "shimla",
+"name": "Shimla",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "hills",
+"lat": 31.1048,
+"lng": 77.1734,
+"interests": [
+"mountains",
+"heritage",
+"family"
+],
+"tagline": "The old summer capital of British India",
+"intro": "Himachal's capital on a ridge, with the Mall Road, the Ridge, colonial buildings and forest walks.",
+"story": "",
+"todo": [
+"Walk the Mall and the Ridge",
+"Hike up to Jakhoo temple",
+"Ride the toy train"
+],
+"facts": [],
+"tips": [
+"Vehicles are restricted on the Mall; walk or use lifts."
+],
+"season": "Sep to May",
+"dur": "2 to 3 days",
+"diff": "",
+"city": "Shimla",
+"cityKm": 0,
+"imgs": [
+{
+"f": "Ridge,_Shimla.JPG",
+"p": "5/5e/Ridge,_Shimla.JPG",
+"by": "",
+"w": 3648,
+"h": 2736
+}
+],
+"inCity": true,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Ridge,_Shimla.JPG",
+"p": "5/5e/Ridge,_Shimla.JPG",
+"by": "",
+"w": 3648,
+"h": 2736
+},
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Shimla was the summer capital of...",
+"o": [
+"British India",
+"The Mughal empire",
+"The Sikh empire"
+],
+"a": 0
+}
+},
+{
+"id": "viceregal-lodge",
+"name": "Viceregal Lodge (Indian Institute of Advanced Study)",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "heritage",
+"lat": 31.104,
+"lng": 77.145,
+"interests": [
+"heritage"
+],
+"tagline": "Where India's partition was discussed",
+"intro": "A grand 19th-century building on Observatory Hill, once the Viceroy's summer home and now a research institute with guided tours.",
+"story": "",
+"todo": [
+"Take the guided tour",
+"Walk the lawns"
+],
+"facts": [
+"The Simla Conference of 1945 was held here."
+],
+"tips": [
+"Check tour timings; closed on some days."
+],
+"season": "Sep to May",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Shimla",
+"cityKm": 3,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "christ-church",
+"name": "Christ Church",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "heritage",
+"lat": 31.104,
+"lng": 77.176,
+"interests": [
+"heritage"
+],
+"tagline": "The landmark church on the Ridge",
+"intro": "A neo-Gothic church from the 1850s on the Ridge, one of the oldest churches in north India.",
+"story": "",
+"todo": [
+"See the stained-glass windows"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "30 minutes",
+"diff": "",
+"city": "Shimla",
+"cityKm": 0,
+"imgs": [
+{
+"f": "Christ_Church,_Shimla.jpg",
+"p": "f/fd/Christ_Church,_Shimla.jpg",
+"by": "ShashankSharma2511",
+"w": 3648,
+"h": 2736
+},
+{
+"f": "Christ_Church_-_Ridge_-_Shimla_2014-05-07_0978.JPG",
+"p": "6/65/Christ_Church_-_Ridge_-_Shimla_2014-05-07_0978.JPG",
+"by": "Biswarup Ganguly",
+"w": 4000,
+"h": 6016
+}
+],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": {
+"f": "Christ_Church,_Shimla.jpg",
+"p": "f/fd/Christ_Church,_Shimla.jpg",
+"by": "ShashankSharma2511",
+"w": 3648,
+"h": 2736
+},
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gaiety",
+"name": "Gaiety Heritage Cultural Complex",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "museums",
+"lat": 31.104,
+"lng": 77.172,
+"interests": [
+"heritage"
+],
+"tagline": "A Victorian theatre on the Mall",
+"intro": "A restored 1887 theatre and cultural complex on the Mall Road with galleries and performances.",
+"story": "",
+"todo": [
+"See the Victorian theatre",
+"Catch a show if one is on"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Shimla",
+"cityKm": 0,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kalka-shimla",
+"name": "Kalka–Shimla Railway",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "family",
+"lat": 31.096,
+"lng": 77.152,
+"interests": [
+"heritage",
+"roadtrips",
+"family"
+],
+"tagline": "A UNESCO toy train through 100 tunnels",
+"intro": "A narrow-gauge railway from Kalka to Shimla through more than 100 tunnels, part of the UNESCO Mountain Railways of India.",
+"story": "",
+"todo": [
+"Ride the toy train from Kalka",
+"Get off at Barog station"
+],
+"facts": [
+"The line is part of the UNESCO Mountain Railways of India."
+],
+"tips": [
+"Book seats in advance."
+],
+"season": "Sep to May",
+"dur": "5 to 6 hours",
+"diff": "",
+"city": "Shimla",
+"cityKm": 2,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "The Kalka–Shimla Railway is part of which UNESCO listing?",
+"o": [
+"Mountain Railways of India",
+"Western Ghats",
+"Great Himalayan National Park"
+],
+"a": 0
+}
+},
+{
+"id": "hp-state-museum",
+"name": "Himachal State Museum",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "museums",
+"lat": 31.1,
+"lng": 77.155,
+"interests": [
+"heritage"
+],
+"tagline": "Pahari art and Himachal history",
+"intro": "A museum in a colonial building with Pahari miniature paintings, sculpture, coins and crafts.",
+"story": "",
+"todo": [
+"See the Pahari miniatures"
+],
+"facts": [],
+"tips": [
+"Closed on Mondays and some holidays."
+],
+"season": "Sep to May",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Shimla",
+"cityKm": 2,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kufri",
+"name": "Kufri",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "family",
+"lat": 31.098,
+"lng": 77.267,
+"interests": [
+"family",
+"mountains"
+],
+"tagline": "Snow play and pony rides near Shimla",
+"intro": "A small hill resort near Shimla for snow play in winter, pony rides and viewpoints.",
+"story": "",
+"todo": [
+"Play in the snow in winter",
+"Ride up to Mahasu peak"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Shimla",
+"cityKm": 9,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "himalayan-nature-park",
+"name": "Himalayan Nature Park, Kufri",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "wildlife",
+"lat": 31.097,
+"lng": 77.26,
+"interests": [
+"nature",
+"family"
+],
+"tagline": "Himalayan animals in a forest park",
+"intro": "A park at Kufri with Himalayan animals and birds in large enclosures.",
+"story": "",
+"todo": [
+"See Himalayan species up close"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Shimla",
+"cityKm": 8,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mashobra",
+"name": "Mashobra",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "luxury",
+"lat": 31.128,
+"lng": 77.224,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "Forest resorts above Shimla",
+"intro": "A quiet forested area just above Shimla with heritage hotels, spa resorts and apple orchards.",
+"story": "",
+"todo": [
+"Stay in a forest-view resort",
+"Walk to Craignano"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Shimla",
+"cityKm": 5,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "narkanda",
+"name": "Narkanda",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "hills",
+"lat": 31.26,
+"lng": 77.459,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "Apple country and winter skiing",
+"intro": "A small town on the Hindustan–Tibet road, known for apple orchards and beginner skiing in winter.",
+"story": "",
+"todo": [
+"Ski on the slopes in winter",
+"Drive up to Hatu peak"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Shimla",
+"cityKm": 32,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "hatu-peak",
+"name": "Hatu Peak",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "nature",
+"lat": 31.263,
+"lng": 77.479,
+"interests": [
+"mountains",
+"spirituality"
+],
+"tagline": "A temple on top of the forest",
+"intro": "The highest point near Narkanda, with a wooden Hatu Mata temple and wide Himalayan views.",
+"story": "",
+"todo": [
+"Walk or drive up through the forest",
+"See the wooden temple"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 to 3 hours",
+"diff": "Easy",
+"city": "Shimla",
+"cityKm": 34,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "shali-tibba",
+"name": "Shali Tibba",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "forts",
+"lat": 31.18,
+"lng": 77.32,
+"interests": [
+"mountains",
+"spirituality"
+],
+"tagline": "A steep hike to a hilltop temple",
+"intro": "A steep trail to a temple on a high summit near Shimla, with views across the ranges.",
+"story": "",
+"todo": [
+"Hike up from Khatnol"
+],
+"facts": [],
+"tips": [],
+"season": "Apr to May, Sep to Nov",
+"dur": "A full day",
+"diff": "Moderate",
+"city": "Shimla",
+"cityKm": 16,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chadwick-falls",
+"name": "Chadwick Falls",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "nature",
+"lat": 31.088,
+"lng": 77.118,
+"interests": [
+"nature"
+],
+"tagline": "A forest waterfall near Shimla",
+"intro": "A waterfall in the forest near Summer Hill, best during and right after the monsoon.",
+"story": "",
+"todo": [
+"Walk down through the forest"
+],
+"facts": [],
+"tips": [
+"Little water outside the monsoon."
+],
+"season": "Jun to Aug",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Shimla",
+"cityKm": 6,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002221000",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tattapani",
+"name": "Tattapani",
+"state": "Himachal Pradesh",
+"district": "Shimla",
+"category": "nature",
+"lat": 31.244,
+"lng": 77.09,
+"interests": [
+"nature",
+"spirituality"
+],
+"tagline": "Hot springs on the Sutlej",
+"intro": "Natural sulphur hot springs on the bank of the Sutlej river, with bathing pools and rafting nearby.",
+"story": "",
+"todo": [
+"Soak in the hot spring pools",
+"Try rafting on the Sutlej when operating"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Shimla",
+"cityKm": 17,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kasauli",
+"name": "Kasauli",
+"state": "Himachal Pradesh",
+"district": "Solan",
+"category": "hills",
+"lat": 30.9,
+"lng": 76.965,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "A quiet colonial cantonment in the pines",
+"intro": "A small cantonment town with pine walks, old churches and heritage stays.",
+"story": "",
+"todo": [
+"Walk Upper and Lower Mall",
+"Watch sunset from Monkey Point area when open",
+"Stay in a heritage property"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Chandigarh",
+"cityKm": 26,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chail",
+"name": "Chail",
+"state": "Himachal Pradesh",
+"district": "Solan",
+"category": "luxury",
+"lat": 30.97,
+"lng": 77.199,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "A maharaja's summer palace in the pines",
+"intro": "A hill town with the Patiala maharaja's palace hotel and one of the world's highest cricket grounds.",
+"story": "",
+"todo": [
+"Stay at the Chail Palace",
+"See the high cricket ground"
+],
+"facts": [
+"Chail's cricket ground is often cited as one of the highest in the world."
+],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Shimla",
+"cityKm": 15,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "barog",
+"name": "Barog",
+"state": "Himachal Pradesh",
+"district": "Solan",
+"category": "nature",
+"lat": 30.889,
+"lng": 77.082,
+"interests": [
+"mountains",
+"family"
+],
+"tagline": "The famous tunnel and station on the toy train",
+"intro": "A quiet spot on the Kalka–Shimla line with the longest tunnel on the route and a pretty station.",
+"story": "",
+"todo": [
+"Stop at Barog station",
+"Walk in the pine forest"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Shimla",
+"cityKm": 26,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "solan",
+"name": "Solan",
+"state": "Himachal Pradesh",
+"district": "Solan",
+"category": "hills",
+"lat": 30.9045,
+"lng": 77.0967,
+"interests": [
+"mountains",
+"food"
+],
+"tagline": "The mushroom city of India",
+"intro": "A hill town between Kalka and Shimla known for mushroom research and the Shoolini Mata temple.",
+"story": "",
+"todo": [
+"Visit the Shoolini Mata temple",
+"Drive to Karol tibba"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 day",
+"diff": "",
+"city": "Shimla",
+"cityKm": 23,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Shoolini fair",
+"w": "June"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "churdhar",
+"name": "Churdhar",
+"state": "Himachal Pradesh",
+"district": "Sirmaur",
+"category": "forts",
+"lat": 30.87,
+"lng": 77.48,
+"interests": [
+"mountains",
+"spirituality",
+"adventure"
+],
+"tagline": "The highest peak of the outer Himalaya",
+"intro": "A long trek to a summit with a Shiva statue and temple, with views as far as the plains and the Badrinath peaks.",
+"story": "",
+"todo": [
+"Trek from Nohradhar",
+"Stay at the temple sarai near the top"
+],
+"facts": [],
+"tips": [
+"Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Apr to Jun, Sep to Oct",
+"dur": "2 days",
+"diff": "Moderate",
+"city": "Shimla",
+"cityKm": 39,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000222012210",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Nohradhar",
+"up": "About 7 to 8 hours up",
+"water": "Water at the top sarai."
+},
+"quiz": null
+},
+{
+"id": "renuka",
+"name": "Renuka Lake and Wildlife Sanctuary",
+"state": "Himachal Pradesh",
+"district": "Sirmaur",
+"category": "nature",
+"lat": 30.61,
+"lng": 77.46,
+"interests": [
+"nature",
+"spirituality"
+],
+"tagline": "Himachal's largest natural lake",
+"intro": "A long lake shaped like a sleeping woman, with temples and a small wildlife sanctuary around it.",
+"story": "",
+"todo": [
+"Boat on the lake",
+"Visit the Renuka Ji temples",
+"See the small sanctuary"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Shimla",
+"cityKm": 61,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Renuka Ji fair",
+"w": "November"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "trilokpur",
+"name": "Trilokpur Bala Sundari Temple",
+"state": "Himachal Pradesh",
+"district": "Sirmaur",
+"category": "spiritual",
+"lat": 30.54,
+"lng": 77.29,
+"interests": [
+"spirituality"
+],
+"tagline": "A goddess temple in the Sirmaur foothills",
+"intro": "A goddess temple near Nahan that draws large crowds during Navratri.",
+"story": "",
+"todo": [
+"Visit during the Navratri fairs"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Chandigarh",
+"cityKm": 53,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Navratri fair",
+"w": "March–April and September–October"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "jamta",
+"name": "Jamta",
+"state": "Himachal Pradesh",
+"district": "Sirmaur",
+"category": "nature",
+"lat": 30.62,
+"lng": 77.32,
+"interests": [
+"nature",
+"mountains"
+],
+"tagline": "Quiet hills above Nahan",
+"intro": "Quiet hills near Nahan with village walks and views over the Shivaliks.",
+"story": "",
+"todo": [
+"Walk in the hills"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Chandigarh",
+"cityKm": 53,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "222221112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "prashar-lake",
+"name": "Prashar Lake",
+"state": "Himachal Pradesh",
+"district": "Mandi",
+"category": "nature",
+"lat": 31.754,
+"lng": 77.1,
+"interests": [
+"mountains",
+"nature",
+"spirituality"
+],
+"tagline": "A lake with a floating island",
+"intro": "A lake high above Mandi with a pagoda-style temple to the sage Prashar and a small island that drifts across the water.",
+"story": "",
+"todo": [
+"Walk up the last stretch to the lake",
+"See the three-tiered temple",
+"Camp nearby"
+],
+"facts": [],
+"tips": [],
+"season": "Apr to May, Sep to Nov",
+"dur": "1 day",
+"diff": "Easy to moderate",
+"city": "Manali",
+"cityKm": 55,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What is unusual about Prashar Lake?",
+"o": [
+"It has a floating island",
+"It is salty",
+"It is hot"
+],
+"a": 0
+}
+},
+{
+"id": "shikari-devi",
+"name": "Shikari Devi",
+"state": "Himachal Pradesh",
+"district": "Mandi",
+"category": "spiritual",
+"lat": 31.485,
+"lng": 77.15,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "A roofless temple on a summit",
+"intro": "A goddess temple without a roof on a high ridge above Janjehli, said to stay open to the sky.",
+"story": "",
+"todo": [
+"Hike up from Janjehli",
+"See the roofless shrine"
+],
+"facts": [],
+"tips": [
+"Road and trail may be snowbound in winter."
+],
+"season": "Apr to Jun, Sep to Oct",
+"dur": "A full day",
+"diff": "Moderate",
+"city": "Shimla",
+"cityKm": 42,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000222012210",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "barot",
+"name": "Barot Valley",
+"state": "Himachal Pradesh",
+"district": "Mandi",
+"category": "nature",
+"lat": 31.95,
+"lng": 76.82,
+"interests": [
+"nature",
+"mountains"
+],
+"tagline": "Trout streams and an old haulage trolley",
+"intro": "A quiet valley on the Uhl river with trout fishing, forest walks and old hydroelectric works.",
+"story": "",
+"todo": [
+"Walk along the Uhl river",
+"Try trout at a local dhaba"
+],
+"facts": [],
+"tips": [],
+"season": "Mar to May, Aug to Nov",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Manali",
+"cityKm": 48,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "112221122221",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "rewalsar",
+"name": "Rewalsar Lake",
+"state": "Himachal Pradesh",
+"district": "Mandi",
+"category": "spiritual",
+"lat": 31.634,
+"lng": 76.833,
+"interests": [
+"spirituality",
+"nature"
+],
+"tagline": "A lake sacred to three faiths",
+"intro": "A lake town sacred to Buddhists, Hindus and Sikhs, with a giant Padmasambhava statue and caves above.",
+"story": "",
+"todo": [
+"See the Padmasambhava statue",
+"Walk round the lake",
+"Climb to the caves"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Shimla",
+"cityKm": 67,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Tsechu festival",
+"w": "February–March"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bhootnath",
+"name": "Bhootnath Temple",
+"state": "Himachal Pradesh",
+"district": "Mandi",
+"category": "spiritual",
+"lat": 31.708,
+"lng": 76.932,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "Mandi's central Shiva temple",
+"intro": "A Shiva temple in Mandi town, the focus of the Mandi Shivratri fair.",
+"story": "",
+"todo": [
+"Visit during Shivratri"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Manali",
+"cityKm": 64,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Mandi Shivratri fair",
+"w": "February–March"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "triloknath-mandi",
+"name": "Triloknath Temple",
+"state": "Himachal Pradesh",
+"district": "Mandi",
+"category": "spiritual",
+"lat": 31.706,
+"lng": 76.927,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "A 16th-century temple in Mandi town",
+"intro": "A stone temple in Mandi town dating from the 16th century, among the town's many old shrines.",
+"story": "",
+"todo": [
+"Walk through Mandi's old temples"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Manali",
+"cityKm": 65,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "naina-devi",
+"name": "Naina Devi Temple",
+"state": "Himachal Pradesh",
+"district": "Bilaspur",
+"category": "spiritual",
+"lat": 31.308,
+"lng": 76.537,
+"interests": [
+"spirituality"
+],
+"tagline": "A Shakti Peetha above Gobind Sagar",
+"intro": "A hilltop goddess temple overlooking the Gobind Sagar lake, reached by road, steps or ropeway.",
+"story": "",
+"todo": [
+"Take the ropeway up",
+"Look out over Gobind Sagar"
+],
+"facts": [],
+"tips": [
+"Very crowded during Navratri."
+],
+"season": "Sep to Apr",
+"dur": "Half a day",
+"diff": "",
+"city": "Shimla",
+"cityKm": 65,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Navratri fairs",
+"w": "March–April and September–October"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gobind-sagar",
+"name": "Gobind Sagar Lake",
+"state": "Himachal Pradesh",
+"district": "Bilaspur",
+"category": "nature",
+"lat": 31.42,
+"lng": 76.5,
+"interests": [
+"nature",
+"family"
+],
+"tagline": "The reservoir of the Bhakra dam",
+"intro": "A large reservoir formed by the Bhakra dam on the Sutlej, with viewpoints and boating where permitted.",
+"story": "",
+"todo": [
+"Boat where authorised",
+"See the old submerged temples when water is low"
+],
+"facts": [],
+"tips": [
+"Boat only with authorised operators."
+],
+"season": "Sep to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Shimla",
+"cityKm": 73,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chintpurni",
+"name": "Chintpurni Temple",
+"state": "Himachal Pradesh",
+"district": "Una",
+"category": "spiritual",
+"lat": 31.815,
+"lng": 75.958,
+"interests": [
+"spirituality"
+],
+"tagline": "A goddess temple in the Shivalik foothills",
+"intro": "A major goddess temple on a hill in Una district, one of the Shakti Peethas, with short walks in the foothills around it.",
+"story": "",
+"todo": [
+"Visit at aarti time",
+"Walk in the foothills nearby"
+],
+"facts": [],
+"tips": [
+"Very crowded during Navratri."
+],
+"season": "Sep to Apr",
+"dur": "Half a day",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 57,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Navratri fairs",
+"w": "March–April and September–October"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sujanpur",
+"name": "Sujanpur Tira",
+"state": "Himachal Pradesh",
+"district": "Hamirpur",
+"category": "heritage",
+"lat": 31.833,
+"lng": 76.505,
+"interests": [
+"heritage"
+],
+"tagline": "Sansar Chand's palace town on the Beas",
+"intro": "A historic town with a huge parade ground and the ruins of Raja Sansar Chand's fort and palace on the hill above.",
+"story": "",
+"todo": [
+"See the Chaugan ground",
+"Walk up to the Tira fort ruins"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 46,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [
+{
+"n": "Holi fair",
+"w": "March"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nadaun",
+"name": "Nadaun",
+"state": "Himachal Pradesh",
+"district": "Hamirpur",
+"category": "heritage",
+"lat": 31.783,
+"lng": 76.346,
+"interests": [
+"heritage",
+"nature"
+],
+"tagline": "A riverside heritage town on the Beas",
+"intro": "A small historic town on the Beas with old palace remains and riverside walks.",
+"story": "",
+"todo": [
+"Walk along the Beas",
+"See the old palace remains"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Dharamshala",
+"cityKm": 49,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Siddu, steamed wheat buns with filling",
+"Dham, the festive Himachali meal",
+"Trout from the local streams"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mussoorie",
+"name": "Mussoorie and Landour",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "hills",
+"lat": 30.4598,
+"lng": 78.0644,
+"interests": [
+"mountains",
+"heritage",
+"family",
+"food"
+],
+"tagline": "The Queen of the Hills and its quiet cantonment",
+"intro": "A popular hill town above Dehradun with the Mall Road, and the quieter Landour cantonment above it with old cottages, churches and bakeries.",
+"story": "",
+"todo": [
+"Walk Camel's Back Road",
+"Ride the ropeway to Gun Hill",
+"Walk the Landour loop and stop at Char Dukan"
+],
+"facts": [],
+"tips": [
+"Weekends are very crowded; go midweek."
+],
+"season": "Sep to May",
+"dur": "2 to 3 days",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 16,
+"imgs": [],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nag-tibba",
+"name": "Nag Tibba",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "forts",
+"lat": 30.585,
+"lng": 78.15,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A short weekend summit near Mussoorie",
+"intro": "A popular weekend trek to the highest peak in the lower Garhwal range, with views of Bandarpunch and the Gangotri peaks.",
+"story": "",
+"todo": [
+"Camp below the summit",
+"Walk up to the top for sunrise"
+],
+"facts": [],
+"tips": [
+"Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Dec to Mar",
+"dur": "2 days",
+"diff": "Easy to moderate",
+"city": "Dehradun",
+"cityKm": 32,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100000012",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Pantwari village",
+"up": "About 5 to 6 hours to camp",
+"water": "Limited water near the top."
+},
+"quiz": null
+},
+{
+"id": "george-everest",
+"name": "George Everest Estate",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "heritage",
+"lat": 30.46,
+"lng": 78.035,
+"interests": [
+"heritage",
+"mountains"
+],
+"tagline": "The home of the man Everest is named after",
+"intro": "The restored house and laboratory of Sir George Everest, Surveyor General of India, on a ridge west of Mussoorie.",
+"story": "",
+"todo": [
+"See the restored house",
+"Walk out to the ridge viewpoint"
+],
+"facts": [
+"Mount Everest was named after Sir George Everest."
+],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 hours",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 16,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Mount Everest is named after...",
+"o": [
+"A Surveyor General of India",
+"A mountaineer",
+"A Viceroy"
+],
+"a": 0
+}
+},
+{
+"id": "chakrata",
+"name": "Chakrata",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "hills",
+"lat": 30.7,
+"lng": 77.87,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "A quiet cantonment with forest walks",
+"intro": "A quiet cantonment town in the hills north-west of Dehradun, with deodar forests, Tiger Falls and Budher caves nearby.",
+"story": "",
+"todo": [
+"Walk to Tiger Falls",
+"Visit Deoban for views"
+],
+"facts": [],
+"tips": [
+"Foreign nationals may have restrictions in the cantonment."
+],
+"season": "Sep to May",
+"dur": "2 days",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 45,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tiger-falls",
+"name": "Tiger Falls",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "nature",
+"lat": 30.66,
+"lng": 77.83,
+"interests": [
+"nature"
+],
+"tagline": "A tall forest waterfall near Chakrata",
+"intro": "A high single-drop waterfall in the forest near Chakrata.",
+"story": "",
+"todo": [
+"Walk down to the base of the falls"
+],
+"facts": [],
+"tips": [
+"Slippery in the monsoon."
+],
+"season": "May to Aug",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Dehradun",
+"cityKm": 43,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000022221000",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kalsi",
+"name": "Kalsi Ashoka Rock Edict",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "heritage",
+"lat": 30.53,
+"lng": 77.85,
+"interests": [
+"heritage"
+],
+"tagline": "An emperor's message carved on a boulder",
+"intro": "A boulder on the banks of the Yamuna inscribed with Emperor Ashoka's edicts in the 3rd century BCE.",
+"story": "",
+"todo": [
+"See the inscribed rock"
+],
+"facts": [
+"The Kalsi rock carries Ashoka's major rock edicts."
+],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 29,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Whose edicts are carved at Kalsi?",
+"o": [
+"Ashoka",
+"Akbar",
+"Harsha"
+],
+"a": 0
+}
+},
+{
+"id": "robbers-cave",
+"name": "Robber's Cave (Guchhupani)",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "nature",
+"lat": 30.377,
+"lng": 78.06,
+"interests": [
+"nature",
+"family"
+],
+"tagline": "Walk through a river in a gorge",
+"intro": "A narrow limestone gorge in Dehradun where you wade through a shallow stream between high walls.",
+"story": "",
+"todo": [
+"Wade through the stream in the gorge"
+],
+"facts": [],
+"tips": [
+"Wear shoes that can get wet; avoid in heavy rain."
+],
+"season": "Sep to Mar",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Dehradun",
+"cityKm": 7,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sahastradhara",
+"name": "Sahastradhara",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "nature",
+"lat": 30.385,
+"lng": 78.13,
+"interests": [
+"nature",
+"family"
+],
+"tagline": "Dripping sulphur springs near Dehradun",
+"intro": "A spot where water drips from limestone caves into sulphur pools, popular with families.",
+"story": "",
+"todo": [
+"Bathe in the sulphur pools"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "2 hours",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 12,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mindrolling",
+"name": "Mindrolling Monastery",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "spiritual",
+"lat": 30.27,
+"lng": 78.0,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "A tall stupa in Clement Town",
+"intro": "A large Tibetan Buddhist monastery in Dehradun with a tall, richly painted stupa and gardens.",
+"story": "",
+"todo": [
+"Climb the stupa floors",
+"Walk in the gardens"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 6,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tapkeshwar",
+"name": "Tapkeshwar Temple",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "spiritual",
+"lat": 30.35,
+"lng": 78.02,
+"interests": [
+"spirituality"
+],
+"tagline": "A cave temple with dripping water",
+"intro": "A Shiva cave temple in Dehradun where water drips onto the lingam from the rock above.",
+"story": "",
+"todo": [
+"Visit the cave shrine"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 4,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [
+{
+"n": "Mahashivratri",
+"w": "February–March"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "fri",
+"name": "Forest Research Institute",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "museums",
+"lat": 30.342,
+"lng": 77.999,
+"interests": [
+"heritage",
+"nature"
+],
+"tagline": "A grand red-brick campus and forestry museums",
+"intro": "A huge colonial-era campus in Dehradun with museums on forestry, timber and pathology, set in wide lawns.",
+"story": "",
+"todo": [
+"Walk the main building corridors",
+"See the museums of timber and forest pests"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 4,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "wadia-museum",
+"name": "Wadia Institute Geology Museum",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "museums",
+"lat": 30.326,
+"lng": 78.043,
+"interests": [
+"heritage",
+"nature"
+],
+"tagline": "How the Himalaya was made",
+"intro": "A museum at the Wadia Institute of Himalayan Geology with rocks, fossils and models explaining the Himalaya.",
+"story": "",
+"todo": [
+"See the rock and fossil galleries"
+],
+"facts": [],
+"tips": [
+"Check opening days."
+],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "soham",
+"name": "SOHAM Heritage and Art Centre",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "museums",
+"lat": 30.457,
+"lng": 78.09,
+"interests": [
+"heritage"
+],
+"tagline": "Himalayan culture in Mussoorie",
+"intro": "A small museum in Mussoorie on Himalayan life, art and culture.",
+"story": "",
+"todo": [
+"See the displays of Himalayan crafts and life"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 17,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gangotri",
+"name": "Gangotri",
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"category": "spiritual",
+"lat": 30.994,
+"lng": 78.94,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "The temple near the source of the Ganga",
+"intro": "One of the Char Dham, a temple to the goddess Ganga on the Bhagirathi river, the base for treks to Gaumukh.",
+"story": "",
+"todo": [
+"Visit the temple at aarti",
+"See the Surya Kund falls"
+],
+"facts": [],
+"tips": [
+"Char Dham registration is required; temples open around April–May and close around Diwali."
+],
+"season": "May to Jun, Sep to Oct",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 115,
+"imgs": [],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": null,
+"months": "000022112210",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Gangotri is on which river?",
+"o": [
+"Bhagirathi",
+"Alaknanda",
+"Yamuna"
+],
+"a": 0
+}
+},
+{
+"id": "gaumukh",
+"name": "Gaumukh and Tapovan",
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"category": "forts",
+"lat": 30.926,
+"lng": 79.082,
+"interests": [
+"mountains",
+"adventure",
+"spirituality"
+],
+"tagline": "The snout of the Gangotri glacier",
+"intro": "A trek from Gangotri to Gaumukh, the glacier mouth where the Bhagirathi emerges, and on to the meadow of Tapovan below Shivling.",
+"story": "",
+"todo": [
+"Walk to Bhojbasa and Gaumukh",
+"Cross to Tapovan with a guide"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. A permit from the Gangotri National Park is needed, with daily limits."
+],
+"season": "Jun to Sep",
+"dur": "4 to 6 days",
+"diff": "Moderate to hard",
+"city": "Dehradun",
+"cityKm": 121,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Gangotri",
+"up": "About 2 days to Gaumukh",
+"water": "Water at Bhojbasa."
+},
+"quiz": {
+"q": "What is Gaumukh?",
+"o": [
+"The snout of the Gangotri glacier",
+"A lake",
+"A temple"
+],
+"a": 0
+}
+},
+{
+"id": "dayara",
+"name": "Dayara Bugyal",
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"category": "forts",
+"lat": 30.86,
+"lng": 78.6,
+"interests": [
+"mountains",
+"adventure",
+"nature"
+],
+"tagline": "Huge alpine meadows above Raithal",
+"intro": "One of the most beautiful high meadows in India, covered in snow in winter and green in summer.",
+"story": "",
+"todo": [
+"Camp in the meadows",
+"Walk up in winter for snow"
+],
+"facts": [],
+"tips": [
+"Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jan to Feb, May to Jun, Sep to Nov",
+"dur": "3 to 4 days",
+"diff": "Easy to moderate",
+"city": "Dehradun",
+"cityKm": 81,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "220022012221",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Raithal or Barsu",
+"up": "About 2 days to the meadows",
+"water": "Streams on the way."
+},
+"quiz": null
+},
+{
+"id": "kedarkantha",
+"name": "Kedarkantha",
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"category": "forts",
+"lat": 31.02,
+"lng": 78.17,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "India's favourite winter summit",
+"intro": "A winter snow trek through pine forest to a summit with views of the Swargarohini and Bandarpunch peaks.",
+"story": "",
+"todo": [
+"Camp at Juda ka Talab",
+"Summit before sunrise"
+],
+"facts": [],
+"tips": [
+"Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Dec to Mar",
+"dur": "5 to 6 days",
+"diff": "Moderate",
+"city": "Dehradun",
+"cityKm": 79,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222100000012",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Sankri",
+"up": "About 3 days to the summit",
+"water": "Snowmelt in winter; carry bottles."
+},
+"quiz": {
+"q": "Kedarkantha is best known as a...",
+"o": [
+"Winter snow trek",
+"Monsoon waterfall",
+"Desert drive"
+],
+"a": 0
+}
+},
+{
+"id": "har-ki-dun",
+"name": "Har Ki Dun",
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"category": "forts",
+"lat": 31.15,
+"lng": 78.42,
+"interests": [
+"mountains",
+"adventure",
+"heritage"
+],
+"tagline": "The valley of the gods",
+"intro": "A cradle-shaped valley with old wooden villages like Osla, below the Swargarohini peaks.",
+"story": "",
+"todo": [
+"Stay a night in Osla",
+"Walk to the valley head"
+],
+"facts": [],
+"tips": [
+"Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Apr to Jun, Aug to Oct",
+"dur": "6 to 7 days",
+"diff": "Moderate",
+"city": "Dehradun",
+"cityKm": 100,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000222122210",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Sankri / Taluka",
+"up": "About 3 days in",
+"water": "Streams on the way."
+},
+"quiz": null
+},
+{
+"id": "dodital",
+"name": "Dodital",
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"category": "forts",
+"lat": 30.87,
+"lng": 78.54,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "A forest lake with trout",
+"intro": "A lake in dense oak and rhododendron forest, said to be the birthplace of Ganesha.",
+"story": "",
+"todo": [
+"Camp by the lake",
+"Walk on to Darwa top for views"
+],
+"facts": [],
+"tips": [],
+"season": "Apr to Jun, Sep to Oct",
+"dur": "3 to 4 days",
+"diff": "Easy to moderate",
+"city": "Dehradun",
+"cityKm": 78,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000222012210",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Sangamchatti / Agoda",
+"up": "About 2 days to the lake",
+"water": "Lake and streams; treat water."
+},
+"quiz": null
+},
+{
+"id": "kashi-vishwanath-uk",
+"name": "Kashi Vishwanath Temple, Uttarkashi",
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"category": "spiritual",
+"lat": 30.73,
+"lng": 78.443,
+"interests": [
+"spirituality"
+],
+"tagline": "An old Shiva temple on the Bhagirathi",
+"intro": "An important Shiva temple in Uttarkashi town, with a great iron trident nearby.",
+"story": "",
+"todo": [
+"See the trident at the Shakti temple"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 61,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [
+{
+"n": "Magh Mela",
+"w": "January"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gangotri-np",
+"name": "Gangotri National Park",
+"state": "Uttarakhand",
+"district": "Uttarkashi",
+"category": "wildlife",
+"lat": 30.95,
+"lng": 79.0,
+"interests": [
+"nature",
+"mountains",
+"adventure"
+],
+"tagline": "Glaciers, bharal and snow leopards",
+"intro": "A high national park around the Gangotri glacier, home to blue sheep and snow leopard.",
+"story": "",
+"todo": [
+"Enter on a permit for Gaumukh or Nelong"
+],
+"facts": [],
+"tips": [
+"Permits needed; daily limits apply."
+],
+"season": "Jul to Sep",
+"dur": "2 to 5 days",
+"diff": "Moderate",
+"city": "Dehradun",
+"cityKm": 116,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "valley-of-flowers",
+"name": "Valley of Flowers",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "nature",
+"lat": 30.728,
+"lng": 79.605,
+"interests": [
+"nature",
+"mountains",
+"adventure"
+],
+"tagline": "A UNESCO valley of alpine flowers",
+"intro": "A high valley that blooms with hundreds of wild flower species in the monsoon, part of the Nanda Devi and Valley of Flowers UNESCO site.",
+"story": "",
+"todo": [
+"Walk the valley from Ghangaria",
+"Combine with Hemkund Sahib"
+],
+"facts": [
+"The Valley of Flowers is a UNESCO World Heritage Site."
+],
+"tips": [
+"Open roughly June to October; no overnight stays inside the valley."
+],
+"season": "Jul to Sep",
+"dur": "3 to 4 days",
+"diff": "Moderate",
+"city": "Nainital",
+"cityKm": 149,
+"imgs": [
+{
+"f": "Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg",
+"p": "5/50/Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg",
+"by": "Rohit Sharma",
+"w": 6000,
+"h": 4000
+},
+{
+"f": "Valley_of_flowers.JPG",
+"p": "e/ef/Valley_of_flowers.JPG",
+"by": "Tapuu",
+"w": 3648,
+"h": 2736
+}
+],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg",
+"p": "5/50/Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg",
+"by": "Rohit Sharma",
+"w": 6000,
+"h": 4000
+},
+"months": "000001222000",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Govindghat / Pulna",
+"up": "About 1 day to Ghangaria",
+"water": "Food and water at Ghangaria."
+},
+"quiz": {
+"q": "When does the Valley of Flowers bloom best?",
+"o": [
+"July to August",
+"December to January",
+"March"
+],
+"a": 0
+}
+},
+{
+"id": "hemkund",
+"name": "Hemkund Sahib",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "spiritual",
+"lat": 30.7,
+"lng": 79.625,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "A Sikh shrine by a glacial lake",
+"intro": "A gurdwara at about 4,600 m beside a lake ringed by peaks, a steep climb from Ghangaria.",
+"story": "",
+"todo": [
+"Climb from Ghangaria",
+"See the lake and the Lakshman temple"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Open roughly June to October."
+],
+"season": "Jul to Sep",
+"dur": "1 day from Ghangaria",
+"diff": "Hard",
+"city": "Nainital",
+"cityKm": 146,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000001222000",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kuari-pass",
+"name": "Kuari Pass",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "forts",
+"lat": 30.55,
+"lng": 79.62,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "Lord Curzon's trail with Nanda Devi views",
+"intro": "A trek through oak forest and meadows to a pass with wide views of Nanda Devi, Dronagiri and the Garhwal peaks.",
+"story": "",
+"todo": [
+"Camp in the meadows",
+"Reach the pass for sunrise"
+],
+"facts": [],
+"tips": [
+"Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jan to Feb, Apr to Jun, Sep to Oct",
+"dur": "5 to 6 days",
+"diff": "Moderate",
+"city": "Nainital",
+"cityKm": 130,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "220222012211",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "roopkund",
+"name": "Roopkund",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "forts",
+"lat": 30.262,
+"lng": 79.731,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "The mystery lake of skeletons",
+"intro": "A high glacial lake known for the human skeletons found around it, reached via the meadows of Ali and Bedni Bugyal.",
+"story": "",
+"todo": [
+"Camp at Bedni Bugyal",
+"Check current access rules"
+],
+"facts": [
+"Hundreds of old human skeletons have been found at the lake."
+],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Access near the lake has been restricted at times; check the current rules."
+],
+"season": "May to Jun, Sep to Oct",
+"dur": "7 to 8 days",
+"diff": "Hard",
+"city": "Nainital",
+"cityKm": 100,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000022012210",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What is Roopkund known for?",
+"o": [
+"Ancient human skeletons",
+"Hot springs",
+"A floating island"
+],
+"a": 0
+}
+},
+{
+"id": "auli",
+"name": "Auli",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "hills",
+"lat": 30.53,
+"lng": 79.57,
+"interests": [
+"mountains",
+"adventure",
+"family"
+],
+"tagline": "India's ski slopes facing Nanda Devi",
+"intro": "A ski resort above Joshimath with a ropeway, an artificial lake and views of Nanda Devi.",
+"story": "",
+"todo": [
+"Ski in winter",
+"Ride the ropeway from Joshimath when operating",
+"Walk to Gorson Bugyal"
+],
+"facts": [],
+"tips": [
+"Ropeway operation varies; check before going."
+],
+"season": "Jan to May, Sep to Nov",
+"dur": "2 days",
+"diff": "",
+"city": "Nainital",
+"cityKm": 127,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222220012221",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "vasudhara",
+"name": "Vasudhara Falls",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "nature",
+"lat": 30.77,
+"lng": 79.5,
+"interests": [
+"nature",
+"mountains",
+"spirituality"
+],
+"tagline": "A tall waterfall beyond Mana",
+"intro": "A waterfall dropping from a high cliff beyond Mana village near Badrinath.",
+"story": "",
+"todo": [
+"Walk from Mana village"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell."
+],
+"season": "May to Jun, Sep to Oct",
+"dur": "Half a day",
+"diff": "Moderate",
+"city": "Dehradun",
+"cityKm": 149,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000022112210",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "badrinath",
+"name": "Badrinath",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "spiritual",
+"lat": 30.744,
+"lng": 79.493,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "One of the Char Dham, below Neelkanth peak",
+"intro": "A temple to Vishnu on the Alaknanda river, one of the Char Dham, with Mana village and hot springs nearby.",
+"story": "",
+"todo": [
+"Visit the temple and Tapt Kund",
+"Walk to Mana village"
+],
+"facts": [],
+"tips": [
+"Char Dham registration is required; temples open around April–May and close around Diwali."
+],
+"season": "May to Jun, Sep to Oct",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 148,
+"imgs": [
+{
+"f": "Badrinath_Temple_(front_view).JPG",
+"p": "2/27/Badrinath_Temple_(front_view).JPG",
+"by": "Neilsatyam",
+"w": 4608,
+"h": 3072
+},
+{
+"f": "Badrinath_Temple_,_Uttarakhand.jpg",
+"p": "f/f9/Badrinath_Temple_,_Uttarakhand.jpg",
+"by": "Anubha khare",
+"w": 4000,
+"h": 3000
+}
+],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Badrinath_Temple_(front_view).JPG",
+"p": "2/27/Badrinath_Temple_(front_view).JPG",
+"by": "Neilsatyam",
+"w": 4608,
+"h": 3072
+},
+"months": "000022112210",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Badrinath is dedicated to...",
+"o": [
+"Vishnu",
+"Shiva",
+"Ganga"
+],
+"a": 0
+}
+},
+{
+"id": "joshimath",
+"name": "Joshimath",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "spiritual",
+"lat": 30.555,
+"lng": 79.565,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "Gateway to Badrinath and Auli",
+"intro": "A town above the Alaknanda, base for Badrinath and Auli and home to one of Adi Shankaracharya's maths.",
+"story": "",
+"todo": [
+"See the Jyotirmath",
+"Ride towards Auli"
+],
+"facts": [],
+"tips": [
+"Parts of town have been affected by land subsidence; follow local advice."
+],
+"season": "Sep to May",
+"dur": "1 day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 130,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gopeshwar",
+"name": "Gopeshwar",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "spiritual",
+"lat": 30.41,
+"lng": 79.32,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "An old Shiva temple with a trident",
+"intro": "Chamoli's district town with the old Gopinath temple and its ancient metal trident.",
+"story": "",
+"todo": [
+"See the Gopinath temple and trident"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Nainital",
+"cityKm": 114,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nanda-devi-np",
+"name": "Nanda Devi National Park",
+"state": "Uttarakhand",
+"district": "Chamoli",
+"category": "wildlife",
+"lat": 30.42,
+"lng": 79.85,
+"interests": [
+"nature",
+"mountains"
+],
+"tagline": "A UNESCO sanctuary around India's second-highest peak",
+"intro": "A protected basin around Nanda Devi, listed by UNESCO, with the inner sanctuary closed to visitors.",
+"story": "",
+"todo": [
+"See it from viewpoints and permitted treks"
+],
+"facts": [
+"Part of a UNESCO World Heritage Site."
+],
+"tips": [
+"The core is closed to visitors."
+],
+"season": "Jul to Sep",
+"dur": "",
+"diff": "",
+"city": "Nainital",
+"cityKm": 121,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000011222100",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kedarnath",
+"name": "Kedarnath",
+"state": "Uttarakhand",
+"district": "Rudraprayag",
+"category": "spiritual",
+"lat": 30.735,
+"lng": 79.067,
+"interests": [
+"spirituality",
+"mountains",
+"adventure"
+],
+"tagline": "A Jyotirlinga high in the Himalaya",
+"intro": "A Shiva temple at about 3,580 m, one of the Char Dham and a Jyotirlinga, reached by a 16 km trek from Gaurikund.",
+"story": "",
+"todo": [
+"Walk up from Gaurikund",
+"Attend evening aarti",
+"See Bhairavnath temple above"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Char Dham registration is required; temples open around April–May and close around Diwali."
+],
+"season": "May to Jun, Sep to Oct",
+"dur": "2 days",
+"diff": "Moderate",
+"city": "Dehradun",
+"cityKm": 109,
+"imgs": [
+{
+"f": "Kedarnath_Temple.jpg",
+"p": "3/30/Kedarnath_Temple.jpg",
+"by": "Shaq774",
+"w": 3072,
+"h": 2048
+},
+{
+"f": "Kedarnath_Temple_in_Rainy_season.jpg",
+"p": "5/56/Kedarnath_Temple_in_Rainy_season.jpg",
+"by": "Shivam Kumar 766",
+"w": 4073,
+"h": 3165
+}
+],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Kedarnath_Temple.jpg",
+"p": "3/30/Kedarnath_Temple.jpg",
+"by": "Shaq774",
+"w": 3072,
+"h": 2048
+},
+"months": "000022112210",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Gaurikund",
+"up": "About 6 to 8 hours up",
+"water": "Food and water along the route."
+},
+"quiz": {
+"q": "How do most pilgrims reach Kedarnath?",
+"o": [
+"A trek from Gaurikund",
+"A train",
+"A boat"
+],
+"a": 0
+}
+},
+{
+"id": "chopta",
+"name": "Chopta, Tungnath and Chandrashila",
+"state": "Uttarakhand",
+"district": "Rudraprayag",
+"category": "forts",
+"lat": 30.487,
+"lng": 79.216,
+"interests": [
+"mountains",
+"spirituality",
+"adventure"
+],
+"tagline": "The highest Shiva temple and a summit view",
+"intro": "Meadows at Chopta lead to Tungnath, the highest Shiva temple in the world, and on to Chandrashila summit.",
+"story": "",
+"todo": [
+"Walk to Tungnath",
+"Climb Chandrashila for sunrise"
+],
+"facts": [
+"Tungnath is often called the highest Shiva temple in the world."
+],
+"tips": [
+"Tungnath temple closes in winter; the trail may be snowbound."
+],
+"season": "Apr to May, Sep to Nov",
+"dur": "1 to 2 days",
+"diff": "Easy to moderate",
+"city": "Dehradun",
+"cityKm": 115,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Chopta",
+"up": "About 2 hours to Tungnath",
+"water": "Little water on the trail."
+},
+"quiz": {
+"q": "What is Tungnath famous for?",
+"o": [
+"The highest Shiva temple",
+"A floating island",
+"A ski slope"
+],
+"a": 0
+}
+},
+{
+"id": "deoria-tal",
+"name": "Deoria Tal",
+"state": "Uttarakhand",
+"district": "Rudraprayag",
+"category": "nature",
+"lat": 30.522,
+"lng": 79.131,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "A lake that mirrors Chaukhamba",
+"intro": "A lake above Sari village that reflects the Chaukhamba peaks on still mornings.",
+"story": "",
+"todo": [
+"Camp near the lake where allowed",
+"See the reflection at dawn"
+],
+"facts": [],
+"tips": [],
+"season": "Apr to May, Sep to Nov",
+"dur": "1 day",
+"diff": "Easy",
+"city": "Dehradun",
+"cityKm": 108,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Sari village",
+"up": "About 1.5 hours up",
+"water": "Carry water."
+},
+"quiz": null
+},
+{
+"id": "ukhimath",
+"name": "Ukhimath",
+"state": "Uttarakhand",
+"district": "Rudraprayag",
+"category": "spiritual",
+"lat": 30.517,
+"lng": 79.095,
+"interests": [
+"spirituality"
+],
+"tagline": "Kedarnath's winter home",
+"intro": "A town where the deities of Kedarnath and Madhyamaheshwar are worshipped in winter.",
+"story": "",
+"todo": [
+"Visit the Omkareshwar temple"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 104,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kartik-swami",
+"name": "Kartik Swami",
+"state": "Uttarakhand",
+"district": "Rudraprayag",
+"category": "spiritual",
+"lat": 30.37,
+"lng": 79.03,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "A ridge-top temple with a 360-degree view",
+"intro": "A temple to Kartikeya on a sharp ridge with views of a long chain of peaks.",
+"story": "",
+"todo": [
+"Walk up from Kanakchauri",
+"Watch sunrise over the peaks"
+],
+"facts": [],
+"tips": [],
+"season": "Apr to May, Sep to Nov",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Haridwar",
+"cityKm": 96,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kedarnath-wls",
+"name": "Kedarnath Wildlife Sanctuary",
+"state": "Uttarakhand",
+"district": "Rudraprayag",
+"category": "wildlife",
+"lat": 30.5,
+"lng": 79.2,
+"interests": [
+"nature",
+"mountains"
+],
+"tagline": "Musk deer and Himalayan monal",
+"intro": "A large sanctuary around Chopta and Kedarnath, home to the musk deer and the monal, Uttarakhand's state bird.",
+"story": "",
+"todo": [
+"Look for monal around Chopta"
+],
+"facts": [],
+"tips": [],
+"season": "Apr to May, Sep to Nov",
+"dur": "",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 114,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "111220012221",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "munsiyari",
+"name": "Munsiyari",
+"state": "Uttarakhand",
+"district": "Pithoragarh",
+"category": "hills",
+"lat": 30.067,
+"lng": 80.238,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "Facing the Panchachuli peaks",
+"intro": "A remote hill town opposite the five Panchachuli peaks, base for Khaliya top and Milam glacier treks.",
+"story": "",
+"todo": [
+"Walk up to Khaliya Top",
+"Visit the tribal heritage museum"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 to 3 days",
+"diff": "",
+"city": "Nainital",
+"cityKm": 107,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kafni",
+"name": "Kafni Glacier",
+"state": "Uttarakhand",
+"district": "Pithoragarh",
+"category": "forts",
+"lat": 30.23,
+"lng": 80.0,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A quieter glacier near Pindari",
+"intro": "A trek branching off the Pindari route at Dwali to the Kafni glacier below Nanda Kot.",
+"story": "",
+"todo": [
+"Combine with the Pindari trek"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Sep",
+"dur": "5 to 7 days",
+"diff": "Moderate",
+"city": "Nainital",
+"cityKm": 107,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "birthi",
+"name": "Birthi Falls",
+"state": "Uttarakhand",
+"district": "Pithoragarh",
+"category": "nature",
+"lat": 30.0,
+"lng": 80.17,
+"interests": [
+"nature",
+"roadtrips"
+],
+"tagline": "A tall waterfall on the Munsiyari road",
+"intro": "A high waterfall right beside the road to Munsiyari.",
+"story": "",
+"todo": [
+"Stop on the drive to Munsiyari"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Mar",
+"dur": "1 hour",
+"diff": "",
+"city": "Nainital",
+"cityKm": 97,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222110012222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "askot",
+"name": "Askot Wildlife Sanctuary",
+"state": "Uttarakhand",
+"district": "Pithoragarh",
+"category": "wildlife",
+"lat": 29.77,
+"lng": 80.33,
+"interests": [
+"nature"
+],
+"tagline": "Forests along the Kali river border",
+"intro": "A sanctuary along the Nepal border protecting musk deer and Himalayan forests.",
+"story": "",
+"todo": [
+"Walk the forest trails with a guide"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "",
+"diff": "",
+"city": "Nainital",
+"cityKm": 95,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "pithoragarh-fort",
+"name": "Pithoragarh Fort",
+"state": "Uttarakhand",
+"district": "Pithoragarh",
+"category": "heritage",
+"lat": 29.583,
+"lng": 80.218,
+"interests": [
+"heritage"
+],
+"tagline": "A Gorkha-era fort above the town",
+"intro": "A fort on a hill above Pithoragarh town built in the Gorkha period.",
+"story": "",
+"todo": [
+"Walk up for views of the Soar valley"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Nainital",
+"cityKm": 77,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "pindari",
+"name": "Pindari Glacier",
+"state": "Uttarakhand",
+"district": "Bageshwar",
+"category": "forts",
+"lat": 30.25,
+"lng": 79.99,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A classic glacier trek in Kumaon",
+"intro": "A long-established trek through forest and villages to the Pindari glacier below Nanda Devi East.",
+"story": "",
+"todo": [
+"Stay in village rest houses",
+"Reach Zero Point below the glacier"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Sep",
+"dur": "6 to 7 days",
+"diff": "Moderate",
+"city": "Nainital",
+"cityKm": 109,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"trek": {
+"base": "Kharkiya / Loharkhet",
+"up": "About 3 days in",
+"water": "Streams on the way."
+},
+"quiz": null
+},
+{
+"id": "sunderdhunga",
+"name": "Sunderdhunga",
+"state": "Uttarakhand",
+"district": "Bageshwar",
+"category": "forts",
+"lat": 30.2,
+"lng": 79.92,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "The valley of beautiful stones",
+"intro": "A remote trek to the Sunderdhunga glacier and Sukhram cave below Maiktoli.",
+"story": "",
+"todo": [
+"Trek with an experienced team"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Sep",
+"dur": "7 to 8 days",
+"diff": "Hard",
+"city": "Nainital",
+"cityKm": 100,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kausani",
+"name": "Kausani",
+"state": "Uttarakhand",
+"district": "Bageshwar",
+"category": "hills",
+"lat": 29.843,
+"lng": 79.6,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "A 300-km view of the Himalaya",
+"intro": "A hill village famous for wide views of the Trishul, Nanda Devi and Panchachuli peaks, with tea gardens and Gandhi's ashram.",
+"story": "",
+"todo": [
+"Watch sunrise on the peaks",
+"Visit Anasakti Ashram",
+"Walk through the tea estate"
+],
+"facts": [
+"Gandhi stayed at Kausani in 1929."
+],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nainital",
+"cityKm": 52,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bagnath",
+"name": "Bagnath Temple",
+"state": "Uttarakhand",
+"district": "Bageshwar",
+"category": "spiritual",
+"lat": 29.837,
+"lng": 79.771,
+"interests": [
+"spirituality",
+"heritage"
+],
+"tagline": "A Shiva temple at a river meeting",
+"intro": "A Shiva temple at the confluence of the Saryu and Gomti rivers in Bageshwar town.",
+"story": "",
+"todo": [
+"Visit during the Uttarayani fair"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Nainital",
+"cityKm": 58,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [
+{
+"n": "Uttarayani fair",
+"w": "January"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "baijnath-uk",
+"name": "Baijnath Temples",
+"state": "Uttarakhand",
+"district": "Bageshwar",
+"category": "heritage",
+"lat": 29.91,
+"lng": 79.62,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "Katyuri-era stone temples by the river",
+"intro": "A group of old stone temples built by the Katyuri kings beside the Gomti river.",
+"story": "",
+"todo": [
+"See the Parvati image in the main temple"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Nainital",
+"cityKm": 60,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "binsar",
+"name": "Binsar Wildlife Sanctuary",
+"state": "Uttarakhand",
+"district": "Almora",
+"category": "wildlife",
+"lat": 29.7,
+"lng": 79.75,
+"interests": [
+"nature",
+"mountains"
+],
+"tagline": "Oak forests and a Zero Point view",
+"intro": "A forested sanctuary on a ridge north of Almora with birdlife and a viewpoint over a long arc of peaks.",
+"story": "",
+"todo": [
+"Walk to Zero Point",
+"Look for birds in the oak forest"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "Easy",
+"city": "Nainital",
+"cityKm": 45,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "jageshwar",
+"name": "Jageshwar Temples",
+"state": "Uttarakhand",
+"district": "Almora",
+"category": "heritage",
+"lat": 29.637,
+"lng": 79.854,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "Over 100 stone temples in a deodar valley",
+"intro": "A cluster of more than a hundred old stone temples in a deodar forest, among the most important Shiva sites of Kumaon.",
+"story": "",
+"todo": [
+"Walk through the main complex",
+"Visit the site museum"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Nainital",
+"cityKm": 47,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [
+{
+"n": "Jageshwar Monsoon Festival",
+"w": "July–August"
+}
+],
+"spots": [],
+"quiz": {
+"q": "How many temples are in the Jageshwar group?",
+"o": [
+"More than a hundred",
+"Three",
+"Twelve"
+],
+"a": 0
+}
+},
+{
+"id": "katarmal",
+"name": "Katarmal Sun Temple",
+"state": "Uttarakhand",
+"district": "Almora",
+"category": "heritage",
+"lat": 29.639,
+"lng": 79.622,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "A rare sun temple in the hills",
+"intro": "A 9th-century sun temple complex on a hill near Almora.",
+"story": "",
+"todo": [
+"Walk up from the road"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 to 2 hours",
+"diff": "Easy",
+"city": "Nainital",
+"cityKm": 32,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kasar-devi",
+"name": "Kasar Devi",
+"state": "Uttarakhand",
+"district": "Almora",
+"category": "spiritual",
+"lat": 29.625,
+"lng": 79.664,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "A ridge of temples, cafés and writers",
+"intro": "A ridge above Almora with the Kasar Devi temple and a long history of artists and seekers, plus cafés and homestays.",
+"story": "",
+"todo": [
+"Visit the temple on the ridge",
+"Watch sunset over the hills"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 33,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "gbpant-museum",
+"name": "Govind Ballabh Pant Museum",
+"state": "Uttarakhand",
+"district": "Almora",
+"category": "museums",
+"lat": 29.597,
+"lng": 79.659,
+"interests": [
+"heritage"
+],
+"tagline": "Kumaoni history in Almora",
+"intro": "A museum in Almora with archaeology, sculpture and Kumaoni culture.",
+"story": "",
+"todo": [
+"See the Kumaoni art and sculpture"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 hour",
+"diff": "",
+"city": "Nainital",
+"cityKm": 30,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "nainital",
+"name": "Nainital and Naini Lake",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "hills",
+"lat": 29.3919,
+"lng": 79.4542,
+"interests": [
+"mountains",
+"family",
+"nature"
+],
+"tagline": "A lake town ringed by hills",
+"intro": "A busy hill town around a pear-shaped lake, with boating, the Mall Road and walks to viewpoints.",
+"story": "",
+"todo": [
+"Boat on Naini Lake",
+"Walk the Mall",
+"Visit the Naina Devi temple"
+],
+"facts": [],
+"tips": [
+"Very crowded in peak season."
+],
+"season": "Sep to May",
+"dur": "2 to 3 days",
+"diff": "",
+"city": "Nainital",
+"cityKm": 0,
+"imgs": [
+{
+"f": "Naini_lake,_nainital.jpg",
+"p": "1/19/Naini_lake,_nainital.jpg",
+"by": "Visha tyagi",
+"w": 4608,
+"h": 2592
+},
+{
+"f": "Naini_Lake_Nainital.jpg",
+"p": "f/fd/Naini_Lake_Nainital.jpg",
+"by": "Nickk Bisht",
+"w": 2592,
+"h": 1944
+}
+],
+"inCity": true,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Naini_lake,_nainital.jpg",
+"p": "1/19/Naini_lake,_nainital.jpg",
+"by": "Visha tyagi",
+"w": 4608,
+"h": 2592
+},
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "naina-peak",
+"name": "Naina Peak",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "forts",
+"lat": 29.399,
+"lng": 79.448,
+"interests": [
+"mountains"
+],
+"tagline": "The highest point above Nainital",
+"intro": "A short hike to the highest point above Nainital with views of the lake and the high peaks.",
+"story": "",
+"todo": [
+"Hike up in the morning"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Nainital",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tiffin-top",
+"name": "Tiffin Top",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "nature",
+"lat": 29.38,
+"lng": 79.442,
+"interests": [
+"mountains",
+"family"
+],
+"tagline": "A picnic viewpoint above the lake",
+"intro": "A viewpoint on Ayarpatta hill above Nainital, reached on foot or on horseback.",
+"story": "",
+"todo": [
+"Walk or ride up"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 to 3 hours",
+"diff": "Easy",
+"city": "Nainital",
+"cityKm": 2,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "pangot",
+"name": "Pangot",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "wildlife",
+"lat": 29.417,
+"lng": 79.417,
+"interests": [
+"nature"
+],
+"tagline": "A birding village above Nainital",
+"intro": "A small village in oak forest known for birdwatching, near Kilbury.",
+"story": "",
+"todo": [
+"Go birding at dawn"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Nainital",
+"cityKm": 5,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kilbury",
+"name": "Kilbury",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "nature",
+"lat": 29.428,
+"lng": 79.43,
+"interests": [
+"nature"
+],
+"tagline": "Quiet forest walks near Pangot",
+"intro": "A forested area near Pangot with trails and birdlife.",
+"story": "",
+"todo": [
+"Walk the forest trails"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 5,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "bhimtal",
+"name": "Bhimtal",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "nature",
+"lat": 29.346,
+"lng": 79.561,
+"interests": [
+"nature",
+"family"
+],
+"tagline": "A quieter lake with an island café",
+"intro": "A large lake near Nainital with an island in the middle and boating.",
+"story": "",
+"todo": [
+"Boat out to the island"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 12,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "sattal",
+"name": "Sattal",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "nature",
+"lat": 29.352,
+"lng": 79.53,
+"interests": [
+"nature"
+],
+"tagline": "Seven connected lakes in the forest",
+"intro": "A group of small connected lakes in oak and pine forest, good for birding and kayaking.",
+"story": "",
+"todo": [
+"Kayak on the lakes",
+"Go birding"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 9,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "naukuchiatal",
+"name": "Naukuchiatal",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "nature",
+"lat": 29.33,
+"lng": 79.59,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "The nine-cornered lake",
+"intro": "A quiet lake with nine corners, known for paragliding and boating.",
+"story": "",
+"todo": [
+"Try paragliding when operating"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 15,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "raj-bhawan-nainital",
+"name": "Raj Bhawan, Nainital",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "heritage",
+"lat": 29.383,
+"lng": 79.45,
+"interests": [
+"heritage"
+],
+"tagline": "A Gothic governor's house in the hills",
+"intro": "A Victorian Gothic building that is the Governor's summer residence, with gardens and a golf course.",
+"story": "",
+"todo": [
+"Book a guided tour"
+],
+"facts": [],
+"tips": [
+"Visits need prior booking."
+],
+"season": "Sep to May",
+"dur": "1 to 2 hours",
+"diff": "",
+"city": "Nainital",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "corbett",
+"name": "Jim Corbett National Park",
+"state": "Uttarakhand",
+"district": "Nainital",
+"category": "wildlife",
+"lat": 29.53,
+"lng": 78.775,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "India's first national park",
+"intro": "India's oldest national park, known for tigers, elephants and the Ramganga river, explored by jeep safari.",
+"story": "Established in 1936 as Hailey National Park, it was renamed after Jim Corbett.",
+"todo": [
+"Book a jeep safari in Dhikala or Bijrani",
+"Visit the Corbett Museum at Kaladhungi"
+],
+"facts": [
+"It was India's first national park."
+],
+"tips": [
+"Most zones close in the monsoon; book safaris early."
+],
+"season": "Dec to May",
+"dur": "2 to 3 days",
+"diff": "",
+"city": "Nainital",
+"cityKm": 68,
+"imgs": [],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": null,
+"months": "222221000012",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "What was Corbett originally called?",
+"o": [
+"Hailey National Park",
+"Ramganga Park",
+"Kumaon Park"
+],
+"a": 0
+}
+},
+{
+"id": "surkanda",
+"name": "Surkanda Devi",
+"state": "Uttarakhand",
+"district": "Tehri Garhwal",
+"category": "spiritual",
+"lat": 30.41,
+"lng": 78.29,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "A hilltop goddess temple near Dhanaulti",
+"intro": "A goddess temple on a high hill reached by a short walk or ropeway, with wide views.",
+"story": "",
+"todo": [
+"Walk or ride the ropeway up"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 hours",
+"diff": "Easy",
+"city": "Dehradun",
+"cityKm": 27,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "khatling",
+"name": "Khatling Glacier",
+"state": "Uttarakhand",
+"district": "Tehri Garhwal",
+"category": "forts",
+"lat": 30.8,
+"lng": 78.9,
+"interests": [
+"mountains",
+"adventure"
+],
+"tagline": "A long trek to a remote glacier",
+"intro": "A long trek through villages and meadows to the Khatling glacier.",
+"story": "",
+"todo": [
+"Trek with an experienced team"
+],
+"facts": [],
+"tips": [
+"High altitude: rest a day to acclimatise and turn back if you feel unwell. Go with a registered operator or local guide; weather turns quickly."
+],
+"season": "Jun to Sep",
+"dur": "7 to 9 days",
+"diff": "Hard",
+"city": "Dehradun",
+"cityKm": 99,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "000002222100",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tehri-lake",
+"name": "Tehri Lake",
+"state": "Uttarakhand",
+"district": "Tehri Garhwal",
+"category": "family",
+"lat": 30.38,
+"lng": 78.43,
+"interests": [
+"adventure",
+"nature"
+],
+"tagline": "Water sports on a huge reservoir",
+"intro": "A large reservoir behind the Tehri dam with jet skis, kayaking, boating and lakeside stays.",
+"story": "",
+"todo": [
+"Try kayaking or a boat ride",
+"Stay in a lakeside camp"
+],
+"facts": [],
+"tips": [
+"Use authorised operators."
+],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 39,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221012222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "dhanaulti",
+"name": "Dhanaulti",
+"state": "Uttarakhand",
+"district": "Tehri Garhwal",
+"category": "hills",
+"lat": 30.425,
+"lng": 78.243,
+"interests": [
+"mountains",
+"family"
+],
+"tagline": "Deodar forests near Mussoorie",
+"intro": "A quiet hill spot with deodar forests and eco parks, often snowy in winter.",
+"story": "",
+"todo": [
+"Walk the eco parks"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 day",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 24,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "kanatal",
+"name": "Kanatal",
+"state": "Uttarakhand",
+"district": "Tehri Garhwal",
+"category": "luxury",
+"lat": 30.414,
+"lng": 78.353,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "Resorts and camps on a ridge",
+"intro": "A ridge with luxury resorts, camps and orchards between Dhanaulti and Chamba.",
+"story": "",
+"todo": [
+"Stay at a ridge resort"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Dehradun",
+"cityKm": 33,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "neelkanth",
+"name": "Neelkanth Mahadev Temple",
+"state": "Uttarakhand",
+"district": "Tehri Garhwal",
+"category": "spiritual",
+"lat": 30.08,
+"lng": 78.34,
+"interests": [
+"spirituality"
+],
+"tagline": "The Shiva temple above Rishikesh",
+"intro": "A Shiva temple in the forest above Rishikesh, where Shiva is said to have drunk the poison from the churning of the ocean.",
+"story": "",
+"todo": [
+"Drive or walk from Rishikesh"
+],
+"facts": [],
+"tips": [
+"Very crowded during Shravan."
+],
+"season": "Sep to Apr",
+"dur": "Half a day",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 23,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [
+{
+"n": "Shravan and Kanwar yatra",
+"w": "July–August"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "narendra-nagar",
+"name": "Narendra Nagar",
+"state": "Uttarakhand",
+"district": "Tehri Garhwal",
+"category": "luxury",
+"lat": 30.16,
+"lng": 78.29,
+"interests": [
+"spirituality",
+"mountains"
+],
+"tagline": "A maharaja's palace turned spa",
+"intro": "A town above Rishikesh with the old Tehri royal palace, now a luxury spa retreat.",
+"story": "",
+"todo": [
+"Stay at the spa retreat"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "2 to 3 days",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 27,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "lansdowne",
+"name": "Lansdowne",
+"state": "Uttarakhand",
+"district": "Pauri Garhwal",
+"category": "hills",
+"lat": 29.837,
+"lng": 78.683,
+"interests": [
+"mountains",
+"heritage",
+"family"
+],
+"tagline": "A quiet cantonment of the Garhwal Rifles",
+"intro": "A peaceful cantonment town with oak forests, an old church and the Garhwal Rifles museum.",
+"story": "",
+"todo": [
+"See the Darwan Singh museum",
+"Walk to Tip-n-Top"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 to 2 days",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 51,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "tara-kund",
+"name": "Tara Kund",
+"state": "Uttarakhand",
+"district": "Pauri Garhwal",
+"category": "nature",
+"lat": 29.87,
+"lng": 78.74,
+"interests": [
+"nature",
+"spirituality"
+],
+"tagline": "A small lake and temple near Lansdowne",
+"intro": "A small lake and temple on a hill near Lansdowne.",
+"story": "",
+"todo": [
+"Walk up to the lake"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "Half a day",
+"diff": "Easy",
+"city": "Haridwar",
+"cityKm": 56,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "khirsu",
+"name": "Khirsu",
+"state": "Uttarakhand",
+"district": "Pauri Garhwal",
+"category": "hills",
+"lat": 30.17,
+"lng": 78.87,
+"interests": [
+"mountains",
+"nature"
+],
+"tagline": "A sleepy village with peak views",
+"intro": "A quiet village of oak and deodar forests with apple orchards and Himalayan views.",
+"story": "",
+"todo": [
+"Walk in the orchards"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 day",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 72,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "222221112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "devalgarh",
+"name": "Devalgarh",
+"state": "Uttarakhand",
+"district": "Pauri Garhwal",
+"category": "heritage",
+"lat": 30.23,
+"lng": 78.81,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "The old Garhwal capital",
+"intro": "A village with old temples near Srinagar, once a capital of the Garhwal kings.",
+"story": "",
+"todo": [
+"See the Raj Rajeshwari temple"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "2 hours",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 70,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "devprayag",
+"name": "Devprayag",
+"state": "Uttarakhand",
+"district": "Pauri Garhwal",
+"category": "spiritual",
+"lat": 30.146,
+"lng": 78.598,
+"interests": [
+"spirituality",
+"nature"
+],
+"tagline": "Where the Ganga is born",
+"intro": "The confluence where the Alaknanda and Bhagirathi meet to form the Ganga.",
+"story": "",
+"todo": [
+"Walk down to the sangam",
+"See the Raghunath temple"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "2 hours",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 47,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Which two rivers meet at Devprayag?",
+"o": [
+"Alaknanda and Bhagirathi",
+"Yamuna and Tons",
+"Kali and Gori"
+],
+"a": 0
+}
+},
+{
+"id": "kandoliya",
+"name": "Kandoliya Temple",
+"state": "Uttarakhand",
+"district": "Pauri Garhwal",
+"category": "spiritual",
+"lat": 30.15,
+"lng": 78.78,
+"interests": [
+"spirituality"
+],
+"tagline": "A forest temple above Pauri",
+"intro": "A temple in oak and pine forest above Pauri town.",
+"story": "",
+"todo": [
+"Walk from Pauri"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 63,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "lohaghat",
+"name": "Lohaghat",
+"state": "Uttarakhand",
+"district": "Champawat",
+"category": "hills",
+"lat": 29.4,
+"lng": 80.09,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "A quiet town in eastern Kumaon",
+"intro": "A small hill town with rhododendron forests, a base for Abbott Mount and Mayawati.",
+"story": "",
+"todo": [
+"Walk in the forests in spring"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 62,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "abbott-mount",
+"name": "Abbott Mount",
+"state": "Uttarakhand",
+"district": "Champawat",
+"category": "hills",
+"lat": 29.42,
+"lng": 80.05,
+"interests": [
+"mountains",
+"heritage"
+],
+"tagline": "Old British cottages on a ridge",
+"intro": "A quiet ridge with colonial cottages, a church and peak views.",
+"story": "",
+"todo": [
+"Walk the ridge"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to May",
+"dur": "1 day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 58,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "mayawati",
+"name": "Mayawati Ashram (Advaita Ashrama)",
+"state": "Uttarakhand",
+"district": "Champawat",
+"category": "spiritual",
+"lat": 29.38,
+"lng": 80.07,
+"interests": [
+"spirituality"
+],
+"tagline": "A quiet Ramakrishna Mission ashram",
+"intro": "An ashram founded at Vivekananda's wish, in forest near Lohaghat.",
+"story": "",
+"todo": [
+"Visit quietly"
+],
+"facts": [],
+"tips": [
+"No ritual worship; keep silence."
+],
+"season": "Sep to May",
+"dur": "2 hours",
+"diff": "",
+"city": "Nainital",
+"cityKm": 60,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "baleshwar",
+"name": "Baleshwar Temple",
+"state": "Uttarakhand",
+"district": "Champawat",
+"category": "heritage",
+"lat": 29.335,
+"lng": 80.092,
+"interests": [
+"heritage",
+"spirituality"
+],
+"tagline": "Finely carved Chand-era temple",
+"intro": "A group of carved stone temples from the Chand dynasty in Champawat town.",
+"story": "",
+"todo": [
+"See the stone carving"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Nainital",
+"cityKm": 62,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "terai",
+"name": "Terai Trails and Wetlands",
+"state": "Uttarakhand",
+"district": "Udham Singh Nagar",
+"category": "nature",
+"lat": 28.98,
+"lng": 79.4,
+"interests": [
+"nature"
+],
+"tagline": "Birding in the Terai plains",
+"intro": "Wetlands and reservoirs in the Terai plains, good for winter birdwatching.",
+"story": "",
+"todo": [
+"Go birding in winter"
+],
+"facts": [],
+"tips": [],
+"season": "Nov to Mar",
+"dur": "Half a day",
+"diff": "",
+"city": "Nainital",
+"cityKm": 46,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": true,
+"img": null,
+"months": "222110000122",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "atariya",
+"name": "Atariya Temple",
+"state": "Uttarakhand",
+"district": "Udham Singh Nagar",
+"category": "spiritual",
+"lat": 28.99,
+"lng": 79.4,
+"interests": [
+"spirituality"
+],
+"tagline": "A local goddess temple in Rudrapur",
+"intro": "A goddess temple in Rudrapur with a big fair in spring.",
+"story": "",
+"todo": [
+"Visit during the fair"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "1 hour",
+"diff": "",
+"city": "Nainital",
+"cityKm": 45,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Bhatt ki churkani, black soybean curry",
+"Aloo ke gutke",
+"Bal mithai and singori sweets"
+],
+"fest": [
+{
+"n": "Atariya fair",
+"w": "March–April"
+}
+],
+"spots": [],
+"quiz": null
+},
+{
+"id": "har-ki-pauri",
+"name": "Har Ki Pauri",
+"state": "Uttarakhand",
+"district": "Haridwar",
+"category": "spiritual",
+"lat": 29.956,
+"lng": 78.17,
+"interests": [
+"spirituality"
+],
+"tagline": "The evening Ganga aarti",
+"intro": "The main ghat on the Ganga in Haridwar, famous for the evening aarti with lamps on the river.",
+"story": "",
+"todo": [
+"Watch the evening Ganga aarti",
+"Float a leaf lamp on the river"
+],
+"facts": [],
+"tips": [
+"Arrive early for aarti; mind your belongings."
+],
+"season": "Sep to Apr",
+"dur": "2 to 3 hours",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 1,
+"imgs": [
+{
+"f": "Har_Ki_Pauri_at_Haridwar,_India.jpg",
+"p": "3/3f/Har_Ki_Pauri_at_Haridwar,_India.jpg",
+"by": "Kanu 887",
+"w": 3264,
+"h": 1836
+},
+{
+"f": "Har_Ki_Pauri,_Haridwar.jpg",
+"p": "0/0a/Har_Ki_Pauri,_Haridwar.jpg",
+"by": "Livefree2013",
+"w": 5184,
+"h": 3456
+}
+],
+"inCity": true,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Har_Ki_Pauri_at_Haridwar,_India.jpg",
+"p": "3/3f/Har_Ki_Pauri_at_Haridwar,_India.jpg",
+"by": "Kanu 887",
+"w": 3264,
+"h": 1836
+},
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [
+{
+"n": "Kumbh Mela",
+"w": "Every 12 years"
+},
+{
+"n": "Kanwar yatra",
+"w": "July–August"
+}
+],
+"spots": [],
+"quiz": {
+"q": "What is Har Ki Pauri famous for?",
+"o": [
+"The evening Ganga aarti",
+"Rafting",
+"A fort"
+],
+"a": 0
+}
+},
+{
+"id": "mansa-devi",
+"name": "Mansa Devi Temple",
+"state": "Uttarakhand",
+"district": "Haridwar",
+"category": "spiritual",
+"lat": 29.959,
+"lng": 78.165,
+"interests": [
+"spirituality"
+],
+"tagline": "A hilltop goddess temple by ropeway",
+"intro": "A goddess temple on Bilwa hill above Haridwar, reached by ropeway or steps.",
+"story": "",
+"todo": [
+"Ride the ropeway up"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "2 hours",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 1,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "chandi-devi",
+"name": "Chandi Devi Temple",
+"state": "Uttarakhand",
+"district": "Haridwar",
+"category": "spiritual",
+"lat": 29.939,
+"lng": 78.183,
+"interests": [
+"spirituality"
+],
+"tagline": "A goddess temple across the Ganga",
+"intro": "A goddess temple on Neel hill across the river from Haridwar, reached by ropeway.",
+"story": "",
+"todo": [
+"Ride the ropeway up"
+],
+"facts": [],
+"tips": [],
+"season": "Sep to Apr",
+"dur": "2 hours",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 2,
+"imgs": [],
+"inCity": true,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222211112222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "rajaji",
+"name": "Rajaji National Park",
+"state": "Uttarakhand",
+"district": "Haridwar",
+"category": "wildlife",
+"lat": 30.05,
+"lng": 78.18,
+"interests": [
+"nature",
+"adventure"
+],
+"tagline": "Elephants in the Shivalik forests",
+"intro": "A forest park around Haridwar and Rishikesh known for elephants, leopards and birdlife.",
+"story": "",
+"todo": [
+"Take a jeep safari from Chilla"
+],
+"facts": [],
+"tips": [
+"Most zones close in the monsoon."
+],
+"season": "Dec to May",
+"dur": "1 day",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 12,
+"imgs": [],
+"inCity": false,
+"featured": false,
+"gem": false,
+"img": null,
+"months": "222221000012",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": null
+},
+{
+"id": "rishikesh",
+"name": "Rishikesh",
+"state": "Uttarakhand",
+"district": "Dehradun",
+"category": "spiritual",
+"lat": 30.1086,
+"lng": 78.2918,
+"interests": [
+"spirituality",
+"adventure"
+],
+"tagline": "Yoga, ashrams and Ganga rafting",
+"intro": "A riverside town of ashrams and yoga schools, with suspension bridges, evening aarti and white-water rafting.",
+"story": "",
+"todo": [
+"Cross Lakshman Jhula area on foot",
+"Raft from Shivpuri",
+"Watch aarti at Parmarth Niketan"
+],
+"facts": [
+"Rishikesh is often called the yoga capital of the world."
+],
+"tips": [
+"Rafting runs roughly September to June; use licensed operators."
+],
+"season": "Sep to May",
+"dur": "2 to 3 days",
+"diff": "",
+"city": "Haridwar",
+"cityKm": 22,
+"imgs": [
+{
+"f": "Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg",
+"p": "7/75/Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg",
+"by": "KaustubhNayyar",
+"w": 4608,
+"h": 2592
+},
+{
+"f": "Rishikesh,_Lakshman_Jhula.jpg",
+"p": "b/b6/Rishikesh,_Lakshman_Jhula.jpg",
+"by": "McKay Savage",
+"w": 2592,
+"h": 1944
+}
+],
+"inCity": false,
+"featured": true,
+"gem": false,
+"img": {
+"f": "Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg",
+"p": "7/75/Rishikesh-Lakshman_Jhula_by_Kaustubh_Nayyar.jpg",
+"by": "KaustubhNayyar",
+"w": 4608,
+"h": 2592
+},
+"months": "222221012222",
+"food": [
+"Kafuli, a spinach and fenugreek curry",
+"Chainsoo, roasted black gram dal",
+"Jhangora kheer, barnyard millet pudding"
+],
+"fest": [],
+"spots": [],
+"quiz": {
+"q": "Rishikesh is often called the capital of...",
+"o": [
+"Yoga",
+"Tea",
+"Skiing"
+],
+"a": 0
+}
 }
 ];
 export const JOURNEYS=[
@@ -14117,5 +23141,281 @@ export const JOURNEYS=[
 }
 ],
 "note": "Start early and carry water."
+},
+{
+"id": "hp-uk-beginner-treks",
+"title": "Himalayan beginner treks",
+"sub": "First Himalayan summits and meadows.",
+"stops": [
+{
+"id": "triund",
+"days": 1
+},
+{
+"id": "nag-tibba",
+"days": 2
+},
+{
+"id": "kedarkantha",
+"days": 5
+},
+{
+"id": "dayara",
+"days": 3
+},
+{
+"id": "chopta",
+"days": 2
+}
+],
+"note": "Go with a registered operator; winter treks need proper gear."
+},
+{
+"id": "hp-uk-monsoon-falls",
+"title": "Himalayan monsoon waterfalls",
+"sub": "Falls at their fullest in the rains.",
+"stops": [
+{
+"id": "jogini-falls",
+"days": 1
+},
+{
+"id": "bhagsu",
+"days": 1
+},
+{
+"id": "chadwick-falls",
+"days": 1
+},
+{
+"id": "tiger-falls",
+"days": 1
+},
+{
+"id": "birthi",
+"days": 1
+},
+{
+"id": "vasudhara",
+"days": 1
+}
+],
+"note": "Landslides close mountain roads in the monsoon; check before driving."
+},
+{
+"id": "alpine-lakes",
+"title": "High alpine lakes",
+"sub": "Glacial lakes of Himachal and Garhwal.",
+"stops": [
+{
+"id": "chandratal",
+"days": 1
+},
+{
+"id": "suraj-tal",
+"days": 1
+},
+{
+"id": "prashar-lake",
+"days": 1
+},
+{
+"id": "kareri-lake",
+"days": 2
+},
+{
+"id": "deoria-tal",
+"days": 1
+},
+{
+"id": "dodital",
+"days": 3
+}
+],
+"note": "Most are reachable only from June to October."
+},
+{
+"id": "himalayan-temple-trail",
+"title": "Himalayan temple trail",
+"sub": "Char Dham and the great hill temples.",
+"stops": [
+{
+"id": "har-ki-pauri",
+"days": 1
+},
+{
+"id": "rishikesh",
+"days": 1
+},
+{
+"id": "gangotri",
+"days": 2
+},
+{
+"id": "kedarnath",
+"days": 2
+},
+{
+"id": "badrinath",
+"days": 2
+},
+{
+"id": "jageshwar",
+"days": 1
+}
+],
+"note": "Char Dham temples open roughly May to November; register before travelling."
+},
+{
+"id": "luxury-mountains",
+"title": "Luxury mountain escapes",
+"sub": "Palaces, spas and ridge resorts.",
+"stops": [
+{
+"id": "chail",
+"days": 2
+},
+{
+"id": "mashobra",
+"days": 2
+},
+{
+"id": "old-manali",
+"days": 2
+},
+{
+"id": "narendra-nagar",
+"days": 2
+},
+{
+"id": "kanatal",
+"days": 1
+}
+],
+"note": "Book ahead for peak season and long weekends."
+},
+{
+"id": "family-hill-stations",
+"title": "Family hill stations",
+"sub": "Easy hill towns with plenty to do.",
+"stops": [
+{
+"id": "shimla",
+"days": 2
+},
+{
+"id": "kufri",
+"days": 1
+},
+{
+"id": "mussoorie",
+"days": 2
+},
+{
+"id": "nainital",
+"days": 2
+},
+{
+"id": "lansdowne",
+"days": 1
+}
+],
+"note": "Weekends and school holidays get very busy."
+},
+{
+"id": "himalayan-safaris",
+"title": "Himalayan wildlife safaris",
+"sub": "Tigers, elephants and high-altitude wildlife.",
+"stops": [
+{
+"id": "corbett",
+"days": 2
+},
+{
+"id": "rajaji",
+"days": 1
+},
+{
+"id": "ghnp",
+"days": 3
+},
+{
+"id": "pong-dam",
+"days": 1
+},
+{
+"id": "kibber",
+"days": 3
+}
+],
+"note": "Corbett and Rajaji close most zones in the monsoon."
+},
+{
+"id": "spiti-circuit",
+"title": "Scenic Spiti circuit",
+"sub": "Kinnaur and Spiti by road.",
+"stops": [
+{
+"id": "kalpa",
+"days": 1
+},
+{
+"id": "chitkul",
+"days": 1
+},
+{
+"id": "nako",
+"days": 1
+},
+{
+"id": "tabo",
+"days": 1
+},
+{
+"id": "kaza",
+"days": 2
+},
+{
+"id": "key",
+"days": 1
+},
+{
+"id": "chandratal",
+"days": 1
+},
+{
+"id": "manali",
+"days": 1
+}
+],
+"note": "The Kunzum road usually opens June to October; acclimatise slowly."
+},
+{
+"id": "winter-snow",
+"title": "Winter snow trips",
+"sub": "Snow play, skiing and winter treks.",
+"stops": [
+{
+"id": "solang",
+"days": 1
+},
+{
+"id": "narkanda",
+"days": 1
+},
+{
+"id": "auli",
+"days": 2
+},
+{
+"id": "kedarkantha",
+"days": 5
+},
+{
+"id": "dhanaulti",
+"days": 1
+}
+],
+"note": "Roads may close after heavy snowfall; carry chains or hire local taxis."
 }
 ];
