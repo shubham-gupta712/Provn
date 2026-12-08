@@ -893,3 +893,45 @@ body.lbon{overflow:hidden}
 .qbtn[aria-expanded=true] .chev{transform:rotate(180deg)}
 .qbtn.st{cursor:default}
 .mgrid{margin-top:8px}
+
+/* ---------- motion v1 (all native; every piece switches off under reduced motion) ---------- */
+/* 1 parallax: the destination photo drifts slower than the page (scroll-linked CSS, no JS) */
+.v-place .pd-hero{overflow:hidden}
+@supports (animation-timeline:scroll()){
+  .v-place .pd-hero .gal-s{animation:par linear both;animation-timeline:scroll(root);animation-range:0 400px}
+  @keyframes par{to{transform:translateY(130px)}}
+}
+/* 2 card photo -> destination hero */
+::view-transition-group(hero){animation-duration:380ms;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(hero),::view-transition-new(hero){height:100%;object-fit:cover;overflow:hidden}
+::view-transition-old(root),::view-transition-new(root){animation-duration:260ms}
+/* 4 carousel dots stretch smoothly */
+.gal-d i{transition:width 240ms var(--ease),background 240ms var(--ease)}
+/* 5 add to trip tick */
+.been.add.done{background:var(--olive);box-shadow:none}
+.been.add.done .i{animation:tick 320ms var(--ease) both}
+@keyframes tick{from{transform:scale(.4);opacity:0}60%{transform:scale(1.2);opacity:1}}
+/* 6 heart ring when saving */
+.save.on.pop:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--g);animation:ring 420ms ease-out both;pointer-events:none}
+@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(1.5);opacity:0}}
+/* 7 bottom-bar indicator slides */
+#nav a.on:before{display:none}
+#nav .glass{display:block;top:2px;bottom:auto;left:0;width:28px;height:3px;border-radius:2px;background:var(--g);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;animation:none!important;transition:transform 240ms var(--ease),opacity 150ms}
+/* 10 journey route draws stop to stop */
+.view.enter .tl .leg{animation:draw 420ms var(--ease) both;animation-delay:calc(var(--i,1) * 140ms + 150ms)}
+@keyframes draw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+/* 11 tips skeleton */
+.skl{display:grid;gap:8px;padding:14px;margin-bottom:10px;border-radius:14px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line)}
+.skl i{height:12px;border-radius:6px;background:linear-gradient(110deg,var(--pale) 30%,#F7EFE2 50%,var(--pale) 70%) 0 0/250% 100%;animation:shimmer 1.2s linear infinite}
+.skl i+i{width:60%}
+/* 12 toast icon, error shake; form shake */
+#toast .ti{flex:none;width:18px;height:18px;color:#BFE3A3}
+#toast.bad .ti{color:#FFC9B3}
+#toast.bad.in{animation:shake 320ms ease both}
+.shake{animation:shake 320ms ease both}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){
+  .v-place .pd-hero .gal-s,.been.add.done .i,.save.on.pop:after,.view.enter .tl .leg,.skl i,#toast.bad.in,.shake{animation:none}
+  #nav .glass{transition:opacity 150ms}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
+}

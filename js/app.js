@@ -78,6 +78,8 @@ const byOf = img => img.by || (img.url ? '' : 'Wikimedia Commons contributor');
 const creditLink = img => img.url ? esc(img.by || 'goIRL') : `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img.f)}" target="_blank" rel="noopener">${esc(byOf(img))}</a>`;
 const credits = imgs => imgs && imgs.length ? `<p class="credit">Photos: ${imgs.map(creditLink).join(', ')}${imgs.some(i => !i.url) ? ' / Wikimedia Commons (free licences; tap a name for details)' : ''}</p>` : '';
 document.addEventListener('error', e => { const f = e.target.closest && e.target.closest('figure.ph'); if (e.target.tagName === 'IMG' && f) f.classList.add('err'); }, true);
+/* a form the browser refuses (empty required field) gives a short shake */
+document.addEventListener('invalid', e => { const f = e.target.form; if (!f || reduce()) return; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); }, true);
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.classList.contains('art')) e.target.style.visibility = 'hidden'; }, true); /* tile photo failed: show the tile colour, not a broken icon */
 document.addEventListener('load', e => { const f = e.target.closest && e.target.closest('figure.ph'); if (e.target.tagName === 'IMG' && f) f.classList.add('ok'); }, true);
 
@@ -89,8 +91,9 @@ const gmaps = list => `https://www.google.com/maps/dir/${list.map(p => `${p.lat}
 /* ---------- toast & sheet ---------- */
 let toastT;
 function toast(msg, action) {
-  const t = $('#toast'); t.innerHTML = `<span>${esc(msg)}</span>${action ? `<a href="${action.href}">${esc(action.label)}</a>` : ''}`;
-  t.hidden = false; t.classList.remove('in'); void t.offsetWidth; t.classList.add('in');
+  const t = $('#toast'), bad = /could not|couldn|failed|cancel|try again|error/i.test(msg);
+  t.innerHTML = `${icon(bad ? 'info' : 'check', 'ti')}<span>${esc(msg)}</span>${action ? `<a href="${action.href}">${esc(action.label)}</a>` : ''}`;
+  t.hidden = false; t.classList.remove('in', 'bad'); void t.offsetWidth; t.classList.add('in'); t.classList.toggle('bad', bad);
   clearTimeout(toastT); toastT = setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.hidden = true, 200); }, 3200);
 }
 let sheetReturn = null;
@@ -351,7 +354,7 @@ V.place = (q, id) => {
       ${inJ.length ? `<h2 class="h3">Part of these journeys</h2><div class="rail jr">${inJ.map(journeyCard).join('')}</div>` : ''}`)}
     ${pan('quiz', `<p class="lede sm first">Three quick questions. Get all three right to earn the ${esc(d.name)} badge.</p><div id="quizB">${quizHTML(d)}</div>
       ${d.facts.length ? `<h2 class="h3">Did you know?</h2><div class="rail factr">${d.facts.map((f, i) => `<div class="fact f${i % 3}"><span>Fact ${i + 1}</span><p>${esc(f)}</p></div>`).join('')}</div>` : ''}`)}
-    ${pan('tips', `<p class="lede sm first">Tips from people who have been. New tips appear after a quick check by the goIRL team.</p><div id="tipsL"><p class="fine l">Loading tips…</p></div>
+    ${pan('tips', `<p class="lede sm first">Tips from people who have been. New tips appear after a quick check by the goIRL team.</p><div id="tipsL" aria-busy="true"><p class="sr">Loading tips…</p>${'<div class="skl"><i></i><i></i></div>'.repeat(2)}</div>
       ${ME ? `<form class="tipf" data-tipf="${d.id}"><textarea name="t" rows="3" maxlength="280" placeholder="Share a useful tip: best time, a hidden spot, what to carry…" required></textarea><button class="btn sm" type="submit">Send tip</button></form>` : ''}`)}
   </div></article>`;
 };
@@ -363,9 +366,9 @@ V.place.after = (q, id) => {
 const TIPS = {};
 function loadTips(id) {
   const box = $('#tipsL'); if (!box) return;
-  const show = list => { if (parse().id !== id || !$('#tipsL')) return; $('#tipsL').innerHTML = list.length ? list.map(t => `<div class="tip-c${t.status !== 'approved' ? ' pend' : ''}"><p>${esc(t.text)}</p><small>${esc(t.name || 'A traveller')}${t.status !== 'approved' ? ' · waiting for review' : ''}</small></div>`).join('') : '<p class="fine l">No tips yet. Be the first.</p>'; };
+  const show = list => { if (parse().id !== id || !$('#tipsL')) return; $('#tipsL').removeAttribute('aria-busy'); $('#tipsL').innerHTML = list.length ? list.map(t => `<div class="tip-c${t.status !== 'approved' ? ' pend' : ''}"><p>${esc(t.text)}</p><small>${esc(t.name || 'A traveller')}${t.status !== 'approved' ? ' · waiting for review' : ''}</small></div>`).join('') : '<p class="fine l">No tips yet. Be the first.</p>'; };
   if (TIPS[id]) show(TIPS[id]);
-  getCloud().then(async c => { const [pub, mine] = await Promise.all([c.tips(id), ME ? c.myTips(ME.uid, id).catch(() => []) : []]); const all = [...pub, ...mine.filter(m => m.status !== 'approved')]; TIPS[id] = all.sort((a, b) => tsOf(b.createdAt) - tsOf(a.createdAt)); show(TIPS[id]); }).catch(() => { if (!TIPS[id]) box.innerHTML = '<p class="fine l">Tips could not load. Check your connection.</p>'; });
+  getCloud().then(async c => { const [pub, mine] = await Promise.all([c.tips(id), ME ? c.myTips(ME.uid, id).catch(() => []) : []]); const all = [...pub, ...mine.filter(m => m.status !== 'approved')]; TIPS[id] = all.sort((a, b) => tsOf(b.createdAt) - tsOf(a.createdAt)); show(TIPS[id]); }).catch(() => { if (!TIPS[id]) { box.removeAttribute('aria-busy'); box.innerHTML = '<p class="fine l">Tips could not load. Check your connection.</p>'; } });
 }
 /* full-screen photo viewer */
 function lightbox(d, start) {
@@ -385,7 +388,7 @@ V.journey = (q, id) => {
   <div class="pd-b"><p class="kicker">Curated journey · ${stops.length} stops</p><h1 class="serif">${esc(j.title)}</h1><p class="pd-tag">${esc(j.sub)}</p>
   <p class="dur big">${icon('cal')}Suggested pace: ${days} days, plus travel between stops</p>
   ${mapPrev(`#/map?j=${j.id}`, 'View route on map')}
-  <ol class="tl">${stops.map(([d, n], i) => { leg = i ? `<span class="leg">about ${fmtKm(km(stops[i - 1][0], d))} from ${esc(stops[i - 1][0].name)} in a straight line</span>` : ''; return `<li>${leg}<a class="tl-c" href="#/place/${d.id}">${pic(d.img, { sizes: '30vw', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(d.district || d.state)} · ${n} day${n > 1 ? 's' : ''}</small><em>${esc(d.tagline)}</em></span></a></li>`; }).join('')}</ol>
+  <ol class="tl">${stops.map(([d, n], i) => { leg = i ? `<span class="leg" style="--i:${i}">about ${fmtKm(km(stops[i - 1][0], d))} from ${esc(stops[i - 1][0].name)} in a straight line</span>` : ''; return `<li>${leg}<a class="tl-c" href="#/place/${d.id}">${pic(d.img, { sizes: '30vw', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(d.district || d.state)} · ${n} day${n > 1 ? 's' : ''}</small><em>${esc(d.tagline)}</em></span></a></li>`; }).join('')}</ol>
   ${j.note ? `<p class="note">${icon('info')}${esc(j.note)}</p>` : ''}
   <p class="note">${icon('info')}Distances are straight-line guides, not road distances. Check routes and travel times before booking.</p></div></article>
   <div class="actbar"><button class="btn" data-plan="${j.id}">${icon('route')}Plan this trip</button></div>`;
@@ -422,7 +425,13 @@ V.trip = (q, id) => {
   <p class="fine">Saved to your account. Up and down arrows move a stop within a day or into the next or previous day.</p></div>`;
 };
 
-V.trip.after = (q, id) => { const t = store.trip(id); if (t) drawPrev(t.days.flat().map(i => BY[i]), { route: true }); };
+V.trip.after = (q, id) => {
+  const t = store.trip(id); if (!t) return; const ids = t.days.flat(), prev = LAST[id];
+  const fresh = prev ? ids.filter(x => !prev.includes(x)) : FRESH && ids.includes(FRESH) ? [FRESH] : [];
+  LAST[id] = ids; FRESH = null;
+  if (!reduce()) fresh.forEach(k => document.querySelector(`.stop[data-k="${k}"]`)?.animate([{ opacity: 0, transform: 'translateY(-10px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 120, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+  drawPrev(ids.map(i => BY[i]), { route: true });
+};
 
 /* full map: a region (optionally one interest), a state, a journey or a trip; tap a pin for a preview card */
 V.map = q => {
@@ -464,6 +473,13 @@ function addToTripSheet(pid) {
     ${trips.length ? `<div class="pick">${trips.map(t => { const has = store.tripHas(t, pid); return `<button class="pick-r" data-pick="${t.id}" ${has ? 'disabled' : ''}><b>${esc(t.name)}</b><small>${has ? 'Already in this trip' : `${t.days.flat().length} places · adds to day ${t.days.length}`}</small></button>`; }).join('')}</div><p class="or">or start a new one</p>` : ''}
     <form class="newt" data-newt="${pid}"><label for="ntn">New trip name</label><div class="row"><input id="ntn" maxlength="60" placeholder="e.g. Kerala in December" required><button class="btn">Create</button></div></form>`, 'Add to trip');
 }
+/* the place-page button turns into a tick for a moment, only after the trip was saved */
+let FRESH = null; const LAST = {};
+function confirmAdd(pid) {
+  FRESH = pid;
+  document.querySelectorAll(`[data-addtrip="${pid}"]`).forEach(b => { b.dataset.html ??= b.innerHTML; b.innerHTML = `${icon('check')}<span>Added</span>`; b.classList.remove('done'); void b.offsetWidth; b.classList.add('done');
+    clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('done'); b.innerHTML = b.dataset.html; }, 2200); });
+}
 function moveStop(t, pid, dir) {
   const di = t.days.findIndex(d => d.includes(pid)); const day = t.days[di], si = day.indexOf(pid); day.splice(si, 1);
   if (dir < 0) { if (si > 0) day.splice(si - 1, 0, pid); else t.days[di - 1].push(pid); }
@@ -494,6 +510,7 @@ const scrollMem = {};
 let cur = '';
 function parse() { const h = location.hash.slice(1) || '/'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', sub: parts[2] ? decodeURIComponent(parts[2]) : '', q: new URLSearchParams(qs || ''), key: h }; }
 const NAV = { home: 'discover', discover: 'discover', state: 'discover', map: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'saved', admin: 'profile' };
+let VT = false;
 function render(keepScroll) {
   let r = parse();
   if (!V[r.name]) { history.replaceState(null, '', '#/'); r = parse(); } /* old or mistyped addresses go to Discover */
@@ -508,7 +525,12 @@ function render(keepScroll) {
   moveGlass();
   const restore = keepScroll || (['home', 'discover', 'profile', 'trips'].includes(r.name) && scrollMem[r.key] != null);
   scrollTo(0, restore ? (scrollMem[r.key] ?? scrollY) : 0);
-  if (!keepScroll && !reduce() && prevName !== r.name) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
+  if (!keepScroll && !reduce() && prevName !== r.name) {
+    if (!VT) { view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter'); }
+    /* the first few cards and rows on screen come in one after another */
+    [...view.querySelectorAll('.grid>.card, .rail>*, .pd-b:not(.pans)>*, .trows>*, .stops>li, .tl>li, .regions>*, .mason>*')].filter(e => e.getBoundingClientRect().top < innerHeight).slice(0, 8)
+      .forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 60 + i * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }));
+  }
   const h = view.querySelector('h1'); document.title = (h && h.textContent.trim() ? h.textContent.trim() + ' · ' : '') + 'goIRL';
   cur = r.key;
 }
@@ -518,6 +540,13 @@ store.on(() => { const n = store.saved().length; const b = $('#savedN'); if (b) 
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (!t) return;
+  /* card photo grows into the destination page (View Transitions; other browsers just switch) */
+  const ph = t.matches('a[href^="#/place/"]') && t.querySelector('.ph');
+  if (ph && document.startViewTransition && !reduce() && !e.metaKey && !e.ctrlKey) {
+    e.preventDefault(); ph.style.viewTransitionName = 'hero'; const href = t.getAttribute('href');
+    const tr = document.startViewTransition(() => { ph.style.viewTransitionName = ''; history.pushState(null, '', href); VT = true; try { render(); } finally { VT = false; } const h = $('.gal-i .ph'); if (h) h.style.viewTransitionName = 'hero'; });
+    tr.finished.finally(() => { const h = $('.gal-i .ph'); if (h) h.style.viewTransitionName = ''; }); return;
+  }
   /* Android: hand Google Maps links to the Maps app (Chrome intent), falling back to the website if the app is missing */
   if (t.href && t.href.startsWith('https://www.google.com/maps') && /Android/i.test(navigator.userAgent)) { e.preventDefault(); location.href = `intent://${t.href.slice(8)}#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=${encodeURIComponent(t.href)};end`; return; }
   /* iPhone/iPad: try the Google Maps app; if the page is still showing after a moment, the app isn't installed, so open the website */
@@ -533,7 +562,8 @@ document.addEventListener('click', e => {
   if ('lbx' in d) return closeLB();
   if (t.matches('[data-season]')) { const m = $('#mdet'), on = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', on); m.classList.toggle('open', on); m.inert = !on; return; }
   if (d.ptab) { PT.tab = d.ptab; document.querySelectorAll('[data-ptab]').forEach(b => { const on = b.dataset.ptab === d.ptab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); document.querySelectorAll('[data-pan]').forEach(p => p.hidden = p.dataset.pan !== d.ptab); const tb = $('.ptabs'); if (tb) scrollTo({ top: scrollY + tb.getBoundingClientRect().top + 1, behavior: reduce() ? 'auto' : 'smooth' }); t.scrollIntoView({ block: 'nearest', inline: 'center' }); if (d.ptab === 'tips') loadTips(parse().id); return; }
-  if ('more' in d) { const st = $('#story'); st.classList.toggle('clamp'); t.textContent = st.classList.contains('clamp') ? 'Read the full story' : 'Show less'; return; }
+  if ('more' in d) { const st = $('#story'), h0 = st.offsetHeight; st.classList.toggle('clamp');
+    if (!reduce()) st.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: st.offsetHeight + 'px', overflow: 'hidden' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' }); t.textContent = st.classList.contains('clamp') ? 'Read the full story' : 'Show less'; return; }
   if (d.been) { const on = store.toggleBeen(d.been); buzz(12); t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); t.innerHTML = icon(on ? 'heart' : 'pin', on ? 'fill' : '') + `<span>${on ? 'Been here' : 'Been here?'}</span>`; toast(on ? `Added ${BY[d.been].name} to places you have been` : 'Removed from places you have been'); pushUser(); return; }
   if (d.qa) { const id = parse().id, [i, j] = d.qa.split(':').map(Number); (QA[id] = QA[id] || [])[i] = j; const qs = quizFor(BY[id]); if (QA[id].filter(x => x != null).length === qs.length) { const n = QA[id].filter((x, k) => x != null && qs[k].o[x].ok).length; store.setQuiz(id, n); if (n === qs.length) { buzz(30); pushUser(); } } $('#quizB').innerHTML = quizHTML(BY[id]); return; }
   if ('qreset' in d) { QA[parse().id] = []; $('#quizB').innerHTML = quizHTML(BY[parse().id]); return; }
@@ -547,7 +577,7 @@ document.addEventListener('click', e => {
     if (['profile', 'saved'].includes(document.body.dataset.view)) render(true); return;
   }
   if (d.addtrip) return addToTripSheet(d.addtrip);
-  if (d.pick) { const pid = $('.newt').dataset.newt; const tr = store.addToTrip(d.pick, pid); closeSheet(); buzz(16); toast(`Added ${BY[pid].name} to ${tr.name}`, { href: `#/trip/${tr.id}`, label: 'Open trip' }); return; }
+  if (d.pick) { const pid = $('.newt').dataset.newt; const tr = store.addToTrip(d.pick, pid); closeSheet(); if (!tr) return toast('Could not add. Try again.'); buzz(16); confirmAdd(pid); toast(`Added ${BY[pid].name} to ${tr.name}`, { href: `#/trip/${tr.id}`, label: 'Open trip' }); return; }
   if ('newtrip' in d) { const tr = store.newTrip('My trip'); location.hash = `#/trip/${tr.id}`; setTimeout(() => { const i = $('#tname'); i && (i.select(), i.focus()); }, 50); return; }
   if (d.plan) { const j = JOURNEYS.find(x => x.id === d.plan); const tr = store.newTrip(j.title.replace(/^An? /, '').replace(/^./, c => c.toUpperCase()), j.stops.map(s => [s.id])); toast('Trip created. Rearrange it however you like.'); location.hash = `#/trip/${tr.id}`; return; }
   if (d.mv) { const id = parse().id, tr = store.trip(id); moveStop(tr, d.pid, +d.mv); store.saveTrip(tr); flip(() => render(true)); return; }
@@ -592,7 +622,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
-  if (f.dataset.newt) { const pid = f.dataset.newt, name = $('#ntn').value.trim(); if (!name) return; const tr = store.newTrip(name, [[pid]]); closeSheet(); buzz(16); toast(`Added ${BY[pid].name} to ${tr.name}`, { href: `#/trip/${tr.id}`, label: 'Open trip' }); return; }
+  if (f.dataset.newt) { const pid = f.dataset.newt, name = $('#ntn').value.trim(); if (!name) return; const tr = store.newTrip(name, [[pid]]); closeSheet(); buzz(16); confirmAdd(pid); toast(`Added ${BY[pid].name} to ${tr.name}`, { href: `#/trip/${tr.id}`, label: 'Open trip' }); return; }
   if (f.dataset.aform) { adminSave(f); return; }
   if (f.dataset.tipf) { const text = f.elements.t.value.trim(), id = f.dataset.tipf, btn = f.querySelector('button'); if (text.length < 10) return toast('Write at least a short sentence.'); if (!ME) return; btn.disabled = true;
     getCloud().then(c => c.addTip({ place: id, text: text.slice(0, 280), name: (ME.name || 'Traveller').split(' ')[0].slice(0, 60), uid: ME.uid })).then(() => { f.reset(); toast('Thanks! Your tip will appear after review.'); delete TIPS[id]; loadTips(id); }).catch(err => toast('Could not send: ' + (err.code || err.message))).finally(() => btn.disabled = false); return; }
@@ -982,8 +1012,7 @@ function moveGlass() {
   const n = $('#nav'), a = n.querySelector('a.on'), g = $('#navGlass');
   if (!a) { g.style.opacity = 0; return; }
   const nr = n.getBoundingClientRect(), ar = a.getBoundingClientRect();
-  g.style.opacity = 1; g.style.width = ar.width + 'px'; g.style.transform = `translateX(${ar.left - nr.left}px)`;
-  g.classList.remove('wob'); void g.offsetWidth; g.classList.add('wob');
+  g.style.opacity = 1; g.style.transform = `translateX(${ar.left - nr.left + ar.width / 2 - 14}px)`;
 }
 addEventListener('resize', () => { const g = $('#navGlass'); g.style.transition = 'none'; moveGlass(); requestAnimationFrame(() => g.style.transition = ''); });
 render();
