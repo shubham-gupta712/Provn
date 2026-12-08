@@ -520,6 +520,10 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (!t) return;
   /* Android: hand Google Maps links to the Maps app (Chrome intent), falling back to the website if the app is missing */
   if (t.href && t.href.startsWith('https://www.google.com/maps') && /Android/i.test(navigator.userAgent)) { e.preventDefault(); location.href = `intent://${t.href.slice(8)}#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=${encodeURIComponent(t.href)};end`; return; }
+  /* iPhone/iPad: try the Google Maps app; if the page is still showing after a moment, the app isn't installed, so open the website */
+  if (t.href && t.href.startsWith('https://www.google.com/maps') && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1))) {
+    e.preventDefault(); const web = t.href, left = () => clearTimeout(tm), tm = setTimeout(() => { document.removeEventListener('visibilitychange', left); if (!document.hidden) location.href = web; }, 1500);
+    document.addEventListener('visibilitychange', left, { once: true }); location.href = 'comgooglemapsurl://' + web.slice(8); return; }
   const d = t.dataset;
   if ('close' in d) return closeSheet();
   if (d.rchip != null) { const sel = d.rchip; document.querySelectorAll('[data-rchip]').forEach(b => { const on = b.dataset.rchip === sel; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); buzz(8);
