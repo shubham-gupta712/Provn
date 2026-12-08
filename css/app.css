@@ -777,6 +777,7 @@ body.lbon{overflow:hidden}
 /* regions: photo-led tiles */
 .rtile{aspect-ratio:1/1.08;border-radius:20px;box-shadow:0 6px 16px rgba(75,45,80,.14)}
 .rtile span{background:linear-gradient(transparent,rgba(43,24,46,.82));color:#fff}
+.regions>.rtile:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2.1/1}
 .rtile em{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:8px;background:rgba(255,255,255,.2);font-style:normal;font-size:11.5px;font-weight:600}
 
 /* region page */

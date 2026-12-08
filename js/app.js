@@ -28,7 +28,8 @@ const INTERESTS = ALL_INTERESTS;
 const IL = Object.fromEntries(INTERESTS.map(i => [i.id, i.label]));
 export const REGIONS = [
   { id: 'north', label: 'North', sub: 'Himalaya, rivers and old cities' }, { id: 'south', label: 'South', sub: 'Backwaters, temples and hills' },
-  { id: 'east', label: 'East', sub: 'Tea gardens, rhinos and islands' }, { id: 'west', label: 'West', sub: 'Deserts, forts and beaches' }];
+  { id: 'east', label: 'East', sub: 'Tea gardens, rhinos and islands' }, { id: 'west', label: 'West', sub: 'Deserts, forts and beaches' },
+  { id: 'central', label: 'Central', sub: 'Tiger forests, temples and the Narmada' }];
 const RL = Object.fromEntries(REGIONS.map(r => [r.id, r.label]));
 /* place categories, used for the State -> District -> Category structure */
 export const CATS = [
@@ -46,10 +47,11 @@ function fromCity(d) {
 }
 const place = d => [d.district, d.state].filter(Boolean).join(', ');
 const REGION_OF = {};
-[['north', 'Jammu and Kashmir,Ladakh,Himachal Pradesh,Punjab,Haryana,Chandigarh,Delhi,Uttarakhand,Uttar Pradesh,Madhya Pradesh'],
+[['north', 'Jammu and Kashmir,Ladakh,Himachal Pradesh,Punjab,Haryana,Chandigarh,Delhi,Uttarakhand,Uttar Pradesh'],
  ['south', 'Kerala,Karnataka,Tamil Nadu,Andhra Pradesh,Telangana,Puducherry,Lakshadweep'],
- ['east', 'West Bengal,Odisha,Bihar,Jharkhand,Chhattisgarh,Sikkim,Assam,Arunachal Pradesh,Meghalaya,Nagaland,Manipur,Mizoram,Tripura,Andaman & Nicobar Islands,Andaman and Nicobar Islands'],
- ['west', 'Rajasthan,Gujarat,Maharashtra,Goa,Dadra and Nagar Haveli and Daman and Diu']].forEach(([r, l]) => l.split(',').forEach(st => REGION_OF[st] = r));
+ ['east', 'West Bengal,Odisha,Bihar,Jharkhand,Sikkim,Assam,Arunachal Pradesh,Meghalaya,Nagaland,Manipur,Mizoram,Tripura,Andaman & Nicobar Islands,Andaman and Nicobar Islands'],
+ ['west', 'Rajasthan,Gujarat,Maharashtra,Goa,Dadra and Nagar Haveli and Daman and Diu'],
+ ['central', 'Madhya Pradesh,Chhattisgarh']].forEach(([r, l]) => l.split(',').forEach(st => REGION_OF[st] = r));
 const regionOf = d => d.region || REGION_OF[d.state] || '';
 /* home tile photos set in the admin dashboard (falls back to the illustrations) */
 let HOMECFG = {}; try { HOMECFG = JSON.parse(localStorage.getItem('goirl.home')) || {}; } catch {}
@@ -117,22 +119,16 @@ const empty = (ic, title, text, cta) => `<div class="empty">${icon(ic)}<h3>${tit
 /* ---------- views ---------- */
 const V = {};
 
-/* home collections: only ones the content can fill */
-const COLLECTIONS = [
-  ['gems', 'Hidden gems', 'Quieter places that reward the extra effort', d => d.gem],
-  ['feat', 'Worth the journey', 'Big names that live up to the hype', d => d.featured],
-  ['nature', 'Nature and waterfalls', 'Falls, forests and green escapes', d => d.category === 'nature', '#/discover?c=nature'],
-  ['heritage', 'Heritage trails', 'Forts, temples and old cities', d => d.category === 'heritage', '#/discover?c=heritage'],
-  ['hills', 'Mountains and valleys', 'Cool air and long views', d => d.category === 'hills' || d.interests.includes('mountains'), '#/discover?i=mountains']];
+/* home rails; a place shown in the carousel or an earlier rail is not repeated */
 const photoFirst = l => [...l].sort((a, b) => (hasPhoto(b) ? 1 : 0) - (hasPhoto(a) ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-const rail = (title, sub, list, more) => list.length < 3 ? '' : `<section class="sx"><div class="h2row"><h2 class="h2">${title}</h2>${more ? `<a class="more" href="${more}">See all</a>` : ''}</div>${sub ? `<p class="lede">${sub}</p>` : ''}
+const rail = (title, sub, list, more, used) => (list = used ? list.filter(d => !used.has(d.id)).slice(0, 10) : list, used && list.forEach(d => used.add(d.id)), list.length < 3) ? '' : `<section class="sx"><div class="h2row"><h2 class="h2">${title}</h2>${more ? `<a class="more" href="${more}">See all</a>` : ''}</div>${sub ? `<p class="lede">${sub}</p>` : ''}
   <div class="rail cards">${list.slice(0, 10).map(d => card(d, 'r', '62vw')).join('')}</div></section>`;
 V.home = () => {
   const trips = store.trips(), saved = store.saved().map(i => BY[i]).filter(Boolean), recent = store.recent().map(i => BY[i]).filter(Boolean);
   const feat = photoFirst(DESTINATIONS.filter(d => d.featured)).slice(0, 6);
   const hub = MEMBER && HUBS.find(h => h[0].toLowerCase() === String(MEMBER.city || '').trim().toLowerCase());
   const near = hub ? DESTINATIONS.map(d => [d, km(d, { lat: hub[1], lng: hub[2] })]).filter(([, k]) => k < 300).sort((a, b) => a[1] - b[1]).map(([d]) => d) : [];
-  const rs = REGIONS.map(r => [r, DESTINATIONS.filter(d => regionOf(d) === r.id)]).filter(([, l]) => l.length);
+  const rs = REGIONS.map(r => [r, DESTINATIONS.filter(d => regionOf(d) === r.id)]).filter(([, l]) => l.length), used = new Set(feat.map(d => d.id));
   return `
   <header class="top"><img class="logo" src="logo.png" alt="goIRL" width="242" height="128"><span class="ctx">${icon('pin')}${esc(MEMBER && MEMBER.city || 'India')}</span>
     <button class="ib avatar" data-profile aria-label="Profile">${icon('user')}</button></header>
@@ -148,11 +144,10 @@ V.home = () => {
   </section>
   <section class="sx"><h2 class="h2">Explore by interest</h2>
     <div class="rail tiles">${INTERESTS.map(i => [i, DESTINATIONS.filter(d => d.interests.includes(i.id))]).filter(([, l]) => l.length).map(([i, l]) => `<a class="tile" href="#/discover?i=${i.id}">${cfgImg('tiles', i.id) ? tileArt('tiles', i.id) : repArt(l, i.id)}<span>${i.label}</span></a>`).join('')}</div></section>
-  ${near.length >= 3 ? rail(`Near ${esc(hub[0])}`, 'Within a few hours of home', near) : ''}
-  ${COLLECTIONS.map(([, t, sub, f, more]) => rail(t, sub, photoFirst(DESTINATIONS.filter(f)), more)).join('')}
+  ${near.length ? rail(`Near ${esc(hub[0])}`, 'Within a few hours of home', near, '', used) : ''}
+  ${rail('Hidden gems', 'Quieter places that reward the extra effort', photoFirst(DESTINATIONS.filter(d => d.gem)), '', used)}
   ${rs.length > 1 ? `<section class="sx"><h2 class="h2">Explore India by region</h2>
     <div class="regions">${rs.map(([r, l]) => `<a class="rtile" href="#/discover?r=${r.id}">${cfgImg('regions', r.id) ? tileArt('regions', r.id) : repArt(l, r.id)}<span><b>${r.label} India</b><small>${esc(r.sub)}</small><em>${l.length} places</em></span></a>`).join('')}</div></section>` : ''}
-  ${(() => { const cs = CATS.filter(c => DESTINATIONS.some(d => d.category === c.id)); return cs.length > 1 ? `<section class="sx"><h2 class="h2">What are you in the mood for?</h2><div class="chips">${cs.map(c => `<a class="chip" href="#/discover?c=${c.id}">${icon(c.icon)}${c.label}</a>`).join('')}</div></section>` : ''; })()}
   ${JOURNEYS.length ? `<section class="sx journeys"><div class="h2row"><h2 class="h2">Plan a journey</h2></div>
     <div class="rail jr">${JOURNEYS.map(journeyCard).join('')}</div></section>` : ''}
   ${trips.length ? `<section class="sx"><h2 class="h2">Continue planning</h2>${tripRow(trips[0])}</section>` : ''}
