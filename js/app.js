@@ -76,6 +76,7 @@ const byOf = img => img.by || (img.url ? '' : 'Wikimedia Commons contributor');
 const creditLink = img => img.url ? esc(img.by || 'goIRL') : `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img.f)}" target="_blank" rel="noopener">${esc(byOf(img))}</a>`;
 const credits = imgs => imgs && imgs.length ? `<p class="credit">Photos: ${imgs.map(creditLink).join(', ')}${imgs.some(i => !i.url) ? ' / Wikimedia Commons (free licences; tap a name for details)' : ''}</p>` : '';
 document.addEventListener('error', e => { const f = e.target.closest && e.target.closest('figure.ph'); if (e.target.tagName === 'IMG' && f) f.classList.add('err'); }, true);
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.classList.contains('art')) e.target.style.visibility = 'hidden'; }, true); /* tile photo failed: show the tile colour, not a broken icon */
 document.addEventListener('load', e => { const f = e.target.closest && e.target.closest('figure.ph'); if (e.target.tagName === 'IMG' && f) f.classList.add('ok'); }, true);
 
 /* straight-line distance, used only as a rough guide and labelled as such */
@@ -105,9 +106,9 @@ function closeSheet() {
 /* ---------- shared pieces ---------- */
 const saveBtn = (id, cls = '') => { const on = store.isSaved(id); return `<button class="save ${cls}${on ? ' on' : ''}" data-save="${id}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'} ${esc(BY[id].name)}">${icon('heart')}</button>`; };
 function card(d, kind = 'p', sizes = '50vw') {
-  return `<article class="card k-${kind}"><a href="#/place/${d.id}" class="card-a" aria-label="${esc(d.name)}, ${esc(place(d))}">
-    ${pic(d.img, { sizes, alt: '', label: d.name })}<div class="card-t"><h3>${esc(d.name)}</h3><p>${esc(d.district || d.state)}</p></div></a>
-    ${saveBtn(d.id)}${kind === 'l' || kind === 'w' ? `<p class="card-sub">${esc(d.tagline)}</p>` : ''}</article>`;
+  return `<article class="card k-${kind}" data-ints="${esc(d.interests.join(' '))}"><a href="#/place/${d.id}" class="card-a" aria-label="${esc(d.name)}, ${esc(place(d))}">
+    ${pic(d.img, { sizes, alt: '', label: '' })}<div class="card-b"><h3>${esc(d.name)}</h3><p>${esc(place(d))}</p>${CL[d.category] ? `<span class="ctag">${esc(CL[d.category])}</span>` : ''}</div></a>
+    ${saveBtn(d.id)}</article>`;
 }
 const mini = d => `<a class="mini" href="#/place/${d.id}">${pic(d.img, { sizes: '96px', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(place(d))}</small></span></a>`;
 const head = (title, back, extra = '') => `<header class="vh${back ? ' has-back' : ''}">${back ? `<button class="ib back" data-back aria-label="Back">${icon('left')}</button>` : ''}<h1>${title}</h1>${extra}</header>`;
@@ -116,35 +117,52 @@ const empty = (ic, title, text, cta) => `<div class="empty">${icon(ic)}<h3>${tit
 /* ---------- views ---------- */
 const V = {};
 
+/* home collections: only ones the content can fill */
+const COLLECTIONS = [
+  ['gems', 'Hidden gems', 'Quieter places that reward the extra effort', d => d.gem],
+  ['feat', 'Worth the journey', 'Big names that live up to the hype', d => d.featured],
+  ['nature', 'Nature and waterfalls', 'Falls, forests and green escapes', d => d.category === 'nature', '#/discover?c=nature'],
+  ['heritage', 'Heritage trails', 'Forts, temples and old cities', d => d.category === 'heritage', '#/discover?c=heritage'],
+  ['hills', 'Mountains and valleys', 'Cool air and long views', d => d.category === 'hills' || d.interests.includes('mountains'), '#/discover?i=mountains']];
+const photoFirst = l => [...l].sort((a, b) => (hasPhoto(b) ? 1 : 0) - (hasPhoto(a) ? 1 : 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+const rail = (title, sub, list, more) => list.length < 3 ? '' : `<section class="sx"><div class="h2row"><h2 class="h2">${title}</h2>${more ? `<a class="more" href="${more}">See all</a>` : ''}</div>${sub ? `<p class="lede">${sub}</p>` : ''}
+  <div class="rail cards">${list.slice(0, 10).map(d => card(d, 'r', '62vw')).join('')}</div></section>`;
 V.home = () => {
-  const feat = DESTINATIONS.filter(d => d.featured), K = ['l', 'p', 'p', 'w', 'p', 'p', 'l', 'p', 'p'];
   const trips = store.trips(), saved = store.saved().map(i => BY[i]).filter(Boolean), recent = store.recent().map(i => BY[i]).filter(Boolean);
-  const gems = DESTINATIONS.filter(d => d.gem);
+  const feat = photoFirst(DESTINATIONS.filter(d => d.featured)).slice(0, 6);
+  const hub = MEMBER && HUBS.find(h => h[0].toLowerCase() === String(MEMBER.city || '').trim().toLowerCase());
+  const near = hub ? DESTINATIONS.map(d => [d, km(d, { lat: hub[1], lng: hub[2] })]).filter(([, k]) => k < 300).sort((a, b) => a[1] - b[1]).map(([d]) => d) : [];
+  const rs = REGIONS.map(r => [r, DESTINATIONS.filter(d => regionOf(d) === r.id)]).filter(([, l]) => l.length);
   return `
   <header class="top"><img class="logo" src="logo.png" alt="goIRL" width="242" height="128"><span class="ctx">${icon('pin')}${esc(MEMBER && MEMBER.city || 'India')}</span>
     <button class="ib avatar" data-profile aria-label="Profile">${icon('user')}</button></header>
-  <section class="sx search-s"><h1 class="ask">Where do you want to go?</h1>
+  <section class="intro"><h1 class="ask">Find your next escape</h1><p class="lede">Little-known places. Unforgettable journeys.</p></section>
+  ${feat.length ? `<section class="feat" aria-label="Featured places"><div class="feat-s" id="featS">${feat.map((d, i) => `<a class="fslide" href="#/place/${d.id}">${pic(d.img, { sizes: '92vw', w: 960, eager: !i, alt: d.name, label: '' })}
+      <span class="fs-t"><small>${icon('pin')}${esc(place(d))}</small><b>${esc(d.name)}</b><em>${esc(d.tagline)}</em><i class="btn sm">Explore destination${icon('right')}</i></span></a>`).join('')}</div>
+    ${feat.length > 1 ? `<div class="dots" id="featD" aria-hidden="true">${feat.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</section>` : ''}
+  <section class="sx search-s">
     <form class="search" role="search" data-search><label class="sr" for="q">Search</label>${icon('search')}
       <input id="q" type="search" placeholder="Places, states, experiences..." autocomplete="off" enterkeyhint="search">
       <a class="ib flt" href="#/discover" aria-label="Browse with filters">${icon('sliders')}</a></form>
     <div class="sres" id="sres" hidden aria-live="polite"></div>
   </section>
   <section class="sx"><h2 class="h2">Explore by interest</h2>
-    <div class="rail tiles">${INTERESTS.map(i => `<a class="tile" href="#/discover?i=${i.id}">${tileArt('tiles', i.id)}<span>${i.label}</span></a>`).join('')}</div></section>
-  ${(() => { const rs = REGIONS.map(r => [r, DESTINATIONS.filter(d => regionOf(d) === r.id).length]).filter(([, n]) => n); return rs.length < 2 ? '' : `<section class="sx"><h2 class="h2 serif">Explore by region</h2>
-    <div class="regions">${rs.map(([r, n]) => { return `<a class="rtile" href="#/discover?r=${r.id}">${tileArt('regions', r.id)}<span><b>Explore ${r.label.toLowerCase()}</b><small>${esc(r.sub)} · ${n} place${n === 1 ? '' : 's'}</small></span></a>`; }).join('')}</div></section>`; })()}
-  ${(() => { const cs = CATS.filter(c => DESTINATIONS.some(d => d.category === c.id)); return cs.length > 1 ? `<section class="sx"><h2 class="h2 serif">What are you in the mood for?</h2><div class="chips">${cs.map(c => `<a class="chip" href="#/discover?c=${c.id}">${icon(c.icon)}${c.label}</a>`).join('')}</div></section>` : ''; })()}
-  <section class="sx journeys"><div class="h2row"><h2 class="h2 serif">Plan a journey</h2></div>
-    <div class="rail jr">${JOURNEYS.map(journeyCard).join('')}</div></section>
-  <section class="sx"><div class="h2row"><h2 class="h2 serif">Worth the journey</h2><a class="more" href="#/discover">View all</a></div>
-    <div class="ed">${feat.map((d, i) => card(d, K[i % K.length], K[i % K.length] === 'p' ? '50vw' : '100vw')).join('')}</div></section>
+    <div class="rail tiles">${INTERESTS.map(i => [i, DESTINATIONS.filter(d => d.interests.includes(i.id))]).filter(([, l]) => l.length).map(([i, l]) => `<a class="tile" href="#/discover?i=${i.id}">${cfgImg('tiles', i.id) ? tileArt('tiles', i.id) : repArt(l, i.id)}<span>${i.label}</span></a>`).join('')}</div></section>
+  ${near.length >= 3 ? rail(`Near ${esc(hub[0])}`, 'Within a few hours of home', near) : ''}
+  ${COLLECTIONS.map(([, t, sub, f, more]) => rail(t, sub, photoFirst(DESTINATIONS.filter(f)), more)).join('')}
+  ${rs.length > 1 ? `<section class="sx"><h2 class="h2">Explore India by region</h2>
+    <div class="regions">${rs.map(([r, l]) => `<a class="rtile" href="#/discover?r=${r.id}">${cfgImg('regions', r.id) ? tileArt('regions', r.id) : repArt(l, r.id)}<span><b>${r.label} India</b><small>${esc(r.sub)}</small><em>${l.length} places</em></span></a>`).join('')}</div></section>` : ''}
+  ${(() => { const cs = CATS.filter(c => DESTINATIONS.some(d => d.category === c.id)); return cs.length > 1 ? `<section class="sx"><h2 class="h2">What are you in the mood for?</h2><div class="chips">${cs.map(c => `<a class="chip" href="#/discover?c=${c.id}">${icon(c.icon)}${c.label}</a>`).join('')}</div></section>` : ''; })()}
+  ${JOURNEYS.length ? `<section class="sx journeys"><div class="h2row"><h2 class="h2">Plan a journey</h2></div>
+    <div class="rail jr">${JOURNEYS.map(journeyCard).join('')}</div></section>` : ''}
   ${trips.length ? `<section class="sx"><h2 class="h2">Continue planning</h2>${tripRow(trips[0])}</section>` : ''}
-  ${saved.length ? `<section class="sx"><div class="h2row"><h2 class="h2">Your saved places</h2><a class="more" href="#/saved">See all</a></div><div class="rail minis">${saved.slice(0, 8).map(mini).join('')}</div></section>`
-    : `<section class="sx"><div class="tip">${icon('heart')}<p>Tap the heart on any place to save it. Saved places appear here and under Saved.</p></div></section>`}
+  ${saved.length ? `<section class="sx"><div class="h2row"><h2 class="h2">Your saved places</h2><a class="more" href="#/saved">See all</a></div><div class="rail minis">${saved.slice(0, 8).map(mini).join('')}</div></section>` : ''}
   ${recent.length > 1 ? `<section class="sx"><h2 class="h2">Recently explored</h2><div class="rail minis">${recent.map(mini).join('')}</div></section>` : ''}
-  ${gems.length ? `<section class="sx"><div class="h2row"><h2 class="h2 serif">Hidden gems</h2></div><p class="lede">Quieter places that reward the extra effort to reach them.</p>
-    <div class="rail gems">${gems.map(d => card(d, 'g', '70vw')).join('')}</div></section>` : ''}
   <footer class="foot">Photos credited on each place page. <a href="privacy.html">Privacy</a></footer>`;
+};
+V.home.after = () => {
+  const s = $('#featS'), d = $('#featD'); if (!s || !d) return;
+  s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / s.firstElementChild.offsetWidth); [...d.children].forEach((x, j) => x.classList.toggle('on', j === i)); }, { passive: true });
 };
 
 function journeyCard(j) {
@@ -185,18 +203,32 @@ function fromCapital(d) {
   return k < 8 ? `In ${c[0]}` : `${k.toLocaleString('en-IN')} km from ${c[0]}`;
 }
 const stateHref = st => `#/state/${encodeURIComponent(st)}`;
-/* a direction page: experiences, then states, each as a sideways-scrolling row of picture tiles */
-function regionHome(rg) {
-  const inR = DESTINATIONS.filter(d => regionOf(d) === rg);
-  const ints = INTERESTS.map(i => [i, inR.filter(d => d.interests.includes(i.id))]).filter(([, l]) => l.length);
+/* a direction page: interest chips that filter the places in place, state tiles, then a grid of places */
+const RLIM = 24;
+function regionHome(rg, sel) {
+  const inR = photoFirst(DESTINATIONS.filter(d => regionOf(d) === rg));
+  const ints = INTERESTS.map(i => [i, inR.filter(d => d.interests.includes(i.id)).length]).filter(([, n]) => n);
   const sts = [...new Set(inR.map(d => d.state))].sort().map(st => [st, inR.filter(d => d.state === st)]);
-  return head(`Explore ${RL[rg].toLowerCase()}`, true) + `
-  <p class="lede rsub">${esc(REGIONS.find(r => r.id === rg).sub)} · ${inR.length} places</p>
-  <section class="sx"><h2 class="h2">Experiences</h2>
-    <div class="rail tiles big">${ints.map(([i, l]) => `<a class="tile" href="#/discover?r=${rg}&i=${i.id}">${repArt(l, i.id)}<span>${i.label}<small>${l.length} places</small></span></a>`).join('')}</div></section>
-  <section class="sx"><h2 class="h2">States</h2>
-    <div class="rail tiles big st">${sts.map(([st, l]) => `<a class="tile" href="${stateHref(st)}">${repArt(l, rg)}<span>${esc(st)}<small>${l.length} place${l.length === 1 ? '' : 's'}</small></span></a>`).join('')}</div></section>`;
+  const n = sel ? inR.filter(d => d.interests.includes(sel)).length : inR.length;
+  return head(`Explore ${RL[rg]} India`, true) + `
+  <p class="lede rsub">${esc(REGIONS.find(r => r.id === rg).sub)}</p>
+  <div class="chips sticky" role="toolbar" aria-label="Filter by interest"><button class="chip${sel ? '' : ' on'}" data-rchip="" aria-pressed="${!sel}">All<small>${inR.length}</small></button>${ints.map(([i, c]) => `<button class="chip${sel === i.id ? ' on' : ''}" data-rchip="${i.id}" aria-pressed="${sel === i.id}">${icon(i.icon)}${i.label}<small>${c}</small></button>`).join('')}</div>
+  <section class="sx rstates"${sel ? ' hidden' : ''}><h2 class="h2">States</h2>
+    <div class="rail tiles big st">${sts.map(([st, l]) => `<a class="tile" href="${stateHref(st)}">${repArt(l, rg)}<span>${esc(st)}<small>${l.length} place${l.length === 1 ? '' : 's'}</small></span></a>`).join('')}</div></section>
+  <section class="sx"><div class="h2row"><h2 class="h2" id="rTitle">${sel ? `${IL[sel]} in ${RL[rg]} India` : 'Places to see'}</h2><span class="cnt" id="rCnt">${n}</span></div>
+    <div class="grid" id="rGrid" data-rg="${rg}">${inR.map(d => card(d, 'p', '50vw')).join('')}</div>
+    <div class="empty" id="rEmpty" hidden>${icon('search')}<h3>Nothing here yet</h3><p>No places match this interest in ${RL[rg]} India yet.</p></div>
+    <div class="pad"><button class="btn line w" id="rMore" data-rmore hidden>Show all places</button></div></section>`;
 }
+/* show the cards that match the chip, the first RLIM unless "show all" was tapped */
+function regionFilter(sel, all) {
+  const g = $('#rGrid'); if (!g) return;
+  let n = 0; [...g.children].forEach(c => { const ok = !sel || c.dataset.ints.split(' ').includes(sel); c.hidden = !ok || (!all && n >= RLIM); if (ok) n++; });
+  $('#rCnt').textContent = n; $('#rEmpty').hidden = !!n; $('#rMore').hidden = all || n <= RLIM; $('#rMore').textContent = `Show all ${n} places`;
+  $('#rTitle').textContent = sel ? `${IL[sel]} in ${RL[g.dataset.rg]} India` : 'Places to see';
+  const st = $('.rstates'); if (st) st.hidden = !!sel;
+}
+
 /* a state page: every place as a staggered, two-column wall of picture tiles */
 const RATIOS = ['3/4', '1/1', '4/5', '2/3', '5/6', '3/4'];
 V.state = (q, id) => {
@@ -212,14 +244,17 @@ V.state = (q, id) => {
 
 /* discovery view with multi-select interests and a state filter */
 V.discover = q => {
+  /* (region pages render through regionHome; its chips filter in place) */
   const sel = (q.get('i') || '').split(',').filter(x => IL[x]), st = q.get('s') || '', rg = RL[q.get('r')] ? q.get('r') : '', ct = CL[q.get('c')] ? q.get('c') : '', ds = q.get('d') || '';
   const list = DESTINATIONS.filter(d => (!sel.length || sel.some(i => d.interests.includes(i))) && (!st || d.state === st) && (!rg || regionOf(d) === rg) && (!ct || d.category === ct) && (!ds || d.district === ds));
-  if (rg && !sel.length && !st && !ct && !ds) return regionHome(rg);
+  if (rg && sel.length <= 1 && !st && !ct && !ds) return regionHome(rg, sel[0]);
   const title = ds ? esc(ds) : ct && !sel.length ? CL[ct] : rg && sel.length === 1 && !st ? `${IL[sel[0]]} in the ${RL[rg].toLowerCase()}` : sel.length === 1 && !st && !rg ? IL[sel[0]] : st && !sel.length ? esc(st) : 'Discover';
   return head(title, true) + `
   <div class="fbar"><span>${list.length} place${list.length === 1 ? '' : 's'}</span><button class="pill" data-state>${icon('pin')}${st ? esc(st) : 'All states'}</button>${rg ? `<span class="pill">${icon('compass')}${RL[rg]}</span>` : ''}${ct ? `<span class="pill">${CL[ct]}</span>` : ''}${ds ? `<span class="pill">${esc(ds)}</span>` : ''}${sel.length || st || rg || ct || ds ? '<a class="pill ghost" href="#/discover">Clear</a>' : ''}</div>
   ${list.length ? `<div class="grid">${list.map(d => card(d, 'p', '50vw')).join('')}</div>` : empty('search', 'Nothing matches yet', 'Try fewer interests or another state.', '<a class="btn" href="#/discover">Clear filters</a>')}`;
 };
+
+V.discover.after = q => { if ($('#rGrid')) regionFilter((q.get('i') || '').split(',').filter(x => IL[x])[0] || '', false); };
 
 /* place page: photos, a compact summary, then tabs so the page never becomes one long scroll */
 const PTABS = [['about', 'About'], ['do', 'Do'], ['eat', 'Eat & events'], ['plan', 'Plan'], ['quiz', 'Quiz'], ['tips', 'Tips']];
@@ -445,6 +480,10 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (!t) return;
   const d = t.dataset;
   if ('close' in d) return closeSheet();
+  if (d.rchip != null) { const sel = d.rchip; document.querySelectorAll('[data-rchip]').forEach(b => { const on = b.dataset.rchip === sel; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); buzz(8);
+    const g = $('#rGrid'); history.replaceState(null, '', `#/discover?r=${g.dataset.rg}${sel ? '&i=' + sel : ''}`); cur = location.hash.slice(1);
+    if (!reduce()) { g.classList.remove('fade'); void g.offsetWidth; g.classList.add('fade'); } regionFilter(sel, false); return; }
+  if ('rmore' in d) { regionFilter((document.querySelector('[data-rchip].on') || {}).dataset?.rchip || '', true); return; }
   if ('lbx' in d) return closeLB();
   if (d.ptab) { PT.tab = d.ptab; document.querySelectorAll('[data-ptab]').forEach(b => { const on = b.dataset.ptab === d.ptab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); document.querySelectorAll('[data-pan]').forEach(p => p.hidden = p.dataset.pan !== d.ptab); const tb = $('.ptabs'); if (tb) scrollTo({ top: scrollY + tb.getBoundingClientRect().top + 1, behavior: reduce() ? 'auto' : 'smooth' }); t.scrollIntoView({ block: 'nearest', inline: 'center' }); if (d.ptab === 'tips') loadTips(parse().id); return; }
   if ('more' in d) { const st = $('#story'); st.classList.toggle('clamp'); t.textContent = st.classList.contains('clamp') ? 'Read the full story' : 'Show less'; return; }

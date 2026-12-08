@@ -3,7 +3,8 @@
 Discover places in India, starting with Maharashtra and plan trips. A mobile-first web app (plain HTML, CSS and ES modules, no build step), served by GitHub Pages: https://shubham-gupta712.github.io/Provn/
 
 ## Screens
-- **Discover** (`#/`): hero, search, interests, "Worth the journey", map preview, curated journeys, saved and recent places, hidden gems.
+- **Discover** (`#/`): headline, swipeable featured places, search, photo interest tiles, curated rails (near you, hidden gems, nature, heritage, mountains), photo region cards, journeys, saved and recent places.
+- **Region** (`#/discover?r=north`): interest chips that filter the places in place, state tiles, two-column place grid.
 - **Discover view** (`#/discover?i=mountains,beaches&s=Kerala`): browse with several interests and a state filter.
 - **Place** (`#/place/<id>`): photo, intro, highlights, usual best season, nearby places, journeys, save, add to trip.
 - **Journey** (`#/journey/<id>`): a curated multi-stop route; "Plan this trip" copies it into My trips.
