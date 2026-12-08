@@ -200,6 +200,10 @@ function fromCapital(d) {
 const stateHref = st => `#/state/${encodeURIComponent(st)}`;
 /* a direction page: interest chips that filter the places in place, state tiles, then a grid of places */
 const RLIM = 24;
+/* map preview: a still map inside a link to the full map (or to Google Maps for one place) */
+const mapPrev = (href, label, ext) => `<a class="mapc" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''} aria-label="${esc(label)}"><div class="mapi" id="mapP"></div><span class="mopen">${icon(ext ? 'nav' : 'pin')}${esc(label)}</span></a>`;
+const maps = () => import('./map.js');
+const drawPrev = (pts, o = {}) => { const el = $('#mapP'); if (el) maps().then(M => M.drawMap(el, pts, { still: true, ...o })); };
 function regionHome(rg, sel) {
   const inR = photoFirst(DESTINATIONS.filter(d => regionOf(d) === rg));
   const ints = INTERESTS.map(i => [i, inR.filter(d => d.interests.includes(i.id)).length]).filter(([, n]) => n);
@@ -208,6 +212,7 @@ function regionHome(rg, sel) {
   return head(`Explore ${RL[rg]} India`, true) + `
   <p class="lede rsub">${esc(REGIONS.find(r => r.id === rg).sub)}</p>
   <div class="chips sticky" role="toolbar" aria-label="Filter by interest"><button class="chip${sel ? '' : ' on'}" data-rchip="" aria-pressed="${!sel}">All<small>${inR.length}</small></button>${ints.map(([i, c]) => `<button class="chip${sel === i.id ? ' on' : ''}" data-rchip="${i.id}" aria-pressed="${sel === i.id}">${icon(i.icon)}${i.label}<small>${c}</small></button>`).join('')}</div>
+  ${mapPrev(`#/map?r=${rg}${sel ? '&i=' + sel : ''}`, 'View on map')}
   <section class="sx rstates"${sel ? ' hidden' : ''}><h2 class="h2">States</h2>
     <div class="rail tiles big st">${sts.map(([st, l]) => `<a class="tile" href="${stateHref(st)}">${repArt(l, rg)}<span>${esc(st)}<small>${l.length} place${l.length === 1 ? '' : 's'}</small></span></a>`).join('')}</div></section>
   <section class="sx"><div class="h2row"><h2 class="h2" id="rTitle">${sel ? `${IL[sel]} in ${RL[rg]} India` : 'Places to see'}</h2><span class="cnt" id="rCnt">${n}</span></div>
@@ -233,6 +238,7 @@ V.state = (q, id) => {
   const sorted = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || dist(a) - dist(b));
   return head(esc(st), true) + `
   <p class="lede rsub">${list.length} place${list.length === 1 ? '' : 's'}${c ? ` · distances from ${esc(c[0])}` : ''}</p>
+  ${mapPrev(`#/map?st=${encodeURIComponent(st)}`, 'View on map')}
   <div class="mason">${sorted.map((d, i) => `<a class="mtile" href="#/place/${d.id}" style="--ar:${RATIOS[hashN(d.id) % RATIOS.length]}">
     ${pic(d.img, { sizes: '50vw', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${icon('pin')}${esc(fromCapital(d) || d.district || '')}</small></span></a>`).join('')}</div>`;
 };
@@ -249,7 +255,7 @@ V.discover = q => {
   ${list.length ? `<div class="grid">${list.map(d => card(d, 'p', '50vw')).join('')}</div>` : empty('search', 'Nothing matches yet', 'Try fewer interests or another state.', '<a class="btn" href="#/discover">Clear filters</a>')}`;
 };
 
-V.discover.after = q => { if ($('#rGrid')) regionFilter((q.get('i') || '').split(',').filter(x => IL[x])[0] || '', false); };
+V.discover.after = q => { if (!$('#rGrid')) return; regionFilter((q.get('i') || '').split(',').filter(x => IL[x])[0] || '', false); drawPrev(DESTINATIONS.filter(d => regionOf(d) === $('#rGrid').dataset.rg)); };
 
 /* place page: photos, a compact summary, then tabs so the page never becomes one long scroll */
 const PTABS = [['about', 'About'], ['do', 'Do'], ['eat', 'Eat & events'], ['plan', 'Plan'], ['quiz', 'Quiz'], ['tips', 'Tips']];
@@ -287,6 +293,8 @@ function pairHTML(d) {
   return `<div class="pair">${day('Day 1', d, esc(d.dur || 'Spend the day here'))}${day('Day 2', n[0][0], `about ${fmtKm(n[0][1])} away`)}${n[1] ? day('Or swap in', n[1][0], `about ${fmtKm(n[1][1])} away`) : ''}</div>
     <button class="btn line sm" data-pair="${d.id}:${n[0][0].id}">${icon('route')}Make this a 2-day trip</button>`;
 }
+V.state.after = (q, id) => drawPrev(DESTINATIONS.filter(d => d.state === id));
+
 V.place = (q, id) => {
   const d = BY[id]; if (!d) return notFound();
   store.seen(id); trackView(id);
@@ -308,6 +316,7 @@ V.place = (q, id) => {
     <div class="chips tags">${cat ? `<a class="chip hot" href="#/discover?c=${cat.id}">${icon(cat.icon)}${cat.label}</a>` : ''}${d.district ? `<a class="chip" href="#/discover?d=${encodeURIComponent(d.district)}">${esc(d.district)}</a>` : ''}${d.state ? `<a class="chip" href="#/discover?s=${encodeURIComponent(d.state)}">${icon('pin')}${esc(d.state)}</a>` : ''}</div>
     <div class="qinfo">${qi('road', fc.inCity ? 'In ' + esc(fc.city) : fc.km + ' km', fc.inCity ? 'in the city' : 'from ' + esc(fc.city))}${d.dur ? qi('route', esc(d.dur), 'to spend') : ''}${d.diff ? qi('boot', esc(d.diff), 'difficulty') : ''}</div>
     ${monthStrip(d)}
+    ${d.lat != null ? mapPrev(`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}`, 'Open in Google Maps', true) : ''}
   </div>
   <div class="ptabs" role="tablist">${PTABS.map(([k, l]) => `<button role="tab" data-ptab="${k}" aria-selected="${PT.tab === k}" class="${PT.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div class="pd-b pans">
@@ -333,6 +342,7 @@ V.place.after = (q, id) => {
   const s = $('#galS'), n = $('#galN'), dots = $('#galD');
   if (s && n) s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / s.clientWidth); n.textContent = `${i + 1} / ${s.children.length}`; [...dots.children].forEach((x, j) => x.classList.toggle('on', j === i)); }, { passive: true });
   if (PT.tab === 'tips') loadTips(id);
+  drawPrev([BY[id]]);
 };
 const TIPS = {};
 function loadTips(id) {
@@ -358,11 +368,14 @@ V.journey = (q, id) => {
   return `<article class="pd"><div class="pd-hero short">${pic(stops[0][0].img, { sizes: '100vw', w: 1280, eager: true, label: '' })}<button class="ib back glass" data-back aria-label="Back">${icon('left')}</button></div>
   <div class="pd-b"><p class="kicker">Curated journey · ${stops.length} stops</p><h1 class="serif">${esc(j.title)}</h1><p class="pd-tag">${esc(j.sub)}</p>
   <p class="dur big">${icon('cal')}Suggested pace: ${days} days, plus travel between stops</p>
+  ${mapPrev(`#/map?j=${j.id}`, 'View route on map')}
   <ol class="tl">${stops.map(([d, n], i) => { leg = i ? `<span class="leg">about ${fmtKm(km(stops[i - 1][0], d))} from ${esc(stops[i - 1][0].name)} in a straight line</span>` : ''; return `<li>${leg}<a class="tl-c" href="#/place/${d.id}">${pic(d.img, { sizes: '30vw', w: 330, label: d.name })}<span><b>${esc(d.name)}</b><small>${esc(d.district || d.state)} · ${n} day${n > 1 ? 's' : ''}</small><em>${esc(d.tagline)}</em></span></a></li>`; }).join('')}</ol>
   ${j.note ? `<p class="note">${icon('info')}${esc(j.note)}</p>` : ''}
   <p class="note">${icon('info')}Distances are straight-line guides, not road distances. Check routes and travel times before booking.</p></div></article>
   <div class="actbar"><button class="btn" data-plan="${j.id}">${icon('route')}Plan this trip</button></div>`;
 };
+
+V.journey.after = (q, id) => { const j = JOURNEYS.find(x => x.id === id); if (j) drawPrev(j.stops.map(s => BY[s.id]), { route: true }); };
 
 V.trips = () => {
   const t = store.trips();
@@ -380,6 +393,7 @@ V.trip = (q, id) => {
   return head('', true, `<button class="ib" data-deltrip="${t.id}" aria-label="Delete trip">${icon('trash')}</button>`) + `<div class="pad trip">
   <label class="sr" for="tname">Trip name</label><input class="tname serif" id="tname" value="${esc(t.name)}" maxlength="60" data-tname="${t.id}">
   <p class="meta">${all.length} place${all.length === 1 ? '' : 's'} · ${t.days.length} day${t.days.length === 1 ? '' : 's'}${all.length > 1 ? ` · about ${fmtKm(total)} between stops in straight lines` : ''}</p>
+  ${all.length ? mapPrev(`#/map?trip=${t.id}`, 'View route on map').replace('class="mapc"', 'class="mapc in"') : ''}
   ${t.days.map((day, di) => `<section class="day" data-day="${di}"><div class="day-h"><h2>Day ${di + 1}</h2>
       ${day.length ? `<a class="pill ghost" target="_blank" rel="noopener" href="${gmaps(day.map(i => BY[i]).filter(Boolean))}">${icon('nav')}Directions</a>` : ''}
       ${t.days.length > 1 && !day.length ? `<button class="pill ghost" data-delday="${di}">Remove day</button>` : ''}</div>
@@ -390,6 +404,21 @@ V.trip = (q, id) => {
       : `<p class="dayempty">Nothing planned yet. Use the arrows on a stop to move it here.</p>`}</section>`).join('')}
   <div class="trip-act"><button class="btn line" data-addday>${icon('plus')}Add a day</button><a class="btn line" href="#/discover">${icon('search')}Add places</a></div>
   <p class="fine">Saved to your account. Up and down arrows move a stop within a day or into the next or previous day.</p></div>`;
+};
+
+V.trip.after = (q, id) => { const t = store.trip(id); if (t) drawPrev(t.days.flat().map(i => BY[i]), { route: true }); };
+
+/* full map: a region (optionally one interest), a state, a journey or a trip; tap a pin for a preview card */
+V.map = q => {
+  const rg = q.get('r'), i = q.get('i'), st = q.get('st'), j = JOURNEYS.find(x => x.id === q.get('j')), t = q.get('trip') && store.trip(q.get('trip'));
+  const title = j ? j.title : t ? t.name : st ? st : rg ? `${RL[rg] || ''} India${i && IL[i] ? ' · ' + IL[i] : ''}` : 'Map';
+  return head(esc(title), true) + `<div class="fmap"><div class="mapi" id="mapF"></div></div><div class="mcard" id="mapCard" hidden></div>`;
+};
+V.map.after = q => {
+  const rg = q.get('r'), i = q.get('i'), st = q.get('st'), j = JOURNEYS.find(x => x.id === q.get('j')), t = q.get('trip') && store.trip(q.get('trip'));
+  const pts = j ? j.stops.map(s => BY[s.id]) : t ? t.days.flat().map(x => BY[x]) : DESTINATIONS.filter(d => (st ? d.state === st : regionOf(d) === rg) && (!i || d.interests.includes(i)));
+  const card = $('#mapCard');
+  maps().then(M => M.drawMap($('#mapF'), pts.filter(Boolean), { route: !!(j || t), onPick: d => { card.innerHTML = `<a class="mini" href="#/place/${d.id}">${pic(d.img, { sizes: '96px', w: 330, label: '' })}<span><b>${esc(d.name)}</b><small>${esc(place(d))}</small></span>${icon('right')}</a>`; card.hidden = false; } }));
 };
 
 V.profile = () => {
@@ -448,14 +477,14 @@ function search(qs) {
 const scrollMem = {};
 let cur = '';
 function parse() { const h = location.hash.slice(1) || '/'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', sub: parts[2] ? decodeURIComponent(parts[2]) : '', q: new URLSearchParams(qs || ''), key: h }; }
-const NAV = { home: 'discover', discover: 'discover', state: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'saved', admin: 'profile' };
+const NAV = { home: 'discover', discover: 'discover', state: 'discover', map: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'saved', admin: 'profile' };
 function render(keepScroll) {
   let r = parse();
   if (!V[r.name]) { history.replaceState(null, '', '#/'); r = parse(); } /* old or mistyped addresses go to Discover */
   const view = $('#view'), v = V[r.name];
   if (cur) scrollMem[cur] = scrollY;
   const prevName = cur.split('?')[0].split('/')[1] || 'home';
-  closeSheet(); closeLB();
+  closeSheet(); closeLB(); if (window.maplibregl) maps().then(M => M.clearMaps());
   view.className = 'view v-' + r.name; view.innerHTML = v(r.q, r.id, r.sub);
   document.body.dataset.view = r.name;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.nav === NAV[r.name]; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
@@ -477,7 +506,7 @@ document.addEventListener('click', e => {
   if ('close' in d) return closeSheet();
   if (d.rchip != null) { const sel = d.rchip; document.querySelectorAll('[data-rchip]').forEach(b => { const on = b.dataset.rchip === sel; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); buzz(8);
     const g = $('#rGrid'); history.replaceState(null, '', `#/discover?r=${g.dataset.rg}${sel ? '&i=' + sel : ''}`); cur = location.hash.slice(1);
-    if (!reduce()) { g.classList.remove('fade'); void g.offsetWidth; g.classList.add('fade'); } regionFilter(sel, false); return; }
+    if (!reduce()) { g.classList.remove('fade'); void g.offsetWidth; g.classList.add('fade'); } regionFilter(sel, false); const mc = $('.mapc'); if (mc) mc.href = `#/map?r=${g.dataset.rg}${sel ? '&i=' + sel : ''}`; return; }
   if ('rmore' in d) { regionFilter((document.querySelector('[data-rchip].on') || {}).dataset?.rchip || '', true); return; }
   if ('lbx' in d) return closeLB();
   if (d.ptab) { PT.tab = d.ptab; document.querySelectorAll('[data-ptab]').forEach(b => { const on = b.dataset.ptab === d.ptab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); document.querySelectorAll('[data-pan]').forEach(p => p.hidden = p.dataset.pan !== d.ptab); const tb = $('.ptabs'); if (tb) scrollTo({ top: scrollY + tb.getBoundingClientRect().top + 1, behavior: reduce() ? 'auto' : 'smooth' }); t.scrollIntoView({ block: 'nearest', inline: 'center' }); if (d.ptab === 'tips') loadTips(parse().id); return; }
