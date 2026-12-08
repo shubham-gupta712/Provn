@@ -897,10 +897,7 @@ body.lbon{overflow:hidden}
 /* ---------- motion v1 (all native; every piece switches off under reduced motion) ---------- */
 /* 1 parallax: the destination photo drifts slower than the page (scroll-linked CSS, no JS) */
 .v-place .pd-hero{overflow:hidden}
-@supports (animation-timeline:scroll()){
-  .v-place .pd-hero .gal-s{animation:par linear both;animation-timeline:scroll(root);animation-range:0 400px}
-  @keyframes par{to{transform:translateY(130px)}}
-}
+
 /* 2 card photo -> destination hero */
 ::view-transition-group(hero){animation-duration:380ms;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
 ::view-transition-old(hero),::view-transition-new(hero){height:100%;object-fit:cover;overflow:hidden}
@@ -931,7 +928,7 @@ body.lbon{overflow:hidden}
 .shake{animation:shake 320ms ease both}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce){
-  .v-place .pd-hero .gal-s,.been.add.done .i,.save.on.pop:after,.view.enter .tl .leg,.skl i,#toast.bad.in,.shake{animation:none}
+  .been.add.done .i,.save.on.pop:after,.view.enter .tl .leg,.skl i,#toast.bad.in,.shake{animation:none}
   #nav .glass{transition:opacity 150ms}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
 }

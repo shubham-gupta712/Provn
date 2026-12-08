@@ -363,6 +363,9 @@ V.place.after = (q, id) => {
   if (s && n) s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / s.clientWidth); n.textContent = `${i + 1} / ${s.children.length}`; [...dots.children].forEach((x, j) => x.classList.toggle('on', j === i)); }, { passive: true });
   if (PT.tab === 'tips') loadTips(id);
 };
+/* 1 parallax: the destination photo drifts slower than the page (one transform per frame, place page only) */
+let parF = 0;
+addEventListener('scroll', () => { if (parF || document.body.dataset.view !== 'place' || reduce()) return; parF = requestAnimationFrame(() => { parF = 0; const g = $('.pd-hero .gal-s'); if (g && scrollY < 600) g.style.transform = `translateY(${Math.round(scrollY * .35)}px)`; }); }, { passive: true });
 const TIPS = {};
 function loadTips(id) {
   const box = $('#tipsL'); if (!box) return;
@@ -544,8 +547,16 @@ document.addEventListener('click', e => {
   const ph = t.matches('a[href^="#/place/"]') && t.querySelector('.ph');
   if (ph && document.startViewTransition && !reduce() && !e.metaKey && !e.ctrlKey) {
     e.preventDefault(); ph.style.viewTransitionName = 'hero'; const href = t.getAttribute('href');
-    const tr = document.startViewTransition(() => { ph.style.viewTransitionName = ''; history.pushState(null, '', href); VT = true; try { render(); } finally { VT = false; } const h = $('.gal-i .ph'); if (h) h.style.viewTransitionName = 'hero'; });
-    tr.finished.finally(() => { const h = $('.gal-i .ph'); if (h) h.style.viewTransitionName = ''; }); return;
+    const old = ph.querySelector('img'), was = old && old.complete && old.naturalWidth ? old.currentSrc : '';
+    let hi = null;
+    const tr = document.startViewTransition(async () => {
+      ph.style.viewTransitionName = ''; history.pushState(null, '', href); VT = true; try { render(); } finally { VT = false; }
+      const h = $('.gal-i .ph'); if (!h) return; h.style.viewTransitionName = 'hero';
+      /* the big hero photo isn't downloaded yet: show the card's photo (already loaded) so the picture doesn't vanish mid-move */
+      const im = h.querySelector('img');
+      if (im && was && !im.complete) { hi = [im, im.srcset]; im.removeAttribute('srcset'); im.src = was; h.classList.add('ok'); await Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 250))]); }
+    });
+    tr.finished.finally(() => { const h = $('.gal-i .ph'); if (h) h.style.viewTransitionName = ''; if (hi) hi[0].srcset = hi[1]; }); return;
   }
   /* Android: hand Google Maps links to the Maps app (Chrome intent), falling back to the website if the app is missing */
   if (t.href && t.href.startsWith('https://www.google.com/maps') && /Android/i.test(navigator.userAgent)) { e.preventDefault(); location.href = `intent://${t.href.slice(8)}#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=${encodeURIComponent(t.href)};end`; return; }
