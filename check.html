@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>goIRL motion check</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:20px;background:#FBF1DE;color:#2B182E}li{margin:6px 0}b.y{color:#4E6B2E}b.n{color:#B3412F}</style>
+<h1>Motion check</h1><ul id="o"></ul><p>Send a screenshot of this page.</p>
+<script>
+const v = (navigator.userAgent.match(/Chrome\/([\d.]+)/) || [])[1] || 'not Chrome';
+const rows = [
+  ['Chrome version', v, true],
+  ['Photo transition supported', !!document.startViewTransition],
+  ['Parallax supported', CSS.supports('animation-timeline: scroll()')],
+  ['Phone asks for less motion', matchMedia('(prefers-reduced-motion: reduce)').matches, 'inv'],
+  ['Data saver on', !!(navigator.connection && navigator.connection.saveData), 'inv'],
+];
+o.innerHTML = rows.map(([k, val, f]) => `<li>${k}: <b class="${f === true ? '' : (f === 'inv' ? !val : val) ? 'y' : 'n'}">${val === true ? 'Yes' : val === false ? 'No' : val}</b></li>`).join('');
+</script>
