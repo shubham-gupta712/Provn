@@ -258,7 +258,7 @@ V.discover = q => {
 V.discover.after = q => { if (!$('#rGrid')) return; regionFilter((q.get('i') || '').split(',').filter(x => IL[x])[0] || '', false); drawPrev(DESTINATIONS.filter(d => regionOf(d) === $('#rGrid').dataset.rg)); };
 
 /* place page: photos, a compact summary, then tabs so the page never becomes one long scroll */
-const PTABS = [['about', 'About'], ['do', 'Do'], ['eat', 'Eat & events'], ['plan', 'Plan'], ['quiz', 'Quiz'], ['tips', 'Tips']];
+const PTABS = [['about', 'About'], ['do', 'Explore'], ['eat', 'Food & events'], ['plan', 'Plan'], ['quiz', 'Learn'], ['tips', 'Tips']]; // keys unchanged so saved tab state keeps working
 let PT = { id: '', tab: 'about' };
 const hashN = t => [...t].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const mix = h => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return h >>> 0; };
@@ -268,6 +268,21 @@ function monthStrip(d) {
   if (!d.months || d.months.length !== 12) return d.season ? `<p class="lede sm">${icon('cal')}Best: ${esc(d.season)}</p>` : '';
   const now = new Date().getMonth(), L = 'JFMAMJJASOND';
   return `<div class="mrow"><span class="mlab">Best months</span><div class="mstrip" role="img" aria-label="Best months: ${MONTHS.filter((_, i) => d.months[i] === '2').join(', ')}">${[...L].map((l, i) => `<i class="m${d.months[i]}${i === now ? ' now' : ''}" title="${MONTHS[i]}">${l}</i>`).join('')}</div></div>`;
+}
+/* best months as ranges, read from the 12-character months data (2 best, 1 okay, 0 not ideal) */
+function bestRange(m) {
+  if (!m || m.length !== 12 || !m.includes('2')) return '';
+  if (!m.includes('0') && !m.includes('1')) return 'All year';
+  const S = MONTHS.map(x => x.slice(0, 3)), runs = []; let st = [...m].findIndex((v, i) => v !== '2' && m[(i + 1) % 12] === '2');
+  for (let k = 1; k <= 12; k++) { const i = (st + k) % 12; if (m[i] !== '2') continue; const prev = (i + 11) % 12; if (m[prev] === '2' && runs.length) runs[runs.length - 1][1] = i; else runs.push([i, i]); }
+  return runs.sort((x, y) => x[0] - y[0]).map(([a, b]) => a === b ? S[a] : `${S[a]} – ${S[b]}`).join(', ');
+}
+const norm = t => t.toLowerCase().replace(/([a-z]{3})[a-z]*/g, '$1').replace(/\s*(to|–|-|,|and)\s*/g, '-').replace(/[^a-z-]/g, '');
+const MSTATE = { 2: 'Best', 1: 'Okay', 0: 'Not ideal' };
+function seasonDetail(d) {
+  const now = new Date().getMonth();
+  return `<div class="mdet" id="mdet" inert><div><div class="mgrid">${[...d.months].map((v, i) => `<span class="m${v}${i === now ? ' now' : ''}" aria-label="${MONTHS[i]}: ${MSTATE[v]}${i === now ? ', this month' : ''}">${MONTHS[i].slice(0, 3)}</span>`).join('')}</div>
+    <p class="mleg"><span><i class="m2"></i>Best</span><span><i class="m1"></i>Okay</span><span><i class="m0"></i>Not ideal</span><span><i class="nw"></i>This month</span></p>${d.season && norm(d.season) !== norm(bestRange(d.months)) ? `<p class="mnote">${esc(d.season)}</p>` : ''}</div></div>`;
 }
 function quizFor(d) {
   const qs = [];
@@ -310,19 +325,20 @@ V.place = (q, id) => {
     ${imgs.length > 1 ? `<span class="gal-n" id="galN">1 / ${imgs.length}</span><div class="gal-d" id="galD">${imgs.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}
     <button class="ib back glass" data-back aria-label="Back">${icon('left')}</button>${saveBtn(d.id, 'glass big')}</div>
   <div class="pd-b">
-    <p class="kicker">${esc(place(d))}</p><h1 class="serif">${esc(d.name)}</h1>
+    <p class="kicker">${d.state ? `<a href="#/state/${encodeURIComponent(d.state)}">${esc(d.state)}</a>` : esc(place(d))}</p><h1 class="serif">${esc(d.name)}</h1>
     <p class="pd-tag">${esc(d.tagline)}${badge ? ' <i class="bd f">Expert</i>' : ''}</p>
-    <div class="pacts"><button class="been add" data-addtrip="${d.id}">${icon('plus')}<span>Add to trip</span></button><button class="been${been ? ' on' : ''}" data-been="${d.id}" aria-pressed="${been}">${icon(been ? 'heart' : 'pin', been ? 'fill' : '')}<span>${been ? 'Been here' : 'Been here?'}</span></button></div>
-    <div class="chips tags">${cat ? `<a class="chip hot" href="#/discover?c=${cat.id}">${icon(cat.icon)}${cat.label}</a>` : ''}${d.district ? `<a class="chip" href="#/discover?d=${encodeURIComponent(d.district)}">${esc(d.district)}</a>` : ''}${d.state ? `<a class="chip" href="#/discover?s=${encodeURIComponent(d.state)}">${icon('pin')}${esc(d.state)}</a>` : ''}</div>
-    <div class="qinfo">${qi('road', fc.inCity ? 'In ' + esc(fc.city) : fc.km + ' km', fc.inCity ? 'in the city' : 'from ' + esc(fc.city))}${d.dur ? qi('route', esc(d.dur), 'to spend') : ''}${d.diff ? qi('boot', esc(d.diff), 'difficulty') : ''}</div>
-    ${monthStrip(d)}
-    ${d.lat != null ? mapPrev(`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}`, 'Open in Google Maps', true) : ''}
+    <div class="pacts"><button class="been add" data-addtrip="${d.id}">${icon('plus')}<span>Add to trip</span></button><button class="been sec${been ? ' on' : ''}" data-been="${d.id}" aria-pressed="${been}">${icon(been ? 'heart' : 'pin', been ? 'fill' : '')}<span>${been ? 'Been here' : 'Been here?'}</span></button></div>
+    <p class="pmeta">${cat ? `<a href="#/discover?c=${cat.id}">${icon(cat.icon)}${cat.label}</a>` : ''}${d.district ? `<a href="#/discover?d=${encodeURIComponent(d.district)}">${icon('pin')}${esc(d.district)}</a>` : ''}${d.diff && !d.trek ? `<span>${icon('boot')}${esc(d.diff)}</span>` : ''}</p>
+    <h2 class="kbg">Know before you go</h2>
+    <div class="kfacts">${qi('road', fc.inCity ? 'In ' + esc(fc.city) : fc.km + ' km', fc.inCity ? 'Distance' : 'from ' + esc(fc.city))}${d.dur ? qi('route', esc(d.dur), 'Suggested visit') : ''}</div>
+    ${bestRange(d.months) ? `<button class="qbtn" data-season aria-expanded="false" aria-controls="mdet">${icon('cal')}<span><small>Best time to visit</small><b>${bestRange(d.months)}</b></span><em>Months</em>${icon('down', 'chev')}</button>` : d.season ? `<p class="qbtn st">${icon('cal')}<span><small>Best time to visit</small><b>${esc(d.season)}</b></span></p>` : ''}
+    ${bestRange(d.months) ? seasonDetail(d) : ''}
+    ${d.lat != null ? `<a class="gmap" href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">${icon('nav')}Open in Google Maps</a>` : ''}
   </div>
   <div class="ptabs" role="tablist">${PTABS.map(([k, l]) => `<button role="tab" data-ptab="${k}" aria-selected="${PT.tab === k}" class="${PT.tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div class="pd-b pans">
     ${pan('about', `<p class="pd-intro">${esc(d.intro)}</p>
       ${d.story ? `<div class="story clamp" id="story">${d.story.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div><button class="more-b" data-more>Read the full story</button>` : ''}
-      ${d.facts.length ? `<h2 class="h3">Did you know?</h2><div class="rail factr">${d.facts.map((f, i) => `<div class="fact f${i % 3}"><span>Fact ${i + 1}</span><p>${esc(f)}</p></div>`).join('')}</div>` : ''}
       ${credits(d.imgs)}`)}
     ${pan('do', `${d.todo.length ? `<ol class="todo">${d.todo.map(h => `<li>${esc(h)}</li>`).join('')}</ol>` : ''}
       ${d.trek ? `<h2 class="h3">Trek details</h2><div class="trek"><div>${icon('pin')}<span><small>Start from</small><b>${esc(d.trek.base)}</b></span></div><div>${icon('route')}<span><small>Climb</small><b>${esc(d.trek.up)}</b></span></div>${d.diff ? `<div>${icon('boot')}<span><small>Difficulty</small><b>${esc(d.diff)}</b></span></div>` : ''}<p>${icon('info')}${esc(d.trek.water)}</p></div>` : ''}
@@ -330,10 +346,11 @@ V.place = (q, id) => {
     ${pan('eat', `${d.food.length ? `<h2 class="h3 first">Local food to try</h2><div class="foods">${d.food.map((f, i) => { const [n, ...r] = f.split(/,\s(.+)/); return `<div class="food f${i % 4}"><b>${esc(n)}</b>${r[0] ? `<small>${esc(r[0])}</small>` : ''}</div>`; }).join('')}</div>` : ''}
       <h2 class="h3">Festivals and events</h2>${d.fest.length ? `<div class="fests">${d.fest.map(f => `<div class="fest">${icon('cal')}<span><b>${esc(f.n)}</b><small>${esc(f.w)}</small></span></div>`).join('')}</div><p class="fine l">Dates move with the calendar each year; check before you plan.</p>` : `<p class="lede sm">No big festivals here. Come for the place itself.</p>`}`)}
     ${pan('plan', `<h2 class="h3 first">Pair it with</h2>${pairHTML(d)}
-      <h2 class="h3">Good to know</h2><ul class="gtk">${d.tips.map(t => `<li>${esc(t)}</li>`).join('')}<li><a href="https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lng}" target="_blank" rel="noopener">Open in Google Maps</a>. Distances here are straight-line guides, not road distances.</li></ul>
+      <h2 class="h3">Good to know</h2><ul class="gtk">${d.tips.map(t => `<li>${esc(t)}</li>`).join('')}<li>Distances here are straight-line guides, not road distances.</li></ul>
       <h2 class="h3">Nearby</h2><div class="nearL">${near.map(([n, k]) => `<a class="mini" href="#/place/${n.id}">${pic(n.img, { sizes: '96px', w: 330, label: n.name })}<span><b>${esc(n.name)}</b><small>${esc(n.district || n.state)} · about ${fmtKm(k)} away</small></span></a>`).join('')}</div>
       ${inJ.length ? `<h2 class="h3">Part of these journeys</h2><div class="rail jr">${inJ.map(journeyCard).join('')}</div>` : ''}`)}
-    ${pan('quiz', `<p class="lede sm first">Three quick questions. Get all three right to earn the ${esc(d.name)} badge.</p><div id="quizB">${quizHTML(d)}</div>`)}
+    ${pan('quiz', `<p class="lede sm first">Three quick questions. Get all three right to earn the ${esc(d.name)} badge.</p><div id="quizB">${quizHTML(d)}</div>
+      ${d.facts.length ? `<h2 class="h3">Did you know?</h2><div class="rail factr">${d.facts.map((f, i) => `<div class="fact f${i % 3}"><span>Fact ${i + 1}</span><p>${esc(f)}</p></div>`).join('')}</div>` : ''}`)}
     ${pan('tips', `<p class="lede sm first">Tips from people who have been. New tips appear after a quick check by the goIRL team.</p><div id="tipsL"><p class="fine l">Loading tips…</p></div>
       ${ME ? `<form class="tipf" data-tipf="${d.id}"><textarea name="t" rows="3" maxlength="280" placeholder="Share a useful tip: best time, a hidden spot, what to carry…" required></textarea><button class="btn sm" type="submit">Send tip</button></form>` : ''}`)}
   </div></article>`;
@@ -342,7 +359,6 @@ V.place.after = (q, id) => {
   const s = $('#galS'), n = $('#galN'), dots = $('#galD');
   if (s && n) s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / s.clientWidth); n.textContent = `${i + 1} / ${s.children.length}`; [...dots.children].forEach((x, j) => x.classList.toggle('on', j === i)); }, { passive: true });
   if (PT.tab === 'tips') loadTips(id);
-  drawPrev([BY[id]]);
 };
 const TIPS = {};
 function loadTips(id) {
@@ -509,6 +525,7 @@ document.addEventListener('click', e => {
     if (!reduce()) { g.classList.remove('fade'); void g.offsetWidth; g.classList.add('fade'); } regionFilter(sel, false); const mc = $('.mapc'); if (mc) mc.href = `#/map?r=${g.dataset.rg}${sel ? '&i=' + sel : ''}`; return; }
   if ('rmore' in d) { regionFilter((document.querySelector('[data-rchip].on') || {}).dataset?.rchip || '', true); return; }
   if ('lbx' in d) return closeLB();
+  if (t.matches('[data-season]')) { const m = $('#mdet'), on = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', on); m.classList.toggle('open', on); m.inert = !on; return; }
   if (d.ptab) { PT.tab = d.ptab; document.querySelectorAll('[data-ptab]').forEach(b => { const on = b.dataset.ptab === d.ptab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); document.querySelectorAll('[data-pan]').forEach(p => p.hidden = p.dataset.pan !== d.ptab); const tb = $('.ptabs'); if (tb) scrollTo({ top: scrollY + tb.getBoundingClientRect().top + 1, behavior: reduce() ? 'auto' : 'smooth' }); t.scrollIntoView({ block: 'nearest', inline: 'center' }); if (d.ptab === 'tips') loadTips(parse().id); return; }
   if ('more' in d) { const st = $('#story'); st.classList.toggle('clamp'); t.textContent = st.classList.contains('clamp') ? 'Read the full story' : 'Show less'; return; }
   if (d.been) { const on = store.toggleBeen(d.been); buzz(12); t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); t.innerHTML = icon(on ? 'heart' : 'pin', on ? 'fill' : '') + `<span>${on ? 'Been here' : 'Been here?'}</span>`; toast(on ? `Added ${BY[d.been].name} to places you have been` : 'Removed from places you have been'); pushUser(); return; }
