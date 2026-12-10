@@ -108,6 +108,24 @@ function closeSheet() {
   setTimeout(() => { s.hidden = true; s.innerHTML = ''; }, reduce() ? 0 : 220); sheetReturn && sheetReturn.focus && sheetReturn.focus({ preventScroll: true });
 }
 
+/* swipe a sheet down to close it (only when its content is scrolled to the top) */
+(() => {
+  const S = $('#sheet'); let sh = null, y0 = 0, t0 = 0, dy = 0, drag = false;
+  S.addEventListener('touchstart', e => {
+    sh = e.target.closest('.sh'); if (!sh || e.target.closest('textarea, .wheel')) { sh = null; return; }
+    y0 = e.touches[0].clientY; t0 = e.timeStamp; dy = 0; drag = false;
+  }, { passive: true });
+  S.addEventListener('touchmove', e => {
+    if (!sh) return; dy = e.touches[0].clientY - y0;
+    if (!drag) { if (dy > 6 && sh.scrollTop <= 0) { drag = true; sh.style.transition = 'none'; } else if (Math.abs(dy) > 6) { sh = null; return; } else return; }
+    e.preventDefault(); sh.style.transform = `translateY(${Math.max(0, dy)}px)`;
+  }, { passive: false });
+  S.addEventListener('touchend', e => {
+    if (!sh || !drag) { sh = null; return; } const el = sh; sh = null; el.style.transition = '';
+    if (dy > 110 || (dy > 40 && dy / (e.timeStamp - t0) > .45)) { el.style.transform = ''; closeSheet(); } else el.style.transform = '';
+  });
+})();
+
 /* ---------- shared pieces ---------- */
 const saveBtn = (id, cls = '') => { const on = store.isSaved(id); return `<button class="save ${cls}${on ? ' on' : ''}" data-save="${id}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved' : 'Save'} ${esc(BY[id].name)}">${icon('heart')}</button>`; };
 function card(d, kind = 'p', sizes = '50vw') {
