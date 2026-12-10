@@ -594,7 +594,7 @@ function search(qs) {
 /* ---------- router ---------- */
 const scrollMem = {};
 let cur = '';
-function parse() { const h = location.hash.slice(1) || '/'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', sub: parts[2] ? decodeURIComponent(parts[2]) : '', q: new URLSearchParams(qs || ''), key: h }; }
+function parse() { const h = location.hash.slice(1) || '/feed'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', sub: parts[2] ? decodeURIComponent(parts[2]) : '', q: new URLSearchParams(qs || ''), key: h }; }
 const NAV = { home: 'discover', discover: 'discover', state: 'discover', map: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'profile', admin: 'profile', feed: 'feed' };
 let VT = false;
 function render(keepScroll) {
