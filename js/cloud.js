@@ -2,7 +2,7 @@
    Visitors never sign in: they only read published places and journeys. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, increment, FieldPath } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, increment, FieldPath, orderBy, limit, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g',
@@ -105,6 +105,20 @@ export const cloud = {
     }
     await this.bump();
   },
+
+  /* Feed: plans people post (trip, get-together, event) that others can join.
+     going is a map uid -> first name; the group-chat link sits in plans/{id}/private/info, readable only by people going */
+  async plans(today) { return rows(await getDocs(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(60)))); },
+  async addPlan(p, link) {
+    const r = doc(collection(db, 'plans'));
+    await setDoc(r, clean({ ...p, createdAt: serverTimestamp() }));
+    if (link) await setDoc(doc(db, 'plans', r.id, 'private', 'info'), { link });
+    return r.id;
+  },
+  join(id, uid, name) { return updateDoc(doc(db, 'plans', id), new FieldPath('going', uid), name); },
+  leave(id, uid) { return updateDoc(doc(db, 'plans', id), new FieldPath('going', uid), deleteField()); },
+  async planLink(id) { const s = await getDoc(doc(db, 'plans', id, 'private', 'info')); return s.exists() ? s.data().link : ''; },
+  async deletePlan(id) { await deleteDoc(doc(db, 'plans', id, 'private', 'info')).catch(() => {}); await deleteDoc(doc(db, 'plans', id)); },
 
   /* photo upload to Cloudinary (unsigned preset); returns the image URL */
   upload(file, onProgress) {

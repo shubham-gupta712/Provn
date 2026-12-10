@@ -467,6 +467,89 @@ V.saved = () => {
   return head('Saved', false) + (sv.length ? `<p class="lede pad0">${sv.length} place${sv.length === 1 ? '' : 's'} saved to your account.</p><div class="grid">${sv.map(d => card(d, 'p', '50vw')).join('')}</div>`
     : empty('heart', 'Nothing saved yet', 'Tap the heart on any place to keep it here for later.', '<a class="btn" href="#/">Discover places</a>'));
 };
+/* ---------- Feed: plans people post that others can join ---------- */
+const PTYPES = { trip: ['Trip', 'route'], meetup: ['Get-together', 'users'], event: ['Event', 'cal'] };
+const todayISO = () => { const n = new Date(); return new Date(n - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+let PLANS = null, LINKS = {};
+function whenTxt(p) {
+  const d = new Date(p.date + 'T00:00:00'), t = todayISO(), tm = new Date(Date.parse(t + 'T00:00:00') + 864e5);
+  const day = p.date === t ? 'Today' : d.getTime() === tm.getTime() ? 'Tomorrow' : d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+  if (!p.time) return day; const [h, m] = p.time.split(':').map(Number);
+  return `${day} · ${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+}
+function planCard(p) {
+  const [tl, ti] = PTYPES[p.type] || PTYPES.event, going = p.going || {}, names = Object.values(going), n = names.length;
+  const mine = ME && p.uid === ME.uid, inIt = ME && ME.uid in going, full = p.max && n >= p.max, d = p.pid && BY[p.pid];
+  const btn = mine ? '<span class="pown">Your plan</span>'
+    : inIt ? `<button class="btn sm pin" data-pleave="${p.id}" aria-pressed="true">${icon('check')}Going</button>`
+    : `<button class="btn sm" data-pjoin="${p.id}" ${full ? 'disabled' : ''}>${full ? 'Full' : 'Join'}</button>`;
+  return `<article class="plan" id="pl-${p.id}">
+    <div class="plan-h"><span class="ptype t-${esc(p.type)}">${icon(ti)}${tl}</span><time>${esc(whenTxt(p))}</time>${mine || (ME && ME.admin) ? `<button class="ib sm" data-pdel="${p.id}" aria-label="Delete this plan">${icon('trash')}</button>` : ''}</div>
+    <h3>${esc(p.title)}</h3>
+    <p class="plan-w">${icon('pin')}${d ? `<a href="#/place/${d.id}">${esc(d.name)}</a><small>${esc(place(d))}</small>` : esc(p.where)}</p>
+    ${p.note ? `<p class="plan-n">${esc(p.note)}</p>` : ''}
+    ${(inIt || mine) && LINKS[p.id] ? `<a class="gmap plink" href="${esc(LINKS[p.id])}" target="_blank" rel="noopener">${icon('users')}Open group chat</a>` : ''}
+    <div class="plan-f"><span class="ava">${names.slice(0, 3).map(x => `<i>${esc((x || '?')[0].toUpperCase())}</i>`).join('')}</span><span class="pgo">${n} going${p.max ? ` · ${full ? 'full' : `${p.max - n} spot${p.max - n === 1 ? '' : 's'} left`}` : ''}</span>${btn}</div>
+    <p class="plan-by">Posted by ${esc(p.name || 'a traveller')}${p.city ? ` from ${esc(p.city)}` : ''}</p>
+  </article>`;
+}
+const feedList = () => PLANS === null ? '<div class="skl"><i></i><i></i></div>'.repeat(3)
+  : PLANS === false ? empty('info', 'Plans could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>')
+  : PLANS.length ? PLANS.map(planCard).join('')
+  : empty('users', 'No plans yet', 'Be the first to post where you are heading. Others can join you.', '<button class="btn" data-newplan>Post a plan</button>');
+V.feed = () => head('Feed', false) + `<p class="lede pad0">Where people are heading. Join a trip, a get-together or an event.</p>
+  <div class="pad0 fpost"><button class="btn" data-newplan>${icon('plus')}Post a plan</button></div><div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`;
+async function loadPlans() {
+  try {
+    const c = await getCloud(), list = await c.plans(todayISO());
+    PLANS = list.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+    if (ME) await Promise.all(PLANS.filter(p => ME.uid in (p.going || {}) && !(p.id in LINKS)).map(p => c.planLink(p.id).then(l => { LINKS[p.id] = l; }, () => { LINKS[p.id] = ''; })));
+  } catch (e) { if (!PLANS) PLANS = false; }
+  const l = $('#feedL'); if (l) l.innerHTML = feedList();
+}
+V.feed.after = () => loadPlans();
+function planSheet() {
+  sheet(`<h2 class="serif">Post a plan</h2>
+    <form class="pform" data-plan novalidate>
+      <fieldset class="fld"><legend>What kind?</legend><div class="chips flat">${Object.entries(PTYPES).map(([k, [l]], i) => `<label class="chk"><input type="radio" name="type" value="${k}" ${i ? '' : 'checked'}><span>${l}</span></label>`).join('')}</div></fieldset>
+      ${field('What are you planning? *', '<input name="title" maxlength="70" placeholder="e.g. Sunrise trek to Kalsubai">')}
+      ${field('Where? *', '<input name="where" maxlength="60" autocomplete="off" placeholder="A place, city or venue" data-suggest="places"><div class="sugg" hidden></div>')}
+      <div class="prow">${field('Date *', `<input name="date" type="date" min="${todayISO()}">`)}${field('Time', '<input name="time" type="time">')}</div>
+      ${field('Details', '<textarea name="note" rows="3" maxlength="300" placeholder="Plan, budget, meeting point, who it suits"></textarea>')}
+      ${field('How many people in total?', '<input name="max" type="number" inputmode="numeric" min="2" max="50" placeholder="No limit">', 'Including you')}
+      ${field('Group chat link', '<input name="link" type="url" maxlength="200" placeholder="https://chat.whatsapp.com/…">', 'Only people who join can see it')}
+      <p class="gate-err" id="perr" hidden></p>
+      <button class="btn" type="submit">Post plan</button>
+    </form>`, 'Post a plan');
+}
+async function savePlan(f) {
+  const v = n => (f.elements[n].value || '').trim(), err = m => { const e = $('#perr'); e.textContent = m; e.hidden = false; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); };
+  const title = v('title'), where = v('where'), date = v('date'), time = v('time'), note = v('note'), max = v('max'), link = v('link');
+  if (!ME) return err('Sign in to post a plan.');
+  if (title.length < 3) return err('Give your plan a short title.');
+  if (where.length < 2) return err('Say where you are going.');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < todayISO()) return err('Pick a date from today onwards.');
+  if (max && !(+max >= 2 && +max <= 50 && Number.isInteger(+max))) return err('People in total must be between 2 and 50.');
+  if (link && !/^https:\/\/\S+$/.test(link)) return err('The group chat link should start with https://');
+  const d = DESTINATIONS.find(x => x.name.toLowerCase() === where.toLowerCase()), first = (ME.name || 'Traveller').split(' ')[0].slice(0, 60);
+  const p = { type: f.elements.type.value, title, where, date, uid: ME.uid, name: first, going: { [ME.uid]: first },
+    ...(d ? { pid: d.id } : {}), ...(time ? { time } : {}), ...(note ? { note } : {}), ...(max ? { max: +max } : {}), ...(MEMBER && MEMBER.city ? { city: MEMBER.city } : {}) };
+  const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Posting…';
+  try { const id = await (await getCloud()).addPlan(p, link); LINKS[id] = link; closeSheet(); buzz(16); toast('Plan posted'); PLANS = null; render(true); }
+  catch (e) { b.disabled = false; b.textContent = 'Post plan'; err('Could not post. Check your connection and try again.'); }
+}
+async function planGo(id, on, btn) {
+  const p = PLANS && PLANS.find(x => x.id === id); if (!p || !ME) return;
+  btn.disabled = true; const first = (ME.name || 'Traveller').split(' ')[0].slice(0, 60);
+  try {
+    const c = await getCloud(); await (on ? c.join(id, ME.uid, first) : c.leave(id, ME.uid));
+    p.going = { ...(p.going || {}) }; if (on) p.going[ME.uid] = first; else delete p.going[ME.uid];
+    if (on && !(id in LINKS)) LINKS[id] = await c.planLink(id).catch(() => '');
+    buzz(16); toast(on ? `You're going: ${p.title}` : 'You left the plan');
+  } catch (e) { toast(on ? 'Could not join. It may be full. Try again.' : 'Could not leave. Try again.'); loadPlans(); return; }
+  const el = $('#pl-' + id); if (el) el.outerHTML = planCard(p);
+}
+
 const notFound = (msg = 'That page does not exist.') => head('Not found', true) + empty('compass', 'Lost the trail', esc(msg), '<a class="btn" href="#/">Go to Discover</a>');
 
 /* ---------- trips: actions ---------- */
@@ -512,7 +595,7 @@ function search(qs) {
 const scrollMem = {};
 let cur = '';
 function parse() { const h = location.hash.slice(1) || '/'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', sub: parts[2] ? decodeURIComponent(parts[2]) : '', q: new URLSearchParams(qs || ''), key: h }; }
-const NAV = { home: 'discover', discover: 'discover', state: 'discover', map: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'saved', admin: 'profile' };
+const NAV = { home: 'discover', discover: 'discover', state: 'discover', map: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'profile', admin: 'profile', feed: 'feed' };
 let VT = false;
 function render(keepScroll) {
   let r = parse();
@@ -606,6 +689,11 @@ document.addEventListener('click', e => {
   if ('udeleteok' in d) { t.disabled = true; getCloud().then(c => c.deleteAccount()).then(() => { closeSheet(); store.clearAll(); toast('Your account was deleted'); }).catch(err => { t.disabled = false; toast('Could not delete: ' + (err.code === 'auth/popup-closed-by-user' ? 'sign-in was cancelled' : (err.code || err.message))); }); return; }
   if ('gsignin' in d) { t.disabled = true; t.lastChild.textContent = 'Opening Google…'; getCloud().then(c => c.signIn()).catch(err => { toast(err.code === 'auth/popup-closed-by-user' ? 'Sign-in was cancelled.' : 'Sign-in failed. Check your connection and try again.'); }).finally(() => { t.disabled = false; t.lastChild.textContent = 'Continue with Google'; }); return; }
   if ('gretry' in d) { location.reload(); return; }
+  if ('newplan' in d) { planSheet(); return; }
+  if ('preload' in d) { PLANS = null; $('#feedL').innerHTML = feedList(); loadPlans(); return; }
+  if (d.pjoin) { planGo(d.pjoin, true, t); return; }
+  if (d.pleave) { planGo(d.pleave, false, t); return; }
+  if (d.pdel) { if (!confirm('Delete this plan? People who joined will no longer see it.')) return; t.disabled = true; getCloud().then(c => c.deletePlan(d.pdel)).then(() => { PLANS = PLANS.filter(x => x.id !== d.pdel); $('#feedL').innerHTML = feedList(); toast('Plan deleted'); }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
   if ('editme' in d) { gate('edit', MEMBER || {}); return; }
   if ('obclose' in d) { gate('off'); return; }
   if ('areload' in d) { A.err = ''; render(true); adminLoad(); return; }
@@ -638,6 +726,7 @@ document.addEventListener('submit', e => {
   if (f.dataset.tipf) { const text = f.elements.t.value.trim(), id = f.dataset.tipf, btn = f.querySelector('button'); if (text.length < 10) return toast('Write at least a short sentence.'); if (!ME) return; btn.disabled = true;
     getCloud().then(c => c.addTip({ place: id, text: text.slice(0, 280), name: (ME.name || 'Traveller').split(' ')[0].slice(0, 60), uid: ME.uid })).then(() => { f.reset(); toast('Thanks! Your tip will appear after review.'); delete TIPS[id]; loadTips(id); }).catch(err => toast('Could not send: ' + (err.code || err.message))).finally(() => btn.disabled = false); return; }
   if (f.dataset.onboard) { saveOnboard(f); return; }
+  if ('plan' in f.dataset) { savePlan(f); return; }
   if ('search' in f.dataset) { const first = $('#sres a'); if (first) location.hash = first.getAttribute('href'); }
 });
 document.addEventListener('input', e => {
@@ -958,7 +1047,7 @@ document.addEventListener('input', e => {
   const t = e.target, k = t.dataset && t.dataset.suggest; if (!k) return;
   const box = t.parentElement.querySelector('.sugg'), q = t.value.trim().toLowerCase();
   const stv = (t.form && t.form.elements.state ? t.form.elements.state.value : '').trim().toLowerCase();
-  const src = k === 'districts' ? [...new Set([...(A.data ? A.data.places : []), ...DESTINATIONS].filter(x => !stv || (x.state || '').toLowerCase() === stv).map(x => x.district).filter(Boolean).concat(stv === 'maharashtra' ? MH_DISTRICTS : []))].sort() : k === 'cities' ? CITIES : [...new Set([...(A.data ? A.data.places : []), ...DESTINATIONS].map(x => x.state).concat(Object.keys(REGION_OF)))].sort();
+  const src = k === 'districts' ? [...new Set([...(A.data ? A.data.places : []), ...DESTINATIONS].filter(x => !stv || (x.state || '').toLowerCase() === stv).map(x => x.district).filter(Boolean).concat(stv === 'maharashtra' ? MH_DISTRICTS : []))].sort() : k === 'cities' ? CITIES : k === 'places' ? DESTINATIONS.map(d => d.name) : [...new Set([...(A.data ? A.data.places : []), ...DESTINATIONS].map(x => x.state).concat(Object.keys(REGION_OF)))].sort();
   const hits = q ? src.filter(x => x.toLowerCase().startsWith(q) || x.toLowerCase().includes(' ' + q)).filter(x => x.toLowerCase() !== q).slice(0, 6) : [];
   box.innerHTML = hits.map(x => `<button type="button" class="chip" data-sugg="${esc(x)}">${esc(x)}</button>`).join(''); box.hidden = !hits.length;
 });
