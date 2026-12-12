@@ -78,22 +78,6 @@ const byOf = img => img.by || (img.url ? '' : 'Wikimedia Commons contributor');
 const creditLink = img => img.url ? esc(img.by || 'goIRL') : `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img.f)}" target="_blank" rel="noopener">${esc(byOf(img))}</a>`;
 const credits = imgs => imgs && imgs.length ? `<p class="credit">Photos: ${imgs.map(creditLink).join(', ')}${imgs.some(i => !i.url) ? ' / Wikimedia Commons (free licences; tap a name for details)' : ''}</p>` : '';
 document.addEventListener('error', e => { const f = e.target.closest && e.target.closest('figure.ph'); if (e.target.tagName === 'IMG' && f) f.classList.add('err'); }, true);
-/* Post a plan: optional chips can be tapped again to clear them; some answers reshape the form */
-document.addEventListener('click', e => { const r = e.target; if (r.type !== 'radio' || !r.closest('[data-opt]')) return;
-  if (r.dataset.was === '1') { r.checked = false; r.dispatchEvent(new Event('change', { bubbles: true })); }
-  r.closest('[data-opt]').querySelectorAll('input').forEach(x => { x.dataset.was = x.checked ? '1' : ''; }); });
-document.addEventListener('input', e => { const f = e.target.form; if (f && 'plan' in f.dataset && e.target.name === 'cap') f.querySelectorAll('[name=capP]').forEach(x => { x.checked = x.value === e.target.value; }); });
-document.addEventListener('change', e => {
-  const f = e.target.form, n = e.target.name; if (!f || !('plan' in f.dataset) || !DRAFT) return;
-  if (n === 'capP') f.elements.cap.value = e.target.value;
-  readForm(f); delete ERR[n]; delete ERR[n === 'capP' ? 'cap' : n];
-  if (n === 'date' || n === 'time') { f.elements.title.placeholder = autoTitle(DRAFT) || 'We will name it for you'; return; }
-  const fld = /^c_/.test(n) && !n.endsWith('X') && SPORTS[DRAFT.sport].fields.find(x => 'c_' + x.k === n);
-  if (!(fld && (fld.players || fld.custom)) && !['kind', 'plays', 'teams'].includes(n)) return;
-  if (fld && fld.players && !EDIT) DRAFT.cap = String(presetsFor(DRAFT)[0]);
-  const b = $('#pbody'), sh = b.closest('.sh'), top = sh.scrollTop; b.innerHTML = formHTML(); sh.scrollTop = top;
-  b.querySelector(`[name="${n}"]${e.target.type === 'radio' ? `[value="${CSS.escape(e.target.value)}"]` : ''}`)?.focus({ preventScroll: true });
-});
 /* a form the browser refuses (empty required field) gives a short shake */
 document.addEventListener('invalid', e => { const f = e.target.form; if (!f || reduce()) return; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); }, true);
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.classList.contains('art')) e.target.style.visibility = 'hidden'; }, true); /* tile photo failed: show the tile colour, not a broken icon */
@@ -505,24 +489,24 @@ V.saved = () => {
 /* One form for every sport: each sport only lists its own extra questions here (data, not separate forms) */
 const SPORTS = {
   cricket: { label: 'Cricket', fields: [
-    { k: 'format', label: 'Ball', opts: ['Tennis ball', 'Leather ball', 'Box cricket', 'Other'], req: true },
+    { k: 'format', label: 'Ball', opts: ['Tennis ball', 'Leather ball', 'Box cricket', 'Other'] },
     { k: 'match', label: 'Match type', opts: ['Casual match', 'Practice', 'Nets', 'Tournament'] }],
     players: [6, 8, 11, 22], book: 'Ground', dur: [60, 120, 180, 240], venue: 'e.g. Riverfront nets, Paldi' },
   snooker: { label: 'Snooker', fields: [{ k: 'table', label: 'Table', opts: ['Full size', 'Small table', 'Not sure'] }],
     players: [2, 3, 4], book: 'Table', dur: [60, 120], venue: 'e.g. Cue Club, Navrangpura' },
-  tt: { label: 'Table tennis', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, players: { Singles: [2], Doubles: [4] } }],
+  tt: { label: 'Table tennis', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, def: 'Doubles', players: { Singles: [2], Doubles: [4] } }],
     players: [2, 4], book: 'Table', dur: [60, 90, 120], venue: 'e.g. Sports club or society hall' },
-  pickleball: { label: 'Pickleball', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, players: { Singles: [2], Doubles: [4] } }],
+  pickleball: { label: 'Pickleball', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, def: 'Doubles', players: { Singles: [2], Doubles: [4] } }],
     players: [2, 4], book: 'Court', dur: [60, 90, 120], venue: 'e.g. Pickleball court name' },
-  badminton: { label: 'Badminton', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, players: { Singles: [2], Doubles: [4] } }],
+  badminton: { label: 'Badminton', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, def: 'Doubles', players: { Singles: [2], Doubles: [4] } }],
     players: [2, 4], book: 'Court', dur: [60, 90, 120], venue: 'e.g. Indoor stadium, court 3' },
   running: { label: 'Running', fields: [
-    { k: 'dist', label: 'Distance', opts: ['3 km', '5 km', '10 km', 'Half marathon', 'Custom'], req: true, custom: 'Distance in km' },
+    { k: 'dist', label: 'Distance', opts: ['3 km', '5 km', '10 km', 'Half marathon', 'Custom'], custom: 'Distance in km' },
     { k: 'style', label: 'Run type', opts: ['Easy run', 'Training', 'Long run', 'Social run'] },
     { k: 'pace', label: 'Pace range', text: 'e.g. 6:00–6:45 per km' },
     { k: 'target', label: 'Target time', text: 'e.g. 30 min' }],
     players: [5, 10, 20], group: true, dur: [30, 45, 60, 90], venue: 'e.g. Sabarmati Riverfront, east side' },
-  basketball: { label: 'Basketball', fields: [{ k: 'format', label: 'Format', opts: ['3v3', '5v5'], req: true, players: { '3v3': [6], '5v5': [10] } }],
+  basketball: { label: 'Basketball', fields: [{ k: 'format', label: 'Format', opts: ['3v3', '5v5'], req: true, def: '5v5', players: { '3v3': [6], '5v5': [10] } }],
     players: [6, 10], book: 'Court', dur: [60, 90, 120], venue: 'e.g. School or club court' },
 };
 const KINDS = { fun: 'Just for fun', contrib: 'Contribution', sponsored: 'Sponsored', tourney: 'Tournament' };
@@ -734,79 +718,140 @@ function joinSheet(p) {
     <div class="pf-acts"><button class="btn ghost" data-close>Not now</button><button class="btn" data-pjoinc="${p.id}|${p.mode === 'approval' ? 'req' : 'join'}">${p.mode === 'approval' ? 'Send request' : `Join for ${rupee(amt)}`}</button></div>`, 'Join game');
 }
 
-/* ---------- Post a plan: pick a sport → one form that adapts → preview → publish ---------- */
-const newDraft = () => ({ sport: '', cfg: {}, title: '', venue: '', area: (MEMBER && MEMBER.city) || '', date: '', time: '', dur: '', cap: '', plays: true,
+/* ---------- Post a plan: one board — sport, where, when, players; everything else folded under More options ---------- */
+const newDraft = () => ({ sport: '', cfg: {}, title: '', venue: '', area: (MEMBER && MEMBER.city) || '', date: '', time: '', dur: '', cap: '', capTouched: false, plays: true,
   kind: 'fun', cost: '', pay: 'venue', costNote: '', sponsor: '', fee: '', teams: 'solo', teamSize: '', deadline: '', prize: '', rules: '',
-  skill: 'All levels', booked: '', mode: 'open', note: '', link: '' });
+  skill: 'All levels', booked: '', mode: 'open', note: '', link: '', more: false });
+function presetsFor(d) { const S = SPORTS[d.sport]; for (const f of S.fields) if (f.players && f.players[d.cfg[f.k]]) return f.players[d.cfg[f.k]]; return S.players; }
+function pickSport(k) {
+  const d = DRAFT; if (d.sport === k) return; d.sport = k;
+  const S = SPORTS[k], cfg = {}; S.fields.forEach(f => { if (f.def) cfg[f.k] = f.def; }); d.cfg = cfg; // venue, time, title and the rest stay
+  if (!S.book) d.booked = '';
+  if (!d.capTouched) d.cap = String(presetsFor(d)[0]);
+}
 function planSheet(edit) {
   EDIT = edit || null; ERR = {};
-  DRAFT = edit ? { ...newDraft(), ...edit, cfg: { ...(edit.cfg || {}) }, link: LINKS[edit.id] || '' } : newDraft();
+  DRAFT = edit ? { ...newDraft(), ...edit, cfg: { ...(edit.cfg || {}) }, link: LINKS[edit.id] || '', capTouched: true } : newDraft();
   for (const k of ['dur', 'cap', 'cost', 'fee', 'teamSize']) if (DRAFT[k] != null && DRAFT[k] !== '') DRAFT[k] = String(DRAFT[k]);
-  sheet('<div id="pbody"></div>', edit ? 'Edit plan' : 'Post a plan'); edit ? planStep('form') : planStep('pick');
+  if (!edit) pickSport(PREF_SPORT());
+  sheet('<div id="pbody"></div>', edit ? 'Edit plan' : 'Post a plan'); planStep('board');
 }
-function planStep(step) {
-  const b = $('#pbody'); if (!b) return; const sh = b.closest('.sh');
-  b.innerHTML = step === 'pick' ? pickHTML() : step === 'preview' ? previewHTML() : step === 'done' ? doneHTML() : formHTML();
-  sh.scrollTop = 0; b.dataset.step = step;
-  if (step === 'form') { const e = b.querySelector('.ferr'); if (e) { e.closest('.fld').scrollIntoView({ block: 'center' }); } }
+const PREF_SPORT = () => { const s = parse().q.get('s'); return SPORTS[s] ? s : 'badminton'; };
+function planStep(step, keep) {
+  const b = $('#pbody'); if (!b) return; const sh = b.closest('.sh'), top = sh.scrollTop;
+  b.innerHTML = step === 'where' ? whereHTML() : step === 'when' ? whenHTML() : step === 'tourney' ? tourneyHTML() : step === 'preview' ? previewHTML() : step === 'done' ? doneHTML() : boardHTML();
+  b.dataset.step = step; b.classList.remove('swap'); void b.offsetWidth; if (!keep) b.classList.add('swap');
+  sh.scrollTop = keep ? top : 0;
+  if (step === 'board' && !keep) { const e = b.querySelector('.ferr'); if (e) e.closest('.prow3, .pmore, .fld')?.scrollIntoView({ block: 'center' }); }
+  if (step === 'where' || step === 'when') b.querySelector('input')?.focus({ preventScroll: true });
 }
-const pickHTML = () => `<h2 class="serif">Post a plan</h2><p class="pf-sub">What are you playing?</p>
-  <div class="stiles">${Object.entries(SPORTS).map(([k, S]) => `<button type="button" class="stile${DRAFT.sport === k ? ' on' : ''}" data-sport="${k}" aria-pressed="${DRAFT.sport === k}">${icon('s-' + k)}<span>${S.label}</span></button>`).join('')}</div>`;
-const chips = (name, opts, val, opt) => `<div class="chips flat"${opt ? ' data-opt' : ''}>${opts.map(([v, l]) => `<label class="chk"><input type="radio" name="${name}" value="${esc(v)}" ${String(val) === String(v) ? 'checked data-was="1"' : ''}><span>${esc(l)}</span></label>`).join('')}</div>`;
+const seg = (key, opts, val) => `<div class="seg" role="radiogroup">${opts.map(([v, l]) => `<button type="button" role="radio" aria-checked="${String(val) === String(v)}" class="${String(val) === String(v) ? 'on' : ''}" data-pset="${key}|${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
 const ferr = k => ERR[k] ? `<small class="ferr" role="alert">${esc(ERR[k])}</small>` : '';
-const fs = (label, k, inner, hint = '') => `<fieldset class="fld${ERR[k] ? ' bad' : ''}"><legend>${label}</legend>${inner}${hint ? `<small>${hint}</small>` : ''}${ferr(k)}</fieldset>`;
-const fl = (label, k, input, hint = '') => `<label class="fld${ERR[k] ? ' bad' : ''}"><span>${label}</span>${input}${hint ? `<small>${hint}</small>` : ''}${ferr(k)}</label>`;
 const opt = '<i class="opt">optional</i>';
-function presetsFor(d) { const S = SPORTS[d.sport]; for (const f of S.fields) if (f.players && f.players[d.cfg[f.k]]) return f.players[d.cfg[f.k]]; return S.players; }
-function formHTML() {
-  const d = DRAFT, S = SPORTS[d.sport], v = k => esc(d[k] ?? ''), pre = presetsFor(d);
-  const sportF = S.fields.map(f => f.text ? fl(`${f.label} ${opt}`, 'c_' + f.k, `<input name="c_${f.k}" maxlength="40" placeholder="${esc(f.text)}" value="${esc(d.cfg[f.k] || '')}">`)
-    : fs(`${f.label}${f.req ? ' *' : ` ${opt}`}`, 'c_' + f.k, chips('c_' + f.k, f.opts.map(o => [o, o]), d.cfg[f.k] || '', !f.req)
-      + (f.custom && d.cfg[f.k] === 'Custom' ? `<input name="c_${f.k}X" inputmode="decimal" placeholder="${esc(f.custom)}" value="${esc(d.cfg[f.k + 'X'] || '')}" aria-label="${esc(f.custom)}">` : ''))).join('');
-  const capLabel = S.group ? (d.plays ? 'Group size, including you *' : 'Runners needed *') : (d.plays ? 'Total players, including you *' : 'Players needed *');
-  const kindF = d.kind === 'contrib' ? fl('Cost per person (₹) *', 'cost', `<input name="cost" type="number" inputmode="numeric" min="1" value="${v('cost')}" placeholder="e.g. 150">`, 'An estimate unless the venue has confirmed it')
-      + fs('When do people pay?', 'pay', chips('pay', [['venue', 'At the venue'], ['before', 'Before the game']], d.pay))
-      + fl(`Cost breakdown ${opt}`, 'costNote', `<input name="costNote" maxlength="120" value="${v('costNote')}" placeholder="e.g. Court ₹600 + balls ₹150, split by 6">`)
-    : d.kind === 'sponsored' ? fl(`Sponsor ${opt}`, 'sponsor', `<input name="sponsor" maxlength="60" value="${v('sponsor')}" placeholder="Who is paying?">`)
-      + fl(`Amount each player still pays (₹) ${opt}`, 'cost', `<input name="cost" type="number" inputmode="numeric" min="0" value="${v('cost')}" placeholder="0 = free to join">`, 'Leave empty if it is completely free')
-    : d.kind === 'tourney' ? fs('Entry *', 'teams', chips('teams', [['solo', 'Individuals'], ['teams', 'Teams']], d.teams))
-      + (d.teams === 'teams' ? fl('Players per team *', 'teamSize', `<input name="teamSize" type="number" inputmode="numeric" min="2" max="15" value="${v('teamSize')}">`) : '')
-      + fl(`Entry fee (₹) ${opt}`, 'fee', `<input name="fee" type="number" inputmode="numeric" min="0" value="${v('fee')}" placeholder="0 = free entry">`)
-      + fl(`Registration closes ${opt}`, 'deadline', `<input name="deadline" type="date" min="${todayISO()}" value="${v('deadline')}">`)
-      + fl(`Prize ${opt}`, 'prize', `<input name="prize" maxlength="120" value="${v('prize')}" placeholder="e.g. Trophy + ₹2,000">`)
-      + fl(`Rules or match format ${opt}`, 'rules', `<textarea name="rules" rows="2" maxlength="300" placeholder="e.g. 6 overs a side, knockout">${v('rules')}</textarea>`)
-    : fl(`Shared venue cost per person (₹) ${opt}`, 'cost', `<input name="cost" type="number" inputmode="numeric" min="0" value="${v('cost')}" placeholder="Leave empty if free">`);
-  return `<form class="pform" data-plan novalidate>
-    <div class="pf-top"><button type="button" class="ib sm" data-pstep="pick" aria-label="Change sport"${EDIT ? ' hidden' : ''}>${icon('left')}</button><span class="sp-ic">${icon('s-' + d.sport)}</span><h2 class="serif">${S.label}</h2></div>
-    ${sportF}
-    ${fl('Venue *', 'venue', `<input name="venue" maxlength="60" value="${v('venue')}" placeholder="${esc(S.venue)}" autocomplete="off">`)}
-    ${fl(`Area or city ${opt}`, 'area', `<input name="area" maxlength="60" value="${v('area')}" placeholder="e.g. Bopal, Ahmedabad" data-suggest="cities"><div class="sugg" hidden></div>`)}
-    ${S.book ? fs(`${S.book} booked? ${opt}`, 'booked', chips('booked', [['yes', 'Yes, booked'], ['no', 'Not yet']], d.booked, true)) : ''}
-    <div class="prow">${fl('Date *', 'date', `<input name="date" type="date" min="${todayISO()}" max="${addDays(todayISO(), 180)}" value="${v('date')}">`)}${fl('Start time *', 'time', `<input name="time" type="time" value="${v('time')}">`)}</div>
-    ${fs(`How long? ${opt}`, 'dur', chips('dur', S.dur.map(m => [m, durTxt(m)]), d.dur, true))}
-    ${fs(capLabel, 'cap', `<div class="caprow">${chips('capP', pre.map(n => [n, n]), d.cap)}<input name="cap" type="number" inputmode="numeric" min="1" max="50" value="${v('cap')}" aria-label="${esc(capLabel)}" placeholder="Other"></div>
-      <label class="tick"><input type="checkbox" name="plays" ${d.plays ? 'checked' : ''}><span>I'm ${S.group ? 'running' : 'playing'} too</span></label>`)}
-    ${fs('Plan type *', 'kind', chips('kind', Object.entries(KINDS), d.kind))}
-    <div class="kindF">${kindF}</div>
-    ${fs('Skill level', 'skill', chips('skill', SKILLS.map(s => [s, s]), d.skill), 'Beginners can still see and join every game')}
-    ${fs('Who can join?', 'mode', chips('mode', [['open', 'Anyone (first come)'], ['approval', 'I approve requests']], d.mode))}
-    ${fl(`Title ${opt}`, 'title', `<input name="title" maxlength="70" value="${v('title')}" placeholder="${esc(autoTitle(d) || 'We will name it for you')}">`)}
-    ${fl(`Details ${opt}`, 'note', `<textarea name="note" rows="3" maxlength="300" placeholder="Meeting point, what to bring, anything else">${v('note')}</textarea>`)}
-    ${fl(`Group chat link ${opt}`, 'link', `<input name="link" type="url" maxlength="200" value="${v('link')}" placeholder="https://chat.whatsapp.com/…">`, 'Only people who join can see it')}
-    <button class="btn" type="submit">Preview plan</button>
-  </form>`;
+const inp = (label, k, attrs, val, hint = '') => `<label class="fld${ERR[k] ? ' bad' : ''}"><span>${label}</span><input data-pin="${k}" ${attrs} value="${esc(val ?? '')}">${hint ? `<small>${hint}</small>` : ''}${ferr(k)}</label>`;
+const area = (label, k, attrs, val) => `<label class="fld"><span>${label}</span><textarea data-pin="${k}" ${attrs}>${esc(val ?? '')}</textarea>${ferr(k)}</label>`;
+function boardHTML() {
+  const d = DRAFT, S = SPORTS[d.sport], fmtF = S.fields.find(f => f.players), cap = +d.cap || 0, min = d.plays ? 2 : 1;
+  const where = d.venue ? `<b>${esc(d.venue)}</b>${d.area ? `<small>${esc(d.area)}</small>` : ''}` : '<b class="pr-ph">Add a venue</b>';
+  const when = d.date && d.time ? `<b>${esc(whenTxt(d))}</b>` : d.date ? `<b>${esc(whenTxt(d))}</b><small>Add a start time</small>` : '<b class="pr-ph">Pick a day and time</b>';
+  const who = S.group ? 'Group size' : 'Players', note = d.plays ? 'including you' : 'not counting you';
+  const kindF = d.kind === 'contrib' ? `<div class="kf">${inp('Cost per person (₹) *', 'cost', 'type="number" inputmode="numeric" min="1" placeholder="e.g. 150"', d.cost, 'An estimate, not a confirmed charge')}
+      <div class="fld"><span>Paid</span>${seg('pay', [['venue', 'At the venue'], ['before', 'Before the game']], d.pay)}</div>
+      ${inp(`Breakdown ${opt}`, 'costNote', 'maxlength="120" placeholder="e.g. Court ₹600 + shuttles, split by 4"', d.costNote)}</div>`
+    : d.kind === 'sponsored' ? `<div class="kf">${inp(`Sponsor ${opt}`, 'sponsor', 'maxlength="60" placeholder="Who is paying?"', d.sponsor)}
+      ${inp(`Players still pay (₹) ${opt}`, 'cost', 'type="number" inputmode="numeric" min="0" placeholder="Empty = free to join"', d.cost)}</div>`
+    : d.kind === 'tourney' ? `<button type="button" class="prow3 sub${ERR.teamSize || ERR.fee || ERR.deadline ? ' bad' : ''}" data-pgo="tourney">${icon('ticket')}<span class="pr-l">Tournament</span><span class="pr-v"><b>${d.fee ? `Entry ${rupee(d.fee)}` : 'Free entry'} · ${d.teams === 'teams' ? `Teams${d.teamSize ? ' of ' + d.teamSize : ''}` : 'Individuals'}</b><small>${d.deadline ? `Register by ${new Date(d.deadline + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : 'Deadline, prize and rules'}</small>${ferr('teamSize') || ferr('fee') || ferr('deadline')}</span>${icon('right')}</button>`
+    : '';
+  const more = S.fields.filter(f => !f.players).map(f => f.text ? inp(`${f.label} ${opt}`, 'c_' + f.k, `maxlength="40" placeholder="${esc(f.text)}"`, d.cfg[f.k])
+      : `<div class="fld${ERR['c_' + f.k] ? ' bad' : ''}"><span>${f.label} ${opt}</span>${seg('c_' + f.k, f.opts.map(o => [o, o]), d.cfg[f.k] || '')}${f.custom && d.cfg[f.k] === 'Custom' ? `<input data-pin="c_${f.k}X" inputmode="decimal" placeholder="${esc(f.custom)}" value="${esc(d.cfg[f.k + 'X'] || '')}" aria-label="${esc(f.custom)}">` : ''}${ferr('c_' + f.k)}</div>`).join('')
+    + `<div class="fld"><span>How long? ${opt}</span>${seg('dur', S.dur.map(m => [m, durTxt(m)]), d.dur)}</div>`
+    + (S.book ? `<div class="fld"><span>${S.book} booked? ${opt}</span>${seg('booked', [['yes', 'Yes, booked'], ['no', 'Not yet']], d.booked)}</div>` : '')
+    + `<div class="fld"><span>Skill level</span>${seg('skill', SKILLS.map(s => [s, s]), d.skill)}</div>
+      <div class="fld"><span>Who can join?</span>${seg('mode', [['open', 'Anyone'], ['approval', 'I approve']], d.mode)}</div>
+      <div class="fld"><span>Are you ${S.group ? 'running' : 'playing'}?</span>${seg('plays', [['1', `Yes, count me in`], ['0', 'Just organising']], d.plays ? '1' : '0')}</div>
+      ${inp(`Title ${opt}`, 'title', `maxlength="70" placeholder="${esc(autoTitle(d) || 'Named for you')}"`, d.title)}
+      ${area(`Notes ${opt}`, 'note', 'rows="2" maxlength="300" placeholder="Meeting point, what to bring"', d.note)}
+      ${inp(`Group chat link ${opt}`, 'link', 'type="url" maxlength="200" placeholder="https://chat.whatsapp.com/…"', d.link, 'Only people who join can see it')}`;
+  const moreBad = Object.keys(ERR).some(k => /^c_|link|title|note/.test(k));
+  return `<div class="pb">
+    <div class="pb-h"><div><h2 class="serif">${EDIT ? 'Edit plan' : 'Post a plan'}</h2><p>${EDIT ? 'Change anything, then save.' : "Let's get a game going."}</p></div><button type="button" class="ib sm" data-close aria-label="Close">${icon('x')}</button></div>
+    <div class="pb-sports" role="radiogroup" aria-label="Sport">${Object.entries(SPORTS).map(([k, x]) => `<button type="button" role="radio" aria-checked="${d.sport === k}" class="${d.sport === k ? 'on' : ''}" data-psport="${k}" ${EDIT ? 'disabled' : ''}>${icon('s-' + k)}<span>${x.label}</span></button>`).join('')}</div>
+    <div class="pb-rows">
+      <button type="button" class="prow3${ERR.venue ? ' bad' : ''}" data-pgo="where">${icon('pin')}<span class="pr-l">Where</span><span class="pr-v">${where}${ferr('venue')}</span>${icon('right')}</button>
+      <button type="button" class="prow3${ERR.date || ERR.time ? ' bad' : ''}" data-pgo="when">${icon('cal')}<span class="pr-l">When</span><span class="pr-v">${when}${ferr('date') || ferr('time')}</span>${icon('right')}</button>
+      <div class="prow3 st${ERR.cap ? ' bad' : ''}">${icon('users')}<span class="pr-l">${who}</span><span class="pr-v"><b>Total</b><small>${note}</small>${ferr('cap')}</span>
+        <span class="step"><button type="button" data-pcap="-1" aria-label="One fewer" ${cap <= min ? 'disabled' : ''}>−</button><output aria-live="polite">${cap || '–'}</output><button type="button" data-pcap="1" aria-label="One more" ${cap >= 50 ? 'disabled' : ''}>+</button></span></div>
+      ${fmtF ? `<div class="pb-fmt">${seg('c_' + fmtF.k, fmtF.opts.map(o => [o, o]), d.cfg[fmtF.k] || '')}</div>` : ''}
+    </div>
+    <div class="pb-kind"><span class="pb-lab">Plan type</span>${seg('kind', Object.entries(KINDS), d.kind)}</div>
+    ${kindF}
+    <details class="pmore${moreBad ? ' bad' : ''}" ${d.more || moreBad ? 'open' : ''}><summary>More options<small>${esc(moreSummary(d))}</small>${icon('down')}</summary><div class="pm-b">${more}</div></details>
+    <div class="pb-go"><button type="button" class="btn" data-ppreview>${EDIT ? 'Preview changes' : 'Preview plan'}</button></div>
+  </div>`;
 }
+const moreSummary = d => [SPORTS[d.sport].fields.filter(f => !f.players && !f.text).map(f => d.cfg[f.k]).filter(Boolean).join(', '), d.dur ? durTxt(+d.dur) : '', d.skill, d.mode === 'approval' ? 'I approve' : 'Anyone can join', d.plays ? '' : 'Organising only'].filter(Boolean).join(' · ');
+/* where: type a venue or tap one people already use */
+function whereHTML() {
+  const d = DRAFT, seen = new Map();
+  (PLANS || []).filter(p => SPORTS[p.sport]).sort((a, b) => (b.sport === d.sport) - (a.sport === d.sport)).forEach(p => { const k = (p.venue + '|' + (p.area || '')).toLowerCase(); if (!seen.has(k)) seen.set(k, p); });
+  const sugg = [...seen.values()].slice(0, 6);
+  return `<div class="pf-top"><button type="button" class="ib sm" data-pgo="board" aria-label="Back">${icon('left')}</button><h2 class="serif">Where?</h2></div>
+    ${inp('Venue', 'venue', `maxlength="60" placeholder="${esc(SPORTS[d.sport].venue)}" autocomplete="off" enterkeyhint="next"`, d.venue)}
+    <label class="fld"><span>Area or city ${opt}</span><input data-pin="area" maxlength="60" placeholder="e.g. Bopal, Ahmedabad" data-suggest="cities" autocomplete="off" value="${esc(d.area)}"><div class="sugg" hidden></div></label>
+    ${sugg.length ? `<p class="pb-lab">Venues people use</p><div class="vlist">${sugg.map(p => `<button type="button" class="vopt" data-pvenue="${esc(p.venue)}|${esc(p.area || '')}">${icon('pin')}<span><b>${esc(p.venue)}</b>${p.area ? `<small>${esc(p.area)}</small>` : ''}</span></button>`).join('')}</div>` : ''}
+    <p class="fine">Typing a venue doesn't book it. Say in More options if it's booked.</p>
+    <div class="pb-go"><button type="button" class="btn" data-pgo="board">Done</button></div>`;
+}
+/* when: quick picks fill both date and time; or set your own */
+function quickTimes() {
+  const t = todayISO(), now = new Date(), h = now.getHours(), dow = now.getDay(), out = [];
+  if (h < 17) out.push(['Today evening', t, '18:00']);
+  out.push(['Tomorrow morning', addDays(t, 1), '07:00'], ['Tomorrow evening', addDays(t, 1), '18:00']);
+  const sat = dow === 6 ? (h < 6 ? 0 : 1) : dow === 0 ? (h < 6 ? 0 : 6) : 6 - dow;
+  const wd = addDays(t, sat); if (wd !== addDays(t, 1) || true) out.push([`${new Date(wd + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'long' })} morning`, wd, '07:00']);
+  const seen = new Set(); return out.filter(([, a, b]) => !seen.has(a + b) && seen.add(a + b));
+}
+const whenHTML = () => `<div class="pf-top"><button type="button" class="ib sm" data-pgo="board" aria-label="Back">${icon('left')}</button><h2 class="serif">When?</h2></div>
+  <div class="qtimes">${quickTimes().map(([l, a, b]) => `<button type="button" class="qt${DRAFT.date === a && DRAFT.time === b ? ' on' : ''}" data-pwhen="${a}|${b}"><b>${l}</b><small>${esc(whenTxt({ date: a, time: b }))}</small></button>`).join('')}</div>
+  <p class="pb-lab">Or pick your own</p>
+  <div class="prow">${inp('Date', 'date', `type="date" min="${todayISO()}" max="${addDays(todayISO(), 180)}"`, DRAFT.date)}${inp('Start time', 'time', 'type="time"', DRAFT.time)}</div>
+  <div class="pb-go"><button type="button" class="btn" data-pgo="board">Done</button></div>`;
+const tourneyHTML = () => { const d = DRAFT; return `<div class="pf-top"><button type="button" class="ib sm" data-pgo="board" aria-label="Back">${icon('left')}</button><h2 class="serif">Tournament</h2></div>
+  <div class="fld"><span>Entry</span>${seg('teams', [['solo', 'Individuals'], ['teams', 'Teams']], d.teams)}</div>
+  ${d.teams === 'teams' ? inp('Players per team *', 'teamSize', 'type="number" inputmode="numeric" min="2" max="15"', d.teamSize) : ''}
+  ${inp(`Entry fee (₹) ${opt}`, 'fee', 'type="number" inputmode="numeric" min="0" placeholder="Empty = free entry"', d.fee)}
+  ${inp(`Registration closes ${opt}`, 'deadline', `type="date" min="${todayISO()}"`, d.deadline)}
+  ${inp(`Prize ${opt}`, 'prize', 'maxlength="120" placeholder="e.g. Trophy + ₹2,000"', d.prize)}
+  ${area(`Rules or match format ${opt}`, 'rules', 'rows="2" maxlength="300" placeholder="e.g. 6 overs a side, knockout"', d.rules)}
+  <div class="pb-go"><button type="button" class="btn" data-pgo="board">Done</button></div>`; };
 function autoTitle(d) {
   const S = SPORTS[d.sport]; if (!S || !d.date) return '';
   const day = new Date(d.date + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'long' }), h = d.time ? +d.time.slice(0, 2) : -1;
   return `${day}${h < 0 ? '' : h < 12 ? ' morning' : h < 17 ? ' afternoon' : ' evening'} ${S.label.toLowerCase()}`;
 }
-function readForm(f) {
-  const d = DRAFT, S = SPORTS[d.sport], g = n => f.elements[n] ? (f.elements[n].type === 'radio' || f.elements[n] instanceof RadioNodeList ? (f.querySelector(`[name="${n}"]:checked`) || {}).value || '' : f.elements[n].value.trim()) : null;
-  S.fields.forEach(x => { const val = g('c_' + x.k); if (val !== null) d.cfg[x.k] = val; const cx = g('c_' + x.k + 'X'); if (cx !== null) d.cfg[x.k + 'X'] = cx; });
-  for (const k of ['venue', 'area', 'date', 'time', 'cap', 'cost', 'costNote', 'sponsor', 'fee', 'teamSize', 'deadline', 'prize', 'rules', 'title', 'note', 'link']) { const val = g(k); if (val !== null) d[k] = val; }
-  for (const k of ['booked', 'dur', 'pay', 'teams', 'kind', 'skill', 'mode']) if (f.querySelector(`[name="${k}"]`)) d[k] = g(k);
-  d.plays = f.elements.plays.checked;
+/* board events: every value lives in DRAFT, so nothing is lost when panels open and close */
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.pin; if (!k || !DRAFT) return; const v = e.target.value.trim();
+  if (k.startsWith('c_')) DRAFT.cfg[k.slice(2)] = v; else DRAFT[k] = v; delete ERR[k];
+  if (k === 'date' || k === 'time') { const t = $('#pbody [data-pin="title"]'); if (t) t.placeholder = autoTitle(DRAFT); }
+});
+document.addEventListener('toggle', e => { if (DRAFT && e.target.classList && e.target.classList.contains('pmore')) DRAFT.more = e.target.open; }, true);
+function boardClick(d, t) {
+  const redraw = () => planStep('board', true);
+  if (d.psport) { pickSport(d.psport); buzz(8); return redraw(); }
+  if (d.pgo) { ({ where: ['venue'], when: ['date', 'time'], tourney: ['teamSize', 'fee', 'deadline'] }[d.pgo] || []).forEach(k => delete ERR[k]); if (d.pgo === 'board') ERR = Object.keys(ERR).length ? checkDraft() : ERR; return planStep(d.pgo); }
+  if (d.pcap) { const min = DRAFT.plays ? 2 : 1; DRAFT.cap = String(Math.min(50, Math.max(min, (+DRAFT.cap || min) + +d.pcap))); DRAFT.capTouched = true; delete ERR.cap; buzz(6); return redraw(); }
+  if (d.pset) {
+    const [k, v] = d.pset.split('|'), d0 = DRAFT;
+    if (k === 'plays') { d0.plays = v === '1'; if (!d0.plays && +d0.cap > 50) d0.cap = '50'; }
+    else if (k.startsWith('c_')) { const f = SPORTS[d0.sport].fields.find(x => 'c_' + x.k === k), cur = d0.cfg[f.k]; d0.cfg[f.k] = cur === v && !f.players ? '' : v; if (f.players && !d0.capTouched) d0.cap = String(presetsFor(d0)[0]); else if (f.players && d0.capTouched && f.players[v] && !EDIT) { d0.cap = String(f.players[v][0]); } }
+    else if (['dur', 'booked'].includes(k)) d0[k] = d0[k] === v ? '' : v; // optional: tap again to clear
+    else d0[k] = v;
+    delete ERR[k]; buzz(6); return planStep(t.closest('#pbody').dataset.step, true);
+  }
+  if (d.pvenue) { const [v, a] = d.pvenue.split('|'); DRAFT.venue = v; DRAFT.area = a; delete ERR.venue; return planStep('board'); }
+  if (d.pwhen) { const [a, b] = d.pwhen.split('|'); DRAFT.date = a; DRAFT.time = b; delete ERR.date; delete ERR.time; buzz(6); return planStep('board'); }
+  if ('ppreview' in d) { ERR = checkDraft(); return planStep(Object.keys(ERR).length ? 'board' : 'preview'); }
 }
 /* the plan document exactly as it is stored (and shown in the preview) */
 function asPlan(d) {
@@ -823,7 +868,6 @@ function asPlan(d) {
     teamSize: k === 'tourney' && d.teams === 'teams' ? int(d.teamSize) : undefined, deadline: k === 'tourney' && d.deadline ? d.deadline : undefined,
     prize: k === 'tourney' && d.prize ? d.prize : undefined, rules: k === 'tourney' && d.rules ? d.rules : undefined,
     city: EDIT ? EDIT.city : (MEMBER && MEMBER.city) || undefined };
-  if (!d.plays && p.cap) {} // cap then counts only the people joining
   Object.keys(p).forEach(x => p[x] === undefined && delete p[x]);
   return p;
 }
@@ -831,14 +875,14 @@ function checkDraft() {
   const d = DRAFT, S = SPORTS[d.sport], e = {}, t = todayISO(), num = x => /^\d+$/.test(String(x)) ? +x : NaN;
   S.fields.forEach(f => { if (f.req && !d.cfg[f.k]) e['c_' + f.k] = `Choose the ${f.label.toLowerCase()}.`;
     if (f.custom && d.cfg[f.k] === 'Custom' && !(+d.cfg[f.k + 'X'] > 0 && +d.cfg[f.k + 'X'] <= 200)) e['c_' + f.k] = 'Enter the distance in km.'; });
-  if (d.venue.length < 2) e.venue = 'Where are you playing?';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date) || d.date < t) e.date = 'Pick a date from today onwards.'; else if (d.date > addDays(t, 180)) e.date = 'Plans can be up to 6 months ahead.';
-  if (!/^\d{2}:\d{2}$/.test(d.time)) e.time = 'Add a start time.'; else if (!e.date && new Date(d.date + 'T' + d.time) < new Date()) e.time = 'That time has already passed.';
+  if (d.venue.length < 2) e.venue = 'Add where you are playing.';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date) || d.date < t) e.date = 'Pick a day from today onwards.'; else if (d.date > addDays(t, 180)) e.date = 'Plans can be up to 6 months ahead.';
+  if (!e.date && !/^\d{2}:\d{2}$/.test(d.time)) e.time = 'Add a start time.'; else if (!e.date && new Date(d.date + 'T' + d.time) < new Date()) e.time = 'That time has already passed.';
   const cap = num(d.cap), have = EDIT ? Object.keys(EDIT.going || {}).filter(u => u !== ME.uid).length + (d.plays ? 1 : 0) : (d.plays ? 1 : 0);
   if (!(cap >= (d.plays ? 2 : 1) && cap <= 50)) e.cap = d.plays ? 'Between 2 and 50 people, including you.' : 'Between 1 and 50 people.';
   else if (cap < have) e.cap = `${have} people have already joined. Remove someone first to go lower.`;
   if (d.kind === 'contrib' && !(num(d.cost) >= 1 && num(d.cost) <= 100000)) e.cost = 'Enter the cost per person in rupees.';
-  if (d.cost !== '' && isNaN(num(d.cost)) && d.kind !== 'tourney') e.cost = 'Use whole rupees, like 150.';
+  if (d.cost !== '' && isNaN(num(d.cost)) && ['contrib', 'sponsored', 'fun'].includes(d.kind)) e.cost = 'Use whole rupees, like 150.';
   if (d.kind === 'tourney') {
     if (d.teams === 'teams' && !(num(d.teamSize) >= 2 && num(d.teamSize) <= 15)) e.teamSize = 'Between 2 and 15 players per team.';
     if (d.fee !== '' && !(num(d.fee) >= 0 && num(d.fee) <= 100000)) e.fee = 'Use whole rupees, like 200.';
@@ -855,7 +899,7 @@ const doneHTML = () => `<div class="pdone"><span class="pdone-i">${icon('check')
   <p class="pf-sub">${EDIT ? 'Everyone who opens the Feed sees the new details.' : 'People can now see it in the Feed and join.'}</p>
   <div class="pf-acts"><button class="btn ghost" data-pshare="${PDONE}">${icon('share')}Share</button><button class="btn" data-pview="${PDONE}">View plan</button></div></div>`;
 async function publishPlan(b) {
-  if (b.disabled) return; ERR = checkDraft(); if (Object.keys(ERR).length) return planStep('form');
+  if (b.disabled) return; ERR = checkDraft(); if (Object.keys(ERR).length) return planStep('board');
   b.disabled = true; b.textContent = EDIT ? 'Saving…' : 'Publishing…';
   try {
     const c = await getCloud(), p = asPlan(DRAFT);
@@ -1050,8 +1094,8 @@ document.addEventListener('click', e => {
   if ('gretry' in d) { location.reload(); return; }
   if ('newplan' in d) { planSheet(); return; }
   if ('preload' in d) { PLANS = null; $('#feedL').innerHTML = feedList(); loadPlans(); return; }
-  if (d.sport) { const f = $('#pbody form'); if (f) readForm(f); const was = DRAFT.sport; DRAFT.sport = d.sport; if (was !== d.sport) { DRAFT.cfg = {}; DRAFT.cap = ''; DRAFT.dur = ''; DRAFT.booked = ''; } ERR = {}; planStep('form'); return; }
-  if (d.pstep) { const f = $('#pbody form'); if (f) readForm(f); planStep(d.pstep); return; }
+  if (t.closest('#pbody') && (d.psport || d.pgo || d.pcap || d.pset || d.pvenue || d.pwhen || 'ppreview' in d)) { boardClick(d, t); return; }
+  if (d.pstep) { planStep(d.pstep === 'form' ? 'board' : d.pstep); return; }
   if ('ppublish' in d) { publishPlan(t); return; }
   if (d.pshare) { sharePlan(d.pshare); return; }
   if (d.pview) { closeSheet(); EDIT = null; location.hash = '#/plan/' + d.pview; return; }
@@ -1107,7 +1151,6 @@ document.addEventListener('submit', e => {
     getCloud().then(c => c.addTip({ place: id, text: text.slice(0, 280), name: (ME.name || 'Traveller').split(' ')[0].slice(0, 60), uid: ME.uid })).then(() => { f.reset(); toast('Thanks! Your tip will appear after review.'); delete TIPS[id]; loadTips(id); }).catch(err => toast('Could not send: ' + (err.code || err.message))).finally(() => btn.disabled = false); return; }
   if (f.dataset.onboard) { saveOnboard(f); return; }
   if ('fcityf' in f.dataset) { const v = f.elements.city.value.trim(); if (v) { FF.city = v.slice(0, 60); closeSheet(); refreshFeed(); } return; }
-  if ('plan' in f.dataset) { readForm(f); ERR = checkDraft(); planStep(Object.keys(ERR).length ? 'form' : 'preview'); return; }
   if ('search' in f.dataset) { const first = $('#sres a'); if (first) location.hash = first.getAttribute('href'); }
 });
 document.addEventListener('input', e => {
