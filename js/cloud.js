@@ -48,7 +48,7 @@ export const cloud = {
     const d = s.data(); return { saved: d.saved || [], been: d.been || [], games: d.games || [], quiz: d.quiz || {}, trips: (d.trips || []).map(t => ({ ...t, days: (t.days || []).map(x => x.stops || []) })) };
   },
   saveUser(uid, { saved, trips, been = [], quiz = {}, games = [] }) {
-    return setDoc(doc(db, 'users', uid, 'data', 'app'), { saved: saved.slice(0, 300), been: been.slice(0, 500), games: games.slice(0, 200), quiz: Object.fromEntries(Object.entries(quiz).slice(0, 500)),
+    return setDoc(doc(db, 'users', uid, 'data', 'app'), { saved: saved.slice(0, 300), been: been.slice(0, 500), ...(games.length ? { games: games.slice(0, 200) } : {}), quiz: Object.fromEntries(Object.entries(quiz).slice(0, 500)),
       trips: trips.slice(0, 50).map(t => ({ id: t.id, name: String(t.name || 'My trip').slice(0, 60), created: t.created || 0, updated: t.updated || 0, days: t.days.slice(0, 60).map(x => ({ stops: x.slice(0, 40) })) })),
       updatedAt: serverTimestamp() });
   },
