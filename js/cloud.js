@@ -45,10 +45,10 @@ export const cloud = {
   /* each user's saved places and trips: users/{uid}/data/app (Firestore can't nest arrays, so days are { stops: [...] }) */
   async loadUser(uid) {
     const s = await getDoc(doc(db, 'users', uid, 'data', 'app')); if (!s.exists()) return null;
-    const d = s.data(); return { saved: d.saved || [], been: d.been || [], quiz: d.quiz || {}, trips: (d.trips || []).map(t => ({ ...t, days: (t.days || []).map(x => x.stops || []) })) };
+    const d = s.data(); return { saved: d.saved || [], been: d.been || [], games: d.games || [], quiz: d.quiz || {}, trips: (d.trips || []).map(t => ({ ...t, days: (t.days || []).map(x => x.stops || []) })) };
   },
-  saveUser(uid, { saved, trips, been = [], quiz = {} }) {
-    return setDoc(doc(db, 'users', uid, 'data', 'app'), { saved: saved.slice(0, 300), been: been.slice(0, 500), quiz: Object.fromEntries(Object.entries(quiz).slice(0, 500)),
+  saveUser(uid, { saved, trips, been = [], quiz = {}, games = [] }) {
+    return setDoc(doc(db, 'users', uid, 'data', 'app'), { saved: saved.slice(0, 300), been: been.slice(0, 500), games: games.slice(0, 200), quiz: Object.fromEntries(Object.entries(quiz).slice(0, 500)),
       trips: trips.slice(0, 50).map(t => ({ id: t.id, name: String(t.name || 'My trip').slice(0, 60), created: t.created || 0, updated: t.updated || 0, days: t.days.slice(0, 60).map(x => ({ stops: x.slice(0, 40) })) })),
       updatedAt: serverTimestamp() });
   },
@@ -129,6 +129,7 @@ export const cloud = {
       ...Object.fromEntries(['area', 'dur', 'booked', 'note', 'cost', 'pay', 'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules'].filter(k => !(k in rest)).map(k => [k, deleteField()])) });
     if (link !== oldLink) await (link ? setDoc(doc(db, 'plans', id, 'private', 'info'), { link }) : deleteDoc(doc(db, 'plans', id, 'private', 'info')));
   },
+  async plan(id) { const s = await getDoc(doc(db, 'plans', id)); return s.exists() ? { id: s.id, ...s.data() } : null; },
   async planLink(id) { const s = await getDoc(doc(db, 'plans', id, 'private', 'info')); return s.exists() ? s.data().link : ''; },
   async deletePlan(id) { await deleteDoc(doc(db, 'plans', id, 'private', 'info')).catch(() => {}); await deleteDoc(doc(db, 'plans', id)); },
 

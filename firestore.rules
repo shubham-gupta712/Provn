@@ -1,7 +1,7 @@
 rules_version = '2';
 // goIRL — Firestore security rules (full file). Firebase project: provn-96604
 // Everyone can read published places and journeys.
-// Each signed-in user can read and write only their own saved places, trips, visited places, quiz scores, profile answers and activity counts.
+// Each signed-in user can read and write only their own saved places, saved games, trips, visited places, quiz scores, profile answers and activity counts.
 // Signed-in users can suggest tips for a place; tips appear after the admin approves them.
 // Signed-in users can host sports plans in the Feed and join other people's plans; capacity and host-only controls are enforced here.
 // The admin can read every profile for analytics.
@@ -44,11 +44,12 @@ service cloud.firestore {
     match /users/{uid}/data/{docId} {
       allow read, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid && docId == 'app'
-        && request.resource.data.keys().hasOnly(['saved', 'trips', 'been', 'quiz', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['saved', 'trips', 'been', 'quiz', 'games', 'updatedAt'])
         && request.resource.data.saved is list && request.resource.data.saved.size() <= 300
         && request.resource.data.trips is list && request.resource.data.trips.size() <= 50
         && (!('been' in request.resource.data) || (request.resource.data.been is list && request.resource.data.been.size() <= 500))
-        && (!('quiz' in request.resource.data) || (request.resource.data.quiz is map && request.resource.data.quiz.size() <= 500));
+        && (!('quiz' in request.resource.data) || (request.resource.data.quiz is map && request.resource.data.quiz.size() <= 500))
+        && (!('games' in request.resource.data) || (request.resource.data.games is list && request.resource.data.games.size() <= 200));
     }
 
     // visitor tips: anyone signed in can suggest one (it starts as pending); everyone sees approved tips;

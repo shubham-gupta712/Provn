@@ -553,54 +553,186 @@ function costLine(p) {
   if (p.kind === 'fun') return p.cost ? `${rupee(p.cost)} per person for the venue (estimate)` : 'Free';
   return '';
 }
+/* ---------- the feed: what can I play, where and when, can I join ---------- */
+const FF = { q: '', date: '', price: '', kind: '', skill: '', spots: false, saved: false, city: null }; // kept while moving between the feed and a game
+let FSEARCH = false, OFFLINE = false;
+const feedCity = () => FF.city ?? ((MEMBER && MEMBER.city) || '');
+const startAt = p => new Date(p.date + 'T' + (p.time || '00:00'));
+const isDone = p => Date.now() > startAt(p).getTime() + (p.dur || 120) * 60000;
+const shortCost = p => p.kind === 'tourney' ? (p.fee ? `Entry ${rupee(p.fee)}` : 'Free entry')
+  : p.cost ? `${rupee(p.cost)} each${p.kind === 'sponsored' ? '' : ' (est.)'}` : p.kind === 'sponsored' ? 'Free to join' : 'Free';
+const payNow = p => p.kind === 'tourney' ? p.fee || 0 : p.cost || 0;
+function joinState(p) {
+  const going = p.going || {}, n = Object.keys(going).length, cap = p.cap || 0, mine = ME && p.uid === ME.uid;
+  const inIt = ME && ME.uid in going, asked = ME && p.req && ME.uid in p.req, st = p.status || 'open';
+  const regShut = p.kind === 'tourney' && p.deadline && p.deadline < todayISO();
+  const s = st === 'cancelled' ? 'cancelled' : isDone(p) ? 'done' : mine ? 'host' : inIt ? 'in' : asked ? 'asked'
+    : st === 'closed' || regShut ? 'closed' : cap && n >= cap ? 'full' : p.mode === 'approval' ? 'req' : 'join';
+  return { s, n, cap, left: cap ? cap - n : null, mine, inIt, asked };
+}
+function joinBtn(p, j, big) {
+  const c = 'btn' + (big ? '' : ' sm');
+  return { join: `<button class="${c}" data-pjoin="${p.id}">Join</button>`, req: `<button class="${c}" data-preq="${p.id}">Request to join</button>`,
+    in: `<button class="${c} pin" data-pleave="${p.id}" aria-pressed="true">${icon('check')}Going</button>`,
+    asked: `<button class="${c} ghost" data-pleave="${p.id}" aria-pressed="true">Requested</button>`,
+    host: `<button class="${c} ghost" data-pmanage="${p.id}">${icon('users')}Manage</button>`,
+    full: `<button class="${c}" disabled>Full</button>`, closed: '<span class="gc-st">Joining closed</span>',
+    cancelled: '<span class="gc-st bad">Cancelled</span>', done: '<span class="gc-st">Completed</span>' }[j.s];
+}
+const gameSaveBtn = id => { const on = store.isGame(id); return `<button class="gsave${on ? ' on' : ''}" data-gsave="${id}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved games' : 'Save this game'}">${icon('bookmark', on ? 'fill' : '')}</button>`; };
 function planCard(p, preview) {
-  const S = SPORTS[p.sport], going = p.going || {}, names = Object.values(going), n = names.length, cap = p.cap || p.max || 0, left = cap ? cap - n : null;
-  const mine = !preview && ME && p.uid === ME.uid, inIt = !preview && ME && ME.uid in going, asked = !preview && ME && p.req && ME.uid in p.req;
-  const st = p.status || 'open', regShut = p.kind === 'tourney' && p.deadline && p.deadline < todayISO();
-  const head = S ? `<span class="ptype sp">${icon('s-' + p.sport)}${S.label}</span>${p.kind ? `<span class="pkind k-${p.kind}">${KINDS[p.kind]}</span>` : ''}`
-    : `<span class="ptype t-${esc(p.type)}">${icon((PTYPES[p.type] || PTYPES.event)[1])}${(PTYPES[p.type] || PTYPES.event)[0]}</span>`;
-  const btn = preview ? `<span class="btn sm" aria-hidden="true">${p.mode === 'approval' ? 'Request to join' : 'Join plan'}</span>`
-    : mine ? `<button class="btn sm ghost" data-pmanage="${p.id}">${icon('users')}Manage</button>`
-    : st === 'cancelled' ? '<span class="pown off">Cancelled</span>'
-    : inIt ? `<button class="btn sm pin" data-pleave="${p.id}" aria-pressed="true">${icon('check')}Going</button>`
-    : asked ? `<button class="btn sm ghost" data-pleave="${p.id}" aria-pressed="true">Requested</button>`
-    : st === 'closed' || regShut ? '<span class="pown off">Joining closed</span>'
-    : left !== null && left <= 0 ? '<button class="btn sm" disabled>Full</button>'
-    : `<button class="btn sm" data-${p.mode === 'approval' ? 'preq' : 'pjoin'}="${p.id}">${p.mode === 'approval' ? 'Request to join' : 'Join plan'}</button>`;
-  const fl = fmtLine(p), cl = costLine(p);
-  return `<article class="plan${st === 'cancelled' ? ' cx' : ''}${preview ? ' pv' : ''}" id="pl-${p.id || 'preview'}">
-    <div class="plan-h">${head}${st === 'cancelled' ? '<span class="pkind k-cx">Cancelled</span>' : ''}${!preview && ME && ME.admin && !mine ? `<button class="ib sm" data-pdel="${p.id}" aria-label="Delete this plan">${icon('trash')}</button>` : ''}</div>
-    <h3>${esc(p.title)}</h3>
-    ${fl ? `<p class="plan-fmt">${esc(fl)}</p>` : ''}
-    <p class="plan-l">${icon('cal')}<span>${esc(whenTxt(p))}${p.dur ? ` · ${durTxt(p.dur)}` : ''}</span></p>
-    <p class="plan-l">${icon('pin')}<span><b>${esc(p.venue || p.where || '')}</b>${p.area ? `, ${esc(p.area)}` : ''}${S && S.book && p.booked ? `<small>${S.book} ${p.booked === 'yes' ? 'booked by the host' : 'not booked yet'}</small>` : ''}</span></p>
-    ${cl ? `<p class="plan-l">${icon('ticket')}<span>${esc(cl)}</span></p>` : ''}
-    ${p.rules ? `<p class="plan-n"><b>Rules:</b> ${esc(p.rules)}</p>` : ''}
-    ${p.note ? `<p class="plan-n">${esc(p.note)}</p>` : ''}
-    ${!preview && (inIt || mine) && LINKS[p.id] ? `<a class="gmap plink" href="${esc(LINKS[p.id])}" target="_blank" rel="noopener">${icon('users')}Open group chat</a>` : ''}
-    <div class="plan-f"><span class="ava">${names.slice(0, 3).map(x => `<i>${esc((x || '?')[0].toUpperCase())}</i>`).join('')}</span><span class="pgo">${cap ? `${n} of ${cap} joined${left > 0 ? ` · ${left} spot${left === 1 ? '' : 's'} left` : ' · full'}` : `${n} going`}</span>${btn}</div>
-    <p class="plan-by">Hosted by ${esc(p.name || 'a player')}${p.city ? ` from ${esc(p.city)}` : ''}${p.mode === 'approval' ? ' · host approves each request' : ''}${S && !p.plays ? ' · host is organising only' : ''}</p>
+  const S = SPORTS[p.sport], j = joinState(p), fl = fmtLine({ ...p, skill: '' }), names = Object.entries(p.going || {});
+  if (p.uid in (p.going || {})) names.sort(([a]) => a === p.uid ? -1 : 0);
+  const host = p.name || 'a player', others = j.n - (p.plays ? 1 : 0);
+  const who = p.plays ? `${esc(host)}${others > 0 ? ` + ${others}` : ''}` : `Hosted by ${esc(host)}${j.n ? ` · ${j.n} going` : ''}`;
+  const spots = j.cap ? (j.left > 0 ? `<b class="${j.left <= 2 ? 'hot' : ''}">${j.left} spot${j.left === 1 ? '' : 's'} left</b>` : '<b>Full</b>') : '';
+  const tags = [`<span class="tg${payNow(p) ? '' : ' free'}">${esc(shortCost(p))}</span>`, p.kind !== 'fun' ? `<span class="tg k-${p.kind}">${KINDS[p.kind]}</span>` : '',
+    S.book && p.booked === 'yes' ? `<span class="tg ok">${icon('check')}${S.book} booked</span>` : S.book && p.booked === 'no' ? `<span class="tg">${S.book} not booked yet</span>` : '',
+    p.skill && p.skill !== 'All levels' ? `<span class="tg">${esc(p.skill)}</span>` : ''].join('');
+  return `<article class="gc${j.s === 'cancelled' || j.s === 'done' ? ' dim' : ''}${preview ? ' pv' : ''}" id="pl-${p.id || 'preview'}">
+    ${preview ? '' : `<a class="gc-a" href="#/plan/${p.id}" aria-label="${esc(p.title)}: ${esc(whenTxt(p))}, ${esc(p.venue)}"></a>`}
+    <div class="gc-h"><span class="gc-ic">${icon('s-' + p.sport)}</span><div class="gc-t"><h3>${esc(p.title)}</h3><p>${S.label}${fl ? ' · ' + esc(fl) : ''}</p></div>${preview ? '' : gameSaveBtn(p.id)}</div>
+    <p class="gc-l">${icon('cal')}<b>${esc(whenTxt(p))}</b>${p.dur ? `<span> · ${durTxt(p.dur)}</span>` : ''}</p>
+    <p class="gc-l">${icon('pin')}<span>${esc(p.venue)}${p.area ? `<span class="mu">, ${esc(p.area)}</span>` : ''}</span></p>
+    <div class="gc-tags">${tags}</div>
+    <div class="gc-f"><span class="ava">${names.slice(0, 3).map(([u, x], i) => `<i class="${u === p.uid ? 'h' : ''}">${esc((x || '?')[0].toUpperCase())}</i>`).join('') || '<i class="e"></i>'}</span>
+      <span class="gc-who"><span>${who}</span>${j.cap ? `<span class="mu">${j.n} of ${j.cap}${spots ? ' · ' : ''}${spots}</span>` : ''}</span>
+      ${preview ? `<span class="btn sm" aria-hidden="true">${p.mode === 'approval' ? 'Request to join' : 'Join'}</span>` : joinBtn(p, j)}</div>
   </article>`;
 }
-const feedFilter = () => { const s = parse().q.get('s'); return PLANS.filter(p => (!s || p.sport === s) && (p.status !== 'cancelled' || (ME && (p.uid === ME.uid || ME.uid in (p.going || {}))))); };
-const feedList = () => { if (PLANS === null) return '<div class="skl"><i></i><i></i></div>'.repeat(3);
-  if (PLANS === false) return empty('info', 'Plans could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>');
-  const l = feedFilter(); return l.length ? l.map(p => planCard(p)).join('') : empty('users', 'No plans yet', 'Post a game and find people to play with.', '<button class="btn" data-newplan>Post a plan</button>'); };
+/* filtering */
+const weekend = () => { const t = new Date(todayISO() + 'T00:00:00'), d = t.getDay(), sat = d === 0 ? -1 : 6 - d; return [addDays(todayISO(), Math.max(sat, 0)), addDays(todayISO(), sat + 1)]; };
+function matches(p, skip) {
+  const s = parse().q.get('s'), t = todayISO(), q = FF.q.toLowerCase().trim(), city = feedCity().toLowerCase();
+  if (s && p.sport !== s) return false;
+  if (q && ![p.title, p.venue, p.area, p.name, SPORTS[p.sport].label, fmtLine(p)].join(' ').toLowerCase().includes(q)) return false;
+  if (city && skip !== 'city' && !`${p.area || ''} ${p.venue} ${p.area ? '' : p.city || ''}`.toLowerCase().includes(city)) return false;
+  if (FF.date === 'today' && p.date !== t) return false;
+  if (FF.date === 'tomorrow' && p.date !== addDays(t, 1)) return false;
+  if (FF.date === 'weekend') { const [a, b] = weekend(); if (p.date < a || p.date > b) return false; }
+  if (FF.date === 'week' && p.date > addDays(t, 6)) return false;
+  if (FF.price === 'free' && payNow(p)) return false;
+  if (FF.price === 'paid' && !payNow(p)) return false;
+  if (FF.kind && p.kind !== FF.kind) return false;
+  if (FF.skill && ![FF.skill, 'All levels'].includes(p.skill)) return false;
+  if (FF.spots && !['join', 'req'].includes(joinState(p).s)) return false;
+  if (FF.saved && !store.isGame(p.id)) return false;
+  return true;
+}
+const activeCount = () => ['date', 'price', 'kind', 'skill'].filter(k => FF[k]).length + (FF.spots ? 1 : 0) + (FF.saved ? 1 : 0);
+const visible = p => SPORTS[p.sport] && (p.status !== 'cancelled' || (ME && (p.uid === ME.uid || ME.uid in (p.going || {}))));
+function feedList() {
+  if (PLANS === null) return `<div class="gskl">${'<div class="gc sk"><i></i><i></i><i></i></div>'.repeat(3)}</div>`;
+  if (PLANS === false) return empty('info', 'Games could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>');
+  const all = PLANS.filter(visible), list = all.filter(p => matches(p));
+  const mine = list.filter(p => ME && (p.uid === ME.uid || ME.uid in (p.going || {}) || (p.req && ME.uid in p.req)));
+  const rest = list.filter(p => !mine.includes(p) && !isDone(p) && p.status !== 'cancelled'), city = feedCity();
+  const filtered = FF.q || activeCount() || parse().q.get('s');
+  if (!list.length) {
+    const elsewhere = city && all.filter(p => matches(p, 'city')).length;
+    return !all.length ? empty('s-badminton', 'No games yet', 'Be the first to post one. People nearby can join in a tap.', '<button class="btn" data-newplan>Post a plan</button><a class="btn ghost" href="#/">Explore places</a>')
+      : empty('search', 'No games match', elsewhere ? `${elsewhere} game${elsewhere === 1 ? '' : 's'} outside ${esc(city)} match${elsewhere === 1 ? 'es' : ''}.` : 'Try fewer filters or another sport.',
+        `${elsewhere ? '<button class="btn" data-fcity="">Show all cities</button>' : ''}${filtered ? `<button class="btn${elsewhere ? ' ghost' : ''}" data-freset>Clear filters</button>` : ''}<button class="btn ghost" data-newplan>Post a plan</button>`);
+  }
+  return `${OFFLINE ? `<p class="offl">${icon('info')}You're offline. Showing games from your last visit.</p>` : ''}
+    ${mine.length ? `<h2 class="fsec">Your games</h2>${mine.map(p => planCard(p)).join('')}` : ''}
+    ${rest.length || !mine.length ? `<h2 class="fsec">${city ? `Games in ${esc(city)}` : 'Games near you'}<span>${rest.length}</span></h2>${rest.map(p => planCard(p)).join('')
+      || `<p class="fine">No other games right now. <button class="lnk" data-newplan>Post one</button></p>`}` : ''}`;
+}
+const quick = () => [['today', 'Today', FF.date === 'today'], ['weekend', 'This weekend', FF.date === 'weekend'], ['spots', 'Spots left', FF.spots], ['saved', 'Saved', FF.saved]]
+  .map(([k, l, on]) => `<button class="chip sm${on ? ' on' : ''}" data-fq="${k}" aria-pressed="${!!on}">${l}</button>`).join('');
+function refreshFeed() {
+  const l = $('#feedL'); if (!l) return; l.innerHTML = feedList();
+  const qk = $('#fquick'); if (qk) qk.innerHTML = quick();
+  const b = $('#fbadge'), n = activeCount(); if (b) { b.textContent = n; b.hidden = !n; }
+  const c = $('#fcity span'); if (c) c.textContent = feedCity() || 'All cities';
+}
 V.feed = q => { const s = q.get('s');
-  return head('Feed', false) + `<p class="lede pad0">Find a game near you, or post one and fill the spots.</p>
-  <div class="pad0 fpost"><button class="btn" data-newplan>${icon('plus')}Post a plan</button></div>
-  <div class="chips fsp" role="list"><a role="listitem" class="chip${s ? '' : ' on'}" href="#/feed">All</a>${Object.entries(SPORTS).map(([k, S]) => `<a role="listitem" class="chip${s === k ? ' on' : ''}" href="#/feed?s=${k}">${icon('s-' + k)}${S.label}</a>`).join('')}</div>
-  <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`; };
+  return `<header class="fhead"><div><h1 class="serif">Feed</h1><p>Find a game and join in one tap.</p></div>
+      <button class="ib" data-fsearch aria-label="Search games" aria-expanded="${FSEARCH}">${icon('search')}</button>
+      <button class="ib fbtn" data-ffilter aria-label="Filters">${icon('filter')}<b id="fbadge" ${activeCount() ? '' : 'hidden'}>${activeCount()}</b></button></header>
+    <div class="fsearch" ${FSEARCH || FF.q ? '' : 'hidden'}><input type="search" id="fq" value="${esc(FF.q)}" placeholder="Sport, venue, area or title" aria-label="Search games" enterkeyhint="search"></div>
+    <div class="frow"><button class="fcity" id="fcity" data-fcitysheet>${icon('pin')}<span>${esc(feedCity() || 'All cities')}</span>${icon('down')}</button>
+      <button class="btn sm" data-newplan>${icon('plus')}Post a plan</button></div>
+    <div class="chips fsp">${[['', 'All'], ...Object.entries(SPORTS).map(([k, S]) => [k, S.label])].map(([k, l]) => `<a class="chip${(s || '') === k ? ' on' : ''}" href="#/feed${k ? '?s=' + k : ''}">${k ? icon('s-' + k) : ''}${l}</a>`).join('')}</div>
+    <div class="chips fquick" id="fquick">${quick()}</div>
+    <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`; };
 async function loadPlans() {
   try {
-    const c = await getCloud(), list = await c.plans(todayISO());
+    const c = await getCloud(), list = await c.plans(todayISO()); OFFLINE = false;
     PLANS = list.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+    try { localStorage.setItem('goirl.plans', JSON.stringify(PLANS)); } catch {}
     if (ME) await Promise.all(PLANS.filter(p => (ME.uid in (p.going || {}) || p.uid === ME.uid) && !(p.id in LINKS)).map(p => c.planLink(p.id).then(l => { LINKS[p.id] = l; }, () => { LINKS[p.id] = ''; })));
-  } catch (e) { if (!PLANS) PLANS = false; }
-  const l = $('#feedL'); if (!l) return; l.innerHTML = feedList();
-  const want = parse().q.get('p'), el = want && $('#pl-' + want); if (el) { el.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' }); el.classList.add('flash'); }
+  } catch (e) {
+    let cached = null; try { cached = JSON.parse(localStorage.getItem('goirl.plans')); } catch {}
+    if (cached && !PLANS) { PLANS = cached.filter(p => p.date >= todayISO()); OFFLINE = true; } else if (!PLANS) PLANS = false;
+  }
 }
-V.feed.after = () => loadPlans();
+let LOADED = 0;
+V.feed.after = () => { if (PLANS && Date.now() - LOADED < 60000) return; loadPlans().then(() => { LOADED = Date.now(); refreshFeed(); }); };
+let FQT; document.addEventListener('input', e => { if (e.target.id !== 'fq') return; clearTimeout(FQT); FQT = setTimeout(() => { FF.q = e.target.value; refreshFeed(); }, 150); });
+document.addEventListener('change', e => { if (!e.target.matches('[data-ffspots]')) return; FF.spots = e.target.checked; refreshFeed(); const b = $('#sheet [data-close].btn:not(.ghost)'); if (b) { const n = PLANS.filter(visible).filter(p => matches(p) && !isDone(p)).length; b.textContent = `Show ${n} game${n === 1 ? '' : 's'}`; } });
+function filterSheet() {
+  const g = (k, opts) => `<div class="chips flat">${opts.map(([v, l]) => `<button type="button" class="chip${FF[k] === v ? ' on' : ''}" data-ff="${k}|${v}" aria-pressed="${FF[k] === v}">${l}</button>`).join('')}</div>`;
+  const count = PLANS ? PLANS.filter(visible).filter(p => matches(p) && !isDone(p)).length : 0;
+  return `<h2 class="serif">Filters</h2>
+    <div class="fgrp"><h3>When</h3>${g('date', [['', 'Any day'], ['today', 'Today'], ['tomorrow', 'Tomorrow'], ['weekend', 'This weekend'], ['week', 'Next 7 days']])}</div>
+    <div class="fgrp"><h3>Price</h3>${g('price', [['', 'Any'], ['free', 'Free only'], ['paid', 'Paid']])}</div>
+    <div class="fgrp"><h3>Plan type</h3>${g('kind', [['', 'Any'], ...Object.entries(KINDS)])}</div>
+    <div class="fgrp"><h3>Skill level</h3>${g('skill', [['', 'Any'], ['Beginner', 'Beginner-friendly'], ['Intermediate', 'Intermediate'], ['Advanced', 'Advanced']])}<small>Games open to all levels always show.</small></div>
+    <label class="tick"><input type="checkbox" data-ffspots ${FF.spots ? 'checked' : ''}><span>Only games I can still join</span></label>
+    <div class="pf-acts"><button class="btn ghost" data-freset>Reset</button><button class="btn" data-close>Show ${count} game${count === 1 ? '' : 's'}</button></div>`;
+}
+function citySheet() {
+  const mc = MEMBER && MEMBER.city, used = [...new Set((PLANS || []).filter(visible).map(p => p.area).filter(Boolean))].slice(0, 12);
+  const opts = [...new Set([mc, ...used].filter(Boolean))];
+  return `<h2 class="serif">Where do you play?</h2><p class="pf-sub">Games are matched by the area the host typed. Distances aren't available yet.</p>
+    <div class="chips flat"><button class="chip${!feedCity() ? ' on' : ''}" data-fcity="">All cities</button>${opts.map(c => `<button class="chip${feedCity() === c ? ' on' : ''}" data-fcity="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+    <form class="pform" data-fcityf>${field('Another city or area', '<input name="city" maxlength="60" placeholder="e.g. Pune" data-suggest="cities" autocomplete="off"><div class="sugg" hidden></div>')}<button class="btn" type="submit">Show games there</button></form>`;
+}
+/* a game's own page */
+function planDetail(p) {
+  const S = SPORTS[p.sport], j = joinState(p), going = Object.entries(p.going || {}), req = Object.entries(p.req || {}), fl = fmtLine(p);
+  const dir = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.venue + (p.area ? ', ' + p.area : ''))}`;
+  return `<div class="pd2-top"><span class="sp-ic big">${icon('s-' + p.sport)}</span><div><p class="plan-fmt">${S.label}${fl ? ' · ' + esc(fl) : ''}</p><h1 class="serif">${esc(p.title)}</h1></div></div>
+    <div class="gc-tags">${p.kind !== 'fun' ? `<span class="tg k-${p.kind}">${KINDS[p.kind]}</span>` : ''}${j.s === 'cancelled' ? '<span class="tg bad">Cancelled</span>' : j.s === 'done' ? '<span class="tg">Completed</span>' : j.s === 'closed' ? '<span class="tg">Joining closed</span>' : ''}${p.mode === 'approval' ? '<span class="tg">Host approves requests</span>' : ''}</div>
+    <ul class="facts">
+      <li>${icon('cal')}<div><b>${esc(whenTxt(p))}</b>${p.dur ? `<small>About ${durTxt(p.dur)}</small>` : ''}</div></li>
+      <li>${icon('pin')}<div><b>${esc(p.venue)}</b>${p.area ? `<small>${esc(p.area)}</small>` : ''}${S.book && p.booked ? `<small>${S.book} ${p.booked === 'yes' ? 'booked by the host' : 'not booked yet'}</small>` : ''}<a class="lnk" href="${dir}" target="_blank" rel="noopener">${icon('nav')}Directions</a></div></li>
+      <li>${icon('ticket')}<div><b>${esc(shortCost(p))}</b><small>${esc(costLine(p))}</small></div></li>
+      <li>${icon('users')}<div><b>${j.cap ? `${j.n} of ${j.cap} going` : `${j.n} going`}</b><small>${j.cap ? (j.left > 0 ? `${j.left} spot${j.left === 1 ? '' : 's'} left` : 'Full') : ''}${p.plays ? '' : ' · host is organising only'}</small>${j.cap ? `<i class="bar"><i style="width:${Math.min(100, Math.round(j.n / j.cap * 100))}%"></i></i>` : ''}</div></li>
+    </ul>
+    ${p.note ? `<h2 class="h3">From the host</h2><p class="plan-n">${esc(p.note)}</p>` : ''}
+    ${p.rules ? `<h2 class="h3">Rules</h2><p class="plan-n">${esc(p.rules)}</p>` : ''}
+    ${(j.inIt || j.mine) && LINKS[p.id] ? `<a class="gmap plink" href="${esc(LINKS[p.id])}" target="_blank" rel="noopener">${icon('users')}Open group chat</a>` : ''}
+    <h2 class="h3">Who's going</h2>
+    <ul class="plist">${going.map(([u, n]) => `<li class="prow2"><span class="ava"><i class="${u === p.uid ? 'h' : ''}">${esc((n || '?')[0].toUpperCase())}</i></span><span class="pnm">${esc(n)}${u === p.uid ? ' · host' : ''}${ME && u === ME.uid ? ' (you)' : ''}</span></li>`).join('') || '<li class="fine">Nobody yet. Be the first.</li>'}</ul>
+    ${j.mine && req.length ? `<p class="fine">${req.length} request${req.length === 1 ? '' : 's'} waiting. Tap Manage to reply.</p>` : ''}
+    ${p.mode !== 'approval' || j.mine ? '' : '<p class="fine">The host approves each request. You will see Going here once accepted.</p>'}
+    <div class="pd2-bar">${gameSaveBtn(p.id)}<button class="ib" data-pshare="${p.id}" aria-label="Share">${icon('share')}</button>${joinBtn(p, j, true)}</div>`;
+}
+let EXTRA = {};
+const findPlan = id => (PLANS || []).find(x => x.id === id) || EXTRA[id];
+V.plan = (q, id) => { const p = findPlan(id);
+  return head('', true) + `<article class="pd2" id="pdBody">${p ? planDetail(p) : PLANS === null || !(id in EXTRA) ? '<div class="gc sk"><i></i><i></i><i></i></div>' : notFoundInner()}</article>`; };
+const notFoundInner = () => empty('search', 'Game not found', 'It may have been deleted or has already happened.', '<a class="btn" href="#/feed">Back to the feed</a>');
+V.plan.after = async (q, id) => {
+  if (findPlan(id) && PLANS) return;
+  if (PLANS === null) await loadPlans();
+  if (!findPlan(id)) { try { EXTRA[id] = await (await getCloud()).plan(id); } catch { EXTRA[id] = null; } }
+  const b = $('#pdBody'); if (b && parse().id === id) b.innerHTML = findPlan(id) ? planDetail(findPlan(id)) : notFoundInner();
+};
+/* after a join, leave or host change: update whatever screen is showing */
+function refreshPlan(id) {
+  const r = parse(); if (r.name === 'feed') refreshFeed();
+  else if (r.name === 'plan' && r.id === id) { const b = $('#pdBody'), p = findPlan(id); if (b && p) b.innerHTML = planDetail(p); }
+}
+function joinSheet(p) {
+  const amt = payNow(p);
+  sheet(`<h2 class="serif">${p.mode === 'approval' ? 'Ask to join?' : 'Join this game?'}</h2>${planCard(p, true).replace('class="gc', 'class="gc gcm')}
+    <p class="pf-sub">${p.kind === 'tourney' ? `Entry fee ${rupee(amt)}, paid to the host.` : `About ${rupee(amt)} per person, paid ${p.pay === 'before' ? 'to the host before the game' : 'at the venue'}. The final amount may change.`} Payments happen outside the app.</p>
+    <div class="pf-acts"><button class="btn ghost" data-close>Not now</button><button class="btn" data-pjoinc="${p.id}|${p.mode === 'approval' ? 'req' : 'join'}">${p.mode === 'approval' ? 'Send request' : `Join for ${rupee(amt)}`}</button></div>`, 'Join game');
+}
 
 /* ---------- Post a plan: pick a sport → one form that adapts → preview → publish ---------- */
 const newDraft = () => ({ sport: '', cfg: {}, title: '', venue: '', area: (MEMBER && MEMBER.city) || '', date: '', time: '', dur: '', cap: '', plays: true,
@@ -732,13 +864,13 @@ async function publishPlan(b) {
   } catch (e) { b.disabled = false; b.textContent = EDIT ? 'Save changes' : 'Publish plan'; toast('Could not publish. Check your connection and try again.'); }
 }
 function sharePlan(id) {
-  const p = (PLANS || []).find(x => x.id === id) || asPlan(DRAFT), url = location.href.split('#')[0] + '#/feed?p=' + id, text = `${p.title} · ${whenTxt(p)} · ${p.venue}`;
+  const p = findPlan(id) || asPlan(DRAFT), url = location.href.split('#')[0] + '#/plan/' + id, text = `${p.title} · ${whenTxt(p)} · ${p.venue}`;
   if (navigator.share) navigator.share({ title: p.title, text, url }).catch(() => {});
   else navigator.clipboard.writeText(`${text}\n${url}`).then(() => toast('Link copied'), () => toast('Could not copy the link'));
 }
 /* joining, asking, leaving */
 async function planGo(id, act, btn) {
-  const p = PLANS && PLANS.find(x => x.id === id); if (!p || !ME) return;
+  const p = findPlan(id); if (!p || !ME) return;
   btn.disabled = true; const first = firstName();
   try {
     const c = await getCloud(); await (act === 'join' ? c.join(id, ME.uid, first) : act === 'req' ? c.request(id, ME.uid, first) : c.leave(id, ME.uid));
@@ -746,8 +878,8 @@ async function planGo(id, act, btn) {
     if (act === 'join') p.going[ME.uid] = first; else if (act === 'req') p.req[ME.uid] = first; else { delete p.going[ME.uid]; delete p.req[ME.uid]; }
     if (act === 'join' && !(id in LINKS)) LINKS[id] = await c.planLink(id).catch(() => '');
     buzz(16); toast(act === 'join' ? `You're in: ${p.title}` : act === 'req' ? 'Request sent. The host will reply.' : 'Done. Your spot is free for someone else.');
-  } catch (e) { toast(act === 'leave' ? 'Could not update. Try again.' : 'Could not join. It may be full or closed. Try again.'); loadPlans(); return; }
-  const el = $('#pl-' + id); if (el) el.outerHTML = planCard(p);
+  } catch (e) { toast(act === 'leave' ? 'Could not update. Try again.' : 'Could not join. It may be full or closed. Try again.'); PLANS = PLANS && PLANS.length ? PLANS : null; loadPlans().then(() => refreshPlan(id)); return; }
+  refreshPlan(id);
 }
 /* host tools */
 function manageHTML(p) {
@@ -762,7 +894,7 @@ function manageHTML(p) {
       <button class="btn ghost danger" data-pdel="${p.id}">${icon('trash')}Delete plan</button></div>`;
 }
 async function hostAct(kind, arg, btn) {
-  const [id, u] = arg.split('|'), p = PLANS.find(x => x.id === id); if (!p) return;
+  const [id, u] = arg.split('|'), p = findPlan(id); if (!p) return;
   if (kind === 'status' && u === 'cancelled' && !confirm('Cancel this plan? Everyone who joined will see it as cancelled.')) return;
   btn.disabled = true;
   try {
@@ -774,7 +906,7 @@ async function hostAct(kind, arg, btn) {
     buzz(12);
   } catch (e) { btn.disabled = false; return toast(kind === 'acc' ? 'Could not accept. The plan may be full.' : 'Could not update. Try again.'); }
   const sh = $('#sheet .sh'); if (sh) { const g = sh.querySelector('.sh-grip'); sh.innerHTML = ''; sh.append(g); sh.insertAdjacentHTML('beforeend', manageHTML(p)); }
-  const el = $('#pl-' + id); if (el) el.outerHTML = planCard(p);
+  refreshPlan(id);
 }
 
 const notFound = (msg = 'That page does not exist.') => head('Not found', true) + empty('compass', 'Lost the trail', esc(msg), '<a class="btn" href="#/">Go to Discover</a>');
@@ -822,7 +954,7 @@ function search(qs) {
 const scrollMem = {};
 let cur = '';
 function parse() { const h = location.hash.slice(1) || '/feed'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'home', id: parts[1] ? decodeURIComponent(parts[1]) : '', sub: parts[2] ? decodeURIComponent(parts[2]) : '', q: new URLSearchParams(qs || ''), key: h }; }
-const NAV = { home: 'discover', discover: 'discover', state: 'discover', map: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'profile', admin: 'profile', feed: 'feed' };
+const NAV = { home: 'discover', discover: 'discover', state: 'discover', map: 'discover', place: 'discover', trips: 'trips', trip: 'trips', journey: 'trips', profile: 'profile', saved: 'profile', admin: 'profile', feed: 'feed', plan: 'feed' };
 let VT = false;
 function render(keepScroll) {
   let r = parse();
@@ -922,9 +1054,18 @@ document.addEventListener('click', e => {
   if (d.pstep) { const f = $('#pbody form'); if (f) readForm(f); planStep(d.pstep); return; }
   if ('ppublish' in d) { publishPlan(t); return; }
   if (d.pshare) { sharePlan(d.pshare); return; }
-  if (d.pview) { closeSheet(); EDIT = null; location.hash = '#/feed?p=' + d.pview; if (parse().name === 'feed') render(true); return; }
-  if (d.pjoin) { planGo(d.pjoin, 'join', t); return; }
-  if (d.preq) { planGo(d.preq, 'req', t); return; }
+  if (d.pview) { closeSheet(); EDIT = null; location.hash = '#/plan/' + d.pview; return; }
+  if (d.pjoin || d.preq) { const p = findPlan(d.pjoin || d.preq); if (p && payNow(p)) return joinSheet(p); planGo(d.pjoin || d.preq, d.pjoin ? 'join' : 'req', t); return; }
+  if (d.pjoinc) { const [id, a] = d.pjoinc.split('|'); closeSheet(); planGo(id, a, t); return; }
+  if (d.gsave) { const on = store.toggleGame(d.gsave); buzz(10); document.querySelectorAll(`[data-gsave="${d.gsave}"]`).forEach(b => { b.outerHTML = gameSaveBtn(d.gsave); });
+    document.querySelectorAll(`[data-gsave="${d.gsave}"]`).forEach(b => { b.classList.add('pop'); }); toast(on ? 'Saved. Find it under Saved in the Feed.' : 'Removed from saved games'); if (FF.saved) refreshFeed(); return; }
+  if ('fsearch' in d) { FSEARCH = !FSEARCH; const w = $('.fsearch'); w.hidden = !FSEARCH && !FF.q; t.setAttribute('aria-expanded', FSEARCH); if (!w.hidden) $('#fq').focus(); return; }
+  if ('ffilter' in d) { sheet(filterSheet(), 'Filters'); return; }
+  if (d.fq) { if (d.fq === 'today' || d.fq === 'weekend') FF.date = FF.date === d.fq ? '' : d.fq; else FF[d.fq] = !FF[d.fq]; buzz(8); refreshFeed(); return; }
+  if (d.ff) { const [k, v] = d.ff.split('|'); FF[k] = v; const sh = $('#sheet .sh'); if (sh) { const g = sh.querySelector('.sh-grip'), top = sh.scrollTop; sh.innerHTML = ''; sh.append(g); sh.insertAdjacentHTML('beforeend', filterSheet()); sh.scrollTop = top; } refreshFeed(); return; }
+  if ('freset' in d) { Object.assign(FF, { q: '', date: '', price: '', kind: '', skill: '', spots: false, saved: false }); FSEARCH = false; closeSheet(); if (parse().q.get('s')) { location.hash = '#/feed'; } else render(true); return; }
+  if ('fcitysheet' in d) { sheet(citySheet(), 'Choose city'); return; }
+  if ('fcity' in d) { FF.city = d.fcity; closeSheet(); refreshFeed(); return; }
   if (d.pleave) { const p = PLANS.find(x => x.id === d.pleave); if (p && ME.uid in (p.going || {}) && !confirm('Leave this plan? Your spot will open up for someone else.')) return; planGo(d.pleave, 'leave', t); return; }
   if (d.pmanage) { const p = PLANS.find(x => x.id === d.pmanage); if (p) sheet(manageHTML(p), 'Manage plan'); return; }
   if (d.pedit) { const p = PLANS.find(x => x.id === d.pedit); if (p) { closeSheet(); setTimeout(() => planSheet(p), reduce() ? 0 : 230); } return; }
@@ -932,7 +1073,7 @@ document.addEventListener('click', e => {
   if (d.pdec) { hostAct('dec', d.pdec, t); return; }
   if (d.prem) { hostAct('rem', d.prem, t); return; }
   if (d.pstatus) { hostAct('status', d.pstatus, t); return; }
-  if (d.pdel) { if (!confirm('Delete this plan for everyone? This cannot be undone.')) return; t.disabled = true; getCloud().then(c => c.deletePlan(d.pdel)).then(() => { closeSheet(); PLANS = PLANS.filter(x => x.id !== d.pdel); const l = $('#feedL'); if (l) l.innerHTML = feedList(); toast('Plan deleted'); }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
+  if (d.pdel) { if (!confirm('Delete this plan for everyone? This cannot be undone.')) return; t.disabled = true; getCloud().then(c => c.deletePlan(d.pdel)).then(() => { closeSheet(); PLANS = (PLANS || []).filter(x => x.id !== d.pdel); delete EXTRA[d.pdel]; if (parse().name === 'plan') location.hash = '#/feed'; else refreshFeed(); toast('Plan deleted'); }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
   if ('editme' in d) { gate('edit', MEMBER || {}); return; }
   if ('obclose' in d) { gate('off'); return; }
   if ('areload' in d) { A.err = ''; render(true); adminLoad(); return; }
@@ -965,6 +1106,7 @@ document.addEventListener('submit', e => {
   if (f.dataset.tipf) { const text = f.elements.t.value.trim(), id = f.dataset.tipf, btn = f.querySelector('button'); if (text.length < 10) return toast('Write at least a short sentence.'); if (!ME) return; btn.disabled = true;
     getCloud().then(c => c.addTip({ place: id, text: text.slice(0, 280), name: (ME.name || 'Traveller').split(' ')[0].slice(0, 60), uid: ME.uid })).then(() => { f.reset(); toast('Thanks! Your tip will appear after review.'); delete TIPS[id]; loadTips(id); }).catch(err => toast('Could not send: ' + (err.code || err.message))).finally(() => btn.disabled = false); return; }
   if (f.dataset.onboard) { saveOnboard(f); return; }
+  if ('fcityf' in f.dataset) { const v = f.elements.city.value.trim(); if (v) { FF.city = v.slice(0, 60); closeSheet(); refreshFeed(); } return; }
   if ('plan' in f.dataset) { readForm(f); ERR = checkDraft(); planStep(Object.keys(ERR).length ? 'form' : 'preview'); return; }
   if ('search' in f.dataset) { const first = $('#sres a'); if (first) location.hash = first.getAttribute('href'); }
 });
