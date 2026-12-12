@@ -115,8 +115,20 @@ export const cloud = {
     if (link) await setDoc(doc(db, 'plans', r.id, 'private', 'info'), { link });
     return r.id;
   },
+  /* capacity is enforced by the security rules on every write, so two people can't take the same last spot */
   join(id, uid, name) { return updateDoc(doc(db, 'plans', id), new FieldPath('going', uid), name); },
-  leave(id, uid) { return updateDoc(doc(db, 'plans', id), new FieldPath('going', uid), deleteField()); },
+  request(id, uid, name) { return updateDoc(doc(db, 'plans', id), new FieldPath('req', uid), name); },
+  leave(id, uid) { return updateDoc(doc(db, 'plans', id), new FieldPath('going', uid), deleteField(), new FieldPath('req', uid), deleteField()); },
+  accept(id, uid, name) { return updateDoc(doc(db, 'plans', id), new FieldPath('going', uid), name, new FieldPath('req', uid), deleteField()); },
+  decline(id, uid) { return updateDoc(doc(db, 'plans', id), new FieldPath('req', uid), deleteField()); },
+  removeFrom(id, uid) { return updateDoc(doc(db, 'plans', id), new FieldPath('going', uid), deleteField()); },
+  setPlanStatus(id, status) { return updateDoc(doc(db, 'plans', id), { status, updatedAt: serverTimestamp() }); },
+  async updatePlan(id, p, link, oldLink) {
+    const { going, req, uid, createdAt, ...rest } = p; // people are changed only through accept/remove, so an edit can't overwrite a join that just happened
+    await updateDoc(doc(db, 'plans', id), { ...clean(rest), [`going.${uid}`]: going[uid] ?? deleteField(), updatedAt: serverTimestamp(),
+      ...Object.fromEntries(['area', 'dur', 'booked', 'note', 'cost', 'pay', 'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules'].filter(k => !(k in rest)).map(k => [k, deleteField()])) });
+    if (link !== oldLink) await (link ? setDoc(doc(db, 'plans', id, 'private', 'info'), { link }) : deleteDoc(doc(db, 'plans', id, 'private', 'info')));
+  },
   async planLink(id) { const s = await getDoc(doc(db, 'plans', id, 'private', 'info')); return s.exists() ? s.data().link : ''; },
   async deletePlan(id) { await deleteDoc(doc(db, 'plans', id, 'private', 'info')).catch(() => {}); await deleteDoc(doc(db, 'plans', id)); },
 

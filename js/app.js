@@ -78,6 +78,22 @@ const byOf = img => img.by || (img.url ? '' : 'Wikimedia Commons contributor');
 const creditLink = img => img.url ? esc(img.by || 'goIRL') : `<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img.f)}" target="_blank" rel="noopener">${esc(byOf(img))}</a>`;
 const credits = imgs => imgs && imgs.length ? `<p class="credit">Photos: ${imgs.map(creditLink).join(', ')}${imgs.some(i => !i.url) ? ' / Wikimedia Commons (free licences; tap a name for details)' : ''}</p>` : '';
 document.addEventListener('error', e => { const f = e.target.closest && e.target.closest('figure.ph'); if (e.target.tagName === 'IMG' && f) f.classList.add('err'); }, true);
+/* Post a plan: optional chips can be tapped again to clear them; some answers reshape the form */
+document.addEventListener('click', e => { const r = e.target; if (r.type !== 'radio' || !r.closest('[data-opt]')) return;
+  if (r.dataset.was === '1') { r.checked = false; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  r.closest('[data-opt]').querySelectorAll('input').forEach(x => { x.dataset.was = x.checked ? '1' : ''; }); });
+document.addEventListener('input', e => { const f = e.target.form; if (f && 'plan' in f.dataset && e.target.name === 'cap') f.querySelectorAll('[name=capP]').forEach(x => { x.checked = x.value === e.target.value; }); });
+document.addEventListener('change', e => {
+  const f = e.target.form, n = e.target.name; if (!f || !('plan' in f.dataset) || !DRAFT) return;
+  if (n === 'capP') f.elements.cap.value = e.target.value;
+  readForm(f); delete ERR[n]; delete ERR[n === 'capP' ? 'cap' : n];
+  if (n === 'date' || n === 'time') { f.elements.title.placeholder = autoTitle(DRAFT) || 'We will name it for you'; return; }
+  const fld = /^c_/.test(n) && !n.endsWith('X') && SPORTS[DRAFT.sport].fields.find(x => 'c_' + x.k === n);
+  if (!(fld && (fld.players || fld.custom)) && !['kind', 'plays', 'teams'].includes(n)) return;
+  if (fld && fld.players && !EDIT) DRAFT.cap = String(presetsFor(DRAFT)[0]);
+  const b = $('#pbody'), sh = b.closest('.sh'), top = sh.scrollTop; b.innerHTML = formHTML(); sh.scrollTop = top;
+  b.querySelector(`[name="${n}"]${e.target.type === 'radio' ? `[value="${CSS.escape(e.target.value)}"]` : ''}`)?.focus({ preventScroll: true });
+});
 /* a form the browser refuses (empty required field) gives a short shake */
 document.addEventListener('invalid', e => { const f = e.target.form; if (!f || reduce()) return; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); }, true);
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && e.target.classList.contains('art')) e.target.style.visibility = 'hidden'; }, true); /* tile photo failed: show the tile colour, not a broken icon */
@@ -485,86 +501,279 @@ V.saved = () => {
   return head('Saved', false) + (sv.length ? `<p class="lede pad0">${sv.length} place${sv.length === 1 ? '' : 's'} saved to your account.</p><div class="grid">${sv.map(d => card(d, 'p', '50vw')).join('')}</div>`
     : empty('heart', 'Nothing saved yet', 'Tap the heart on any place to keep it here for later.', '<a class="btn" href="#/">Discover places</a>'));
 };
-/* ---------- Feed: plans people post that others can join ---------- */
-const PTYPES = { trip: ['Trip', 'route'], meetup: ['Get-together', 'users'], event: ['Event', 'cal'] };
+/* ---------- Feed: sports plans people post and others join ---------- */
+/* One form for every sport: each sport only lists its own extra questions here (data, not separate forms) */
+const SPORTS = {
+  cricket: { label: 'Cricket', fields: [
+    { k: 'format', label: 'Ball', opts: ['Tennis ball', 'Leather ball', 'Box cricket', 'Other'], req: true },
+    { k: 'match', label: 'Match type', opts: ['Casual match', 'Practice', 'Nets', 'Tournament'] }],
+    players: [6, 8, 11, 22], book: 'Ground', dur: [60, 120, 180, 240], venue: 'e.g. Riverfront nets, Paldi' },
+  snooker: { label: 'Snooker', fields: [{ k: 'table', label: 'Table', opts: ['Full size', 'Small table', 'Not sure'] }],
+    players: [2, 3, 4], book: 'Table', dur: [60, 120], venue: 'e.g. Cue Club, Navrangpura' },
+  tt: { label: 'Table tennis', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, players: { Singles: [2], Doubles: [4] } }],
+    players: [2, 4], book: 'Table', dur: [60, 90, 120], venue: 'e.g. Sports club or society hall' },
+  pickleball: { label: 'Pickleball', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, players: { Singles: [2], Doubles: [4] } }],
+    players: [2, 4], book: 'Court', dur: [60, 90, 120], venue: 'e.g. Pickleball court name' },
+  badminton: { label: 'Badminton', fields: [{ k: 'format', label: 'Format', opts: ['Singles', 'Doubles'], req: true, players: { Singles: [2], Doubles: [4] } }],
+    players: [2, 4], book: 'Court', dur: [60, 90, 120], venue: 'e.g. Indoor stadium, court 3' },
+  running: { label: 'Running', fields: [
+    { k: 'dist', label: 'Distance', opts: ['3 km', '5 km', '10 km', 'Half marathon', 'Custom'], req: true, custom: 'Distance in km' },
+    { k: 'style', label: 'Run type', opts: ['Easy run', 'Training', 'Long run', 'Social run'] },
+    { k: 'pace', label: 'Pace range', text: 'e.g. 6:00–6:45 per km' },
+    { k: 'target', label: 'Target time', text: 'e.g. 30 min' }],
+    players: [5, 10, 20], group: true, dur: [30, 45, 60, 90], venue: 'e.g. Sabarmati Riverfront, east side' },
+  basketball: { label: 'Basketball', fields: [{ k: 'format', label: 'Format', opts: ['3v3', '5v5'], req: true, players: { '3v3': [6], '5v5': [10] } }],
+    players: [6, 10], book: 'Court', dur: [60, 90, 120], venue: 'e.g. School or club court' },
+};
+const KINDS = { fun: 'Just for fun', contrib: 'Contribution', sponsored: 'Sponsored', tourney: 'Tournament' };
+const SKILLS = ['All levels', 'Beginner', 'Intermediate', 'Advanced'];
+const PTYPES = { trip: ['Trip', 'route'], meetup: ['Get-together', 'users'], event: ['Event', 'cal'] }; // plans posted before sports
 const todayISO = () => { const n = new Date(); return new Date(n - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
-let PLANS = null, LINKS = {};
+const addDays = (iso, n) => new Date(Date.parse(iso + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const firstName = () => ((ME && ME.name) || 'Player').split(' ')[0].slice(0, 60);
+const durTxt = m => m < 60 ? `${m} min` : `${+(m / 60).toFixed(1)} hr`;
+const rupee = n => '₹' + Number(n).toLocaleString('en-IN');
+let PLANS = null, LINKS = {}, DRAFT = null, ERR = {}, EDIT = null;
+
 function whenTxt(p) {
-  const d = new Date(p.date + 'T00:00:00'), t = todayISO(), tm = new Date(Date.parse(t + 'T00:00:00') + 864e5);
-  const day = p.date === t ? 'Today' : d.getTime() === tm.getTime() ? 'Tomorrow' : d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+  const d = new Date(p.date + 'T00:00:00'), t = todayISO();
+  const day = p.date === t ? 'Today' : p.date === addDays(t, 1) ? 'Tomorrow' : d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
   if (!p.time) return day; const [h, m] = p.time.split(':').map(Number);
   return `${day} · ${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
 }
-function planCard(p) {
-  const [tl, ti] = PTYPES[p.type] || PTYPES.event, going = p.going || {}, names = Object.values(going), n = names.length;
-  const mine = ME && p.uid === ME.uid, inIt = ME && ME.uid in going, full = p.max && n >= p.max, d = p.pid && BY[p.pid];
-  const btn = mine ? '<span class="pown">Your plan</span>'
+const fmtLine = p => { const S = SPORTS[p.sport]; if (!S) return ''; const c = p.cfg || {};
+  return [...S.fields.map(f => f.custom && c[f.k] === 'Custom' ? (c[f.k + 'X'] ? c[f.k + 'X'] + ' km' : '') : f.text ? (c[f.k] ? `${f.label}: ${c[f.k]}` : '') : c[f.k]), p.skill].filter(Boolean).join(' · '); };
+function costLine(p) {
+  if (p.kind === 'contrib') return `${rupee(p.cost || 0)} per person (estimate) · pay ${p.pay === 'before' ? 'before the game' : 'at the venue'}${p.costNote ? ` · ${p.costNote}` : ''}`;
+  if (p.kind === 'sponsored') return `${p.cost ? `${rupee(p.cost)} per person still payable` : 'Free to join'}${p.sponsor ? ` · Sponsored by ${p.sponsor}` : ''}`;
+  if (p.kind === 'tourney') { const t = todayISO(), dl = p.deadline;
+    return [p.fee ? `Entry ${rupee(p.fee)}` : 'Free entry', p.teams === 'teams' ? `Teams of ${p.teamSize}` : 'Individual entry',
+      dl ? (dl < t ? 'Registration closed' : dl === t ? 'Registration closes today' : dl === addDays(t, 1) ? 'Registration closes tomorrow' : `Register by ${new Date(dl + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}`) : '',
+      p.prize ? `Prize: ${p.prize}` : ''].filter(Boolean).join(' · '); }
+  if (p.kind === 'fun') return p.cost ? `${rupee(p.cost)} per person for the venue (estimate)` : 'Free';
+  return '';
+}
+function planCard(p, preview) {
+  const S = SPORTS[p.sport], going = p.going || {}, names = Object.values(going), n = names.length, cap = p.cap || p.max || 0, left = cap ? cap - n : null;
+  const mine = !preview && ME && p.uid === ME.uid, inIt = !preview && ME && ME.uid in going, asked = !preview && ME && p.req && ME.uid in p.req;
+  const st = p.status || 'open', regShut = p.kind === 'tourney' && p.deadline && p.deadline < todayISO();
+  const head = S ? `<span class="ptype sp">${icon('s-' + p.sport)}${S.label}</span>${p.kind ? `<span class="pkind k-${p.kind}">${KINDS[p.kind]}</span>` : ''}`
+    : `<span class="ptype t-${esc(p.type)}">${icon((PTYPES[p.type] || PTYPES.event)[1])}${(PTYPES[p.type] || PTYPES.event)[0]}</span>`;
+  const btn = preview ? `<span class="btn sm" aria-hidden="true">${p.mode === 'approval' ? 'Request to join' : 'Join plan'}</span>`
+    : mine ? `<button class="btn sm ghost" data-pmanage="${p.id}">${icon('users')}Manage</button>`
+    : st === 'cancelled' ? '<span class="pown off">Cancelled</span>'
     : inIt ? `<button class="btn sm pin" data-pleave="${p.id}" aria-pressed="true">${icon('check')}Going</button>`
-    : `<button class="btn sm" data-pjoin="${p.id}" ${full ? 'disabled' : ''}>${full ? 'Full' : 'Join'}</button>`;
-  return `<article class="plan" id="pl-${p.id}">
-    <div class="plan-h"><span class="ptype t-${esc(p.type)}">${icon(ti)}${tl}</span><time>${esc(whenTxt(p))}</time>${mine || (ME && ME.admin) ? `<button class="ib sm" data-pdel="${p.id}" aria-label="Delete this plan">${icon('trash')}</button>` : ''}</div>
+    : asked ? `<button class="btn sm ghost" data-pleave="${p.id}" aria-pressed="true">Requested</button>`
+    : st === 'closed' || regShut ? '<span class="pown off">Joining closed</span>'
+    : left !== null && left <= 0 ? '<button class="btn sm" disabled>Full</button>'
+    : `<button class="btn sm" data-${p.mode === 'approval' ? 'preq' : 'pjoin'}="${p.id}">${p.mode === 'approval' ? 'Request to join' : 'Join plan'}</button>`;
+  const fl = fmtLine(p), cl = costLine(p);
+  return `<article class="plan${st === 'cancelled' ? ' cx' : ''}${preview ? ' pv' : ''}" id="pl-${p.id || 'preview'}">
+    <div class="plan-h">${head}${st === 'cancelled' ? '<span class="pkind k-cx">Cancelled</span>' : ''}${!preview && ME && ME.admin && !mine ? `<button class="ib sm" data-pdel="${p.id}" aria-label="Delete this plan">${icon('trash')}</button>` : ''}</div>
     <h3>${esc(p.title)}</h3>
-    <p class="plan-w">${icon('pin')}${d ? `<a href="#/place/${d.id}">${esc(d.name)}</a><small>${esc(place(d))}</small>` : esc(p.where)}</p>
+    ${fl ? `<p class="plan-fmt">${esc(fl)}</p>` : ''}
+    <p class="plan-l">${icon('cal')}<span>${esc(whenTxt(p))}${p.dur ? ` · ${durTxt(p.dur)}` : ''}</span></p>
+    <p class="plan-l">${icon('pin')}<span><b>${esc(p.venue || p.where || '')}</b>${p.area ? `, ${esc(p.area)}` : ''}${S && S.book && p.booked ? `<small>${S.book} ${p.booked === 'yes' ? 'booked by the host' : 'not booked yet'}</small>` : ''}</span></p>
+    ${cl ? `<p class="plan-l">${icon('ticket')}<span>${esc(cl)}</span></p>` : ''}
+    ${p.rules ? `<p class="plan-n"><b>Rules:</b> ${esc(p.rules)}</p>` : ''}
     ${p.note ? `<p class="plan-n">${esc(p.note)}</p>` : ''}
-    ${(inIt || mine) && LINKS[p.id] ? `<a class="gmap plink" href="${esc(LINKS[p.id])}" target="_blank" rel="noopener">${icon('users')}Open group chat</a>` : ''}
-    <div class="plan-f"><span class="ava">${names.slice(0, 3).map(x => `<i>${esc((x || '?')[0].toUpperCase())}</i>`).join('')}</span><span class="pgo">${n} going${p.max ? ` · ${full ? 'full' : `${p.max - n} spot${p.max - n === 1 ? '' : 's'} left`}` : ''}</span>${btn}</div>
-    <p class="plan-by">Posted by ${esc(p.name || 'a traveller')}${p.city ? ` from ${esc(p.city)}` : ''}</p>
+    ${!preview && (inIt || mine) && LINKS[p.id] ? `<a class="gmap plink" href="${esc(LINKS[p.id])}" target="_blank" rel="noopener">${icon('users')}Open group chat</a>` : ''}
+    <div class="plan-f"><span class="ava">${names.slice(0, 3).map(x => `<i>${esc((x || '?')[0].toUpperCase())}</i>`).join('')}</span><span class="pgo">${cap ? `${n} of ${cap} joined${left > 0 ? ` · ${left} spot${left === 1 ? '' : 's'} left` : ' · full'}` : `${n} going`}</span>${btn}</div>
+    <p class="plan-by">Hosted by ${esc(p.name || 'a player')}${p.city ? ` from ${esc(p.city)}` : ''}${p.mode === 'approval' ? ' · host approves each request' : ''}${S && !p.plays ? ' · host is organising only' : ''}</p>
   </article>`;
 }
-const feedList = () => PLANS === null ? '<div class="skl"><i></i><i></i></div>'.repeat(3)
-  : PLANS === false ? empty('info', 'Plans could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>')
-  : PLANS.length ? PLANS.map(planCard).join('')
-  : empty('users', 'No plans yet', 'Be the first to post where you are heading. Others can join you.', '<button class="btn" data-newplan>Post a plan</button>');
-V.feed = () => head('Feed', false) + `<p class="lede pad0">Where people are heading. Join a trip, a get-together or an event.</p>
-  <div class="pad0 fpost"><button class="btn" data-newplan>${icon('plus')}Post a plan</button></div><div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`;
+const feedFilter = () => { const s = parse().q.get('s'); return PLANS.filter(p => (!s || p.sport === s) && (p.status !== 'cancelled' || (ME && (p.uid === ME.uid || ME.uid in (p.going || {}))))); };
+const feedList = () => { if (PLANS === null) return '<div class="skl"><i></i><i></i></div>'.repeat(3);
+  if (PLANS === false) return empty('info', 'Plans could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>');
+  const l = feedFilter(); return l.length ? l.map(p => planCard(p)).join('') : empty('users', 'No plans yet', 'Post a game and find people to play with.', '<button class="btn" data-newplan>Post a plan</button>'); };
+V.feed = q => { const s = q.get('s');
+  return head('Feed', false) + `<p class="lede pad0">Find a game near you, or post one and fill the spots.</p>
+  <div class="pad0 fpost"><button class="btn" data-newplan>${icon('plus')}Post a plan</button></div>
+  <div class="chips fsp" role="list"><a role="listitem" class="chip${s ? '' : ' on'}" href="#/feed">All</a>${Object.entries(SPORTS).map(([k, S]) => `<a role="listitem" class="chip${s === k ? ' on' : ''}" href="#/feed?s=${k}">${icon('s-' + k)}${S.label}</a>`).join('')}</div>
+  <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`; };
 async function loadPlans() {
   try {
     const c = await getCloud(), list = await c.plans(todayISO());
     PLANS = list.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
-    if (ME) await Promise.all(PLANS.filter(p => ME.uid in (p.going || {}) && !(p.id in LINKS)).map(p => c.planLink(p.id).then(l => { LINKS[p.id] = l; }, () => { LINKS[p.id] = ''; })));
+    if (ME) await Promise.all(PLANS.filter(p => (ME.uid in (p.going || {}) || p.uid === ME.uid) && !(p.id in LINKS)).map(p => c.planLink(p.id).then(l => { LINKS[p.id] = l; }, () => { LINKS[p.id] = ''; })));
   } catch (e) { if (!PLANS) PLANS = false; }
-  const l = $('#feedL'); if (l) l.innerHTML = feedList();
+  const l = $('#feedL'); if (!l) return; l.innerHTML = feedList();
+  const want = parse().q.get('p'), el = want && $('#pl-' + want); if (el) { el.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' }); el.classList.add('flash'); }
 }
 V.feed.after = () => loadPlans();
-function planSheet() {
-  sheet(`<h2 class="serif">Post a plan</h2>
-    <form class="pform" data-plan novalidate>
-      <fieldset class="fld"><legend>What kind?</legend><div class="chips flat">${Object.entries(PTYPES).map(([k, [l]], i) => `<label class="chk"><input type="radio" name="type" value="${k}" ${i ? '' : 'checked'}><span>${l}</span></label>`).join('')}</div></fieldset>
-      ${field('What are you planning? *', '<input name="title" maxlength="70" placeholder="e.g. Sunrise trek to Kalsubai">')}
-      ${field('Where? *', '<input name="where" maxlength="60" autocomplete="off" placeholder="A place, city or venue" data-suggest="places"><div class="sugg" hidden></div>')}
-      <div class="prow">${field('Date *', `<input name="date" type="date" min="${todayISO()}">`)}${field('Time', '<input name="time" type="time">')}</div>
-      ${field('Details', '<textarea name="note" rows="3" maxlength="300" placeholder="Plan, budget, meeting point, who it suits"></textarea>')}
-      ${field('How many people in total?', '<input name="max" type="number" inputmode="numeric" min="2" max="50" placeholder="No limit">', 'Including you')}
-      ${field('Group chat link', '<input name="link" type="url" maxlength="200" placeholder="https://chat.whatsapp.com/…">', 'Only people who join can see it')}
-      <p class="gate-err" id="perr" hidden></p>
-      <button class="btn" type="submit">Post plan</button>
-    </form>`, 'Post a plan');
+
+/* ---------- Post a plan: pick a sport → one form that adapts → preview → publish ---------- */
+const newDraft = () => ({ sport: '', cfg: {}, title: '', venue: '', area: (MEMBER && MEMBER.city) || '', date: '', time: '', dur: '', cap: '', plays: true,
+  kind: 'fun', cost: '', pay: 'venue', costNote: '', sponsor: '', fee: '', teams: 'solo', teamSize: '', deadline: '', prize: '', rules: '',
+  skill: 'All levels', booked: '', mode: 'open', note: '', link: '' });
+function planSheet(edit) {
+  EDIT = edit || null; ERR = {};
+  DRAFT = edit ? { ...newDraft(), ...edit, cfg: { ...(edit.cfg || {}) }, link: LINKS[edit.id] || '' } : newDraft();
+  for (const k of ['dur', 'cap', 'cost', 'fee', 'teamSize']) if (DRAFT[k] != null && DRAFT[k] !== '') DRAFT[k] = String(DRAFT[k]);
+  sheet('<div id="pbody"></div>', edit ? 'Edit plan' : 'Post a plan'); edit ? planStep('form') : planStep('pick');
 }
-async function savePlan(f) {
-  const v = n => (f.elements[n].value || '').trim(), err = m => { const e = $('#perr'); e.textContent = m; e.hidden = false; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); };
-  const title = v('title'), where = v('where'), date = v('date'), time = v('time'), note = v('note'), max = v('max'), link = v('link');
-  if (!ME) return err('Sign in to post a plan.');
-  if (title.length < 3) return err('Give your plan a short title.');
-  if (where.length < 2) return err('Say where you are going.');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < todayISO()) return err('Pick a date from today onwards.');
-  if (max && !(+max >= 2 && +max <= 50 && Number.isInteger(+max))) return err('People in total must be between 2 and 50.');
-  if (link && !/^https:\/\/\S+$/.test(link)) return err('The group chat link should start with https://');
-  const d = DESTINATIONS.find(x => x.name.toLowerCase() === where.toLowerCase()), first = (ME.name || 'Traveller').split(' ')[0].slice(0, 60);
-  const p = { type: f.elements.type.value, title, where, date, uid: ME.uid, name: first, going: { [ME.uid]: first },
-    ...(d ? { pid: d.id } : {}), ...(time ? { time } : {}), ...(note ? { note } : {}), ...(max ? { max: +max } : {}), ...(MEMBER && MEMBER.city ? { city: MEMBER.city } : {}) };
-  const b = f.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Posting…';
-  try { const id = await (await getCloud()).addPlan(p, link); LINKS[id] = link; closeSheet(); buzz(16); toast('Plan posted'); PLANS = null; render(true); }
-  catch (e) { b.disabled = false; b.textContent = 'Post plan'; err('Could not post. Check your connection and try again.'); }
+function planStep(step) {
+  const b = $('#pbody'); if (!b) return; const sh = b.closest('.sh');
+  b.innerHTML = step === 'pick' ? pickHTML() : step === 'preview' ? previewHTML() : step === 'done' ? doneHTML() : formHTML();
+  sh.scrollTop = 0; b.dataset.step = step;
+  if (step === 'form') { const e = b.querySelector('.ferr'); if (e) { e.closest('.fld').scrollIntoView({ block: 'center' }); } }
 }
-async function planGo(id, on, btn) {
-  const p = PLANS && PLANS.find(x => x.id === id); if (!p || !ME) return;
-  btn.disabled = true; const first = (ME.name || 'Traveller').split(' ')[0].slice(0, 60);
+const pickHTML = () => `<h2 class="serif">Post a plan</h2><p class="pf-sub">What are you playing?</p>
+  <div class="stiles">${Object.entries(SPORTS).map(([k, S]) => `<button type="button" class="stile${DRAFT.sport === k ? ' on' : ''}" data-sport="${k}" aria-pressed="${DRAFT.sport === k}">${icon('s-' + k)}<span>${S.label}</span></button>`).join('')}</div>`;
+const chips = (name, opts, val, opt) => `<div class="chips flat"${opt ? ' data-opt' : ''}>${opts.map(([v, l]) => `<label class="chk"><input type="radio" name="${name}" value="${esc(v)}" ${String(val) === String(v) ? 'checked data-was="1"' : ''}><span>${esc(l)}</span></label>`).join('')}</div>`;
+const ferr = k => ERR[k] ? `<small class="ferr" role="alert">${esc(ERR[k])}</small>` : '';
+const fs = (label, k, inner, hint = '') => `<fieldset class="fld${ERR[k] ? ' bad' : ''}"><legend>${label}</legend>${inner}${hint ? `<small>${hint}</small>` : ''}${ferr(k)}</fieldset>`;
+const fl = (label, k, input, hint = '') => `<label class="fld${ERR[k] ? ' bad' : ''}"><span>${label}</span>${input}${hint ? `<small>${hint}</small>` : ''}${ferr(k)}</label>`;
+const opt = '<i class="opt">optional</i>';
+function presetsFor(d) { const S = SPORTS[d.sport]; for (const f of S.fields) if (f.players && f.players[d.cfg[f.k]]) return f.players[d.cfg[f.k]]; return S.players; }
+function formHTML() {
+  const d = DRAFT, S = SPORTS[d.sport], v = k => esc(d[k] ?? ''), pre = presetsFor(d);
+  const sportF = S.fields.map(f => f.text ? fl(`${f.label} ${opt}`, 'c_' + f.k, `<input name="c_${f.k}" maxlength="40" placeholder="${esc(f.text)}" value="${esc(d.cfg[f.k] || '')}">`)
+    : fs(`${f.label}${f.req ? ' *' : ` ${opt}`}`, 'c_' + f.k, chips('c_' + f.k, f.opts.map(o => [o, o]), d.cfg[f.k] || '', !f.req)
+      + (f.custom && d.cfg[f.k] === 'Custom' ? `<input name="c_${f.k}X" inputmode="decimal" placeholder="${esc(f.custom)}" value="${esc(d.cfg[f.k + 'X'] || '')}" aria-label="${esc(f.custom)}">` : ''))).join('');
+  const capLabel = S.group ? (d.plays ? 'Group size, including you *' : 'Runners needed *') : (d.plays ? 'Total players, including you *' : 'Players needed *');
+  const kindF = d.kind === 'contrib' ? fl('Cost per person (₹) *', 'cost', `<input name="cost" type="number" inputmode="numeric" min="1" value="${v('cost')}" placeholder="e.g. 150">`, 'An estimate unless the venue has confirmed it')
+      + fs('When do people pay?', 'pay', chips('pay', [['venue', 'At the venue'], ['before', 'Before the game']], d.pay))
+      + fl(`Cost breakdown ${opt}`, 'costNote', `<input name="costNote" maxlength="120" value="${v('costNote')}" placeholder="e.g. Court ₹600 + balls ₹150, split by 6">`)
+    : d.kind === 'sponsored' ? fl(`Sponsor ${opt}`, 'sponsor', `<input name="sponsor" maxlength="60" value="${v('sponsor')}" placeholder="Who is paying?">`)
+      + fl(`Amount each player still pays (₹) ${opt}`, 'cost', `<input name="cost" type="number" inputmode="numeric" min="0" value="${v('cost')}" placeholder="0 = free to join">`, 'Leave empty if it is completely free')
+    : d.kind === 'tourney' ? fs('Entry *', 'teams', chips('teams', [['solo', 'Individuals'], ['teams', 'Teams']], d.teams))
+      + (d.teams === 'teams' ? fl('Players per team *', 'teamSize', `<input name="teamSize" type="number" inputmode="numeric" min="2" max="15" value="${v('teamSize')}">`) : '')
+      + fl(`Entry fee (₹) ${opt}`, 'fee', `<input name="fee" type="number" inputmode="numeric" min="0" value="${v('fee')}" placeholder="0 = free entry">`)
+      + fl(`Registration closes ${opt}`, 'deadline', `<input name="deadline" type="date" min="${todayISO()}" value="${v('deadline')}">`)
+      + fl(`Prize ${opt}`, 'prize', `<input name="prize" maxlength="120" value="${v('prize')}" placeholder="e.g. Trophy + ₹2,000">`)
+      + fl(`Rules or match format ${opt}`, 'rules', `<textarea name="rules" rows="2" maxlength="300" placeholder="e.g. 6 overs a side, knockout">${v('rules')}</textarea>`)
+    : fl(`Shared venue cost per person (₹) ${opt}`, 'cost', `<input name="cost" type="number" inputmode="numeric" min="0" value="${v('cost')}" placeholder="Leave empty if free">`);
+  return `<form class="pform" data-plan novalidate>
+    <div class="pf-top"><button type="button" class="ib sm" data-pstep="pick" aria-label="Change sport"${EDIT ? ' hidden' : ''}>${icon('left')}</button><span class="sp-ic">${icon('s-' + d.sport)}</span><h2 class="serif">${S.label}</h2></div>
+    ${sportF}
+    ${fl('Venue *', 'venue', `<input name="venue" maxlength="60" value="${v('venue')}" placeholder="${esc(S.venue)}" autocomplete="off">`)}
+    ${fl(`Area or city ${opt}`, 'area', `<input name="area" maxlength="60" value="${v('area')}" placeholder="e.g. Bopal, Ahmedabad" data-suggest="cities"><div class="sugg" hidden></div>`)}
+    ${S.book ? fs(`${S.book} booked? ${opt}`, 'booked', chips('booked', [['yes', 'Yes, booked'], ['no', 'Not yet']], d.booked, true)) : ''}
+    <div class="prow">${fl('Date *', 'date', `<input name="date" type="date" min="${todayISO()}" max="${addDays(todayISO(), 180)}" value="${v('date')}">`)}${fl('Start time *', 'time', `<input name="time" type="time" value="${v('time')}">`)}</div>
+    ${fs(`How long? ${opt}`, 'dur', chips('dur', S.dur.map(m => [m, durTxt(m)]), d.dur, true))}
+    ${fs(capLabel, 'cap', `<div class="caprow">${chips('capP', pre.map(n => [n, n]), d.cap)}<input name="cap" type="number" inputmode="numeric" min="1" max="50" value="${v('cap')}" aria-label="${esc(capLabel)}" placeholder="Other"></div>
+      <label class="tick"><input type="checkbox" name="plays" ${d.plays ? 'checked' : ''}><span>I'm ${S.group ? 'running' : 'playing'} too</span></label>`)}
+    ${fs('Plan type *', 'kind', chips('kind', Object.entries(KINDS), d.kind))}
+    <div class="kindF">${kindF}</div>
+    ${fs('Skill level', 'skill', chips('skill', SKILLS.map(s => [s, s]), d.skill), 'Beginners can still see and join every game')}
+    ${fs('Who can join?', 'mode', chips('mode', [['open', 'Anyone (first come)'], ['approval', 'I approve requests']], d.mode))}
+    ${fl(`Title ${opt}`, 'title', `<input name="title" maxlength="70" value="${v('title')}" placeholder="${esc(autoTitle(d) || 'We will name it for you')}">`)}
+    ${fl(`Details ${opt}`, 'note', `<textarea name="note" rows="3" maxlength="300" placeholder="Meeting point, what to bring, anything else">${v('note')}</textarea>`)}
+    ${fl(`Group chat link ${opt}`, 'link', `<input name="link" type="url" maxlength="200" value="${v('link')}" placeholder="https://chat.whatsapp.com/…">`, 'Only people who join can see it')}
+    <button class="btn" type="submit">Preview plan</button>
+  </form>`;
+}
+function autoTitle(d) {
+  const S = SPORTS[d.sport]; if (!S || !d.date) return '';
+  const day = new Date(d.date + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'long' }), h = d.time ? +d.time.slice(0, 2) : -1;
+  return `${day}${h < 0 ? '' : h < 12 ? ' morning' : h < 17 ? ' afternoon' : ' evening'} ${S.label.toLowerCase()}`;
+}
+function readForm(f) {
+  const d = DRAFT, S = SPORTS[d.sport], g = n => f.elements[n] ? (f.elements[n].type === 'radio' || f.elements[n] instanceof RadioNodeList ? (f.querySelector(`[name="${n}"]:checked`) || {}).value || '' : f.elements[n].value.trim()) : null;
+  S.fields.forEach(x => { const val = g('c_' + x.k); if (val !== null) d.cfg[x.k] = val; const cx = g('c_' + x.k + 'X'); if (cx !== null) d.cfg[x.k + 'X'] = cx; });
+  for (const k of ['venue', 'area', 'date', 'time', 'cap', 'cost', 'costNote', 'sponsor', 'fee', 'teamSize', 'deadline', 'prize', 'rules', 'title', 'note', 'link']) { const val = g(k); if (val !== null) d[k] = val; }
+  for (const k of ['booked', 'dur', 'pay', 'teams', 'kind', 'skill', 'mode']) if (f.querySelector(`[name="${k}"]`)) d[k] = g(k);
+  d.plays = f.elements.plays.checked;
+}
+/* the plan document exactly as it is stored (and shown in the preview) */
+function asPlan(d) {
+  const S = SPORTS[d.sport], int = x => x === '' || x == null ? undefined : parseInt(x, 10), cfg = {};
+  S.fields.forEach(f => { if (d.cfg[f.k]) cfg[f.k] = String(d.cfg[f.k]).slice(0, 40); if (f.custom && d.cfg[f.k] === 'Custom' && d.cfg[f.k + 'X']) cfg[f.k + 'X'] = String(d.cfg[f.k + 'X']).slice(0, 10); });
+  const k = d.kind, first = firstName(), going = EDIT ? { ...(EDIT.going || {}) } : {};
+  if (d.plays) going[ME.uid] = going[ME.uid] || first; else delete going[ME.uid];
+  const p = { sport: d.sport, cfg, title: (d.title || autoTitle(d)).slice(0, 70), venue: d.venue, date: d.date, time: d.time, tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Kolkata',
+    cap: int(d.cap), plays: !!d.plays, kind: k, skill: d.skill || 'All levels', mode: d.mode, status: EDIT ? EDIT.status || 'open' : 'open',
+    uid: ME.uid, name: EDIT ? EDIT.name : first, going, req: EDIT ? { ...(EDIT.req || {}) } : {},
+    area: d.area || undefined, dur: int(d.dur), booked: S.book && d.booked ? d.booked : undefined, note: d.note || undefined,
+    cost: ['contrib', 'sponsored', 'fun'].includes(k) ? int(d.cost) : undefined, pay: k === 'contrib' ? d.pay : undefined, costNote: k === 'contrib' && d.costNote ? d.costNote : undefined,
+    sponsor: k === 'sponsored' && d.sponsor ? d.sponsor : undefined, fee: k === 'tourney' ? int(d.fee) : undefined, teams: k === 'tourney' ? d.teams : undefined,
+    teamSize: k === 'tourney' && d.teams === 'teams' ? int(d.teamSize) : undefined, deadline: k === 'tourney' && d.deadline ? d.deadline : undefined,
+    prize: k === 'tourney' && d.prize ? d.prize : undefined, rules: k === 'tourney' && d.rules ? d.rules : undefined,
+    city: EDIT ? EDIT.city : (MEMBER && MEMBER.city) || undefined };
+  if (!d.plays && p.cap) {} // cap then counts only the people joining
+  Object.keys(p).forEach(x => p[x] === undefined && delete p[x]);
+  return p;
+}
+function checkDraft() {
+  const d = DRAFT, S = SPORTS[d.sport], e = {}, t = todayISO(), num = x => /^\d+$/.test(String(x)) ? +x : NaN;
+  S.fields.forEach(f => { if (f.req && !d.cfg[f.k]) e['c_' + f.k] = `Choose the ${f.label.toLowerCase()}.`;
+    if (f.custom && d.cfg[f.k] === 'Custom' && !(+d.cfg[f.k + 'X'] > 0 && +d.cfg[f.k + 'X'] <= 200)) e['c_' + f.k] = 'Enter the distance in km.'; });
+  if (d.venue.length < 2) e.venue = 'Where are you playing?';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date) || d.date < t) e.date = 'Pick a date from today onwards.'; else if (d.date > addDays(t, 180)) e.date = 'Plans can be up to 6 months ahead.';
+  if (!/^\d{2}:\d{2}$/.test(d.time)) e.time = 'Add a start time.'; else if (!e.date && new Date(d.date + 'T' + d.time) < new Date()) e.time = 'That time has already passed.';
+  const cap = num(d.cap), have = EDIT ? Object.keys(EDIT.going || {}).filter(u => u !== ME.uid).length + (d.plays ? 1 : 0) : (d.plays ? 1 : 0);
+  if (!(cap >= (d.plays ? 2 : 1) && cap <= 50)) e.cap = d.plays ? 'Between 2 and 50 people, including you.' : 'Between 1 and 50 people.';
+  else if (cap < have) e.cap = `${have} people have already joined. Remove someone first to go lower.`;
+  if (d.kind === 'contrib' && !(num(d.cost) >= 1 && num(d.cost) <= 100000)) e.cost = 'Enter the cost per person in rupees.';
+  if (d.cost !== '' && isNaN(num(d.cost)) && d.kind !== 'tourney') e.cost = 'Use whole rupees, like 150.';
+  if (d.kind === 'tourney') {
+    if (d.teams === 'teams' && !(num(d.teamSize) >= 2 && num(d.teamSize) <= 15)) e.teamSize = 'Between 2 and 15 players per team.';
+    if (d.fee !== '' && !(num(d.fee) >= 0 && num(d.fee) <= 100000)) e.fee = 'Use whole rupees, like 200.';
+    if (d.deadline && (d.deadline < t || (d.date && d.deadline > d.date))) e.deadline = 'Pick a day between today and the game.';
+  }
+  if (d.link && !/^https:\/\/\S+$/.test(d.link)) e.link = 'The link should start with https://';
+  return e;
+}
+const previewHTML = () => `<div class="pf-top"><button type="button" class="ib sm" data-pstep="form" aria-label="Back to details">${icon('left')}</button><h2 class="serif">Preview</h2></div>
+  <p class="pf-sub">This is exactly how your plan will look in the Feed.</p>${planCard({ ...asPlan(DRAFT), id: '' }, true)}
+  <div class="pf-acts"><button class="btn ghost" data-pstep="form">Edit details</button><button class="btn" data-ppublish>${EDIT ? 'Save changes' : 'Publish plan'}</button></div>`;
+let PDONE = '';
+const doneHTML = () => `<div class="pdone"><span class="pdone-i">${icon('check')}</span><h2 class="serif">${EDIT ? 'Plan updated' : 'Plan published'}</h2>
+  <p class="pf-sub">${EDIT ? 'Everyone who opens the Feed sees the new details.' : 'People can now see it in the Feed and join.'}</p>
+  <div class="pf-acts"><button class="btn ghost" data-pshare="${PDONE}">${icon('share')}Share</button><button class="btn" data-pview="${PDONE}">View plan</button></div></div>`;
+async function publishPlan(b) {
+  if (b.disabled) return; ERR = checkDraft(); if (Object.keys(ERR).length) return planStep('form');
+  b.disabled = true; b.textContent = EDIT ? 'Saving…' : 'Publishing…';
   try {
-    const c = await getCloud(); await (on ? c.join(id, ME.uid, first) : c.leave(id, ME.uid));
-    p.going = { ...(p.going || {}) }; if (on) p.going[ME.uid] = first; else delete p.going[ME.uid];
-    if (on && !(id in LINKS)) LINKS[id] = await c.planLink(id).catch(() => '');
-    buzz(16); toast(on ? `You're going: ${p.title}` : 'You left the plan');
-  } catch (e) { toast(on ? 'Could not join. It may be full. Try again.' : 'Could not leave. Try again.'); loadPlans(); return; }
+    const c = await getCloud(), p = asPlan(DRAFT);
+    if (EDIT) { await c.updatePlan(EDIT.id, p, DRAFT.link, LINKS[EDIT.id] || ''); PDONE = EDIT.id; } else PDONE = await c.addPlan(p, DRAFT.link);
+    LINKS[PDONE] = DRAFT.link; PLANS = null; buzz(16); planStep('done');
+  } catch (e) { b.disabled = false; b.textContent = EDIT ? 'Save changes' : 'Publish plan'; toast('Could not publish. Check your connection and try again.'); }
+}
+function sharePlan(id) {
+  const p = (PLANS || []).find(x => x.id === id) || asPlan(DRAFT), url = location.href.split('#')[0] + '#/feed?p=' + id, text = `${p.title} · ${whenTxt(p)} · ${p.venue}`;
+  if (navigator.share) navigator.share({ title: p.title, text, url }).catch(() => {});
+  else navigator.clipboard.writeText(`${text}\n${url}`).then(() => toast('Link copied'), () => toast('Could not copy the link'));
+}
+/* joining, asking, leaving */
+async function planGo(id, act, btn) {
+  const p = PLANS && PLANS.find(x => x.id === id); if (!p || !ME) return;
+  btn.disabled = true; const first = firstName();
+  try {
+    const c = await getCloud(); await (act === 'join' ? c.join(id, ME.uid, first) : act === 'req' ? c.request(id, ME.uid, first) : c.leave(id, ME.uid));
+    p.going = { ...(p.going || {}) }; p.req = { ...(p.req || {}) };
+    if (act === 'join') p.going[ME.uid] = first; else if (act === 'req') p.req[ME.uid] = first; else { delete p.going[ME.uid]; delete p.req[ME.uid]; }
+    if (act === 'join' && !(id in LINKS)) LINKS[id] = await c.planLink(id).catch(() => '');
+    buzz(16); toast(act === 'join' ? `You're in: ${p.title}` : act === 'req' ? 'Request sent. The host will reply.' : 'Done. Your spot is free for someone else.');
+  } catch (e) { toast(act === 'leave' ? 'Could not update. Try again.' : 'Could not join. It may be full or closed. Try again.'); loadPlans(); return; }
+  const el = $('#pl-' + id); if (el) el.outerHTML = planCard(p);
+}
+/* host tools */
+function manageHTML(p) {
+  const going = Object.entries(p.going || {}), req = Object.entries(p.req || {}), cap = p.cap || 0, full = cap && going.length >= cap, st = p.status || 'open';
+  const row = (uid, nm, acts) => `<li class="prow2"><span class="ava"><i>${esc((nm || '?')[0].toUpperCase())}</i></span><span class="pnm">${esc(nm)}${uid === ME.uid ? ' (you)' : ''}</span>${acts}</li>`;
+  return `<h2 class="serif">${esc(p.title)}</h2><p class="pf-sub">${going.length} of ${cap} joined · ${st === 'open' ? 'open for joining' : st === 'closed' ? 'joining closed' : 'cancelled'}</p>
+    ${req.length ? `<h3 class="h3">Requests</h3><ul class="plist">${req.map(([u, n]) => row(u, n, `<button class="btn sm ghost" data-pdec="${p.id}|${u}">Decline</button><button class="btn sm" data-pacc="${p.id}|${u}" ${full ? 'disabled title="The plan is full"' : ''}>Accept</button>`)).join('')}</ul>` : ''}
+    <h3 class="h3">Going</h3>${going.length ? `<ul class="plist">${going.map(([u, n]) => row(u, n, u === ME.uid ? '' : `<button class="btn sm ghost" data-prem="${p.id}|${u}">Remove</button>`)).join('')}</ul>` : '<p class="fine">Nobody yet.</p>'}
+    <div class="pmng">${st !== 'cancelled' ? `<button class="btn ghost" data-pedit="${p.id}">${icon('edit')}Edit details</button>
+      <button class="btn ghost" data-pstatus="${p.id}|${st === 'open' ? 'closed' : 'open'}">${st === 'open' ? 'Close joining' : 'Reopen joining'}</button>
+      <button class="btn ghost danger" data-pstatus="${p.id}|cancelled">Cancel plan</button>` : ''}
+      <button class="btn ghost danger" data-pdel="${p.id}">${icon('trash')}Delete plan</button></div>`;
+}
+async function hostAct(kind, arg, btn) {
+  const [id, u] = arg.split('|'), p = PLANS.find(x => x.id === id); if (!p) return;
+  if (kind === 'status' && u === 'cancelled' && !confirm('Cancel this plan? Everyone who joined will see it as cancelled.')) return;
+  btn.disabled = true;
+  try {
+    const c = await getCloud();
+    if (kind === 'acc') { await c.accept(id, u, p.req[u]); p.going = { ...p.going, [u]: p.req[u] }; p.req = { ...p.req }; delete p.req[u]; }
+    if (kind === 'dec') { await c.decline(id, u); p.req = { ...p.req }; delete p.req[u]; }
+    if (kind === 'rem') { if (!confirm(`Remove ${p.going[u]} from this plan?`)) { btn.disabled = false; return; } await c.removeFrom(id, u); p.going = { ...p.going }; delete p.going[u]; }
+    if (kind === 'status') { await c.setPlanStatus(id, u); p.status = u; }
+    buzz(12);
+  } catch (e) { btn.disabled = false; return toast(kind === 'acc' ? 'Could not accept. The plan may be full.' : 'Could not update. Try again.'); }
+  const sh = $('#sheet .sh'); if (sh) { const g = sh.querySelector('.sh-grip'); sh.innerHTML = ''; sh.append(g); sh.insertAdjacentHTML('beforeend', manageHTML(p)); }
   const el = $('#pl-' + id); if (el) el.outerHTML = planCard(p);
 }
 
@@ -709,9 +918,21 @@ document.addEventListener('click', e => {
   if ('gretry' in d) { location.reload(); return; }
   if ('newplan' in d) { planSheet(); return; }
   if ('preload' in d) { PLANS = null; $('#feedL').innerHTML = feedList(); loadPlans(); return; }
-  if (d.pjoin) { planGo(d.pjoin, true, t); return; }
-  if (d.pleave) { planGo(d.pleave, false, t); return; }
-  if (d.pdel) { if (!confirm('Delete this plan? People who joined will no longer see it.')) return; t.disabled = true; getCloud().then(c => c.deletePlan(d.pdel)).then(() => { PLANS = PLANS.filter(x => x.id !== d.pdel); $('#feedL').innerHTML = feedList(); toast('Plan deleted'); }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
+  if (d.sport) { const f = $('#pbody form'); if (f) readForm(f); const was = DRAFT.sport; DRAFT.sport = d.sport; if (was !== d.sport) { DRAFT.cfg = {}; DRAFT.cap = ''; DRAFT.dur = ''; DRAFT.booked = ''; } ERR = {}; planStep('form'); return; }
+  if (d.pstep) { const f = $('#pbody form'); if (f) readForm(f); planStep(d.pstep); return; }
+  if ('ppublish' in d) { publishPlan(t); return; }
+  if (d.pshare) { sharePlan(d.pshare); return; }
+  if (d.pview) { closeSheet(); EDIT = null; location.hash = '#/feed?p=' + d.pview; if (parse().name === 'feed') render(true); return; }
+  if (d.pjoin) { planGo(d.pjoin, 'join', t); return; }
+  if (d.preq) { planGo(d.preq, 'req', t); return; }
+  if (d.pleave) { const p = PLANS.find(x => x.id === d.pleave); if (p && ME.uid in (p.going || {}) && !confirm('Leave this plan? Your spot will open up for someone else.')) return; planGo(d.pleave, 'leave', t); return; }
+  if (d.pmanage) { const p = PLANS.find(x => x.id === d.pmanage); if (p) sheet(manageHTML(p), 'Manage plan'); return; }
+  if (d.pedit) { const p = PLANS.find(x => x.id === d.pedit); if (p) { closeSheet(); setTimeout(() => planSheet(p), reduce() ? 0 : 230); } return; }
+  if (d.pacc) { hostAct('acc', d.pacc, t); return; }
+  if (d.pdec) { hostAct('dec', d.pdec, t); return; }
+  if (d.prem) { hostAct('rem', d.prem, t); return; }
+  if (d.pstatus) { hostAct('status', d.pstatus, t); return; }
+  if (d.pdel) { if (!confirm('Delete this plan for everyone? This cannot be undone.')) return; t.disabled = true; getCloud().then(c => c.deletePlan(d.pdel)).then(() => { closeSheet(); PLANS = PLANS.filter(x => x.id !== d.pdel); const l = $('#feedL'); if (l) l.innerHTML = feedList(); toast('Plan deleted'); }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
   if ('editme' in d) { gate('edit', MEMBER || {}); return; }
   if ('obclose' in d) { gate('off'); return; }
   if ('areload' in d) { A.err = ''; render(true); adminLoad(); return; }
@@ -744,7 +965,7 @@ document.addEventListener('submit', e => {
   if (f.dataset.tipf) { const text = f.elements.t.value.trim(), id = f.dataset.tipf, btn = f.querySelector('button'); if (text.length < 10) return toast('Write at least a short sentence.'); if (!ME) return; btn.disabled = true;
     getCloud().then(c => c.addTip({ place: id, text: text.slice(0, 280), name: (ME.name || 'Traveller').split(' ')[0].slice(0, 60), uid: ME.uid })).then(() => { f.reset(); toast('Thanks! Your tip will appear after review.'); delete TIPS[id]; loadTips(id); }).catch(err => toast('Could not send: ' + (err.code || err.message))).finally(() => btn.disabled = false); return; }
   if (f.dataset.onboard) { saveOnboard(f); return; }
-  if ('plan' in f.dataset) { savePlan(f); return; }
+  if ('plan' in f.dataset) { readForm(f); ERR = checkDraft(); planStep(Object.keys(ERR).length ? 'form' : 'preview'); return; }
   if ('search' in f.dataset) { const first = $('#sres a'); if (first) location.hash = first.getAttribute('href'); }
 });
 document.addEventListener('input', e => {
