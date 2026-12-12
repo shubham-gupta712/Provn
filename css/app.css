@@ -1144,3 +1144,44 @@ button.prow3:active{background:var(--pale)}
 @media (max-width:340px){.pr-l{width:48px}.pb-sports button{font-size:10.5px}}
 
 .seg button{padding:0 12px}
+
+/* ---------- Feed styling ---------- */
+.fhead{position:relative;overflow:hidden;padding-bottom:12px}
+.fhead>*{position:relative;z-index:1}
+.fhead h1{font-size:32px;letter-spacing:-.01em}
+.fhead .ib{background:rgba(255,255,255,.75);box-shadow:0 2px 8px rgba(75,45,80,.08),inset 0 0 0 1px rgba(235,223,204,.8);backdrop-filter:blur(6px)}
+.fdeco{position:absolute!important;z-index:0!important;top:0;right:0;width:100%;height:100%;pointer-events:none}
+.fdeco .i{position:absolute;color:var(--g);opacity:.09;stroke-width:1.2}
+.fdeco .i:nth-child(1){width:110px;height:110px;right:-18px;top:-14px;transform:rotate(18deg)}
+.fdeco .i:nth-child(2){width:70px;height:70px;right:118px;top:46px;transform:rotate(-14deg);opacity:.06}
+.fdeco .i:nth-child(3){width:56px;height:56px;right:64px;top:92px;opacity:.07}
+.ftop{margin:4px var(--pad) 0;padding:12px 0 8px;border-radius:22px;background:var(--white);box-shadow:0 6px 22px rgba(75,45,80,.07),inset 0 0 0 1px var(--line)}
+.ftop .frow{padding:0 12px 6px 10px}
+.ftop .chips{padding-left:12px;padding-right:12px}
+.ftop .chips.fsp{margin:2px 0 0;padding-bottom:4px}
+.ftop .chip{background:#FBF3E6;box-shadow:none}
+.ftop .chip.on{background:var(--g);color:#fff;box-shadow:0 3px 10px rgba(224,107,58,.3)}
+.ftop .fquick{padding-top:6px;margin-top:4px;border-top:1px dashed var(--line)}
+.ftop .fquick .chip{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.ftop .fquick .chip .i{width:14px;height:14px;color:var(--g)}
+.ftop .fquick .chip.on{background:var(--plum);color:#FFF4DE;box-shadow:none}.ftop .fquick .chip.on .i{color:#FFC9A8}
+.frow [data-newplan]{background:linear-gradient(135deg,#F08A4B,var(--g));box-shadow:0 6px 16px rgba(224,107,58,.32)}
+.fcity{padding:0 8px;border-radius:12px;background:#FBF3E6}
+.fsearch{padding-bottom:8px}
+.plans{padding-top:6px}
+.fsec{margin-top:18px}
+/* empty state */
+.fempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 24px 12px;text-align:center}
+.fempty h3{margin-top:6px;font:700 22px/1.2 var(--serif);color:var(--plum)}
+.fempty p{max-width:290px;color:var(--ink2);font-size:15px;line-height:1.5}.fempty p b{color:var(--g)}
+.fempty .chip{margin-top:10px;gap:6px}.fempty .chip .i{width:16px;height:16px;color:var(--g)}
+.fart{position:relative;width:220px;height:120px}
+.fart span{position:absolute;display:grid;place-items:center;border-radius:50%;box-shadow:0 8px 20px rgba(75,45,80,.12);animation:bob 3.2s ease-in-out infinite}
+.fart .i{width:55%;height:55%}
+.fart .b0{left:80px;top:18px;width:64px;height:64px;background:var(--g);color:#fff}
+.fart .b1{left:22px;top:44px;width:48px;height:48px;background:#FFF1E6;color:var(--g);animation-delay:-.8s}
+.fart .b2{left:156px;top:40px;width:50px;height:50px;background:var(--plum);color:#FFE3CF;animation-delay:-1.6s}
+.fart .b3{left:56px;top:0;width:34px;height:34px;background:#E6EED8;color:#46602A;animation-delay:-2.2s}
+.fart .b4{left:146px;top:0;width:32px;height:32px;background:#FBEFD6;color:#7A5A12;animation-delay:-.4s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.fart span{animation:none}}

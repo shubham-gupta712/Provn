@@ -605,6 +605,7 @@ function matches(p, skip) {
 }
 const activeCount = () => ['date', 'price', 'kind', 'skill'].filter(k => FF[k]).length + (FF.spots ? 1 : 0) + (FF.saved ? 1 : 0);
 const visible = p => SPORTS[p.sport] && (p.status !== 'cancelled' || (ME && (p.uid === ME.uid || ME.uid in (p.going || {}))));
+const feedArt = () => `<div class="fart" aria-hidden="true">${['s-badminton', 's-cricket', 's-running', 's-basketball', 's-tt'].map((k, i) => `<span class="b${i}">${icon(k)}</span>`).join('')}</div>`;
 function feedList() {
   if (PLANS === null) return `<div class="gskl">${'<div class="gc sk"><i></i><i></i><i></i></div>'.repeat(3)}</div>`;
   if (PLANS === false) return empty('info', 'Games could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>');
@@ -614,17 +615,17 @@ function feedList() {
   const filtered = FF.q || activeCount() || parse().q.get('s');
   if (!list.length) {
     const elsewhere = city && all.filter(p => matches(p, 'city')).length;
-    return !all.length ? empty('s-badminton', 'No games yet', 'Be the first to post one. People nearby can join in a tap.', '<button class="btn" data-newplan>Post a plan</button><a class="btn ghost" href="#/">Explore places</a>')
+    return !all.length ? `<div class="fempty">${feedArt()}<h3>No games yet</h3><p>Start one with <b>Post a plan</b> above. Players nearby can join in a tap.</p><a class="chip" href="#/">${icon('compass')}Explore places instead</a></div>`
       : empty('search', 'No games match', elsewhere ? `${elsewhere} game${elsewhere === 1 ? '' : 's'} outside ${esc(city)} match${elsewhere === 1 ? 'es' : ''}.` : 'Try fewer filters or another sport.',
-        `${elsewhere ? '<button class="btn" data-fcity="">Show all cities</button>' : ''}${filtered ? `<button class="btn${elsewhere ? ' ghost' : ''}" data-freset>Clear filters</button>` : ''}<button class="btn ghost" data-newplan>Post a plan</button>`);
+        `${elsewhere ? '<button class="btn" data-fcity="">Show all cities</button>' : ''}${filtered ? `<button class="btn${elsewhere ? ' ghost' : ''}" data-freset>Clear filters</button>` : ''}`);
   }
   return `${OFFLINE ? `<p class="offl">${icon('info')}You're offline. Showing games from your last visit.</p>` : ''}
     ${mine.length ? `<h2 class="fsec">Your games</h2>${mine.map(p => planCard(p)).join('')}` : ''}
     ${rest.length || !mine.length ? `<h2 class="fsec">${city ? `Games in ${esc(city)}` : 'Games near you'}<span>${rest.length}</span></h2>${rest.map(p => planCard(p)).join('')
-      || `<p class="fine">No other games right now. <button class="lnk" data-newplan>Post one</button></p>`}` : ''}`;
+      || '<p class="fine">No other games right now.</p>'}` : ''}`;
 }
 const quick = () => [['today', 'Today', FF.date === 'today'], ['weekend', 'This weekend', FF.date === 'weekend'], ['spots', 'Spots left', FF.spots], ['saved', 'Saved', FF.saved]]
-  .map(([k, l, on]) => `<button class="chip sm${on ? ' on' : ''}" data-fq="${k}" aria-pressed="${!!on}">${l}</button>`).join('');
+  .map(([k, l, on]) => `<button class="chip sm${on ? ' on' : ''}" data-fq="${k}" aria-pressed="${!!on}">${icon({ today: 'cal', weekend: 'sun', spots: 'users', saved: 'bookmark' }[k])}${l}</button>`).join('');
 function refreshFeed() {
   const l = $('#feedL'); if (!l) return; l.innerHTML = feedList();
   const qk = $('#fquick'); if (qk) qk.innerHTML = quick();
@@ -632,14 +633,14 @@ function refreshFeed() {
   const c = $('#fcity span'); if (c) c.textContent = feedCity() || 'All cities';
 }
 V.feed = q => { const s = q.get('s');
-  return `<header class="fhead"><div><h1 class="serif">Feed</h1><p>Find a game and join in one tap.</p></div>
+  return `<header class="fhead"><div class="fdeco" aria-hidden="true">${icon('s-badminton')}${icon('s-cricket')}${icon('s-basketball')}</div><div><h1 class="serif">Feed</h1><p>Find a game and join in one tap.</p></div>
       <button class="ib" data-fsearch aria-label="Search games" aria-expanded="${FSEARCH}">${icon('search')}</button>
       <button class="ib fbtn" data-ffilter aria-label="Filters">${icon('filter')}<b id="fbadge" ${activeCount() ? '' : 'hidden'}>${activeCount()}</b></button></header>
     <div class="fsearch" ${FSEARCH || FF.q ? '' : 'hidden'}><input type="search" id="fq" value="${esc(FF.q)}" placeholder="Sport, venue, area or title" aria-label="Search games" enterkeyhint="search"></div>
-    <div class="frow"><button class="fcity" id="fcity" data-fcitysheet>${icon('pin')}<span>${esc(feedCity() || 'All cities')}</span>${icon('down')}</button>
+    <section class="ftop"><div class="frow"><button class="fcity" id="fcity" data-fcitysheet>${icon('pin')}<span>${esc(feedCity() || 'All cities')}</span>${icon('down')}</button>
       <button class="btn sm" data-newplan>${icon('plus')}Post a plan</button></div>
     <div class="chips fsp">${[['', 'All'], ...Object.entries(SPORTS).map(([k, S]) => [k, S.label])].map(([k, l]) => `<a class="chip${(s || '') === k ? ' on' : ''}" href="#/feed${k ? '?s=' + k : ''}">${k ? icon('s-' + k) : ''}${l}</a>`).join('')}</div>
-    <div class="chips fquick" id="fquick">${quick()}</div>
+    <div class="chips fquick" id="fquick">${quick()}</div></section>
     <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`; };
 async function loadPlans() {
   try {
