@@ -1,9 +1,7 @@
-/* Firebase (project provn-96604) for live content and admin sign-in; Cloudinary for photo uploads.
-   Visitors never sign in: they only read published places and journeys. */
+/* Firebase (project provn-96604): sign-in, plans, posts and people; Cloudinary for photo and video uploads. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, writeBatch, serverTimestamp, increment, FieldPath, orderBy, limit, deleteField } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-
+import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, serverTimestamp, increment, FieldPath, orderBy, limit, deleteField, onSnapshot, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const app = initializeApp({
   apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g',
   authDomain: 'provn-96604.firebaseapp.com',
@@ -21,20 +19,6 @@ const clean = o => JSON.parse(JSON.stringify(o)); /* drop undefined */
 const rows = snap => snap.docs.map(d => ({ id: d.id, ...d.data() }));
 
 export const cloud = {
-  /* public content */
-  /* a single version number in config/content that the admin bumps on every content change,
-     so visitors read one document instead of every place when nothing has changed */
-  async contentVersion() { const s = await getDoc(doc(db, 'config', 'content')); return s.exists() ? (s.data().v || 0) : 0; },
-  bump() { return setDoc(doc(db, 'config', 'content'), { v: Date.now() }); },
-  async content() {
-    const [p, j] = await Promise.all([
-      getDocs(query(collection(db, 'destinations'), where('published', '==', true))),
-      getDocs(query(collection(db, 'journeys'), where('published', '==', true)))
-    ]);
-    return { places: rows(p), journeys: rows(j) };
-  },
-
-  /* admin */
   onUser(f) { return onAuthStateChanged(auth, u => f(u ? { uid: u.uid, email: u.email, name: u.displayName, photo: u.photoURL, admin: u.email === ADMIN_EMAIL && u.emailVerified } : null)); },
   async signIn() {
     try { await signInWithPopup(auth, provider); }
@@ -42,73 +26,34 @@ export const cloud = {
   },
   signOut() { return signOut(auth); },
 
-  /* each user's saved places and trips: users/{uid}/data/app (Firestore can't nest arrays, so days are { stops: [...] }) */
-  async loadUser(uid) {
-    const s = await getDoc(doc(db, 'users', uid, 'data', 'app')); if (!s.exists()) return null;
-    const d = s.data(); return { saved: d.saved || [], been: d.been || [], games: d.games || [], quiz: d.quiz || {}, trips: (d.trips || []).map(t => ({ ...t, days: (t.days || []).map(x => x.stops || []) })) };
-  },
-  saveUser(uid, { saved, trips, been = [], quiz = {}, games = [] }) {
-    return setDoc(doc(db, 'users', uid, 'data', 'app'), { saved: saved.slice(0, 300), been: been.slice(0, 500), ...(games.length ? { games: games.slice(0, 200) } : {}), quiz: Object.fromEntries(Object.entries(quiz).slice(0, 500)),
-      trips: trips.slice(0, 50).map(t => ({ id: t.id, name: String(t.name || 'My trip').slice(0, 60), created: t.created || 0, updated: t.updated || 0, days: t.days.slice(0, 60).map(x => ({ stops: x.slice(0, 40) })) })),
-      updatedAt: serverTimestamp() });
-  },
-  /* member profile + activity: members/{uid} */
+  /* each user's saved plans: users/{uid}/data/app */
+  async loadUser(uid) { const s = await getDoc(doc(db, 'users', uid, 'data', 'app')); return s.exists() ? { games: s.data().games || [] } : null; },
+  saveUser(uid, { games = [] }) { return setDoc(doc(db, 'users', uid, 'data', 'app'), { games: games.slice(0, 200), updatedAt: serverTimestamp() }); },
+  /* private profile answers: members/{uid} (only the user and the admin can read) */
   async member(uid) { const s = await getDoc(doc(db, 'members', uid)); return s.exists() ? s.data() : null; },
   saveMember(uid, d, isNew) { return setDoc(doc(db, 'members', uid), clean({ ...d, ...(isNew ? { createdAt: serverTimestamp(), opens: 1 } : {}), lastSeen: serverTimestamp() }), { merge: true }); },
   touch(uid, d) { return setDoc(doc(db, 'members', uid), { ...clean(d), lastSeen: serverTimestamp(), opens: increment(1) }, { merge: true }); },
-  view(uid, pid) { return updateDoc(doc(db, 'members', uid), new FieldPath('views', pid), increment(1)); },
-  counts(uid, savedCount, tripCount) { return setDoc(doc(db, 'members', uid), { savedCount, tripCount, lastSeen: serverTimestamp() }, { merge: true }); },
-  async members() { return rows(await getDocs(collection(db, 'members'))); },
-
-  /* home tile photos: config/home { tiles: { mountains: {url, by}, ... }, regions: { north: {...} } } */
-  async home() { const s = await getDoc(doc(db, 'config', 'home')); return s.exists() ? s.data() : {}; },
-  saveHome(d) { return setDoc(doc(db, 'config', 'home'), clean({ tiles: d.tiles || {}, regions: d.regions || {}, updatedAt: serverTimestamp() })); },
+  /* public card other people see and can tag: people/{uid} */
+  savePerson(uid, { name, photo, city }) { const n = String(name || 'Someone').slice(0, 60); return setDoc(doc(db, 'people', uid), clean({ name: n, nameLower: n.toLowerCase(), photo: photo ? String(photo).slice(0, 300) : undefined, city: city ? String(city).slice(0, 60) : undefined, updatedAt: serverTimestamp() })); },
+  async person(uid) { const s = await getDoc(doc(db, 'people', uid)); return s.exists() ? { uid: s.id, ...s.data() } : null; },
+  async findPeople(q) { const t = q.toLowerCase().trim(); if (!t) return []; return rows(await getDocs(query(collection(db, 'people'), where('nameLower', '>=', t), where('nameLower', '<=', t + '\uf8ff'), orderBy('nameLower'), limit(8)))).map(p => ({ uid: p.id, ...p })); },
 
   async deleteAccount() {
     const u = auth.currentUser; if (!u) return;
+    const mine = await getDocs(query(collection(db, 'posts'), where('uid', '==', u.uid), limit(200)));
+    await Promise.all(mine.docs.map(d => deleteDoc(d.ref)));
     await deleteDoc(doc(db, 'users', u.uid, 'data', 'app'));
     await deleteDoc(doc(db, 'members', u.uid));
+    await deleteDoc(doc(db, 'people', u.uid));
     try { await deleteUser(u); }
     catch (e) { if (e.code !== 'auth/requires-recent-login') throw e; await reauthenticateWithPopup(u, provider); await deleteUser(u); }
   },
-  async all() {
-    const [p, j] = await Promise.all([getDocs(collection(db, 'destinations')), getDocs(collection(db, 'journeys'))]);
-    return { places: rows(p), journeys: rows(j) };
-  },
-  async savePlace(p) { const { id, ...d } = p; await setDoc(doc(db, 'destinations', id), clean({ ...d, updatedAt: serverTimestamp() })); await this.bump(); },
-  async deletePlace(id) { await deleteDoc(doc(db, 'destinations', id)); await this.bump(); },
-  async saveJourney(j) { const { id, ...d } = j; await setDoc(doc(db, 'journeys', id), clean({ ...d, updatedAt: serverTimestamp() })); await this.bump(); },
-  async deleteJourney(id) { await deleteDoc(doc(db, 'journeys', id)); await this.bump(); },
-  /* make the live content exactly the built-in set: delete what is not in it, then write it */
-  async replaceAll(places, journeys) {
-    const [p, j] = await Promise.all([getDocs(collection(db, 'destinations')), getDocs(collection(db, 'journeys'))]);
-    const keepP = new Set(places.map(x => x.id)), keepJ = new Set(journeys.map(x => x.id));
-    const gone = [...p.docs.filter(d => !keepP.has(d.id)), ...j.docs.filter(d => !keepJ.has(d.id))];
-    for (let i = 0; i < gone.length; i += 400) { const b = writeBatch(db); gone.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit(); }
-    await this.importAll(places, journeys);
-    return { removed: gone.length };
-  },
-  /* visitor tips: anyone signed in can suggest one; it shows after the admin approves it */
-  async tips(place) { const s = await getDocs(query(collection(db, 'tips'), where('place', '==', place), where('status', '==', 'approved'))); return rows(s); },
-  async myTips(uid, place) { const s = await getDocs(query(collection(db, 'tips'), where('uid', '==', uid), where('place', '==', place))); return rows(s); },
-  addTip(t) { return setDoc(doc(collection(db, 'tips')), { place: t.place, text: t.text, name: t.name, uid: t.uid, status: 'pending', createdAt: serverTimestamp() }); },
-  async allTips() { return rows(await getDocs(collection(db, 'tips'))); },
-  setTip(id, status) { return updateDoc(doc(db, 'tips', id), { status }); },
-  deleteTip(id) { return deleteDoc(doc(db, 'tips', id)); },
-  /* Firestore allows at most 500 writes per batch, so write in chunks */
-  async importAll(places, journeys) {
-    const all = [...places.map(p => ['destinations', p]), ...journeys.map(j => ['journeys', j])];
-    for (let i = 0; i < all.length; i += 400) {
-      const b = writeBatch(db);
-      all.slice(i, i + 400).forEach(([c, { id, ...d }]) => b.set(doc(db, c, id), clean({ ...d, published: true, updatedAt: serverTimestamp() })));
-      await b.commit();
-    }
-    await this.bump();
-  },
 
-  /* Feed: plans people post (trip, get-together, event) that others can join.
+  /* Plans people post (games, dining, movies, hangouts) that others can join.
      going is a map uid -> first name; the group-chat link sits in plans/{id}/private/info, readable only by people going */
-  async plans(today) { return rows(await getDocs(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(60)))); },
+  async plans(today) { return rows(await getDocs(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(80)))); },
+  /* live: every join, leave or edit reaches everyone's screen within a moment */
+  watchPlans(today, f, err) { return onSnapshot(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(80)), s => f(rows(s)), err); },
   async addPlan(p, link) {
     const r = doc(collection(db, 'plans'));
     await setDoc(r, clean({ ...p, createdAt: serverTimestamp() }));
@@ -133,14 +78,23 @@ export const cloud = {
   async planLink(id) { const s = await getDoc(doc(db, 'plans', id, 'private', 'info')); return s.exists() ? s.data().link : ''; },
   async deletePlan(id) { await deleteDoc(doc(db, 'plans', id, 'private', 'info')).catch(() => {}); await deleteDoc(doc(db, 'plans', id)); },
 
-  /* photo upload to Cloudinary (unsigned preset); returns the image URL */
+  /* posts: photos and videos with people tagged. tags is uid -> name, tagIds the same uids (so "tagged in" can be queried) */
+  watchPosts(f, err) { return onSnapshot(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(40)), s => f(rows(s)), err); },
+  async userPosts(uid) { return rows(await getDocs(query(collection(db, 'posts'), where('uid', '==', uid), limit(60)))); },
+  async taggedPosts(uid) { return rows(await getDocs(query(collection(db, 'posts'), where('tagIds', 'array-contains', uid), limit(60)))); },
+  async post(id) { const s = await getDoc(doc(db, 'posts', id)); return s.exists() ? { id: s.id, ...s.data() } : null; },
+  async addPost(p) { const r = doc(collection(db, 'posts')); await setDoc(r, clean({ ...p, createdAt: serverTimestamp() })); return r.id; },
+  untag(id, uid) { return updateDoc(doc(db, 'posts', id), new FieldPath('tags', uid), deleteField(), 'tagIds', arrayRemove(uid)); },
+  deletePost(id) { return deleteDoc(doc(db, 'posts', id)); },
+
+  /* photo or video upload to Cloudinary (unsigned preset) */
   upload(file, onProgress) {
     return new Promise((res, rej) => {
       const x = new XMLHttpRequest(), f = new FormData();
       f.append('file', file); f.append('upload_preset', CLOUDINARY.preset); f.append('folder', CLOUDINARY.folder);
-      x.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY.cloud}/image/upload`);
+      x.open('POST', `https://api.cloudinary.com/v1_1/${CLOUDINARY.cloud}/auto/upload`);
       x.upload.onprogress = e => e.lengthComputable && onProgress && onProgress(e.loaded / e.total);
-      x.onload = () => { try { const r = JSON.parse(x.responseText); r.secure_url ? res({ url: r.secure_url, w: r.width, h: r.height }) : rej(new Error(r.error && r.error.message || 'Upload failed')); } catch (e) { rej(e); } };
+      x.onload = () => { try { const r = JSON.parse(x.responseText); r.secure_url ? res({ url: r.secure_url, type: r.resource_type === 'video' ? 'video' : 'image', w: r.width || 0, h: r.height || 0 }) : rej(new Error(r.error && r.error.message || 'Upload failed')); } catch (e) { rej(e); } };
       x.onerror = () => rej(new Error('Upload failed. Check your connection.'));
       x.send(f);
     });

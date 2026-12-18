@@ -1,12 +1,10 @@
 rules_version = '2';
 // goIRL — Firestore security rules (full file). Firebase project: provn-96604
-// Everyone can read published places and journeys.
-// Each signed-in user can read and write only their own saved places, saved games, trips, visited places, quiz scores, profile answers and activity counts.
-// Signed-in users can suggest tips for a place; tips appear after the admin approves them.
-// Signed-in users can host sports plans in the Feed and join other people's plans; capacity and host-only controls are enforced here.
-// The admin can read every profile for analytics.
-// Only the admin account can create, edit or delete them, or see drafts.
-// Everything else (data from the old app) can only be read and deleted by the admin.
+// Everyone must be signed in. Each user reads and writes only their own private answers and saved plans.
+// People: name, photo and city are public to signed-in users so they can be found and tagged; each person writes only their own card.
+// Plans: anyone can host; others can only join, ask to join or leave, never past capacity; only the host manages; host or admin deletes.
+// Posts: anyone can post photos/videos as themselves and tag up to 10 people; a tagged person can remove their own tag;
+// the author or the admin can delete. Everything else (including the old travel data) is admin-only, to delete.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -15,75 +13,72 @@ service cloud.firestore {
         && request.auth.token.email == 'shubhamgupta1414@gmail.com'
         && request.auth.token.email_verified == true;
     }
-    function okPlace(d) {
-      return d.name is string && d.name.size() > 0 && d.name.size() <= 60
-        && d.state is string && d.state.size() <= 40
-        && d.lat is number && d.lng is number
-        && d.interests is list && d.interests.size() <= 8
-        && d.published is bool;
-    }
-    function okJourney(d) {
-      return d.title is string && d.title.size() > 0 && d.title.size() <= 70
-        && d.stops is list && d.stops.size() >= 2 && d.stops.size() <= 20
-        && d.published is bool;
-    }
+    function me() { return request.auth.uid; }
 
-    match /destinations/{id} {
-      allow read: if resource.data.published == true || isAdmin();
-      allow create, update: if isAdmin() && okPlace(request.resource.data);
-      allow delete: if isAdmin();
-    }
-
-    match /journeys/{id} {
-      allow read: if resource.data.published == true || isAdmin();
-      allow create, update: if isAdmin() && okJourney(request.resource.data);
-      allow delete: if isAdmin();
-    }
-
-    // each user's saved places and trips (one document: users/{uid}/data/app)
+    // saved plans: users/{uid}/data/app
     match /users/{uid}/data/{docId} {
-      allow read, delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid && docId == 'app'
-        && request.resource.data.keys().hasOnly(['saved', 'trips', 'been', 'quiz', 'games', 'updatedAt'])
-        && request.resource.data.saved is list && request.resource.data.saved.size() <= 300
-        && request.resource.data.trips is list && request.resource.data.trips.size() <= 50
-        && (!('been' in request.resource.data) || (request.resource.data.been is list && request.resource.data.been.size() <= 500))
-        && (!('quiz' in request.resource.data) || (request.resource.data.quiz is map && request.resource.data.quiz.size() <= 500))
-        && (!('games' in request.resource.data) || (request.resource.data.games is list && request.resource.data.games.size() <= 200));
+      allow read, delete: if request.auth != null && me() == uid;
+      allow create, update: if request.auth != null && me() == uid && docId == 'app'
+        && request.resource.data.keys().hasOnly(['games', 'updatedAt'])
+        && request.resource.data.games is list && request.resource.data.games.size() <= 200;
     }
 
-    // visitor tips: anyone signed in can suggest one (it starts as pending); everyone sees approved tips;
-    // the writer sees their own; only the admin can approve, hide or delete
-    match /tips/{id} {
-      allow read: if resource.data.status == 'approved' || isAdmin()
-        || (request.auth != null && resource.data.uid == request.auth.uid);
-      allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['place', 'text', 'name', 'uid', 'status', 'createdAt'])
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.status == 'pending'
-        && request.resource.data.place is string && request.resource.data.place.size() <= 60
-        && request.resource.data.text is string && request.resource.data.text.size() >= 10 && request.resource.data.text.size() <= 280
-        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
-      allow update: if isAdmin() && request.resource.data.status in ['pending', 'approved', 'hidden'];
-      allow delete: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
-    }
-
-    // profile answers and activity counts: members/{uid}
+    // private sign-up answers and activity counts: members/{uid}
     match /members/{uid} {
-      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
-      allow delete: if request.auth != null && request.auth.uid == uid;
-      allow create, update: if request.auth != null && request.auth.uid == uid
+      allow read: if (request.auth != null && me() == uid) || isAdmin();
+      allow delete: if request.auth != null && me() == uid;
+      allow create, update: if request.auth != null && me() == uid
         && request.resource.data.keys().hasOnly(['name', 'email', 'photo', 'city', 'gender', 'dob', 'interests', 'travel', 'profileDone',
                                                  'createdAt', 'lastSeen', 'opens', 'views', 'savedCount', 'tripCount'])
         && (!('city' in request.resource.data) || (request.resource.data.city is string && request.resource.data.city.size() <= 60))
         && (!('gender' in request.resource.data) || request.resource.data.gender in ['Female', 'Male'])
         && (!('dob' in request.resource.data) || (request.resource.data.dob is string && request.resource.data.dob.size() == 10))
-        && (!('interests' in request.resource.data) || (request.resource.data.interests is list && request.resource.data.interests.size() <= 8))
-        && (!('views' in request.resource.data) || (request.resource.data.views is map && request.resource.data.views.size() <= 500));
+        && (!('interests' in request.resource.data) || (request.resource.data.interests is list && request.resource.data.interests.size() <= 12));
     }
 
-    // Feed: sports plans (cricket, snooker, table tennis, pickleball, badminton, running, basketball).
-    // Signed-in users can read them. Anyone signed in can host their own.
+    // public card for finding and tagging people: people/{uid}
+    match /people/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && (me() == uid || isAdmin());
+      allow create, update: if request.auth != null && me() == uid
+        && request.resource.data.keys().hasOnly(['name', 'nameLower', 'photo', 'city', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 60
+        && request.resource.data.nameLower == request.resource.data.name.lower()
+        && (!('photo' in request.resource.data) || (request.resource.data.photo is string && request.resource.data.photo.size() <= 300))
+        && (!('city' in request.resource.data) || (request.resource.data.city is string && request.resource.data.city.size() <= 60));
+    }
+
+    // posts: photos and videos (stored on Cloudinary), caption, tagged people, optional plan they came from
+    function okPost(d) {
+      return d.keys().hasOnly(['uid', 'name', 'photo', 'city', 'text', 'media', 'tags', 'tagIds', 'planId', 'planTitle', 'createdAt'])
+        && d.name is string && d.name.size() <= 60
+        && (!('photo' in d) || (d.photo is string && d.photo.size() <= 300))
+        && (!('city' in d) || (d.city is string && d.city.size() <= 60))
+        && d.text is string && d.text.size() <= 500
+        && d.media is list && d.media.size() <= 4
+        && (d.media.size() > 0 || d.text.size() > 0)
+        && d.tags is map && d.tags.size() <= 10
+        && d.tagIds is list && d.tagIds.size() == d.tags.size() && d.tags.keys().hasAll(d.tagIds)
+        && (!('planId' in d) || (d.planId is string && d.planId.size() <= 40))
+        && (!('planTitle' in d) || (d.planTitle is string && d.planTitle.size() <= 70));
+    }
+    match /posts/{id} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && okPost(request.resource.data)
+        && request.resource.data.uid == me()
+        && !(me() in request.resource.data.tags)
+        && request.resource.data.createdAt == request.time;
+      // a tagged person can remove their own tag, nothing else
+      allow update: if request.auth != null && me() in resource.data.tags
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tags', 'tagIds'])
+        && request.resource.data.tags.diff(resource.data.tags).affectedKeys().hasOnly([me()])
+        && !(me() in request.resource.data.tags)
+        && request.resource.data.tagIds.size() == request.resource.data.tags.size()
+        && request.resource.data.tags.keys().hasAll(request.resource.data.tagIds);
+      allow delete: if request.auth != null && (resource.data.uid == me() || isAdmin());
+    }
+
+    // plans: games, dining, movies, hangouts.
     // Others can only join an open plan, ask to join an approval plan, or remove themselves; never past capacity.
     // Only the host can edit details, accept/decline/remove people, close joining or cancel; the host or the admin can delete.
     // The group-chat link (plans/{id}/private/info) is readable only by the host and people going.
@@ -91,7 +86,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['sport', 'cfg', 'title', 'venue', 'area', 'date', 'time', 'tz', 'dur', 'cap', 'plays', 'kind', 'cost', 'pay',
                                'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules', 'skill', 'booked', 'mode',
                                'status', 'note', 'uid', 'name', 'city', 'going', 'req', 'createdAt', 'updatedAt'])
-        && d.sport in ['cricket', 'snooker', 'tt', 'pickleball', 'badminton', 'running', 'basketball']
+        && d.sport in ['cricket', 'snooker', 'tt', 'pickleball', 'badminton', 'running', 'basketball', 'dining', 'movie', 'hangout', 'other']
         && d.cfg is map && d.cfg.size() <= 8
         && d.title is string && d.title.size() >= 3 && d.title.size() <= 70
         && d.venue is string && d.venue.size() >= 2 && d.venue.size() <= 60
@@ -171,13 +166,7 @@ service cloud.firestore {
       }
     }
 
-    // home tile photos (config/home); anyone can read, only the admin can change
-    match /config/{docId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
-
-    // anything left from the old app: only the admin can see it, and only to delete it
+    // anything else (including data from the old travel app): only the admin can see it, and only to delete it
     match /{document=**} { allow read, delete: if isAdmin(); }
   }
 }

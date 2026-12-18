@@ -1,7 +1,7 @@
 {
   "name": "goIRL",
   "short_name": "goIRL",
-  "description": "Discover places across India and plan your trip.",
+  "description": "Post plans people can join, share photos and videos, and tag your friends.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
