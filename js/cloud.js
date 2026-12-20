@@ -50,6 +50,10 @@ export const cloud = {
   acceptFriend(id) { return updateDoc(doc(db, 'friends', id), { status: 'accepted', since: serverTimestamp() }); },
   dropFriend(id) { return deleteDoc(doc(db, 'friends', id)); },
   /* every plan someone has been in (ppl lists who is going), for friendship stats and streaks */
+  /* reports go to the admin; suspensions and the app-wide announcement are set from the admin console */
+  report(r) { return setDoc(doc(collection(db, 'reports')), { ...r, status: 'new', at: serverTimestamp() }); },
+  async myBan(uid) { const s = await getDoc(doc(db, 'bans', uid)); return s.exists() ? s.data() : null; },
+  async appConfig() { const s = await getDoc(doc(db, 'config', 'app')); return s.exists() ? s.data() : {}; },
   async history(uid) { return rows(await getDocs(query(collection(db, 'plans'), where('ppl', 'array-contains', uid), limit(300)))); },
 
   async deleteAccount() {
@@ -69,9 +73,9 @@ export const cloud = {
 
   /* Plans people post (games, dining, movies, hangouts) that others can join.
      going is a map uid -> first name; the group-chat link sits in plans/{id}/private/info, readable only by people going */
-  async plans(today) { return rows(await getDocs(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(80)))); },
+  async plans(today) { return rows(await getDocs(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(150)))); },
   /* live: every join, leave or edit reaches everyone's screen within a moment */
-  watchPlans(today, f, err) { return onSnapshot(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(80)), s => f(rows(s)), err); },
+  watchPlans(today, f, err) { return onSnapshot(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(150)), s => f(rows(s)), err); },
   async addPlan(p, link) {
     const r = doc(collection(db, 'plans'));
     await setDoc(r, { ...clean(p), ppl: Object.keys(p.going || {}), createdAt: serverTimestamp() }); // clean() first: JSON would turn the server-time marker into a plain map

@@ -192,13 +192,13 @@ const km = p => { if (!MYPOS || p.lat == null) return ''; const r = x => x * Mat
   return d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} m away` : `${d < 10 ? d.toFixed(1) : Math.round(d)} km away`; };
 function planCard(p, preview) {
   const S = SPORTS[p.sport], j = joinState(p), c = catOf(p.sport), names = Object.entries(p.going || {}), cov = planCover(p), [day, time] = whenTxt(p).split(' · '), fl = fmtLine({ ...p, skill: '' });
-  const host = PEOPLE[p.uid] || {}, hn = preview ? (ME && ME.name) || p.name : host.name || p.name || 'Someone';
+  const host = p.demo ? {} : PEOPLE[p.uid] || {}, hn = preview ? (ME && ME.name) || p.name : p.demo ? 'goIRL demo' : host.name || p.name || 'Someone';
   const sub = [p.area || p.city, p.createdAt ? ago(tms(p.createdAt)) : preview ? 'just now' : ''].filter(Boolean).map(esc).join(' · ');
   const left = j.cap && ['join', 'req', 'full'].includes(j.s) ? `<span class="pc-left${j.left > 0 && j.left <= 2 ? ' hot' : ''}">${j.left > 0 ? `${j.left <= 2 ? icon('flame') : ''}${j.left} spot${j.left === 1 ? '' : 's'} left` : 'Full'}</span>` : '';
   const more = names.length - 4;
   return `<article class="pc rv${j.s === 'cancelled' || j.s === 'done' ? ' dim' : ''}${preview ? ' pv' : ''}" id="pl-${p.id || 'preview'}">
     ${preview ? '' : `<a class="gc-a" href="#/plan/${p.id}" aria-label="${esc(p.title)}: ${esc(whenTxt(p))}, ${esc(p.venue)}"></a>`}
-    <header class="pc-h">${preview ? avatar(hn, ME && ME.photo, 'md') : `<a class="pc-hav" href="#/u/${p.uid}" aria-label="${esc(hn)}'s profile">${avatar(hn, host.photo, 'md')}</a>`}<span class="pc-hn"><b>${esc(hn)}</b><small>${sub}</small></span></header>
+    <header class="pc-h">${preview ? avatar(hn, ME && ME.photo, 'md') : `<a class="pc-hav" href="#/u/${p.uid}" aria-label="${esc(hn)}'s profile">${avatar(hn, host.photo, 'md')}</a>`}<span class="pc-hn"><b>${esc(hn)}${p.demo ? '<i class="demo">Demo</i>' : ''}</b><small>${sub}</small></span></header>
     <div class="pc-m c-${c} ph">${cov ? `<img src="${esc(cov)}" alt="" loading="lazy">` : coverArt(p)}
       <span class="pc-cat">${icon('s-' + p.sport)}${esc(S.label)}${fl ? ` · ${esc(fl)}` : ''}</span></div>
     <div class="pc-b">
@@ -290,7 +290,7 @@ V.feed = q => { const c = q.get('c'), s = q.get('s'), open = FSEARCH || FF.q;
   return `<header class="thead fh2${open ? ' srch' : ''}" id="fhead"><div class="th-t"><h1 class="serif">Feed</h1></div><button class="cityb" data-fcitysheet>${icon('pin')}<span id="cityL">${esc(feedCity() || 'All cities')}</span>${icon('down')}</button>
       <div class="tbtns"><button class="ib sq" data-fsearch aria-label="Search plans">${icon('search')}</button><button class="ib sq fbtn" data-ffilter aria-label="Filters">${icon('filter')}<b id="fbadge" ${activeCount() ? '' : 'hidden'}>${activeCount()}</b></button>${bellBtn()}</div>
       <label class="hsearch">${icon('search')}<input type="search" id="fq" value="${esc(FF.q)}" placeholder="Search plans, venues, areas" aria-label="Search plans" enterkeyhint="search"><button type="button" class="ib sm" data-fsearchx aria-label="Close search">${icon('x')}</button></label></header>
-    ${catTiles('feed', c)}${subChips(c, s)}
+    ${noticeBar()}${catTiles('feed', c)}${subChips(c, s)}
     <div id="factive">${activeLine()}</div>
     <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`; };
 /* live plans: one listener for the whole app, so counts and "who's going" change on every screen as people join */
@@ -355,6 +355,35 @@ function citySheet() {
     <button class="btn ghost wide" data-locate>${icon('locate')}${MYPOS ? 'Update my location for distances' : 'Use my location to show distances'}</button>
     <div class="chips flat"><button class="chip${!feedCity() ? ' on' : ''}" data-fcity="">All cities</button>${opts.map(c => `<button class="chip${feedCity() === c ? ' on' : ''}" data-fcity="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <form class="pform" data-fcityf>${field('Another city or area', '<input name="city" maxlength="60" placeholder="e.g. Pune" data-suggest="cities" autocomplete="off"><div class="sugg" hidden></div>')}<button class="btn" type="submit">Show plans there</button></form>`;
+}
+/* ---------- reports, suspension notice, admin announcement ---------- */
+let BAN = null, CONFIG = {};
+async function loadNotices() {
+  try { const c = await getCloud(); [BAN, CONFIG] = await Promise.all([c.myBan(ME.uid).catch(() => null), c.appConfig().catch(() => ({}))]); } catch { return; }
+  if (parse().name === 'feed' && (BAN || CONFIG.banner)) render(true);
+}
+function noticeBar() {
+  if (BAN) return `<div class="notice bad" role="status">${icon('info')}<span><b>Your account is suspended.</b> You can browse, but you can't post, host, join or chat.${BAN.reason ? ` Reason: ${esc(BAN.reason)}` : ''}</span></div>`;
+  const b = CONFIG.banner; if (!b || !b.text || (b.until && b.until < todayISO())) return '';
+  let seen = ''; try { seen = localStorage.getItem('goirl.nx'); } catch {} if (seen === b.id) return '';
+  return `<div class="notice" role="status">${icon('sparkle')}<span>${esc(b.text)}${b.link ? ` <a class="lnk" href="${esc(b.link)}" ${/^https?:/.test(b.link) ? 'target="_blank" rel="noopener"' : ''}>${esc(b.linkText || 'Open')}</a>` : ''}</span><button class="ib sm" data-noticex="${esc(b.id || '')}" aria-label="Dismiss">${icon('x')}</button></div>`;
+}
+const REASONS = { plan: ['Spam or scam', 'Misleading details', 'Inappropriate content', 'Unsafe meetup', 'Other'], post: ['Spam', 'Harassment or abuse', 'Inappropriate content', 'Impersonation', 'Other'], user: ['Harassment or abuse', 'Spam or fake account', 'Impersonation', 'Unsafe behaviour', 'Other'] };
+function reportSheet(type, id) {
+  const what = type === 'plan' ? 'plan' : type === 'post' ? 'post' : 'person';
+  sheet(`<form class="pform" data-reportf="${type}|${esc(id)}"><h2 class="serif">Report this ${what}</h2><p class="pf-sub">Only the goIRL team sees reports. They won't know it was you.</p>
+    <div class="chips flat">${REASONS[type].map((r, i) => `<label class="chip rchip"><input type="radio" name="reason" value="${r}" ${i ? '' : 'required'}><span>${r}</span></label>`).join('')}</div>
+    ${field('Anything else? (optional)', '<textarea name="note" rows="3" maxlength="500" placeholder="What happened?"></textarea>')}
+    <p class="ferr" id="rerr" hidden></p><button class="btn" type="submit">Send report</button></form>`, 'Report');
+}
+async function sendReport(f) {
+  const [type, id] = f.dataset.reportf.split('|'), reason = (f.elements.reason.value || ''), note = f.elements.note.value.trim().slice(0, 500), e = $('#rerr'), b = f.querySelector('[type=submit]');
+  if (!reason) { e.textContent = 'Pick a reason.'; e.hidden = false; return; }
+  const t = type === 'plan' ? findPlan(id) : type === 'post' ? POSTC[id] : PEOPLE[id];
+  b.disabled = true; b.textContent = 'Sending…';
+  try { await (await getCloud()).report({ type, target: id, targetName: String((t && (t.title || t.name || t.text)) || id).slice(0, 80), owner: String((t && (t.uid || id)) || '').slice(0, 60), reason, note, by: ME.uid });
+    closeSheet(); toast('Thanks. The goIRL team will review it.'); }
+  catch (err) { b.disabled = false; b.textContent = 'Send report'; e.textContent = err && err.code === 'permission-denied' ? 'The database refused the report. Publish the latest Firestore rules.' : 'Could not send. Check your connection.'; e.hidden = false; }
 }
 /* ---------- Friends: requests by @username, approval, and what you've done together ---------- */
 let FR = null, FUNSUB = null, HIST = null;
@@ -581,6 +610,7 @@ function planDetail(p) {
     <ul class="plist">${going.map(([u, n]) => `<li class="prow2${Date.now() - (JUSTIN[p.id + '|' + u] || 0) < 6000 ? ' new' : ''}"><span class="ava"><i class="${u === p.uid ? 'h' : ''}">${esc((n || '?')[0].toUpperCase())}</i></span><a class="pnm" href="#/u/${u}">${esc(n)}${u === p.uid ? ' · host' : ''}${ME && u === ME.uid ? ' (you)' : ''}</a>${Date.now() - (JUSTIN[p.id + '|' + u] || 0) < 6000 ? '<span class="tg free">Just joined</span>' : ''}</li>`).join('') || '<li class="fine">Nobody yet. Be the first.</li>'}</ul>
     ${j.mine && req.length ? `<p class="fine">${req.length} request${req.length === 1 ? '' : 's'} waiting. Tap Manage to reply.</p>` : ''}
     ${p.mode !== 'approval' || j.mine ? '' : '<p class="fine">The host approves each request. You will see Going here once accepted.</p>'}
+    ${ME && p.uid !== ME.uid && !p.demo ? `<button class="lnk rep" data-report="plan|${p.id}">${icon('info')}Report this plan</button>` : ''}
     <div class="pd2-bar">${gameSaveBtn(p.id)}<button class="ib" data-pshare="${p.id}" aria-label="Share">${icon('share')}</button>${joinBtn(p, j, true)}</div>`;
 }
 let EXTRA = {};
@@ -887,7 +917,7 @@ function postCard(p) {
   const tags = Object.entries(p.tags || {}), mine = ME && p.uid === ME.uid, tagged = ME && ME.uid in (p.tags || {});
   return `<article class="po" id="po-${p.id}">
     <header class="po-h"><a href="#/u/${p.uid}" class="po-a">${avatar(p.name, p.photo)}<span><b>${esc(p.name)}</b><small>${ago(tms(p.createdAt))}${p.city ? ' · ' + esc(p.city) : ''}</small></span></a>
-      ${mine || (ME && ME.admin) ? `<button class="ib sm" data-xpost="${p.id}" aria-label="Delete post">${icon('trash')}</button>` : ''}</header>
+      ${mine || (ME && ME.admin) ? `<button class="ib sm" data-xpost="${p.id}" aria-label="Delete post">${icon('trash')}</button>` : `<button class="ib sm" data-report="post|${p.id}" aria-label="Report post">${icon('info')}</button>`}</header>
     ${mediaHTML(p)}
     ${p.text ? `<p class="po-t">${esc(p.text)}</p>` : ''}
     ${tags.length ? `<p class="po-tags">${icon('users')}<span>with ${tags.map(([u, n]) => `<a href="#/u/${u}">${esc(n)}</a>`).join(', ')}</span></p>` : ''}
@@ -1149,7 +1179,8 @@ const meTop = (p, self) => `<div class="phd">
     <div class="phd-av">${avatar(p ? p.name : '?', p && p.photo, 'xl')}${hostCount(p ? p.uid : '') ? `<span class="me3-b" title="Hosting plans">${icon('crown')}</span>` : ''}</div>
     <div class="phd-t"><h1 class="serif">${p ? esc(p.name) : '…'}</h1>${p && p.username ? `<p class="uname">@${esc(p.username)}</p>` : self ? `<button class="lnk uclaim" data-uname>${icon('plus')}Claim your @username</button>` : ''}${p && p.city ? `<p class="me3-c">${icon('pin')}${esc(p.city)}</p>` : ''}</div>
     <span class="phd-b">${self ? `<a class="btn sm ghost" href="#/friends">${icon('users')}Friends${friendIds().length ? ' ' + friendIds().length : ''}${incoming().length ? '<i class="rdot" aria-label="New requests"></i>' : ''}</a><button class="btn sm ghost" data-editprof aria-label="Edit profile">${icon('edit')}</button>` : p && p.uid ? friendBtn(p.uid, p.name) : ''}</span></div>
-  ${p && p.bio ? `<p class="pbio">${esc(p.bio)}</p>` : self ? '<button class="pbio add" data-editprof>+ Add a short bio so people know what you are into</button>' : ''}`;
+  ${p && p.bio ? `<p class="pbio">${esc(p.bio)}</p>` : self ? '<button class="pbio add" data-editprof>+ Add a short bio so people know what you are into</button>' : ''}
+  ${!self && p && p.uid && ME && p.uid !== ME.uid ? `<button class="lnk rep" data-report="user|${p.uid}">${icon('info')}Report</button>` : ''}`;
 const myCard = () => ({ uid: ME.uid, name: ME.name || 'You', photo: ME.photo, bio: (PEOPLE[ME.uid] || {}).bio, username: (PEOPLE[ME.uid] || {}).username, city: MEMBER && MEMBER.city });
 const cover = (btns, back) => `<div class="pcov"><span class="pcov-p" aria-hidden="true">${icon('s-games')}${icon('s-dining')}${icon('s-movie')}${icon('s-sports')}</span><div class="pcov-b">${back ? `<button class="ib sq" data-back aria-label="Back">${icon('left')}</button>` : '<span></span>'}<span class="tbtns">${btns}</span></div></div>`;
 V.profile = () => {
@@ -1164,6 +1195,7 @@ V.profile = () => {
 const settingsSheet = () => sheet(`<h2 class="serif">Settings</h2><div class="pick">
       <button class="pick-r" data-editme><b>Your details</b><small>City, gender, date of birth, what you like doing</small></button>
       <a class="pick-r" href="privacy.html"><b>Privacy</b><small>What the app stores and who can see it</small></a>
+      ${ME && ME.admin ? '<a class="pick-r" href="admin.html"><b>Admin console</b><small>Users, plans, reports and analytics</small></a>' : ''}
       <button class="pick-r" data-usignout><b>Sign out</b></button>
       <button class="pick-r danger" data-udelete><b>Delete account</b><small>Removes your account, profile and posts</small></button></div>`, 'Settings');
 const editProfSheet = () => { const me = myCard(); sheet(`<h2 class="serif">Edit profile</h2>
@@ -1281,6 +1313,8 @@ document.addEventListener('click', e => {
   if (d.pshare) { sharePlan(d.pshare); return; }
   if ('locate' in d) { locate(t); return; }
   if ('uname' in d) { unameSheet(); return; }
+  if (d.report) { const [type, id] = d.report.split('|'); reportSheet(type, id); return; }
+  if (d.noticex) { try { localStorage.setItem('goirl.nx', d.noticex); } catch {} const n = $('.notice'); if (n) n.remove(); return; }
   if (d.fadd) { const [u, n] = d.fadd.split('|'); frAct('add', t, u, n); return; }
   if (d.facc) { frAct('acc', t, d.facc); return; }
   if (d.fdec) { frAct('drop', t, d.fdec, '', 'Request declined'); return; }
@@ -1342,6 +1376,7 @@ document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
   if (f.dataset.onboard) { saveOnboard(f); return; }
   if ('unamef' in f.dataset) { saveUname(f); return; }
+  if (f.dataset.reportf) { sendReport(f); return; }
   if (f.dataset.chatf) { const i = f.t, t = i.value.trim(), id = f.dataset.chatf; if (!t || !ME) return; i.value = '';
     getCloud().then(c => c.send(id, ME.uid, (ME.name || firstName()).slice(0, 60), t)).catch(err => { if (!i.value) i.value = t; toast(err && err.code === 'permission-denied' ? 'The database refused the message. Publish the latest Firestore rules.' : 'Message not sent. Check your connection and try again.'); }); return; }
   if ('editprof' in f.dataset) { saveProf(f); return; }
@@ -1462,7 +1497,7 @@ function startAuth() {
       c.savePerson(u.uid, { name: u.name, photo: u.photo, city: MEMBER.city }).catch(() => {});
     }
     if (!MEMBER || !MEMBER.profileDone) return;
-    gate('off'); watchPlans(); watchPosts(); watchFriends(); render(true); loadNews(); meCard();
+    gate('off'); watchPlans(); watchPosts(); watchFriends(); render(true); loadNews(); meCard(); loadNotices();
   })).catch(() => { clearTimeout(slow); gate('err', "Can't reach goIRL right now. Check your internet connection."); });
 }
 

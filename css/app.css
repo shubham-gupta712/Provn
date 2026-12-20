@@ -1277,3 +1277,11 @@ span.pm3-i.c-dining,span.pm3-i.c-more{background:rgba(240,168,120,.14);color:var
 @media (prefers-reduced-motion:reduce){#nav a,#nav a:before,#nav a .i{transition:none}}
 #nav a:before,#nav a.on:before{display:block!important;width:32px!important;margin-left:-16px!important}
 #nav a:before{top:-1px!important}
+/* v12: notices, reports, demo badge */
+.notice{display:flex;align-items:flex-start;gap:10px;margin:0 var(--pad) 12px;padding:12px 8px 12px 14px;border-radius:14px;background:var(--surface);box-shadow:var(--elev);font-size:14px;line-height:1.4}
+.notice>.i{flex:none;width:18px;height:18px;margin-top:1px;color:var(--lime)}.notice span{flex:1}.notice .ib{flex:none;width:32px;height:32px;margin:-6px 0}
+.notice.bad{background:#3B1D24}.notice.bad>.i{color:#FCA5A5}
+.rep{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:6px 0;border:0;background:none;color:var(--ink2)!important;font:500 13px/1 var(--sans);cursor:pointer}.rep .i{width:15px;height:15px}
+.rchip{position:relative;cursor:pointer}.rchip input{position:absolute;opacity:0;pointer-events:none}.rchip:has(input:checked){background:var(--lime);color:var(--on-lime)}
+.demo{margin-left:8px;padding:3px 7px;border-radius:6px;background:var(--pale);color:var(--ink2);font:700 10.5px/1 var(--sans);font-style:normal;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
+.rchip:has(input:checked){background:var(--lime)!important;box-shadow:none!important}.rchip:has(input:checked) span{color:#0F172A;font-weight:700}

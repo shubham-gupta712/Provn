@@ -6,7 +6,8 @@ rules_version = '2';
 // Plans: anyone can host; others can only join, ask to join or leave, never past capacity; only the host manages; host or admin deletes.
 // Posts: anyone can post photos/videos as themselves and tag up to 10 people; vis says who can see it ('all', or a list of people);
 // people who can see a post can like or unlike it (only their own like); a tagged person can remove their own tag;
-// the author or the admin can delete. Everything else (including the old travel data) is admin-only, to delete.
+// the author or the admin can delete. Suspended accounts (bans/{uid}) can't post, host, join, chat or send friend requests.
+// Reports go to the admin only. The admin console writes an append-only audit log. Everything else is admin-only, to delete.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -16,6 +17,43 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
     function me() { return request.auth.uid; }
+    function active() { return !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
+
+    // suspensions: set by the admin; the person can read their own so the app can tell them why
+    match /bans/{uid} {
+      allow read: if request.auth != null && (me() == uid || isAdmin());
+      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['reason', 'by', 'at'])
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 300 && request.resource.data.by == me();
+      allow delete: if isAdmin();
+    }
+
+    // reports from users: anyone signed in can file one as themselves; only the admin can read and work on them
+    match /reports/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['type', 'target', 'targetName', 'owner', 'reason', 'note', 'by', 'at', 'status'])
+        && request.resource.data.type in ['plan', 'post', 'user'] && request.resource.data.target is string && request.resource.data.target.size() <= 60
+        && request.resource.data.targetName is string && request.resource.data.targetName.size() <= 80
+        && request.resource.data.owner is string && request.resource.data.owner.size() <= 60
+        && request.resource.data.reason is string && request.resource.data.reason.size() <= 40
+        && request.resource.data.note is string && request.resource.data.note.size() <= 500
+        && request.resource.data.by == me() && request.resource.data.status == 'new' && request.resource.data.at == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notes', 'resolution', 'handledAt'])
+        && request.resource.data.status in ['new', 'review', 'resolved', 'dismissed'];
+    }
+
+    // admin audit log: append-only
+    match /audit/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.by == me() && request.resource.data.at == request.time
+        && request.resource.data.keys().hasOnly(['by', 'email', 'action', 'entity', 'entityId', 'label', 'reason', 'before', 'after', 'at']);
+    }
+
+    // app-wide settings the admin controls (the in-app announcement)
+    match /config/{doc} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
 
     // saved plans: users/{uid}/data/app
     match /users/{uid}/data/{docId} {
@@ -66,7 +104,7 @@ service cloud.firestore {
     // friends/{a_b}: uids sorted; the sender creates a pending request, only the receiver accepts; either person can delete (decline, cancel, unfriend)
     match /friends/{id} {
       allow read: if request.auth != null && (resource == null || me() in resource.data.uids);
-      allow create: if request.auth != null
+      allow create: if request.auth != null && active()
         && request.resource.data.keys().hasOnly(['uids', 'from', 'to', 'names', 'status', 'at'])
         && request.resource.data.uids is list && request.resource.data.uids.size() == 2
         && request.resource.data.uids[0] < request.resource.data.uids[1]
@@ -99,11 +137,11 @@ service cloud.firestore {
         && (!('act' in d) || (d.act is string && d.act.size() <= 20));
     }
     function canSee(p) {
-      return !('vis' in p) || 'all' in p.vis || me() in p.vis || p.uid == me() || me() in p.get('tagIds', []);
+      return isAdmin() || !('vis' in p) || 'all' in p.vis || me() in p.vis || p.uid == me() || me() in p.get('tagIds', []);
     }
     match /posts/{id} {
       allow read: if request.auth != null && canSee(resource.data);
-      allow create: if request.auth != null && okPost(request.resource.data)
+      allow create: if request.auth != null && active() && okPost(request.resource.data)
         && request.resource.data.uid == me()
         && !(me() in request.resource.data.tags)
         && !('likes' in request.resource.data)
@@ -133,7 +171,7 @@ service cloud.firestore {
     function okPlan(d) {
       return d.keys().hasOnly(['sport', 'cfg', 'title', 'venue', 'area', 'date', 'time', 'tz', 'dur', 'cap', 'plays', 'kind', 'cost', 'pay',
                                'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules', 'skill', 'booked', 'mode',
-                               'status', 'note', 'cover', 'lat', 'lng', 'mc', 'last', 'ppl', 'uid', 'name', 'city', 'going', 'req', 'createdAt', 'updatedAt'])
+                               'status', 'note', 'cover', 'lat', 'lng', 'mc', 'last', 'ppl', 'demo', 'uid', 'name', 'city', 'going', 'req', 'createdAt', 'updatedAt'])
         && d.sport in ['cricket', 'snooker', 'tt', 'pickleball', 'badminton', 'running', 'basketball', 'games', 'dining', 'movie', 'hangout', 'other']
         && d.cfg is map && d.cfg.size() <= 8
         && d.title is string && d.title.size() >= 3 && d.title.size() <= 70
@@ -162,6 +200,7 @@ service cloud.firestore {
         && (!('lng' in d) || (d.lng is number && d.lng >= -180 && d.lng <= 180))
         && (!('mc' in d) || d.mc is int)
         && (!('last' in d) || d.last is map)
+        && (!('demo' in d) || d.demo is bool)
         && (!('ppl' in d) || (d.ppl is list && d.going.keys().hasAll(d.ppl)))
         && d.skill in ['All levels', 'Beginner', 'Intermediate', 'Advanced']
         && (!('booked' in d) || d.booked in ['yes', 'no'])
@@ -174,7 +213,7 @@ service cloud.firestore {
     }
     match /plans/{id} {
       allow read: if request.auth != null;
-      allow create: if request.auth != null && okPlan(request.resource.data)
+      allow create: if request.auth != null && active() && okPlan(request.resource.data)
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.going.keys().hasOnly([request.auth.uid])
         && request.resource.data.plays == (request.auth.uid in request.resource.data.going)
@@ -191,7 +230,7 @@ service cloud.firestore {
         && request.resource.data.plays == (request.auth.uid in request.resource.data.going)
         && request.resource.data.req.diff(resource.data.req).addedKeys().size() == 0;
       // everyone else: join an open plan, ask to join an approval plan, or leave / withdraw a request
-      allow update: if request.auth != null && resource.data.uid != request.auth.uid
+      allow update: if request.auth != null && active() && resource.data.uid != request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['going', 'req', 'ppl'])
         && request.resource.data.going.keys().hasAll(request.resource.data.get('ppl', []))
         && resource.data.get('ppl', []).toSet().difference(request.resource.data.get('ppl', []).toSet()).hasOnly([request.auth.uid])
@@ -216,12 +255,15 @@ service cloud.firestore {
         && request.resource.data.last.name is string && request.resource.data.last.name.size() <= 60
         && request.resource.data.last.text is string && request.resource.data.last.text.size() <= 80
         && request.resource.data.last.at == request.time;
+      // the admin: cancel or restore a plan (nothing else), from the console
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['open', 'closed', 'cancelled'];
       allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
 
       // plan chat: anyone signed in can read and post as themselves; the author, the host or the admin can delete
       match /msgs/{m} {
         allow read: if request.auth != null;
-        allow create: if request.auth != null
+        allow create: if request.auth != null && active()
           && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'at'])
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.name is string && request.resource.data.name.size() <= 60
