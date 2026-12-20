@@ -93,7 +93,7 @@ service cloud.firestore {
     function okPlan(d) {
       return d.keys().hasOnly(['sport', 'cfg', 'title', 'venue', 'area', 'date', 'time', 'tz', 'dur', 'cap', 'plays', 'kind', 'cost', 'pay',
                                'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules', 'skill', 'booked', 'mode',
-                               'status', 'note', 'cover', 'uid', 'name', 'city', 'going', 'req', 'createdAt', 'updatedAt'])
+                               'status', 'note', 'cover', 'lat', 'lng', 'mc', 'last', 'uid', 'name', 'city', 'going', 'req', 'createdAt', 'updatedAt'])
         && d.sport in ['cricket', 'snooker', 'tt', 'pickleball', 'badminton', 'running', 'basketball', 'games', 'dining', 'movie', 'hangout', 'other']
         && d.cfg is map && d.cfg.size() <= 8
         && d.title is string && d.title.size() >= 3 && d.title.size() <= 70
@@ -118,6 +118,10 @@ service cloud.firestore {
         && (!('rules' in d) || (d.rules is string && d.rules.size() <= 300))
         && (!('note' in d) || (d.note is string && d.note.size() <= 300))
         && (!('cover' in d) || (d.cover is string && d.cover.size() <= 300 && d.cover.matches('https://res[.]cloudinary[.]com/.*')))
+        && (!('lat' in d) || (d.lat is number && d.lat >= -90 && d.lat <= 90))
+        && (!('lng' in d) || (d.lng is number && d.lng >= -180 && d.lng <= 180))
+        && (!('mc' in d) || d.mc is int)
+        && (!('last' in d) || d.last is map)
         && d.skill in ['All levels', 'Beginner', 'Intermediate', 'Advanced']
         && (!('booked' in d) || d.booked in ['yes', 'no'])
         && d.mode in ['open', 'approval']
@@ -134,6 +138,7 @@ service cloud.firestore {
         && request.resource.data.going.keys().hasOnly([request.auth.uid])
         && request.resource.data.plays == (request.auth.uid in request.resource.data.going)
         && request.resource.data.req.size() == 0
+        && !('mc' in request.resource.data) && !('last' in request.resource.data)
         && request.resource.data.status == 'open'
         && request.resource.data.createdAt == request.time;
       // the host: edit details, accept or decline requests, remove people, close joining, cancel
@@ -159,7 +164,29 @@ service cloud.firestore {
               && (request.auth.uid in resource.data.get('req', {})
                   || (resource.data.get('mode', 'open') == 'approval' && resource.data.get('status', 'open') == 'open'))))
         && request.resource.data.going.size() <= resource.data.get('cap', resource.data.get('max', 50));
+      // anyone signed in: sending a chat message adds one to the count and sets the last line (written together with the message)
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mc', 'last'])
+        && request.resource.data.mc == resource.data.get('mc', 0) + 1
+        && request.resource.data.last.keys().hasOnly(['uid', 'name', 'text', 'at'])
+        && request.resource.data.last.uid == request.auth.uid
+        && request.resource.data.last.name is string && request.resource.data.last.name.size() <= 60
+        && request.resource.data.last.text is string && request.resource.data.last.text.size() <= 80
+        && request.resource.data.last.at == request.time;
       allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
+
+      // plan chat: anyone signed in can read and post as themselves; the author, the host or the admin can delete
+      match /msgs/{m} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'at'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.name is string && request.resource.data.name.size() <= 60
+          && request.resource.data.text is string && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
+          && request.resource.data.at == request.time;
+        allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin()
+          || get(/databases/$(database)/documents/plans/$(id)).data.uid == request.auth.uid);
+      }
 
       match /private/{docId} {
         allow read: if request.auth != null

@@ -168,19 +168,37 @@ function planCover(p) {
   return m ? cld(m.url, 'w_900,h_520,c_fill,f_auto,q_auto') : '';
 }
 const dateBlock = p => { const d = new Date(p.date + 'T00:00:00'); return `<span class="db"><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small><b>${d.getDate()}</b></span>`; };
+/* distance: only when the plan has a map point and you've shared your location */
+let MYPOS = null; try { MYPOS = JSON.parse(localStorage.getItem('goirl.pos')); } catch {}
+const km = p => { if (!MYPOS || p.lat == null) return ''; const r = x => x * Math.PI / 180, a = Math.sin(r(p.lat - MYPOS.lat) / 2) ** 2 + Math.cos(r(MYPOS.lat)) * Math.cos(r(p.lat)) * Math.sin(r(p.lng - MYPOS.lng) / 2) ** 2, d = 12742 * Math.asin(Math.sqrt(a));
+  return d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} m away` : `${d < 10 ? d.toFixed(1) : Math.round(d)} km away`; };
 function planCard(p, preview) {
   const S = SPORTS[p.sport], j = joinState(p), c = catOf(p.sport), names = Object.entries(p.going || {}), cov = planCover(p), [day, time] = whenTxt(p).split(' · '), fl = fmtLine({ ...p, skill: '' });
-  const left = j.cap && (j.s === 'join' || j.s === 'req' || j.s === 'full') ? (j.left > 0 ? `<em class="${j.left <= 2 ? 'hot' : ''}">${j.left} left</em>` : '<em>Full</em>') : '';
+  const host = PEOPLE[p.uid] || {}, hn = preview ? (ME && ME.name) || p.name : host.name || p.name || 'Someone';
+  const sub = [p.area || p.city, km(p), p.createdAt ? ago(tms(p.createdAt)) : preview ? 'just now' : ''].filter(Boolean).map(esc).join(' · ');
+  const left = j.cap && ['join', 'req', 'full'].includes(j.s) ? `<span class="pc-left${j.left > 0 && j.left <= 2 ? ' hot' : ''}">${j.left > 0 ? `${j.left <= 2 ? icon('flame') : ''}${j.left} spot${j.left === 1 ? '' : 's'} left` : 'Full'}</span>` : '';
+  const more = names.length - 4;
   return `<article class="pc rv${j.s === 'cancelled' || j.s === 'done' ? ' dim' : ''}${preview ? ' pv' : ''}" id="pl-${p.id || 'preview'}">
     ${preview ? '' : `<a class="gc-a" href="#/plan/${p.id}" aria-label="${esc(p.title)}: ${esc(whenTxt(p))}, ${esc(p.venue)}"></a>`}
+    <header class="pc-h">${preview ? avatar(hn, ME && ME.photo, 'md') : `<a class="pc-hav" href="#/u/${p.uid}" aria-label="${esc(hn)}'s profile">${avatar(hn, host.photo, 'md')}</a>`}<span class="pc-hn"><b>${esc(hn)}</b><small>${sub}</small></span></header>
     <div class="pc-m c-${c}${cov ? ' ph' : ''}">${cov ? `<img src="${esc(cov)}" alt="" loading="lazy">` : `<span class="pc-art" aria-hidden="true">${icon('s-' + p.sport)}</span>`}
-      <span class="pc-cat">${icon(CATS[c].icon)}${esc(S.label)}${fl ? ` · ${esc(fl)}` : ''}</span>${preview ? '' : gameSaveBtn(p.id)}
-      <span class="pc-pr${payNow(p) ? '' : ' free'}">${esc(payNow(p) ? shortCost(p) : 'Free')}</span></div>
+      <span class="pc-cat">${icon('s-' + p.sport)}${esc(S.label)}${fl ? ` · ${esc(fl)}` : ''}</span><span class="pc-pr${payNow(p) ? '' : ' free'}">${esc(payNow(p) ? shortCost(p) : 'Free')}</span></div>
     <div class="pc-b">
-      <div class="pc-t">${dateBlock(p)}<div><h3>${esc(p.title)}</h3><p>${icon('clock')}${esc(day)}${time ? ' · ' + esc(time) : ''}</p><p>${icon('pin')}<span class="tr">${esc(p.venue)}${p.area ? ', ' + esc(p.area) : ''}</span></p></div></div>
-      <div class="pc-f">${avs(names, p.uid)}<span class="pc-n"><span><b>${j.n}${j.cap ? '/' + j.cap : ''}</b> going${left ? ' · ' + left : ''}</span><small>Hosted by ${esc((p.name || 'someone').split(' ')[0])}</small></span>
+      <h3>${esc(p.title)}</h3>
+      <p class="pc-w">${icon('clock')}${esc(day)}${time ? ' · ' + esc(time) : ''}</p>
+      <p class="pc-w">${icon('pin')}<span class="tr">${esc(p.venue)}${p.area ? ', ' + esc(p.area) : ''}</span>${left}</p>
+      <div class="pc-g">${avs(names, p.uid)}<span>${!j.n ? 'Be the first to join' : more > 0 ? `+${more} other${more === 1 ? '' : 's'}` : `${j.n}${j.cap ? '/' + j.cap : ''} going`}</span>
         ${preview ? `<span class="btn sm" aria-hidden="true">${p.mode === 'approval' ? 'Request' : 'Join'}</span>` : joinBtn(p, j)}</div>
+      ${preview ? '' : `<div class="pc-f"><a class="ib cm" href="#/chat/${p.id}" aria-label="Chat about this plan${p.mc ? ', ' + p.mc + ' messages' : ''}">${icon('chat')}${p.mc ? `<span>${p.mc}</span>` : ''}</a><button class="ib" data-pshare="${p.id}" aria-label="Share">${icon('share')}</button>${gameSaveBtn(p.id)}</div>`}
     </div></article>`;
+}
+/* one-line summary card: Your plans, map pop-up */
+function planRow(p) {
+  const j = joinState(p), c = catOf(p.sport), cov = planCover(p), [day, time] = whenTxt(p).split(' · ');
+  const tag = { host: 'Hosting', in: 'Going', asked: 'Requested', cancelled: 'Cancelled', done: 'Done' }[j.s];
+  return `<a class="pm3" href="#/plan/${p.id}">${cov ? `<img class="pm3-i" src="${esc(cov)}" alt="" loading="lazy">` : `<span class="pm3-i c-${c}">${icon('s-' + p.sport)}</span>`}
+    <span class="pm3-b"><b>${esc(p.title)}</b><small>${esc(day)}${time ? ' · ' + esc(time) : ''}</small></span>
+    <span class="pm3-r">${tag ? `<em>${tag}</em>` : ''}<small>${j.n}${j.cap ? '/' + j.cap : ''} going</small></span></a>`;
 }
 /* compact card: rails, profile plans */
 function planMini(p) {
@@ -221,15 +239,16 @@ function feedList() {
   const filtered = FF.q || activeCount() || parse().q.get('s') || parse().q.get('c');
   if (!list.length) {
     const elsewhere = city && all.filter(p => matches(p, 'city')).length;
-    return !all.length ? emptyX('art', 'No plans yet', 'Be the first. Tap <b>Post</b> to start a game, a dinner or a movie night, and people nearby can join in a tap.', '<a class="btn ghost" href="#/discover">Browse Discover</a>')
-      : emptyX('search', 'Nothing matches', elsewhere ? `${elsewhere} plan${elsewhere === 1 ? '' : 's'} in other cities match.` : 'Try another category or fewer filters.',
-        `${elsewhere ? '<button class="btn" data-fcity="">Show all cities</button>' : ''}${filtered ? `<button class="btn${elsewhere ? ' ghost' : ''}" data-freset>Clear filters</button>` : ''}`);
+    return !all.length ? emptyX('art', 'Nothing nearby yet', 'Start a game, a dinner or a movie night. People nearby can join in one tap.', hostCta)
+      : emptyX('search', 'Nothing matches', elsewhere ? `${elsewhere} plan${elsewhere === 1 ? '' : 's'} in other cities match.` : 'Nobody has posted this yet. Be the first.',
+        `${hostCta}${elsewhere ? '<button class="btn ghost" data-fcity="">Show all cities</button>' : ''}${filtered ? '<button class="btn ghost" data-freset>Clear filters</button>' : ''}`);
   }
   return `${OFFLINE ? `<p class="offl">${icon('info')}You're offline. Showing plans from your last visit.</p>` : ''}
-    ${mine.length ? `<section class="sec"><h2 class="sec-h">Your plans<span>${mine.length}</span></h2><div class="rail">${mine.map(planMini).join('')}</div></section>` : ''}
-    <section class="sec"><h2 class="sec-h">${city ? `Happening in ${esc(city)}` : 'Happening near you'}<span>${rest.length}</span></h2>
-    ${rest.map(p => planCard(p)).join('') || '<p class="fine">No other plans right now. Check back soon.</p>'}</section>`;
+    <section class="sec"><h2 class="sec-h">Happening nearby${rest.length ? `<span>${rest.length} plan${rest.length === 1 ? '' : 's'} nearby</span>` : ''}</h2>
+    ${rest.map(p => planCard(p)).join('') || `<div class="fcta">${icon('sparkle')}<p>No other plans nearby right now.</p>${hostCta}</div>`}</section>
+    ${mine.length ? `<section class="sec"><h2 class="sec-h">Your plans<span>${mine.length}</span></h2><div class="rail r3">${mine.map(planRow).join('')}</div></section>` : ''}`;
 }
+const hostCta = `<button class="btn" data-newplan>${icon('plus')}Host the first plan nearby</button>`;
 /* empty states: a small illustration, one line of help, the next step */
 const emptyX = (ic, title, text, cta = '') => `<div class="fempty">${ic === 'art' ? feedArt() : `<span class="fe-ic">${icon(ic)}</span>`}<h3>${title}</h3><p>${text}</p>${cta ? `<div class="fe-a">${cta}</div>` : ''}</div>`;
 const FLBL = { date: { today: 'Today', tomorrow: 'Tomorrow', weekend: 'This weekend', week: 'Next 7 days' }, price: { free: 'Free', paid: 'Paid' }, kind: KINDS, skill: { Beginner: 'Beginner-friendly', Intermediate: 'Intermediate', Advanced: 'Advanced' } };
@@ -267,13 +286,20 @@ function watchPlans() {
       try { localStorage.setItem('goirl.plans', JSON.stringify(PLANS)); } catch {}
       const need = PLANS.filter(p => (ME.uid in (p.going || {}) || p.uid === ME.uid) && !(p.id in LINKS));
       Promise.all(need.map(p => c.planLink(p.id).then(l => { LINKS[p.id] = l; }, () => { LINKS[p.id] = ''; }))).then(() => need.length && onLive());
-      WAIT.splice(0).forEach(f => f()); onLive();
+      WAIT.splice(0).forEach(f => f()); onLive(); loadHosts();
     }, () => {
       let cached = null; try { cached = JSON.parse(localStorage.getItem('goirl.plans')); } catch {}
       if (!PLANS) { PLANS = cached ? cached.filter(p => p.date >= todayISO()) : false; OFFLINE = !!cached; }
       UNSUB = null; WAIT.splice(0).forEach(f => f()); onLive();
     });
   }).catch(() => { UNSUB = null; if (!PLANS) PLANS = false; WAIT.splice(0).forEach(f => f()); onLive(); });
+}
+/* host names and photos for the cards, fetched once per person */
+const HOSTQ = new Set();
+function loadHosts() {
+  const need = [...new Set((PLANS || []).map(p => p.uid))].filter(u => u && !PEOPLE[u] && !HOSTQ.has(u)).slice(0, 30); if (!need.length) return;
+  need.forEach(u => HOSTQ.add(u));
+  getCloud().then(c => Promise.all(need.map(u => c.person(u).then(x => { if (x) PEOPLE[u] = x; }, () => {})))).then(() => { if (parse().name === 'feed') refreshFeed(); });
 }
 const stopPlans = () => { if (typeof UNSUB === 'function') UNSUB(); UNSUB = null; PLANS = null; };
 const loadPlans = () => new Promise(res => { if (PLANS !== null && UNSUB) return res(); WAIT.push(res); watchPlans(); });
@@ -282,7 +308,9 @@ function onLive() {
   if (r.name === 'feed') refreshFeed();
   if (r.name === 'plan') refreshPlan(r.id);
   if (r.name === 'profile' || r.name === 'u') refreshMine();
-  bellDot();
+  if (r.name === 'map') drawMap();
+  if (r.name === 'chats') { const l = $('#chatL'); if (l) l.innerHTML = chatList(); }
+  bellDot(); chatDot();
   const m = $('#sheet [data-mgr]'); if (m) { const p = findPlan(m.dataset.mgr); if (p) m.innerHTML = manageHTML(p); }
 }
 V.feed.after = () => loadPlans();
@@ -303,10 +331,89 @@ function filterSheet() {
 function citySheet() {
   const mc = MEMBER && MEMBER.city, used = [...new Set((PLANS || []).filter(visible).map(p => p.area).filter(Boolean))].slice(0, 12);
   const opts = [...new Set([mc, ...used].filter(Boolean))];
-  return `<h2 class="serif">Where are you?</h2><p class="pf-sub">Plans are matched by the area the host typed. Distances aren't available yet.</p>
+  return `<h2 class="serif">Where are you?</h2><p class="pf-sub">Plans are matched by the area the host typed.</p>
+    <button class="btn ghost wide" data-locate>${icon('locate')}${MYPOS ? 'Update my location for distances' : 'Use my location to show distances'}</button>
     <div class="chips flat"><button class="chip${!feedCity() ? ' on' : ''}" data-fcity="">All cities</button>${opts.map(c => `<button class="chip${feedCity() === c ? ' on' : ''}" data-fcity="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <form class="pform" data-fcityf>${field('Another city or area', '<input name="city" maxlength="60" placeholder="e.g. Pune" data-suggest="cities" autocomplete="off"><div class="sugg" hidden></div>')}<button class="btn" type="submit">Show plans there</button></form>`;
 }
+/* ---------- Map: plans that have a map point (found from the venue when posting, or the host's own location) ---------- */
+let LMAP = null, LMK = null, LME = null;
+const loadLeaflet = () => window.L ? Promise.resolve() : new Promise((res, rej) => {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.append(l);
+  const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'; s.onload = res; s.onerror = () => { s.remove(); rej(); }; document.head.append(s); });
+const mapPlans = () => (PLANS || []).filter(visible).filter(p => p.lat != null && !isDone(p) && p.status !== 'cancelled' && matches(p, 'city'));
+V.map = () => `<header class="thead"><div class="th-t"><h1 class="serif">Map</h1><p class="th-s" id="mapS">Loading plans…</p></div>
+    <div class="tbtns"><button class="ib sq" data-locate aria-label="Show where I am">${icon('locate')}</button>${bellBtn()}</div></header>
+  <div class="mapw"><div id="map" role="region" aria-label="Map of plans"></div><div id="mapCard" aria-live="polite"></div></div>`;
+V.map.after = async () => {
+  await loadPlans();
+  try { await loadLeaflet(); } catch { const m = $('#map'); if (m) m.outerHTML = emptyX('info', 'The map could not load', 'Check your connection and try again.', '<button class="btn" data-retry>Try again</button>'); return; }
+  drawMap(true);
+};
+function meDot() { if (!LMAP || !MYPOS) return; if (LME) LME.remove(); LME = L.circleMarker([MYPOS.lat, MYPOS.lng], { radius: 8, color: '#0F172A', weight: 3, fillColor: '#A3E635', fillOpacity: 1 }).addTo(LMAP); }
+function drawMap(fit) {
+  const el = $('#map'); if (!el || !window.L) return;
+  if (!LMAP) {
+    LMAP = L.map(el, { zoomControl: false }).setView(MYPOS ? [MYPOS.lat, MYPOS.lng] : [22.6, 78.9], MYPOS ? 13 : 5);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>' }).addTo(LMAP);
+    LMK = L.layerGroup().addTo(LMAP); LMAP.on('click', () => { $('#mapCard').innerHTML = ''; }); meDot();
+  }
+  LMK.clearLayers(); const l = mapPlans();
+  l.forEach(p => L.marker([p.lat, p.lng], { title: p.title, alt: p.title, icon: L.divIcon({ className: 'mk c-' + catOf(p.sport), html: `<span>${icon('s-' + p.sport)}</span>`, iconSize: [40, 46], iconAnchor: [20, 46] }) })
+    .on('click', e => { L.DomEvent.stopPropagation(e); $('#mapCard').innerHTML = planRow(p); }).addTo(LMK));
+  const all = PLANS ? PLANS.filter(visible).filter(p => !isDone(p) && p.status !== 'cancelled' && matches(p, 'city')).length : 0, off = all - l.length, s = $('#mapS');
+  if (s) s.textContent = l.length ? `${l.length} plan${l.length === 1 ? '' : 's'} on the map${off ? ` · ${off} without a location` : ''}` : all ? `${all} plan${all === 1 ? '' : 's'} with no location yet` : 'No upcoming plans yet';
+  if (fit && l.length && !MYPOS) LMAP.fitBounds(l.map(p => [p.lat, p.lng]), { padding: [48, 48], maxZoom: 14 });
+}
+function locate(btn) {
+  if (!navigator.geolocation) return toast('Location is not available on this device.');
+  if (btn) btn.disabled = true;
+  navigator.geolocation.getCurrentPosition(pos => {
+    if (btn) btn.disabled = false;
+    MYPOS = { lat: +pos.coords.latitude.toFixed(4), lng: +pos.coords.longitude.toFixed(4) }; try { localStorage.setItem('goirl.pos', JSON.stringify(MYPOS)); } catch {}
+    if (LMAP) { LMAP.setView([MYPOS.lat, MYPOS.lng], 13); meDot(); }
+    if (parse().name === 'feed') { closeSheet(); refreshFeed(); } toast('Distances now show on plans with a map point.');
+  }, () => { if (btn) btn.disabled = false; toast('Location is off. Allow it for this site in your browser settings.'); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+}
+/* ---------- Chats: one thread per plan; the Chats tab lists plans you host or are going to ---------- */
+let READ = {}; try { READ = JSON.parse(localStorage.getItem('goirl.read')) || {}; } catch {}
+const lastAt = p => p.last ? (p.last.at && p.last.at.seconds ? p.last.at.seconds * 1000 : Date.now()) : 0;
+const unread = p => ME && p.last && p.last.uid !== ME.uid && lastAt(p) > (READ[p.id] || 0);
+const myChats = () => (PLANS || []).filter(p => ME && (p.uid === ME.uid || ME.uid in (p.going || {}))).sort((a, b) => lastAt(b) - lastAt(a) || (a.date + a.time).localeCompare(b.date + b.time));
+function chatDot() { const n = myChats().filter(unread).length, b = $('#chatN'); if (b) { b.textContent = n > 9 ? '9+' : n; b.hidden = !n; } }
+function markRead(id) { const p = findPlan(id); READ[id] = Math.max(Date.now(), p ? lastAt(p) : 0); try { localStorage.setItem('goirl.read', JSON.stringify(READ)); } catch {} chatDot(); }
+function chatList() {
+  if (PLANS === null) return '<div class="crow sk"></div>'.repeat(3);
+  const l = myChats();
+  if (!l.length) return emptyX('chat', 'No chats yet', 'Join or host a plan and its group chat shows up here.', `<button class="btn" data-newplan>${icon('plus')}Host a plan</button><a class="btn ghost" href="#/feed">Find a plan</a>`);
+  return `<ul class="clist">${l.map(p => { const u = unread(p);
+    return `<li><a class="crow${u ? ' un' : ''}" href="#/chat/${p.id}"><span class="pm3-i c-${catOf(p.sport)}">${icon('s-' + p.sport)}</span>
+      <span class="crow-b"><b>${esc(p.title)}</b><small>${p.last ? `${p.last.uid === ME.uid ? 'You' : esc(p.last.name.split(' ')[0])}: ${esc(p.last.text)}` : `${esc(whenTxt(p))} · say hi to the group`}</small></span>
+      <span class="crow-r">${p.last ? `<small>${esc(ago(lastAt(p)))}</small>` : ''}${u ? '<i class="udot" aria-label="Unread"></i>' : ''}</span></a></li>`; }).join('')}</ul>`;
+}
+V.chats = () => `<header class="thead"><div class="th-t"><h1 class="serif">Chats</h1><p class="th-s">A group chat for every plan you host or join</p></div><div class="tbtns">${bellBtn()}</div></header>
+  <div class="pad0 cbody" id="chatL">${chatList()}</div>`;
+V.chats.after = () => loadPlans();
+let MSGS = null, MUNSUB = null, MID = '';
+const stopMsgs = () => { if (typeof MUNSUB === 'function') MUNSUB(); MUNSUB = null; MID = ''; MSGS = null; };
+const msgTime = m => m.at && m.at.seconds ? new Date(m.at.seconds * 1000).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : 'sending…';
+function msgList() {
+  if (MSGS === null) return '<p class="fine mload">Loading messages…</p>';
+  if (MSGS === false) return emptyX('info', 'Chat could not load', 'Check your connection and try again.', '<button class="btn" data-retry>Try again</button>');
+  if (!MSGS.length) return emptyX('chat', 'Start the conversation', 'Ask a question, share details or say hi to the group.');
+  let prev = '';
+  return MSGS.map(m => { const me = ME && m.uid === ME.uid, first = m.uid !== prev; prev = m.uid;
+    return `<div class="msg${me ? ' me' : ''}${first ? ' f' : ''}">${!me && first ? `<a class="msg-n" href="#/u/${m.uid}">${esc(m.name)}</a>` : ''}<p>${esc(m.text)}</p><time>${msgTime(m)}</time></div>`; }).join('');
+}
+function drawMsgs() { const l = $('#msgL'); if (!l) return; const end = !l.dataset.s || innerHeight + scrollY >= document.documentElement.scrollHeight - 120; l.innerHTML = msgList(); if (end) { l.dataset.s = 1; scrollTo(0, document.documentElement.scrollHeight); } }
+const chatHead = (id, p) => `<button class="ib sq" data-back aria-label="Back">${icon('left')}</button><a class="chead-t" href="#/plan/${id}"><b>${p ? esc(p.title) : 'Plan chat'}</b><small>${p ? esc(whenTxt(p)) + ' · ' : ''}Anyone on goIRL can read and reply</small></a>`;
+V.chat = (q, id) => `<header class="chead" id="chead">${chatHead(id, findPlan(id))}</header><div class="msgs" id="msgL" aria-live="polite">${msgList()}</div>
+  <form class="cbar" data-chatf="${esc(id)}"><input name="t" maxlength="500" placeholder="Message the group" autocomplete="off" enterkeyhint="send" aria-label="Message"><button class="btn sq" type="submit" aria-label="Send">${icon('send')}</button></form>`;
+V.chat.after = async (q, id) => {
+  MID = id; const c = await getCloud();
+  MUNSUB = c.watchMsgs(id, l => { if (MID !== id) return; MSGS = l; drawMsgs(); markRead(id); }, () => { if (MID !== id) return; MSGS = false; drawMsgs(); });
+  if (!findPlan(id)) { await loadPlans(); if (!findPlan(id)) { try { EXTRA[id] = await c.plan(id); } catch {} } const h = $('#chead'); if (h && MID === id) h.innerHTML = chatHead(id, findPlan(id)); }
+};
 /* a plan's own page */
 function planDetail(p) {
   const S = SPORTS[p.sport], j = joinState(p), going = Object.entries(p.going || {}), req = Object.entries(p.req || {}), fl = fmtLine(p);
@@ -322,6 +429,7 @@ function planDetail(p) {
     ${p.note ? `<h2 class="h3">From the host</h2><p class="plan-n">${esc(p.note)}</p>` : ''}
     ${p.rules ? `<h2 class="h3">Rules</h2><p class="plan-n">${esc(p.rules)}</p>` : ''}
     ${(j.inIt || j.mine) && LINKS[p.id] ? `<a class="gmap plink" href="${esc(LINKS[p.id])}" target="_blank" rel="noopener">${icon('users')}Open group chat</a>` : ''}
+    <a class="gmap plink" href="#/chat/${p.id}">${icon('chat')}Plan chat${p.mc ? ` · ${p.mc} message${p.mc === 1 ? '' : 's'}` : ''}</a>
     <h2 class="h3 golive">Who's going <span class="live"><i></i>Live</span><b>${j.n}${j.cap ? ' of ' + j.cap : ''}</b></h2>
     <ul class="plist">${going.map(([u, n]) => `<li class="prow2${Date.now() - (JUSTIN[p.id + '|' + u] || 0) < 6000 ? ' new' : ''}"><span class="ava"><i class="${u === p.uid ? 'h' : ''}">${esc((n || '?')[0].toUpperCase())}</i></span><a class="pnm" href="#/u/${u}">${esc(n)}${u === p.uid ? ' · host' : ''}${ME && u === ME.uid ? ' (you)' : ''}</a>${Date.now() - (JUSTIN[p.id + '|' + u] || 0) < 6000 ? '<span class="tg free">Just joined</span>' : ''}</li>`).join('') || '<li class="fine">Nobody yet. Be the first.</li>'}</ul>
     ${j.mine && req.length ? `<p class="fine">${req.length} request${req.length === 1 ? '' : 's'} waiting. Tap Manage to reply.</p>` : ''}
@@ -434,7 +542,8 @@ function whereHTML() {
     ${inp('Venue', 'venue', `maxlength="60" placeholder="${esc(SPORTS[d.sport].venue)}" autocomplete="off" enterkeyhint="next"`, d.venue)}
     <label class="fld"><span>Area or city ${opt}</span><input data-pin="area" maxlength="60" placeholder="e.g. Bopal, Ahmedabad" data-suggest="cities" autocomplete="off" value="${esc(d.area)}"><div class="sugg" hidden></div></label>
     ${sugg.length ? `<p class="pb-lab">Venues people use</p><div class="vlist">${sugg.map(p => `<button type="button" class="vopt" data-pvenue="${esc(p.venue)}|${esc(p.area || '')}">${icon('pin')}<span><b>${esc(p.venue)}</b>${p.area ? `<small>${esc(p.area)}</small>` : ''}</span></button>`).join('')}</div>` : ''}
-    <p class="fine">Typing a venue doesn't book it. Say in More options if it's booked.</p>
+    <button type="button" class="btn ghost wide" data-pmyloc>${icon('locate')}${DRAFT.geo === 'me' ? 'Map pin set to where you are' : "I'm at the venue: use my location"}</button>
+    <p class="fine">We find the venue on the map when you publish, so people can see it on Map. Typing a venue doesn't book it.</p>
     <div class="pb-go"><button type="button" class="btn" data-pgo="board">Done</button></div>`;
 }
 /* when: quick picks fill both date and time; or set your own */
@@ -502,7 +611,7 @@ function asPlan(d) {
     sponsor: k === 'sponsored' && d.sponsor ? d.sponsor : undefined, fee: k === 'tourney' ? int(d.fee) : undefined, teams: k === 'tourney' ? d.teams : undefined,
     teamSize: k === 'tourney' && d.teams === 'teams' ? int(d.teamSize) : undefined, deadline: k === 'tourney' && d.deadline ? d.deadline : undefined,
     prize: k === 'tourney' && d.prize ? d.prize : undefined, rules: k === 'tourney' && d.rules ? d.rules : undefined,
-    city: EDIT ? EDIT.city : (MEMBER && MEMBER.city) || undefined, cover: d.cover || undefined };
+    city: EDIT ? EDIT.city : (MEMBER && MEMBER.city) || undefined, cover: d.cover || undefined, lat: d.lat ?? undefined, lng: d.lat != null ? d.lng : undefined };
   Object.keys(p).forEach(x => p[x] === undefined && delete p[x]);
   return p;
 }
@@ -533,12 +642,27 @@ let PDONE = '';
 const doneHTML = () => `<div class="pdone"><span class="pdone-i">${icon('check')}</span><h2 class="serif">${EDIT ? 'Plan updated' : 'Plan published'}</h2>
   <p class="pf-sub">${EDIT ? 'Everyone who opens the Feed sees the new details.' : 'People can now see it in the Feed and join.'}</p>
   <div class="pf-acts"><button class="btn ghost" data-pshare="${PDONE}">${icon('share')}Share</button><button class="btn" data-pview="${PDONE}">View plan</button></div></div>`;
+const geoKey = d => (d.venue + '|' + d.area).toLowerCase();
+async function geocode(d) {
+  try { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=in&q=' + encodeURIComponent(d.venue + (d.area ? ', ' + d.area : '')), { signal: ctl.signal }); clearTimeout(t);
+    const [h] = await r.json(); return h ? { lat: +(+h.lat).toFixed(5), lng: +(+h.lon).toFixed(5) } : null; } catch { return null; }
+}
+function pickMyLoc(b) {
+  if (!navigator.geolocation) return toast('Location is not available on this device.');
+  b.disabled = true;
+  navigator.geolocation.getCurrentPosition(pos => { DRAFT.lat = +pos.coords.latitude.toFixed(5); DRAFT.lng = +pos.coords.longitude.toFixed(5); DRAFT.geo = 'me'; DRAFT.geoK = geoKey(DRAFT); b.disabled = false; b.lastChild.textContent = 'Map pin set to where you are'; toast('The map pin is where you are now.'); },
+    () => { b.disabled = false; toast('Location is off. Allow it for this site in your browser settings.'); }, { enableHighAccuracy: true, timeout: 10000 });
+}
 async function publishPlan(b) {
   if (b.disabled) return; ERR = checkDraft(); if (Object.keys(ERR).length) return planStep('board');
   b.disabled = true; b.textContent = EDIT ? 'Saving…' : 'Publishing…';
   try {
     const c = await getCloud();
     if (DRAFT.coverFile) { b.textContent = 'Uploading photo…'; const r = await c.upload(DRAFT.coverFile); if (r.type !== 'image') throw new Error('cover'); DRAFT.cover = r.url; DRAFT.coverFile = null; b.textContent = EDIT ? 'Saving…' : 'Publishing…'; }
+    if (DRAFT.geoK !== geoKey(DRAFT) && !(EDIT && DRAFT.geoK === undefined && DRAFT.lat != null && EDIT.venue === DRAFT.venue && EDIT.area === DRAFT.area)) {
+      b.textContent = 'Finding the venue on the map…'; const g = await geocode(DRAFT); DRAFT.lat = g ? g.lat : null; DRAFT.lng = g ? g.lng : null; DRAFT.geo = ''; DRAFT.geoK = geoKey(DRAFT); b.textContent = EDIT ? 'Saving…' : 'Publishing…';
+    }
     const p = asPlan(DRAFT);
     if (EDIT) { await c.updatePlan(EDIT.id, p, DRAFT.link, LINKS[EDIT.id] || ''); PDONE = EDIT.id; } else PDONE = await c.addPlan(p, DRAFT.link);
     LINKS[PDONE] = DRAFT.link; PLANS = null; buzz(16); planStep('done');
@@ -869,7 +993,7 @@ const myCard = () => ({ uid: ME.uid, name: ME.name || 'You', photo: ME.photo, bi
 const cover = (btns, back) => `<div class="pcov"><span class="pcov-p" aria-hidden="true">${icon('s-games')}${icon('s-dining')}${icon('s-movie')}${icon('s-sports')}</span><div class="pcov-b">${back ? `<button class="ib sq" data-back aria-label="Back">${icon('left')}</button>` : '<span></span>'}<span class="tbtns">${btns}</span></div></div>`;
 V.profile = () => {
   if (!ME) return head('Profile', false);
-  return `${cover(`${bellBtn()}<button class="ib sq" data-settings aria-label="Settings">${icon('gear')}</button>`)}
+  return `${cover(`<button class="ib sq" data-newpost aria-label="Share a photo or video">${icon('camera')}</button>${bellBtn()}<button class="ib sq" data-settings aria-label="Settings">${icon('gear')}</button>`)}
     <div class="pad0 ptop" id="meTop">${meTop(myCard(), true)}</div>
     <div class="pad0" id="pstat">${statCard(ME.uid)}</div>
     <div class="pad0" id="ptabsW">${ptabs('me', PTAB.me)}</div>
@@ -918,19 +1042,19 @@ function refreshMine() {
 const scrollMem = {};
 let cur = '';
 function parse() { const h = location.hash.slice(1) || '/feed'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'feed', id: parts[1] ? decodeURIComponent(parts[1]) : '', q: new URLSearchParams(qs || ''), key: h }; }
-const NAV = { feed: 'feed', plan: 'feed', discover: 'discover', post: 'discover', u: 'discover', profile: 'profile' };
+const NAV = { feed: 'feed', plan: 'feed', discover: 'feed', map: 'map', chats: 'chats', chat: 'chats', post: 'profile', u: 'profile', profile: 'profile' };
 function render(keepScroll) {
   let r = parse();
   if (!V[r.name]) { history.replaceState(null, '', '#/feed'); r = parse(); } /* old travel links and typos land on the Feed */
   const view = $('#view'), v = V[r.name];
   if (cur) scrollMem[cur] = scrollY;
   const prevName = cur.split('?')[0].split('/')[1] || 'feed';
-  closeSheet();
+  closeSheet(); stopMsgs(); if (LMAP) { LMAP.remove(); LMAP = LME = null; }
   view.className = 'view v-' + r.name; view.innerHTML = v(r.q, r.id);
   document.body.dataset.view = r.name;
   document.querySelectorAll('#nav a').forEach(a => { const on = a.dataset.nav === NAV[r.name]; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   if (v.after && ME) v.after(r.q, r.id);
-  moveGlass();
+  moveGlass(); chatDot();
   const restore = keepScroll || (['feed', 'discover', 'profile'].includes(r.name) && scrollMem[r.key] != null);
   scrollTo(0, restore ? (scrollMem[r.key] ?? scrollY) : 0);
   if (!keepScroll && !reduce() && prevName !== r.name) {
@@ -971,6 +1095,9 @@ document.addEventListener('click', e => {
   if (d.pstep) { planStep(d.pstep === 'form' ? 'board' : d.pstep); return; }
   if ('ppublish' in d) { publishPlan(t); return; }
   if (d.pshare) { sharePlan(d.pshare); return; }
+  if ('locate' in d) { locate(t); return; }
+  if ('retry' in d) { render(true); return; }
+  if ('pmyloc' in d) { pickMyLoc(t); return; }
   if (d.pview) { closeSheet(); EDIT = null; location.hash = '#/plan/' + d.pview; return; }
   if (d.pjoin || d.preq) { const p = findPlan(d.pjoin || d.preq); if (p && payNow(p)) return joinSheet(p); planGo(d.pjoin || d.preq, d.pjoin ? 'join' : 'req', t); return; }
   if (d.pjoinc) { const [id, a] = d.pjoinc.split('|'); closeSheet(); planGo(id, a, t); return; }
@@ -1019,6 +1146,8 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
   if (f.dataset.onboard) { saveOnboard(f); return; }
+  if (f.dataset.chatf) { const i = f.t, t = i.value.trim(), id = f.dataset.chatf; if (!t || !ME) return; i.value = '';
+    getCloud().then(c => c.send(id, ME.uid, (ME.name || firstName()).slice(0, 60), t)).catch(err => { if (!i.value) i.value = t; toast(err && err.code === 'permission-denied' ? 'The database refused the message. Publish the latest Firestore rules.' : 'Message not sent. Check your connection and try again.'); }); return; }
   if ('editprof' in f.dataset) { saveProf(f); return; }
   if ('fcityf' in f.dataset) { const v = f.elements.city.value.trim(); if (v) { FF.city = v.slice(0, 60); closeSheet(); refreshFeed(); } return; }
 });

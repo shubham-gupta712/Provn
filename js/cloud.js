@@ -1,7 +1,7 @@
 /* Firebase (project provn-96604): sign-in, plans, posts and people; Cloudinary for photo and video uploads. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, deleteUser, reauthenticateWithPopup } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, serverTimestamp, increment, FieldPath, orderBy, limit, deleteField, onSnapshot, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, query, where, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, serverTimestamp, increment, FieldPath, orderBy, limit, deleteField, onSnapshot, arrayRemove, writeBatch, limitToLast } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 const app = initializeApp({
   apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g',
   authDomain: 'provn-96604.firebaseapp.com',
@@ -72,7 +72,7 @@ export const cloud = {
   async updatePlan(id, p, link, oldLink) {
     const { going, req, uid, createdAt, ...rest } = p; // people are changed only through accept/remove, so an edit can't overwrite a join that just happened
     await updateDoc(doc(db, 'plans', id), { ...clean(rest), [`going.${uid}`]: going[uid] ?? deleteField(), updatedAt: serverTimestamp(),
-      ...Object.fromEntries(['cover', 'area', 'dur', 'booked', 'note', 'cost', 'pay', 'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules'].filter(k => !(k in rest)).map(k => [k, deleteField()])) });
+      ...Object.fromEntries(['cover', 'lat', 'lng', 'area', 'dur', 'booked', 'note', 'cost', 'pay', 'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules'].filter(k => !(k in rest)).map(k => [k, deleteField()])) });
     if (link !== oldLink) await (link ? setDoc(doc(db, 'plans', id, 'private', 'info'), { link }) : deleteDoc(doc(db, 'plans', id, 'private', 'info')));
   },
   async plan(id) { const s = await getDoc(doc(db, 'plans', id)); return s.exists() ? { id: s.id, ...s.data() } : null; },
@@ -84,6 +84,14 @@ export const cloud = {
   async userPosts(uid) { return rows(await getDocs(query(collection(db, 'posts'), where('uid', '==', uid), limit(60)))); },
   async taggedPosts(uid) { return rows(await getDocs(query(collection(db, 'posts'), where('tagIds', 'array-contains', uid), limit(60)))); },
   async post(id) { const s = await getDoc(doc(db, 'posts', id)); return s.exists() ? { id: s.id, ...s.data() } : null; },
+  /* plan chat: open to anyone signed in, so people can ask before joining; the plan keeps a count and the last line for the Chats list */
+  watchMsgs(id, f, err) { return onSnapshot(query(collection(db, 'plans', id, 'msgs'), orderBy('at'), limitToLast(150)), s => f(rows(s)), err); },
+  send(id, uid, name, text) {
+    const b = writeBatch(db), at = serverTimestamp();
+    b.set(doc(collection(db, 'plans', id, 'msgs')), { uid, name, text, at });
+    b.update(doc(db, 'plans', id), { mc: increment(1), last: { uid, name, text: text.slice(0, 80), at } });
+    return b.commit();
+  },
   async addPost(p) { const r = doc(collection(db, 'posts')); await setDoc(r, { ...clean(p), createdAt: serverTimestamp() }); return r.id; },
   untag(id, uid) { return updateDoc(doc(db, 'posts', id), new FieldPath('tags', uid), deleteField(), 'tagIds', arrayRemove(uid)); },
   deletePost(id) { return deleteDoc(doc(db, 'posts', id)); },
