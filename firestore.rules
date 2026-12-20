@@ -3,7 +3,7 @@ rules_version = '2';
 // Everyone must be signed in. Each user reads and writes only their own private answers and saved plans.
 // People: name, photo and city are public to signed-in users so they can be found and tagged; each person writes only their own card.
 // Plans: anyone can host; others can only join, ask to join or leave, never past capacity; only the host manages; host or admin deletes.
-// Posts: anyone can post photos/videos as themselves and tag up to 10 people; a tagged person can remove their own tag;
+// Posts: anyone can post photos/videos as themselves and tag up to 10 people; anyone can like or unlike (only their own like); a tagged person can remove their own tag;
 // the author or the admin can delete. Everything else (including the old travel data) is admin-only, to delete.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -41,16 +41,17 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow delete: if request.auth != null && (me() == uid || isAdmin());
       allow create, update: if request.auth != null && me() == uid
-        && request.resource.data.keys().hasOnly(['name', 'nameLower', 'photo', 'city', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'nameLower', 'photo', 'city', 'bio', 'updatedAt'])
         && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 60
         && request.resource.data.nameLower == request.resource.data.name.lower()
         && (!('photo' in request.resource.data) || (request.resource.data.photo is string && request.resource.data.photo.size() <= 300))
-        && (!('city' in request.resource.data) || (request.resource.data.city is string && request.resource.data.city.size() <= 60));
+        && (!('city' in request.resource.data) || (request.resource.data.city is string && request.resource.data.city.size() <= 60))
+        && (!('bio' in request.resource.data) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 120));
     }
 
     // posts: photos and videos (stored on Cloudinary), caption, tagged people, optional plan they came from
     function okPost(d) {
-      return d.keys().hasOnly(['uid', 'name', 'photo', 'city', 'text', 'media', 'tags', 'tagIds', 'planId', 'planTitle', 'createdAt'])
+      return d.keys().hasOnly(['uid', 'name', 'photo', 'city', 'text', 'media', 'tags', 'tagIds', 'planId', 'planTitle', 'act', 'likes', 'createdAt'])
         && d.name is string && d.name.size() <= 60
         && (!('photo' in d) || (d.photo is string && d.photo.size() <= 300))
         && (!('city' in d) || (d.city is string && d.city.size() <= 60))
@@ -60,14 +61,21 @@ service cloud.firestore {
         && d.tags is map && d.tags.size() <= 10
         && d.tagIds is list && d.tagIds.size() == d.tags.size() && d.tags.keys().hasAll(d.tagIds)
         && (!('planId' in d) || (d.planId is string && d.planId.size() <= 40))
-        && (!('planTitle' in d) || (d.planTitle is string && d.planTitle.size() <= 70));
+        && (!('planTitle' in d) || (d.planTitle is string && d.planTitle.size() <= 70))
+        && (!('act' in d) || (d.act is string && d.act.size() <= 20));
     }
     match /posts/{id} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && okPost(request.resource.data)
         && request.resource.data.uid == me()
         && !(me() in request.resource.data.tags)
+        && !('likes' in request.resource.data)
         && request.resource.data.createdAt == request.time;
+      // anyone signed in: like or unlike (their own entry in likes, value true)
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes.diff(resource.data.get('likes', {})).affectedKeys().hasOnly([me()])
+        && (!(me() in request.resource.data.likes) || request.resource.data.likes[me()] == true);
       // a tagged person can remove their own tag, nothing else
       allow update: if request.auth != null && me() in resource.data.tags
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tags', 'tagIds'])
@@ -86,7 +94,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['sport', 'cfg', 'title', 'venue', 'area', 'date', 'time', 'tz', 'dur', 'cap', 'plays', 'kind', 'cost', 'pay',
                                'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules', 'skill', 'booked', 'mode',
                                'status', 'note', 'uid', 'name', 'city', 'going', 'req', 'createdAt', 'updatedAt'])
-        && d.sport in ['cricket', 'snooker', 'tt', 'pickleball', 'badminton', 'running', 'basketball', 'dining', 'movie', 'hangout', 'other']
+        && d.sport in ['cricket', 'snooker', 'tt', 'pickleball', 'badminton', 'running', 'basketball', 'games', 'dining', 'movie', 'hangout', 'other']
         && d.cfg is map && d.cfg.size() <= 8
         && d.title is string && d.title.size() >= 3 && d.title.size() <= 70
         && d.venue is string && d.venue.size() >= 2 && d.venue.size() <= 60
