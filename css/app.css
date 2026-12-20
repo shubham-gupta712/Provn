@@ -1261,3 +1261,19 @@ span.pm3-i.c-dining,span.pm3-i.c-more{background:rgba(240,168,120,.14);color:var
 .nv-post span{border-radius:14px;box-shadow:0 2px 6px rgba(2,6,23,.35);transition:transform 120ms var(--ease),filter 120ms}
 .nv-post:active span{transform:scale(.92);filter:brightness(.92)}
 @media (prefers-reduced-motion:reduce){.pc-g .btn,.nv-post span{transition:none}}
+/* ===== v12: bottom bar — lighter navy surface, muted inactive tabs, one icon size, quiet transitions ===== */
+#nav{background:#152238;border-top:1px solid rgba(148,163,184,.1);backdrop-filter:none;-webkit-backdrop-filter:none}
+#nav a,.nv-post{color:#7C8CA3;transition:color 200ms var(--ease)}
+#nav a .i,#nav a.on .i,.nv-post .i{width:22px;height:22px;stroke-width:1.8;transition:transform 200ms var(--ease)}
+#nav a.on{color:var(--lime)}
+#nav a.on .i{transform:translateY(-1px)}
+#nav a:before,#nav a:not(.on):before{content:"";position:absolute;top:0;left:50%;width:32px;height:3px;margin-left:-16px;border-radius:0 0 3px 3px;background:var(--lime);box-shadow:none;
+  opacity:0;transform:scaleX(.2);transition:opacity 200ms var(--ease),transform 240ms var(--ease)}
+#nav a.on:before{opacity:1;transform:none;box-shadow:none}
+.nv-post{color:#7C8CA3}
+.nv-post span{width:40px;height:28px;border-radius:12px;box-shadow:none}
+.nv-post .i{width:20px;height:20px;stroke-width:2.2}
+#chatN{box-shadow:0 0 0 2px #152238}
+@media (prefers-reduced-motion:reduce){#nav a,#nav a:before,#nav a .i{transition:none}}
+#nav a:before,#nav a.on:before{display:block!important;width:32px!important;margin-left:-16px!important}
+#nav a:before{top:-1px!important}
