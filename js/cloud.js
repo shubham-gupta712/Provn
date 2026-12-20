@@ -31,10 +31,10 @@ export const cloud = {
   saveUser(uid, { games = [] }) { return setDoc(doc(db, 'users', uid, 'data', 'app'), { games: games.slice(0, 200), updatedAt: serverTimestamp() }); },
   /* private profile answers: members/{uid} (only the user and the admin can read) */
   async member(uid) { const s = await getDoc(doc(db, 'members', uid)); return s.exists() ? s.data() : null; },
-  saveMember(uid, d, isNew) { return setDoc(doc(db, 'members', uid), clean({ ...d, ...(isNew ? { createdAt: serverTimestamp(), opens: 1 } : {}), lastSeen: serverTimestamp() }), { merge: true }); },
+  saveMember(uid, d, isNew) { return setDoc(doc(db, 'members', uid), { ...clean(d), ...(isNew ? { createdAt: serverTimestamp(), opens: 1 } : {}), lastSeen: serverTimestamp() }, { merge: true }); },
   touch(uid, d) { return setDoc(doc(db, 'members', uid), { ...clean(d), lastSeen: serverTimestamp(), opens: increment(1) }, { merge: true }); },
   /* public card other people see and can tag: people/{uid} */
-  savePerson(uid, { name, photo, city, bio }) { const n = String(name || 'Someone').slice(0, 60); return setDoc(doc(db, 'people', uid), clean({ name: n, nameLower: n.toLowerCase(), photo: photo ? String(photo).slice(0, 300) : undefined, city: city ? String(city).slice(0, 60) : undefined, bio: bio != null ? String(bio).slice(0, 120) : undefined, updatedAt: serverTimestamp() }), { merge: bio === undefined }); },
+  savePerson(uid, { name, photo, city, bio }) { const n = String(name || 'Someone').slice(0, 60); return setDoc(doc(db, 'people', uid), { ...clean({ name: n, nameLower: n.toLowerCase(), photo: photo ? String(photo).slice(0, 300) : undefined, city: city ? String(city).slice(0, 60) : undefined, bio: bio != null ? String(bio).slice(0, 120) : undefined }), updatedAt: serverTimestamp() }, { merge: bio === undefined }); },
   async peopleIn(city) { return rows(await getDocs(query(collection(db, 'people'), where('city', '==', city), limit(16)))).map(p => ({ uid: p.id, ...p })); },
   async person(uid) { const s = await getDoc(doc(db, 'people', uid)); return s.exists() ? { uid: s.id, ...s.data() } : null; },
   async findPeople(q) { const t = q.toLowerCase().trim(); if (!t) return []; return rows(await getDocs(query(collection(db, 'people'), where('nameLower', '>=', t), where('nameLower', '<=', t + '\uf8ff'), orderBy('nameLower'), limit(8)))).map(p => ({ uid: p.id, ...p })); },
@@ -57,7 +57,7 @@ export const cloud = {
   watchPlans(today, f, err) { return onSnapshot(query(collection(db, 'plans'), where('date', '>=', today), orderBy('date'), limit(80)), s => f(rows(s)), err); },
   async addPlan(p, link) {
     const r = doc(collection(db, 'plans'));
-    await setDoc(r, clean({ ...p, createdAt: serverTimestamp() }));
+    await setDoc(r, { ...clean(p), createdAt: serverTimestamp() }); // clean() first: JSON would turn the server-time marker into a plain map
     if (link) await setDoc(doc(db, 'plans', r.id, 'private', 'info'), { link });
     return r.id;
   },
@@ -84,7 +84,7 @@ export const cloud = {
   async userPosts(uid) { return rows(await getDocs(query(collection(db, 'posts'), where('uid', '==', uid), limit(60)))); },
   async taggedPosts(uid) { return rows(await getDocs(query(collection(db, 'posts'), where('tagIds', 'array-contains', uid), limit(60)))); },
   async post(id) { const s = await getDoc(doc(db, 'posts', id)); return s.exists() ? { id: s.id, ...s.data() } : null; },
-  async addPost(p) { const r = doc(collection(db, 'posts')); await setDoc(r, clean({ ...p, createdAt: serverTimestamp() })); return r.id; },
+  async addPost(p) { const r = doc(collection(db, 'posts')); await setDoc(r, { ...clean(p), createdAt: serverTimestamp() }); return r.id; },
   untag(id, uid) { return updateDoc(doc(db, 'posts', id), new FieldPath('tags', uid), deleteField(), 'tagIds', arrayRemove(uid)); },
   deletePost(id) { return deleteDoc(doc(db, 'posts', id)); },
   like(id, uid, on) { return updateDoc(doc(db, 'posts', id), new FieldPath('likes', uid), on ? true : deleteField()); },
