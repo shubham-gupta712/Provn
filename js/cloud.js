@@ -35,6 +35,7 @@ export const cloud = {
   touch(uid, d) { return setDoc(doc(db, 'members', uid), { ...clean(d), lastSeen: serverTimestamp(), opens: increment(1) }, { merge: true }); },
   /* public card other people see and can tag: people/{uid} */
   savePerson(uid, { name, photo, city, bio }) { const n = String(name || 'Someone').slice(0, 60); return setDoc(doc(db, 'people', uid), clean({ name: n, nameLower: n.toLowerCase(), photo: photo ? String(photo).slice(0, 300) : undefined, city: city ? String(city).slice(0, 60) : undefined, bio: bio != null ? String(bio).slice(0, 120) : undefined, updatedAt: serverTimestamp() }), { merge: bio === undefined }); },
+  async peopleIn(city) { return rows(await getDocs(query(collection(db, 'people'), where('city', '==', city), limit(16)))).map(p => ({ uid: p.id, ...p })); },
   async person(uid) { const s = await getDoc(doc(db, 'people', uid)); return s.exists() ? { uid: s.id, ...s.data() } : null; },
   async findPeople(q) { const t = q.toLowerCase().trim(); if (!t) return []; return rows(await getDocs(query(collection(db, 'people'), where('nameLower', '>=', t), where('nameLower', '<=', t + '\uf8ff'), orderBy('nameLower'), limit(8)))).map(p => ({ uid: p.id, ...p })); },
 
@@ -71,7 +72,7 @@ export const cloud = {
   async updatePlan(id, p, link, oldLink) {
     const { going, req, uid, createdAt, ...rest } = p; // people are changed only through accept/remove, so an edit can't overwrite a join that just happened
     await updateDoc(doc(db, 'plans', id), { ...clean(rest), [`going.${uid}`]: going[uid] ?? deleteField(), updatedAt: serverTimestamp(),
-      ...Object.fromEntries(['area', 'dur', 'booked', 'note', 'cost', 'pay', 'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules'].filter(k => !(k in rest)).map(k => [k, deleteField()])) });
+      ...Object.fromEntries(['cover', 'area', 'dur', 'booked', 'note', 'cost', 'pay', 'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules'].filter(k => !(k in rest)).map(k => [k, deleteField()])) });
     if (link !== oldLink) await (link ? setDoc(doc(db, 'plans', id, 'private', 'info'), { link }) : deleteDoc(doc(db, 'plans', id, 'private', 'info')));
   },
   async plan(id) { const s = await getDoc(doc(db, 'plans', id)); return s.exists() ? { id: s.id, ...s.data() } : null; },

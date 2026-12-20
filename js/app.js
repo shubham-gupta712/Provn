@@ -57,6 +57,16 @@ const empty = (ic, title, text, cta) => `<div class="empty">${icon(ic)}<h3>${tit
 const field = (label, input, hint = '') => `<label class="fld"><span>${label}</span>${input}${hint ? `<small>${hint}</small>` : ''}</label>`;
 const avatar = (name, photo, cls = '') => photo ? `<img class="av ${cls}" src="${esc(photo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : `<span class="av ${cls}">${esc((name || '?')[0].toUpperCase())}</span>`;
 const V = {};
+/* initials stack for people going (plans only store first names) */
+const avs = (names, host, max = 4) => { const l = [...names].sort(([a]) => a === host ? -1 : 0), more = l.length - max;
+  return `<span class="avs">${l.slice(0, max).map(([u, n]) => `<i class="${u === host ? 'h' : ''}" title="${esc(n)}">${esc((n || '?')[0].toUpperCase())}</i>`).join('')}${more > 0 ? `<i class="more">+${more}</i>` : ''}${l.length ? '' : '<i class="e"></i>'}</span>`; };
+/* cards fade up as they scroll into view (once); instant when the phone asks for less motion */
+const RIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); RIO.unobserve(e.target); } }), { rootMargin: '0px 0px -24px 0px' }) : null;
+function reveal() { document.querySelectorAll('.rv:not(.seen)').forEach(el => { el.classList.add('seen'); if (!RIO || reduce()) el.classList.add('in'); else RIO.observe(el); }); }
+new MutationObserver(() => reveal()).observe(document.getElementById('view'), { childList: true, subtree: true });
+/* segmented control with a sliding indicator */
+const seg2 = (id, items, cur, attr, pre = '') => `<div class="seg2" id="${id}" role="tablist" style="--n:${items.length};--i:${Math.max(0, items.findIndex(x => x[0] === cur))}">${items.map(([v, l, ic, n]) => `<button type="button" role="tab" aria-selected="${v === cur}" class="${v === cur ? 'on' : ''}" ${attr}="${pre}${v}">${ic ? icon(ic) : ''}<span>${l}</span>${n != null ? `<small>${n}</small>` : ''}</button>`).join('')}<i class="ind" aria-hidden="true"></i></div>`;
+function segSet(btn) { const box = btn.closest('.seg2'), bs = [...box.querySelectorAll('button')], i = bs.indexOf(btn); box.style.setProperty('--i', i); bs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); }); }
 
 /* ---------- plans: plans, dining, movies, hangouts — posted by one person, joined by others ---------- */
 /* One form for every activity: each only lists its own extra questions here (data, not separate forms).
@@ -150,23 +160,34 @@ function joinBtn(p, j, big) {
     cancelled: '<span class="gc-st bad">Cancelled</span>', done: '<span class="gc-st">Completed</span>' }[j.s];
 }
 const gameSaveBtn = id => { const on = store.isGame(id); return `<button class="gsave${on ? ' on' : ''}" data-gsave="${id}" aria-pressed="${on}" aria-label="${on ? 'Remove from saved plans' : 'Save this plan'}">${icon('bookmark', on ? 'fill' : '')}</button>`; };
+/* cover: the host's own photo, else a photo someone posted from this plan, else an illustration (never made-up photos) */
+function planCover(p) {
+  if (p._img) return p._img;
+  if (p.cover) return cld(p.cover, 'w_900,h_520,c_fill,f_auto,q_auto');
+  const post = (POSTS || []).find(x => x.planId === p.id && (x.media || []).some(m => m.type === 'image')), m = post && post.media.find(x => x.type === 'image');
+  return m ? cld(m.url, 'w_900,h_520,c_fill,f_auto,q_auto') : '';
+}
+const dateBlock = p => { const d = new Date(p.date + 'T00:00:00'); return `<span class="db"><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small><b>${d.getDate()}</b></span>`; };
 function planCard(p, preview) {
-  const S = SPORTS[p.sport], j = joinState(p), c = catOf(p.sport), names = Object.entries(p.going || {}), [day, time] = whenTxt(p).split(' · ');
-  const spots = j.s === 'join' || j.s === 'req' ? `<span class="spot${j.cap && j.left <= 2 ? ' hot' : ''}">${j.cap ? `${j.left} spot${j.left === 1 ? '' : 's'} left` : 'Open'}</span>` : j.s === 'full' ? '<span class="spot">Full</span>' : '';
-  const fl = fmtLine({ ...p, skill: '' });
-  return `<article class="gc2${j.s === 'cancelled' || j.s === 'done' ? ' dim' : ''}${preview ? ' pv' : ''}" id="pl-${p.id || 'preview'}">
+  const S = SPORTS[p.sport], j = joinState(p), c = catOf(p.sport), names = Object.entries(p.going || {}), cov = planCover(p), [day, time] = whenTxt(p).split(' · '), fl = fmtLine({ ...p, skill: '' });
+  const left = j.cap && (j.s === 'join' || j.s === 'req' || j.s === 'full') ? (j.left > 0 ? `<em class="${j.left <= 2 ? 'hot' : ''}">${j.left} left</em>` : '<em>Full</em>') : '';
+  return `<article class="pc rv${j.s === 'cancelled' || j.s === 'done' ? ' dim' : ''}${preview ? ' pv' : ''}" id="pl-${p.id || 'preview'}">
     ${preview ? '' : `<a class="gc-a" href="#/plan/${p.id}" aria-label="${esc(p.title)}: ${esc(whenTxt(p))}, ${esc(p.venue)}"></a>`}
-    <div class="gc2-th c-${c}" aria-hidden="true">${icon('s-' + p.sport)}<small>${esc(fl || S.label)}</small></div>
-    <div class="gc2-b">
-      <div class="gc2-tg"><span class="gc2-cat c-${c}">${icon(CATS[c].icon)}${c === 'sports' || c === 'more' ? S.label : CATS[c].label}</span>${spots}${payNow(p) ? `<span class="tg">${esc(shortCost(p))}</span>` : ''}</div>
-      <h3>${esc(p.title)}</h3>
-      <p class="gc2-l">${icon('cal')}<span>${esc(day)}</span>${time ? `<i></i>${icon('clock')}<span>${esc(time)}</span>` : ''}</p>
-      <p class="gc2-l">${icon('pin')}<span class="tr">${esc(p.venue)}${p.area ? ', ' + esc(p.area) : ''}</span></p>
-    </div>
-    <div class="gc2-r">${preview ? '' : gameSaveBtn(p.id)}</div>
-    <div class="gc2-f"><p class="gc2-l who">${avatar(p.name, '', 'xs')}<span class="tr">${esc((p.name || 'Host').split(' ')[0])}</span><i></i>${icon('users')}<span>${j.n}${j.cap ? '/' + j.cap : ''} going</span></p>
-      ${preview ? `<span class="btn sm" aria-hidden="true">${p.mode === 'approval' ? 'Request' : 'Join'}</span>` : joinBtn(p, j)}</div>
-  </article>`;
+    <div class="pc-m c-${c}${cov ? ' ph' : ''}">${cov ? `<img src="${esc(cov)}" alt="" loading="lazy">` : `<span class="pc-art" aria-hidden="true">${icon('s-' + p.sport)}</span>`}
+      <span class="pc-cat">${icon(CATS[c].icon)}${esc(S.label)}${fl ? ` · ${esc(fl)}` : ''}</span>${preview ? '' : gameSaveBtn(p.id)}
+      <span class="pc-pr${payNow(p) ? '' : ' free'}">${esc(payNow(p) ? shortCost(p) : 'Free')}</span></div>
+    <div class="pc-b">
+      <div class="pc-t">${dateBlock(p)}<div><h3>${esc(p.title)}</h3><p>${icon('clock')}${esc(day)}${time ? ' · ' + esc(time) : ''}</p><p>${icon('pin')}<span class="tr">${esc(p.venue)}${p.area ? ', ' + esc(p.area) : ''}</span></p></div></div>
+      <div class="pc-f">${avs(names, p.uid)}<span class="pc-n"><span><b>${j.n}${j.cap ? '/' + j.cap : ''}</b> going${left ? ' · ' + left : ''}</span><small>Hosted by ${esc((p.name || 'someone').split(' ')[0])}</small></span>
+        ${preview ? `<span class="btn sm" aria-hidden="true">${p.mode === 'approval' ? 'Request' : 'Join'}</span>` : joinBtn(p, j)}</div>
+    </div></article>`;
+}
+/* compact card: rails, profile plans */
+function planMini(p) {
+  const j = joinState(p), c = catOf(p.sport), cov = planCover(p), [day, time] = whenTxt(p).split(' · ');
+  return `<a class="pm2 rv${j.s === 'cancelled' ? ' dim' : ''}" href="#/plan/${p.id}">${cov ? `<img class="pm2-i" src="${esc(cov)}" alt="" loading="lazy">` : `<span class="pm2-i c-${c}">${icon('s-' + p.sport)}</span>`}
+    <span class="pm2-b"><small class="pm2-k">${esc(SPORTS[p.sport].label)}${j.s === 'host' ? ' · Hosting' : j.s === 'in' ? ' · Going' : j.s === 'asked' ? ' · Requested' : j.s === 'cancelled' ? ' · Cancelled' : ''}</small><b>${esc(p.title)}</b>
+      <small>${esc(day)}${time ? ' · ' + esc(time) : ''}</small><span class="pm2-f">${avs(Object.entries(p.going || {}), p.uid, 3)}<em>${j.n}${j.cap ? '/' + j.cap : ''} going</em></span></span></a>`;
 }
 /* filtering */
 const weekend = () => { const t = new Date(todayISO() + 'T00:00:00'), d = t.getDay(), sat = d === 0 ? -1 : 6 - d; return [addDays(todayISO(), Math.max(sat, 0)), addDays(todayISO(), sat + 1)]; };
@@ -192,43 +213,47 @@ const activeCount = () => ['date', 'price', 'kind', 'skill'].filter(k => FF[k]).
 const visible = p => SPORTS[p.sport] && (p.status !== 'cancelled' || (ME && (p.uid === ME.uid || ME.uid in (p.going || {}))));
 const feedArt = () => `<div class="fart" aria-hidden="true">${['s-badminton', 's-cricket', 's-running', 's-basketball', 's-tt'].map((k, i) => `<span class="b${i}">${icon(k)}</span>`).join('')}</div>`;
 function feedList() {
-  if (PLANS === null) return `<div class="gskl">${'<div class="gc sk"><i></i><i></i><i></i></div>'.repeat(3)}</div>`;
-  if (PLANS === false) return empty('info', 'Plans could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>');
+  if (PLANS === null) return '<div class="pc sk"><i></i><i></i><i></i></div>'.repeat(2);
+  if (PLANS === false) return emptyX('info', 'Plans could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>');
   const all = PLANS.filter(visible), list = all.filter(p => matches(p));
   const mine = list.filter(p => ME && (p.uid === ME.uid || ME.uid in (p.going || {}) || (p.req && ME.uid in p.req)));
   const rest = list.filter(p => !mine.includes(p) && !isDone(p) && p.status !== 'cancelled'), city = feedCity();
   const filtered = FF.q || activeCount() || parse().q.get('s') || parse().q.get('c');
   if (!list.length) {
     const elsewhere = city && all.filter(p => matches(p, 'city')).length;
-    return !all.length ? `<div class="fempty">${feedArt()}<h3>No plans yet</h3><p>Tap <b>Post a plan</b> to start one. People nearby can join in a tap.</p></div>`
-      : empty('search', 'No plans match', elsewhere ? `${elsewhere} plan${elsewhere === 1 ? '' : 's'} outside ${esc(city)} match${elsewhere === 1 ? 'es' : ''}.` : 'Try fewer filters or another activity.',
+    return !all.length ? emptyX('art', 'No plans yet', 'Be the first. Tap <b>Post</b> to start a game, a dinner or a movie night, and people nearby can join in a tap.', '<a class="btn ghost" href="#/discover">Browse Discover</a>')
+      : emptyX('search', 'Nothing matches', elsewhere ? `${elsewhere} plan${elsewhere === 1 ? '' : 's'} in other cities match.` : 'Try another category or fewer filters.',
         `${elsewhere ? '<button class="btn" data-fcity="">Show all cities</button>' : ''}${filtered ? `<button class="btn${elsewhere ? ' ghost' : ''}" data-freset>Clear filters</button>` : ''}`);
   }
   return `${OFFLINE ? `<p class="offl">${icon('info')}You're offline. Showing plans from your last visit.</p>` : ''}
-    ${mine.length ? `<h2 class="fsec">Your plans</h2>${mine.map(p => planCard(p)).join('')}` : ''}
-    ${rest.length || !mine.length ? `<h2 class="fsec">${city ? `Plans in ${esc(city)}` : 'Plans near you'}<span>${rest.length}</span></h2>${rest.map(p => planCard(p)).join('')
-      || '<p class="fine">No other plans right now.</p>'}` : ''}`;
+    ${mine.length ? `<section class="sec"><h2 class="sec-h">Your plans<span>${mine.length}</span></h2><div class="rail">${mine.map(planMini).join('')}</div></section>` : ''}
+    <section class="sec"><h2 class="sec-h">${city ? `Happening in ${esc(city)}` : 'Happening near you'}<span>${rest.length}</span></h2>
+    ${rest.map(p => planCard(p)).join('') || '<p class="fine">No other plans right now. Check back soon.</p>'}</section>`;
 }
-const quick = () => [['weekend', 'This weekend', FF.date === 'weekend', 'cal'], ['today', 'Today', FF.date === 'today', 'sun'], ['spots', 'Spots left', FF.spots, 'users'], ['saved', 'Saved', FF.saved, 'bookmark']]
-  .map(([k, l, on, ic]) => `<button class="fchip${on ? ' on' : ''}" data-fq="${k}" aria-pressed="${!!on}">${icon(ic)}${l}</button>`).join('')
-  + `<button class="fchip${feedCity() ? ' on' : ''}" data-fcitysheet>${icon('pin')}<span>${esc(feedCity() || 'Any city')}</span></button>`;
+/* empty states: a small illustration, one line of help, the next step */
+const emptyX = (ic, title, text, cta = '') => `<div class="fempty">${ic === 'art' ? feedArt() : `<span class="fe-ic">${icon(ic)}</span>`}<h3>${title}</h3><p>${text}</p>${cta ? `<div class="fe-a">${cta}</div>` : ''}</div>`;
+const FLBL = { date: { today: 'Today', tomorrow: 'Tomorrow', weekend: 'This weekend', week: 'Next 7 days' }, price: { free: 'Free', paid: 'Paid' }, kind: KINDS, skill: { Beginner: 'Beginner-friendly', Intermediate: 'Intermediate', Advanced: 'Advanced' } };
+const activeLine = () => { const on = [...['date', 'price', 'kind', 'skill'].filter(k => FF[k]).map(k => [k, FLBL[k][FF[k]] || FF[k]]), ...(FF.spots ? [['spots', 'Spots left']] : []), ...(FF.saved ? [['saved', 'Saved']] : []), ...(FF.q ? [['q', `“${FF.q}”`]] : [])];
+  return on.length ? `<div class="fact">${on.map(([k, l]) => `<button class="achip" data-ffx="${k}" aria-label="Remove filter ${esc(l)}">${esc(l)}${icon('x')}</button>`).join('')}<button class="lnk" data-freset>Clear all</button></div>` : ''; };
 function refreshFeed() {
   const l = $('#feedL'); if (!l) return; l.innerHTML = feedList();
-  const qk = $('#fquick'); if (qk) qk.innerHTML = quick();
+  const a = $('#factive'); if (a) a.innerHTML = activeLine();
   const b = $('#fbadge'), n = activeCount(); if (b) { b.textContent = n; b.hidden = !n; }
+  const c = $('#cityL'); if (c) c.textContent = feedCity() || 'All cities';
   bellDot();
 }
 const catTiles = (base, c) => `<nav class="ctiles" aria-label="Categories">${[['', 'All', 'grid'], ...Object.entries(CATS).map(([k, x]) => [k, x.label, x.icon])].map(([k, l, ic]) =>
-  `<a class="ctile${(c || '') === k ? ' on' : ''}" href="#/${base}${k ? '?c=' + k : ''}" ${(c || '') === k ? 'aria-current="true"' : ''}>${icon(ic)}<span>${l}</span></a>`).join('')}</nav>`;
+  `<a class="ctile${(c || '') === k ? ' on' : ''}" href="#/${base}${k ? '?c=' + k : ''}" ${(c || '') === k ? 'aria-current="true"' : ''}><span class="ct-i">${icon(ic)}</span><span>${l}</span></a>`).join('')}</nav>`;
 const subChips = (c, s) => CATS[c] && CATS[c].acts.length > 1 ? `<div class="chips subc">${[['', 'All ' + CATS[c].label.toLowerCase()], ...CATS[c].acts.map(k => [k, SPORTS[k].label])].map(([k, l]) => `<a class="chip sm${(s || '') === k ? ' on' : ''}" href="#/feed?c=${c}${k ? '&s=' + k : ''}">${k ? icon('s-' + k) : ''}${l}</a>`).join('')}</div>` : '';
-const bellBtn = () => `<button class="ib tb${hasNews() ? ' dot' : ''}" data-bell aria-label="Activity">${icon('bell')}</button>`;
-V.feed = q => { const c = q.get('c'), s = q.get('s');
-  return `<header class="thead"><div><h1 class="serif">Feed</h1><p>Find and join plans near you</p></div><div class="tbtns">${bellBtn()}<button class="ib tb" data-fsearch aria-label="Search plans" aria-expanded="${FSEARCH}">${icon('search')}</button></div></header>
-    <div class="fsearch" ${FSEARCH || FF.q ? '' : 'hidden'}><input type="search" id="fq" value="${esc(FF.q)}" placeholder="Activity, venue, area or title" aria-label="Search plans" enterkeyhint="search"></div>
+const bellBtn = () => `<button class="ib sq${hasNews() ? ' dot' : ''}" data-bell aria-label="Activity">${icon('bell')}</button>`;
+V.feed = q => { const c = q.get('c'), s = q.get('s'), open = FSEARCH || FF.q;
+  return `<header class="thead${open ? ' srch' : ''}" id="fhead"><div class="th-t"><h1 class="serif">Feed</h1><button class="cityb" data-fcitysheet>${icon('pin')}<span id="cityL">${esc(feedCity() || 'All cities')}</span>${icon('down')}</button></div>
+      <div class="tbtns"><button class="ib sq" data-fsearch aria-label="Search plans">${icon('search')}</button><button class="ib sq fbtn" data-ffilter aria-label="Filters">${icon('filter')}<b id="fbadge" ${activeCount() ? '' : 'hidden'}>${activeCount()}</b></button>${bellBtn()}</div>
+      <label class="hsearch">${icon('search')}<input type="search" id="fq" value="${esc(FF.q)}" placeholder="Search plans, venues, areas" aria-label="Search plans" enterkeyhint="search"><button type="button" class="ib sm" data-fsearchx aria-label="Close search">${icon('x')}</button></label></header>
     ${catTiles('feed', c)}${subChips(c, s)}
-    <div class="fbar"><button class="fbar-b" data-ffilter>${icon('filter')}<span>Filters</span><b id="fbadge" ${activeCount() ? '' : 'hidden'}>${activeCount()}</b></button><div class="fbar-c" id="fquick">${quick()}</div></div>
+    <div id="factive">${activeLine()}</div>
     <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>
-    <button class="fab" data-newplan>${icon('plus')}<span>Post a plan</span></button>`; };
+    <button class="fab" data-newplan aria-label="Post a plan">${icon('plus')}<span>Post</span></button>`; };
 /* live plans: one listener for the whole app, so counts and "who's going" change on every screen as people join */
 let UNSUB = null, WAIT = [], JUSTIN = {};
 function watchPlans() {
@@ -262,7 +287,7 @@ function onLive() {
 }
 V.feed.after = () => loadPlans();
 let FQT; document.addEventListener('input', e => { if (e.target.id !== 'fq') return; clearTimeout(FQT); FQT = setTimeout(() => { FF.q = e.target.value; refreshFeed(); }, 150); });
-document.addEventListener('change', e => { if (!e.target.matches('[data-ffspots]')) return; FF.spots = e.target.checked; refreshFeed(); const b = $('#sheet [data-close].btn:not(.ghost)'); if (b) { const n = PLANS.filter(visible).filter(p => matches(p) && !isDone(p)).length; b.textContent = `Show ${n} plan${n === 1 ? '' : 's'}`; } });
+document.addEventListener('change', e => { if (!e.target.matches('[data-ffspots],[data-ffsaved]')) return; FF[e.target.matches('[data-ffspots]') ? 'spots' : 'saved'] = e.target.checked; refreshFeed(); const b = $('#sheet [data-close].btn:not(.ghost)'); if (b) { const n = PLANS.filter(visible).filter(p => matches(p) && !isDone(p)).length; b.textContent = `Show ${n} plan${n === 1 ? '' : 's'}`; } });
 function filterSheet() {
   const g = (k, opts) => `<div class="chips flat">${opts.map(([v, l]) => `<button type="button" class="chip${FF[k] === v ? ' on' : ''}" data-ff="${k}|${v}" aria-pressed="${FF[k] === v}">${l}</button>`).join('')}</div>`;
   const count = PLANS ? PLANS.filter(visible).filter(p => matches(p) && !isDone(p)).length : 0;
@@ -272,6 +297,7 @@ function filterSheet() {
     <div class="fgrp"><h3>Plan type</h3>${g('kind', [['', 'Any'], ...Object.entries(KINDS)])}</div>
     <div class="fgrp"><h3>Skill level</h3>${g('skill', [['', 'Any'], ['Beginner', 'Beginner-friendly'], ['Intermediate', 'Intermediate'], ['Advanced', 'Advanced']])}<small>Plans open to all levels always show.</small></div>
     <label class="tick"><input type="checkbox" data-ffspots ${FF.spots ? 'checked' : ''}><span>Only plans I can still join</span></label>
+    <label class="tick"><input type="checkbox" data-ffsaved ${FF.saved ? 'checked' : ''}><span>Only plans I saved</span></label>
     <div class="pf-acts"><button class="btn ghost" data-freset>Reset</button><button class="btn" data-close>Show ${count} plan${count === 1 ? '' : 's'}</button></div>`;
 }
 function citySheet() {
@@ -383,6 +409,8 @@ function boardHTML() {
   return `<div class="pb">
     <div class="pb-h"><div><h2 class="serif">${EDIT ? 'Edit plan' : 'Post a plan'}</h2><p>${EDIT ? 'Change anything, then save.' : 'What are you up to?'}</p></div><button type="button" class="ib sm" data-close aria-label="Close">${icon('x')}</button></div>
     <div class="pb-sports" role="radiogroup" aria-label="Activity">${Object.entries(SPORTS).map(([k, x]) => `<button type="button" role="radio" aria-checked="${d.sport === k}" class="${d.sport === k ? 'on' : ''}" data-psport="${k}" ${EDIT ? 'disabled' : ''}>${icon('s-' + k)}<span>${x.label}</span></button>`).join('')}</div>
+    <div class="pb-cover">${d.coverUrl || d.cover ? `<span class="pb-cvi"><img src="${esc(d.coverUrl || cld(d.cover, 'w_600,h_340,c_fill,f_auto,q_auto'))}" alt="Cover photo"><button type="button" class="cm-x" data-pcoverx aria-label="Remove cover photo">${icon('x')}</button></span>`
+      : `<label class="pb-cv">${icon('image')}<span><b>Add a cover photo</b><small>Optional. Plans with a photo get noticed more.</small></span><input type="file" accept="image/*" data-pcover hidden></label>`}</div>
     <div class="pb-rows">
       <button type="button" class="prow3${ERR.venue ? ' bad' : ''}" data-pgo="where">${icon('pin')}<span class="pr-l">Where</span><span class="pr-v">${where}${ferr('venue')}</span>${icon('right')}</button>
       <button type="button" class="prow3${ERR.date || ERR.time ? ' bad' : ''}" data-pgo="when">${icon('cal')}<span class="pr-l">When</span><span class="pr-v">${when}${ferr('date') || ferr('time')}</span>${icon('right')}</button>
@@ -474,7 +502,7 @@ function asPlan(d) {
     sponsor: k === 'sponsored' && d.sponsor ? d.sponsor : undefined, fee: k === 'tourney' ? int(d.fee) : undefined, teams: k === 'tourney' ? d.teams : undefined,
     teamSize: k === 'tourney' && d.teams === 'teams' ? int(d.teamSize) : undefined, deadline: k === 'tourney' && d.deadline ? d.deadline : undefined,
     prize: k === 'tourney' && d.prize ? d.prize : undefined, rules: k === 'tourney' && d.rules ? d.rules : undefined,
-    city: EDIT ? EDIT.city : (MEMBER && MEMBER.city) || undefined };
+    city: EDIT ? EDIT.city : (MEMBER && MEMBER.city) || undefined, cover: d.cover || undefined };
   Object.keys(p).forEach(x => p[x] === undefined && delete p[x]);
   return p;
 }
@@ -499,7 +527,7 @@ function checkDraft() {
   return e;
 }
 const previewHTML = () => `<div class="pf-top"><button type="button" class="ib sm" data-pstep="form" aria-label="Back to details">${icon('left')}</button><h2 class="serif">Preview</h2></div>
-  <p class="pf-sub">This is exactly how your plan will look in the Feed.</p>${planCard({ ...asPlan(DRAFT), id: '' }, true)}
+  <p class="pf-sub">This is exactly how your plan will look in the Feed.</p>${planCard({ ...asPlan(DRAFT), id: '', _img: DRAFT.coverUrl }, true)}
   <div class="pf-acts"><button class="btn ghost" data-pstep="form">Edit details</button><button class="btn" data-ppublish>${EDIT ? 'Save changes' : 'Publish plan'}</button></div>`;
 let PDONE = '';
 const doneHTML = () => `<div class="pdone"><span class="pdone-i">${icon('check')}</span><h2 class="serif">${EDIT ? 'Plan updated' : 'Plan published'}</h2>
@@ -509,7 +537,9 @@ async function publishPlan(b) {
   if (b.disabled) return; ERR = checkDraft(); if (Object.keys(ERR).length) return planStep('board');
   b.disabled = true; b.textContent = EDIT ? 'Saving…' : 'Publishing…';
   try {
-    const c = await getCloud(), p = asPlan(DRAFT);
+    const c = await getCloud();
+    if (DRAFT.coverFile) { b.textContent = 'Uploading photo…'; const r = await c.upload(DRAFT.coverFile); if (r.type !== 'image') throw new Error('cover'); DRAFT.cover = r.url; DRAFT.coverFile = null; b.textContent = EDIT ? 'Saving…' : 'Publishing…'; }
+    const p = asPlan(DRAFT);
     if (EDIT) { await c.updatePlan(EDIT.id, p, DRAFT.link, LINKS[EDIT.id] || ''); PDONE = EDIT.id; } else PDONE = await c.addPlan(p, DRAFT.link);
     LINKS[PDONE] = DRAFT.link; PLANS = null; buzz(16); planStep('done');
   } catch (e) { b.disabled = false; b.textContent = EDIT ? 'Save changes' : 'Publish plan'; toast('Could not publish. Check your connection and try again.'); }
@@ -623,46 +653,78 @@ function postTile(p) {
     <div class="pt-o">${avatar(p.name, p.photo, 'ring')}<div><b>${esc(title)}</b><small>${icon('users')}${plan ? `${n} going` : tags ? `with ${tags}` : esc(p.name.split(' ')[0])} · ${dayLabel(tms(p.createdAt))}</small></div></div>
   </article>`;
 }
-const DS = { tab: 'nearby', type: '', mine: false };
-function discoverList() {
-  const c = parse().q.get('c'), city = ((MEMBER && MEMBER.city) || '').toLowerCase(), t = todayISO();
-  let l = POSTS.filter(p => (!c || (p.act && catOf(p.act) === c)) && (!DS.type || (DS.type === 'video' ? (p.media || []).some(m => m.type === 'video') : (p.media || []).length && (p.media || []).every(m => m.type === 'image'))) && (!DS.mine || (ME && (p.tagIds || []).includes(ME.uid))));
+const DS = { tab: 'nearby', people: null };
+const myCity = () => ((MEMBER && MEMBER.city) || '').trim();
+function discoverPosts() {
+  const city = myCity().toLowerCase();
+  let l = [...(POSTS || [])];
   if (DS.tab === 'today') l = l.filter(p => dayLabel(tms(p.createdAt)) === 'Today');
-  if (DS.tab === 'popular') l = [...l].sort((a, b) => likes(b) - likes(a) || tms(b.createdAt) - tms(a.createdAt));
-  if (DS.tab === 'nearby' && city) l = [...l].sort((a, b) => ((b.city || '').toLowerCase() === city) - ((a.city || '').toLowerCase() === city) || tms(b.createdAt) - tms(a.createdAt));
+  if (DS.tab === 'popular') l.sort((a, b) => likes(b) - likes(a) || tms(b.createdAt) - tms(a.createdAt));
+  if (DS.tab === 'nearby' && city) l.sort((a, b) => ((b.city || '').toLowerCase() === city) - ((a.city || '').toLowerCase() === city) || tms(b.createdAt) - tms(a.createdAt));
   return l;
 }
-const dRefresh = () => { refreshPosts(); const b = $('#dbadge'); if (b) { b.textContent = dActive(); b.hidden = !dActive(); } };
-const dActive = () => (DS.type ? 1 : 0) + (DS.mine ? 1 : 0);
+const upcoming = () => (PLANS || []).filter(p => visible(p) && !isDone(p) && p.status !== 'cancelled');
+/* each section only appears when there is real data for it */
+function dSections() {
+  const up = upcoming(), others = up.filter(p => !ME || (p.uid !== ME.uid && !(ME.uid in (p.going || {})))), out = {};
+  const counts = Object.fromEntries(Object.keys(CATS).map(k => [k, up.filter(p => CATS[k].acts.includes(p.sport)).length]));
+  out.acts = `<section class="sec"><h2 class="sec-h">Explore by activity</h2><div class="rail acts">${Object.entries(CATS).map(([k, x]) => `<a class="acard rv c-${k}" href="#/feed?c=${k}"><span class="ac-i">${icon(x.icon)}</span><b>${x.label}</b><small>${counts[k] ? `${counts[k]} upcoming` : 'Start one'}</small></a>`).join('')}</div></section>`;
+  const likesA = ((MEMBER && MEMBER.interests) || []).filter(k => SPORTS[k]), pick = likesA.map(k => [k, others.filter(p => p.sport === k)]).find(([, l]) => l.length);
+  const soon = pick ? pick[1] : others.slice(0, 8);
+  out.because = soon.length ? `<section class="sec"><h2 class="sec-h">${pick ? `Because you like ${esc(SPORTS[pick[0]].label.toLowerCase())}` : 'Happening soon'}<a class="sec-a" href="#/feed${pick ? '?c=' + catOf(pick[0]) + '&s=' + pick[0] : ''}">See all</a></h2><div class="rail">${soon.slice(0, 8).map(planMini).join('')}</div></section>` : '';
+  const l = discoverPosts(), title = { nearby: myCity() ? `Moments around ${esc(myCity())}` : 'Latest moments', popular: 'Popular right now', today: 'Shared today' }[DS.tab];
+  out.moments = POSTS === null ? `<section class="sec"><h2 class="sec-h">${title}</h2><div class="pgrid2">${'<div class="pt sk"></div>'.repeat(4)}</div></section>`
+    : POSTS === false ? emptyX('info', 'Posts could not load', 'Check your connection and try again.', '<button class="btn" data-postsreload>Try again</button>')
+    : l.length ? `<section class="sec"><h2 class="sec-h">${title}<span>${l.length}</span></h2><div class="pgrid2" id="postL"></div></section>`
+    : DS.tab === 'today' && POSTS.length ? emptyX('cal', 'Nothing shared today yet', 'Be the first to share a moment, or see what people liked most.', '<button class="btn ghost" data-dtab="popular">See popular</button>')
+    : emptyX('art', "It's quiet around here", 'No photos or videos yet. Share one from your last plan, or look further afield.', `<button class="btn ghost" data-broaden>Broaden search</button>`);
+  const ppl = (DS.people || []).filter(x => !ME || x.uid !== ME.uid).slice(0, 12);
+  out.people = ppl.length ? `<section class="sec"><h2 class="sec-h">People you may like</h2><div class="rail ppl">${ppl.map(x => `<a class="person rv" href="#/u/${x.uid}">${avatar(x.name, x.photo, 'lg')}<b>${esc(x.name.split(' ')[0])}</b><small>${esc(x.why || x.city || '')}</small></a>`).join('')}</div></section>` : '';
+  return out;
+}
 function refreshPosts() {
-  const box = $('#postL'); if (!box || POSTS === null) return;
-  if (POSTS === false) { box.innerHTML = empty('info', 'Posts could not load', 'Check your connection and try again.', '<button class="btn" data-postsreload>Try again</button>'); return; }
-  if (!POSTS.length) { box.innerHTML = postsEmpty(); return; }
-  const l = discoverList();
-  if (!l.length) { box.innerHTML = empty('search', DS.tab === 'today' ? 'Nothing posted today yet' : 'No posts match', 'Try another category or tab.', parse().q.get('c') || dActive() ? '<button class="btn" data-dreset>Show everything</button>' : ''); return; }
-  patch(box, l, postTile, sigPost);
+  const box = $('#dBody'); if (!box) return;
+  const sec = dSections();
+  ['acts', 'because', 'people', 'moments'].forEach(k => { const el = $('#ds-' + k); if (el && el.dataset.h !== sec[k]) { el.dataset.h = sec[k]; el.innerHTML = sec[k]; } });
+  const pl = $('#postL'); if (pl) patch(pl, discoverPosts(), postTile, sigPost);
+}
+/* people from your plans first, then people in your city */
+async function loadPeople() {
+  const m = new Map();
+  (PLANS || []).filter(p => ME && (p.uid === ME.uid || ME.uid in (p.going || {}))).forEach(p => Object.entries(p.going || {}).forEach(([u, n]) => { if (u !== ME.uid && !m.has(u)) m.set(u, { uid: u, name: n, why: 'From your plans' }); }));
+  try { if (myCity()) (await (await getCloud()).peopleIn(myCity())).forEach(x => { if (!m.has(x.uid)) m.set(x.uid, { ...x, why: x.city }); else Object.assign(m.get(x.uid), { photo: x.photo, name: x.name }); }); } catch {}
+  DS.people = [...m.values()]; refreshPosts();
 }
 function watchPosts() {
   if (PUNSUB || !ME) return; PUNSUB = 1;
-  getCloud().then(c => { PUNSUB = c.watchPosts(list => { POSTS = list; list.forEach(p => { POSTC[p.id] = p; }); refreshPosts(); }, () => { PUNSUB = null; if (!POSTS) POSTS = false; refreshPosts(); }); })
+  getCloud().then(c => { PUNSUB = c.watchPosts(list => { POSTS = list; list.forEach(p => { POSTC[p.id] = p; }); refreshPosts(); if (parse().name === 'feed') refreshFeed(); }, () => { PUNSUB = null; if (!POSTS) POSTS = false; refreshPosts(); }); })
     .catch(() => { PUNSUB = null; if (!POSTS) POSTS = false; refreshPosts(); });
 }
 const stopPosts = () => { if (typeof PUNSUB === 'function') PUNSUB(); PUNSUB = null; POSTS = null; };
-const dtabs = () => [['nearby', 'Nearby', 'pin'], ['popular', 'Popular', 'flame'], ['today', 'Today', 'cal']].map(([k, l, ic]) => `<button class="dtab${DS.tab === k ? ' on' : ''}" data-dtab="${k}" aria-pressed="${DS.tab === k}">${icon(ic)}${l}</button>`).join('');
-V.discover = q => { const c = q.get('c');
-  return `<header class="thead"><div><h1 class="serif">Discover<span class="spark" aria-hidden="true"><i></i><i></i><i></i></span></h1><p>Find people, plans and moments around you.</p></div>
-    <div class="tbtns"><button class="ib tb" data-people aria-label="Find people">${icon('search')}</button><button class="ib tb fbtn" data-dfilter aria-label="Filters">${icon('filter')}<b id="dbadge" ${dActive() ? '' : 'hidden'}>${dActive()}</b></button></div></header>
-    <div class="dtabs" id="dtabs">${dtabs()}</div>
-    <div class="chips dcats">${[['', 'All', 'grid'], ...Object.entries(CATS).map(([k, x]) => [k, x.label, x.icon])].map(([k, l, ic]) => `<a class="chip${(c || '') === k ? ' on' : ''}" href="#/discover${k ? '?c=' + k : ''}">${icon(ic)}${l}</a>`).join('')}</div>
-    <div class="pgrid2" id="postL" aria-live="polite">${POSTS === null ? '<div class="pt sk"></div>'.repeat(4) : ''}</div>
-    <button class="fab" data-newpost>${icon('camera')}<span>Share</span></button>`; };
-V.discover.after = () => { watchPosts(); refreshPosts(); };
-function dFilterSheet() {
-  const g = (k, opts) => `<div class="chips flat">${opts.map(([v, l]) => `<button type="button" class="chip${DS[k] === v ? ' on' : ''}" data-dset="${k}|${v}" aria-pressed="${DS[k] === v}">${l}</button>`).join('')}</div>`;
-  return `<h2 class="serif">Filters</h2><div class="fgrp"><h3>Show</h3>${g('type', [['', 'Everything'], ['image', 'Photos'], ['video', 'Videos']])}</div>
-    <label class="tick"><input type="checkbox" data-dmine ${DS.mine ? 'checked' : ''}><span>Only posts I'm tagged in</span></label>
-    <div class="pf-acts"><button class="btn ghost" data-dreset>Reset</button><button class="btn" data-close>Done</button></div>`;
+V.discover = () => `<header class="thead"><div class="th-t"><h1 class="serif">Discover<span class="spark" aria-hidden="true"><i></i><i></i><i></i></span></h1><p class="th-s">People, plans and moments around you</p></div><div class="tbtns">${bellBtn()}</div></header>
+  <div class="dsearch"><label class="sfield">${icon('search')}<input type="search" id="dq" placeholder="Search people, plans, interests" autocomplete="off" enterkeyhint="search" aria-label="Search people, plans and interests"></label><div class="sugbox" id="dsug" hidden></div></div>
+  <div class="pad0">${seg2('dtabs', [['nearby', 'Nearby', 'pin'], ['popular', 'Popular', 'flame'], ['today', 'Today', 'cal']], DS.tab, 'data-dtab')}</div>
+  <div id="dBody"><div id="ds-acts"></div><div id="ds-because"></div><div id="ds-moments"></div><div id="ds-people"></div></div>
+  <button class="fab" data-newpost aria-label="Share a photo or video">${icon('camera')}<span>Share</span></button>`;
+V.discover.after = () => { watchPosts(); loadPlans().then(() => { refreshPosts(); if (!DS.people) loadPeople(); }); refreshPosts(); };
+/* search suggestions: interests (activities), plans, people */
+let DQT;
+async function dSuggest(q) {
+  const box = $('#dsug'); if (!box) return; q = q.trim().toLowerCase();
+  if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+  const acts = Object.entries(SPORTS).filter(([, x]) => x.label.toLowerCase().includes(q)).slice(0, 4);
+  const plans = upcoming().filter(p => [p.title, p.venue, p.area].join(' ').toLowerCase().includes(q)).slice(0, 4);
+  const row = (href, ic, b, sm) => `<a class="srow" href="${href}">${ic}<span><b>${b}</b>${sm ? `<small>${sm}</small>` : ''}</span></a>`;
+  const draw = ppl => { box.innerHTML = (acts.length ? `<p class="sg-h">Interests</p>${acts.map(([k, x]) => row(`#/feed?c=${catOf(k)}&s=${k}`, `<span class="sg-i">${icon('s-' + k)}</span>`, esc(x.label), 'See plans')).join('')}` : '')
+      + (plans.length ? `<p class="sg-h">Plans</p>${plans.map(p => row(`#/plan/${p.id}`, `<span class="sg-i">${icon('cal')}</span>`, esc(p.title), esc(whenTxt(p)))).join('')}` : '')
+      + (ppl === null ? '<p class="sg-h">People</p><p class="fine">Searching…</p>' : ppl.length ? `<p class="sg-h">People</p>${ppl.map(x => row(`#/u/${x.uid}`, avatar(x.name, x.photo), esc(x.name), esc(x.city || ''))).join('')}` : '')
+      || '<p class="fine">No matches. Try another word.</p>'; box.hidden = false; };
+  draw(null);
+  let ppl = []; try { ppl = await (await getCloud()).findPeople(q); } catch {}
+  if ($('#dq') && $('#dq').value.trim().toLowerCase() === q) draw(ppl.filter(x => !ME || x.uid !== ME.uid).slice(0, 5));
 }
+document.addEventListener('input', e => { if (e.target.id !== 'dq') return; clearTimeout(DQT); DQT = setTimeout(() => dSuggest(e.target.value), 220); });
+document.addEventListener('click', e => { const b = $('#dsug'); if (b && !b.hidden && !e.target.closest('.dsearch')) b.hidden = true; });
 V.post = (q, id) => head('Post', true) + `<div class="posts one" id="onePost">${POSTC[id] ? postCard(POSTC[id]) : '<div class="po sk"><i></i><i></i><i></i></div>'}</div>`;
 V.post.after = async (q, id) => {
   if (POSTC[id]) return;
@@ -767,7 +829,7 @@ function newsSheet() {
 /* ---------- profiles ---------- */
 const PTAB = { me: 'posts', u: 'posts' };
 const grid = list => list.length ? `<div class="pgrid">${list.sort((a, b) => tms(b.createdAt) - tms(a.createdAt)).map(p => { POSTC[p.id] = p; const m = (p.media || [])[0];
-  return `<a class="gt" href="#/post/${p.id}" aria-label="Post: ${esc((p.text || 'photo').slice(0, 40))}">${m ? `<img src="${esc(m.type === 'video' ? jpg(cld(m.url, 'so_0,w_400,h_600,c_fill,q_auto')) : cld(m.url, 'w_400,h_600,c_fill,f_auto,q_auto'))}" alt="" loading="lazy">${p.media.length > 1 ? `<span class="gt-v">${icon('layers')}</span>` : m.type === 'video' ? `<span class="gt-v">${icon('play')}</span>` : ''}` : `<span class="gt-t">${esc((p.text || '').slice(0, 90))}</span>`}</a>`; }).join('')}</div>` : '';
+  return `<a class="gt rv" href="#/post/${p.id}" aria-label="Post: ${esc((p.text || 'photo').slice(0, 40))}">${m ? `<img src="${esc(thumb(m))}" alt="" loading="lazy">${p.media.length > 1 ? `<span class="gt-v">${icon('layers')}</span>` : m.type === 'video' ? `<span class="gt-v">${icon('play')}</span>` : ''}` : `<span class="gt-t">${esc((p.text || '').slice(0, 90))}</span>`}${likes(p) ? `<span class="gt-l">${icon('heart', 'fill')}${likes(p)}</span>` : ''}</a>`; }).join('')}</div>` : '';
 const myPlans = uid => (PLANS || []).filter(p => SPORTS[p.sport] && (p.uid === uid || uid in (p.going || {})) && !isDone(p) && p.status !== 'cancelled');
 const UP = {}; /* posts and tagged posts per person, loaded when their profile opens */
 async function loadUP(uid, force) {
@@ -775,33 +837,40 @@ async function loadUP(uid, force) {
   const c = await getCloud(); const [posts, tagged] = await Promise.all([c.userPosts(uid), c.taggedPosts(uid)]);
   return UP[uid] = { posts, tagged };
 }
+let PHOST = false;
 function profBody(uid, tab, self) {
   const up = UP[uid];
-  if (tab === 'plans') { const l = myPlans(uid), sv = self ? (PLANS || []).filter(p => store.isGame(p.id) && !l.includes(p)) : [];
-    return (l.length ? l.map(p => planCard(p)).join('') : `<p class="fine">${self ? 'No upcoming plans. Join one from the Feed.' : 'No upcoming plans.'}</p>`) + (sv.length ? `<h3 class="fsec">Saved</h3>${sv.map(p => planCard(p)).join('')}` : ''); }
+  if (tab === 'plans') {
+    const l = myPlans(uid), host = l.filter(p => p.uid === uid), going = l.filter(p => p.uid !== uid), sv = self ? (PLANS || []).filter(p => store.isGame(p.id) && !l.includes(p) && !isDone(p)) : [];
+    const blk = (h, list) => list.length ? `<h3 class="sub-h">${h}<span>${list.length}</span></h3><div class="mlist">${list.map(planMini).join('')}</div>` : '';
+    const html = PHOST ? blk('Hosting', host) : blk('Hosting', host) + blk('Going', going) + blk('Saved', sv);
+    return html || emptyX('cal', PHOST ? 'Not hosting anything' : 'No upcoming plans', self ? (PHOST ? 'Host a game, dinner or movie and people nearby can join.' : 'Find something to join in the Feed, or host your own.') : 'Nothing coming up right now.',
+      self ? `<a class="btn ghost" href="#/feed">Find a plan</a><button class="btn" data-newplan>Host a plan</button>` : '');
+  }
   if (!up) return '<div class="pgrid sk">' + '<i></i>'.repeat(6) + '</div>';
   const l = tab === 'tagged' ? up.tagged : up.posts;
-  return grid(l) || `<p class="fine">${tab === 'tagged' ? (self ? 'When someone tags you, the post shows here.' : 'Not tagged in any posts yet.') : (self ? 'Your photos and videos will show here.' : 'No posts yet.')}</p>`;
+  return grid(l) || (tab === 'tagged' ? emptyX('tag', self ? 'No tags yet' : 'Not tagged yet', self ? 'When friends tag you in their photos, they show up here.' : 'Posts this person is tagged in show up here.')
+    : emptyX('image', self ? 'Share your first moment' : 'No posts yet', self ? 'Post photos or videos from your plans and tag who was there.' : 'Their photos and videos will show up here.', self ? '<button class="btn" data-newpost>Share a photo</button>' : ''));
 }
-const ptabs = (k, tab, n) => `<div class="ptabs3" role="tablist">${[['posts', 'Posts', 'image'], ['tagged', 'Tagged', 'tag'], ['plans', 'Plans', 'cal']].map(([v, l, ic]) => `<button type="button" role="tab" aria-selected="${tab === v}" class="${tab === v ? 'on' : ''}" data-ptab2="${k}|${v}">${icon(ic)}${l}${n && v !== 'plans' ? `<small>${n[v]}</small>` : ''}</button>`).join('')}</div>`;
 const counts = uid => UP[uid] ? { posts: UP[uid].posts.length, tagged: UP[uid].tagged.length } : null;
 const hostCount = uid => (PLANS || []).filter(p => p.uid === uid && p.status !== 'cancelled' && !isDone(p)).length;
-const statCard = uid => `<div class="pst"><div>${icon('cal')}<b>${myPlans(uid).length}</b><span>Upcoming plans</span></div><div>${icon('users')}<b>${hostCount(uid)}</b><span>Hosting</span></div><div>${icon('image')}<b id="pcN">${counts(uid) ? counts(uid).posts : '–'}</b><span>Posts</span></div></div>`;
-const meTop = (p, self) => `<div class="me3">
-  <div class="me3-av">${avatar(p ? p.name : '?', p && p.photo, 'xl')}${hostCount(p ? p.uid : '') ? `<span class="me3-b" title="Hosting plans">${icon('crown')}</span>` : ''}</div>
-  <div class="me3-t"><h2 class="serif">${p ? esc(p.name) : '…'}</h2>
-    <p class="me3-bio">${p && p.bio ? esc(p.bio) : self ? '<span class="mu">Add a short line about you</span>' : ''}</p>
-    ${p && p.city ? `<p class="me3-c">${icon('pin')}${esc(p.city)}</p>` : ''}
-    ${self ? `<button class="btn sm ghost me3-e" data-editprof>${icon('edit')}Edit profile</button>` : ''}</div></div>`;
+const ptabs = (k, tab) => seg2(k === 'me' ? 'ptabsMe' : 'ptabsU', [['posts', 'Posts', 'image'], ['tagged', 'Tagged', 'tag'], ['plans', 'Plans', 'cal']], tab, 'data-ptab2', k + '|');
+const statCard = uid => `<div class="pst2">${[['plans', myPlans(uid).length, 'Upcoming', 'cal'], ['hosting', hostCount(uid), 'Hosting', 'users'], ['posts', counts(uid) ? counts(uid).posts : '–', 'Posts', 'image']].map(([k, n, l, ic]) =>
+  `<button type="button" data-pstat="${k}">${icon(ic)}<b>${n}</b><span>${l}</span></button>`).join('')}</div>`;
+const meTop = (p, self) => `<div class="phd">
+    <div class="phd-av">${avatar(p ? p.name : '?', p && p.photo, 'xl')}${hostCount(p ? p.uid : '') ? `<span class="me3-b" title="Hosting plans">${icon('crown')}</span>` : ''}</div>
+    <div class="phd-t"><h1 class="serif">${p ? esc(p.name) : '…'}</h1>${p && p.city ? `<p class="me3-c">${icon('pin')}${esc(p.city)}</p>` : ''}</div>
+    ${self ? `<button class="btn sm ghost" data-editprof>${icon('edit')}Edit</button>` : ''}</div>
+  ${p && p.bio ? `<p class="pbio">${esc(p.bio)}</p>` : self ? '<button class="pbio add" data-editprof>+ Add a short bio so people know what you are into</button>' : ''}`;
 const myCard = () => ({ uid: ME.uid, name: ME.name || 'You', photo: ME.photo, bio: (PEOPLE[ME.uid] || {}).bio, city: MEMBER && MEMBER.city });
+const cover = (btns, back) => `<div class="pcov"><span class="pcov-p" aria-hidden="true">${icon('s-games')}${icon('s-dining')}${icon('s-movie')}${icon('s-sports')}</span><div class="pcov-b">${back ? `<button class="ib sq" data-back aria-label="Back">${icon('left')}</button>` : '<span></span>'}<span class="tbtns">${btns}</span></div></div>`;
 V.profile = () => {
   if (!ME) return head('Profile', false);
-  const tab = PTAB.me;
-  return `<header class="thead"><div><h1 class="serif">Profile</h1></div><div class="tbtns">${bellBtn()}<button class="ib tb" data-settings aria-label="Settings">${icon('gear')}</button></div></header>
-    <div class="pad0" id="meTop">${meTop(myCard(), true)}</div>
-    <div class="pad0">${statCard(ME.uid)}</div>
-    <div class="pad0" id="ptabsMe">${ptabs('me', tab, counts(ME.uid))}</div>
-    <div class="pad0 pbody" id="profBody">${profBody(ME.uid, tab, true)}</div>`;
+  return `${cover(`${bellBtn()}<button class="ib sq" data-settings aria-label="Settings">${icon('gear')}</button>`)}
+    <div class="pad0 ptop" id="meTop">${meTop(myCard(), true)}</div>
+    <div class="pad0" id="pstat">${statCard(ME.uid)}</div>
+    <div class="pad0" id="ptabsW">${ptabs('me', PTAB.me)}</div>
+    <div class="pad0 pbody" id="profBody">${profBody(ME.uid, PTAB.me, true)}</div>`;
 };
 const settingsSheet = () => sheet(`<h2 class="serif">Settings</h2><div class="pick">
       <button class="pick-r" data-editme><b>Your details</b><small>City, gender, date of birth, what you like doing</small></button>
@@ -821,12 +890,12 @@ async function saveProf(f) {
   catch (e) { b.disabled = false; b.textContent = 'Save'; const x = $('#eperr'); x.textContent = 'Could not save. Check your connection.'; x.hidden = false; }
 }
 V.profile.after = () => { if (!ME) return; loadPlans(); if (!PEOPLE[ME.uid]) getCloud().then(c => c.person(ME.uid)).then(p => { if (p) { PEOPLE[ME.uid] = p; const t = $('#meTop'); if (t) t.innerHTML = meTop(myCard(), true); } }).catch(() => {}); loadUP(ME.uid, true).then(() => refreshMine()).catch(() => { const b = $('#profBody'); if (b && PTAB.me !== 'plans') b.innerHTML = empty('info', 'Could not load posts', 'Check your connection and try again.'); }); };
-const uTop = p => `<div class="pad0" id="uTop">${meTop(p, false)}</div><div class="pad0" id="uStat">${p ? statCard(p.uid) : ''}</div>`;
+const uTop = p => `<div class="pad0 ptop" id="uTop">${meTop(p, false)}</div><div class="pad0" id="pstat">${p ? statCard(p.uid) : ''}</div>`;
 V.u = (q, uid) => {
   if (ME && uid === ME.uid) { history.replaceState(null, '', '#/profile'); return V.profile(); }
   const tab = PTAB.u;
-  return head('', true) + `${uTop(PEOPLE[uid] || { uid })}
-    <div class="pad0" id="ptabsU">${ptabs('u', tab, counts(uid))}</div><div class="pad0 pbody" id="profBody">${profBody(uid, tab, false)}</div>`;
+  return `${cover('', true)}${uTop(PEOPLE[uid] || { uid })}
+    <div class="pad0" id="ptabsW">${ptabs('u', tab)}</div><div class="pad0 pbody" id="profBody">${profBody(uid, tab, false)}</div>`;
 };
 V.u.after = async (q, uid) => {
   if (ME && uid === ME.uid) return V.profile.after();
@@ -834,13 +903,12 @@ V.u.after = async (q, uid) => {
   try { const c = await getCloud(); if (!PEOPLE[uid]) PEOPLE[uid] = await c.person(uid); await loadUP(uid, true); } catch {}
   const r = parse(); if (r.name !== 'u' || r.id !== uid) return;
   if (!PEOPLE[uid]) { $('#view').innerHTML = head('', true) + empty('search', 'Person not found', 'They may have deleted their account.', '<a class="btn" href="#/discover">Back to Discover</a>'); return; }
-  const t = $('#uTop'); if (t) t.innerHTML = meTop(PEOPLE[uid], false); const st = $('#uStat'); if (st) st.innerHTML = statCard(uid); document.title = PEOPLE[uid].name + ' · goIRL'; refreshMine();
+  const t = $('#uTop'); if (t) t.innerHTML = meTop(PEOPLE[uid], false); const st = $('#pstat'); if (st) st.innerHTML = statCard(uid); document.title = PEOPLE[uid].name + ' · goIRL'; refreshMine();
 };
 function refreshMine() {
   const r = parse(), self = r.name === 'profile', uid = self ? ME && ME.uid : r.id; if (!uid) return;
-  const k = self ? 'me' : 'u', b = $('#profBody'), t = $(self ? '#ptabsMe' : '#ptabsU');
-  if (b) b.innerHTML = profBody(uid, PTAB[k], self); if (t) t.innerHTML = ptabs(k, PTAB[k], counts(uid));
-  const st = document.querySelector('.pst'); if (st) st.outerHTML = statCard(uid);
+  const k = self ? 'me' : 'u', b = $('#profBody'), st = $('#pstat');
+  if (b) b.innerHTML = profBody(uid, PTAB[k], self); if (st) st.innerHTML = statCard(uid);
 }
 
 /* ---------- router ---------- */
@@ -895,6 +963,7 @@ document.addEventListener('click', e => {
   /* plans */
   if ('newplan' in d) { planSheet(); return; }
   if ('preload' in d) { stopPlans(); refreshFeed(); loadPlans(); return; }
+  if ('pcoverx' in d && DRAFT) { if (DRAFT.coverUrl) URL.revokeObjectURL(DRAFT.coverUrl); DRAFT.coverUrl = ''; DRAFT.coverFile = null; DRAFT.cover = ''; planStep('board', true); return; }
   if (t.closest('#pbody') && (d.psport || d.pgo || d.pcap || d.pset || d.pvenue || d.pwhen || 'ppreview' in d)) { boardClick(d, t); return; }
   if (d.pstep) { planStep(d.pstep === 'form' ? 'board' : d.pstep); return; }
   if ('ppublish' in d) { publishPlan(t); return; }
@@ -904,7 +973,9 @@ document.addEventListener('click', e => {
   if (d.pjoinc) { const [id, a] = d.pjoinc.split('|'); closeSheet(); planGo(id, a, t); return; }
   if (d.gsave) { const on = store.toggleGame(d.gsave); buzz(10); document.querySelectorAll(`[data-gsave="${d.gsave}"]`).forEach(b => { b.outerHTML = gameSaveBtn(d.gsave); });
     document.querySelectorAll(`[data-gsave="${d.gsave}"]`).forEach(b => { b.classList.add('pop'); }); toast(on ? 'Saved. Find it under Saved in the Feed.' : 'Removed from saved plans'); if (FF.saved) refreshFeed(); return; }
-  if ('fsearch' in d) { FSEARCH = !FSEARCH; const w = $('.fsearch'); w.hidden = !FSEARCH && !FF.q; t.setAttribute('aria-expanded', FSEARCH); if (!w.hidden) $('#fq').focus(); return; }
+  if ('fsearch' in d) { FSEARCH = true; $('#fhead').classList.add('srch'); setTimeout(() => $('#fq').focus(), 60); return; }
+  if ('fsearchx' in d) { FSEARCH = false; FF.q = ''; $('#fq').value = ''; $('#fhead').classList.remove('srch'); refreshFeed(); return; }
+  if (d.ffx) { if (d.ffx === 'spots' || d.ffx === 'saved') FF[d.ffx] = false; else FF[d.ffx] = ''; if (d.ffx === 'q') { const q = $('#fq'); if (q) q.value = ''; } buzz(6); refreshFeed(); return; }
   if ('ffilter' in d) { sheet(filterSheet(), 'Filters'); return; }
   if (d.fq) { if (d.fq === 'today' || d.fq === 'weekend') FF.date = FF.date === d.fq ? '' : d.fq; else FF[d.fq] = !FF[d.fq]; buzz(8); refreshFeed(); return; }
   if (d.ff) { const [k, v] = d.ff.split('|'); FF[k] = v; const sh = $('#sheet .sh'); if (sh) { const g = sh.querySelector('.sh-grip'), top = sh.scrollTop; sh.innerHTML = ''; sh.append(g); sh.insertAdjacentHTML('beforeend', filterSheet()); sh.scrollTop = top; } refreshFeed(); return; }
@@ -928,10 +999,8 @@ document.addEventListener('click', e => {
     p.likes = { ...(p.likes || {}) }; on ? p.likes[ME.uid] = true : delete p.likes[ME.uid]; buzz(8);
     const upd = () => { document.querySelectorAll(`[data-like="${d.like}"]`).forEach(b => { b.outerHTML = likeBtn(p, b.classList.contains('t')); }); document.querySelectorAll(`[data-like="${d.like}"]`).forEach(b => on && b.classList.add('pop')); };
     upd(); getCloud().then(c => c.like(d.like, ME.uid, on)).catch(() => { on ? delete p.likes[ME.uid] : p.likes[ME.uid] = true; upd(); toast('Could not save your like. Try again.'); }); return; }
-  if (d.dtab) { DS.tab = d.dtab; $('#dtabs').innerHTML = dtabs(); buzz(6); refreshPosts(); return; }
-  if ('dfilter' in d) { sheet(dFilterSheet(), 'Filters'); return; }
-  if (d.dset) { const [k, v] = d.dset.split('|'); DS[k] = v; const sh = $('#sheet .sh'); if (sh) { const g = sh.querySelector('.sh-grip'); sh.innerHTML = ''; sh.append(g); sh.insertAdjacentHTML('beforeend', dFilterSheet()); } dRefresh(); return; }
-  if ('dreset' in d) { Object.assign(DS, { type: '', mine: false }); closeSheet(); if (parse().q.get('c')) location.hash = '#/discover'; else dRefresh(); return; }
+  if (d.dtab) { DS.tab = d.dtab; const sb = document.querySelector(`#dtabs [data-dtab="${d.dtab}"]`); if (sb) segSet(sb); buzz(6); refreshPosts(); return; }
+  if ('broaden' in d) { DS.tab = 'popular'; FF.city = ''; render(true); return; }
   if ('people' in d) { peopleSheet(); return; }
   if ('postsreload' in d) { stopPosts(); render(true); return; }
   if (d.cmrm != null) { const [f] = COMP.files.splice(+d.cmrm, 1); URL.revokeObjectURL(f.url); compDraw(); return; }
@@ -941,7 +1010,8 @@ document.addEventListener('click', e => {
   if ('cpost' in d) { compPost(); return; }
   if (d.xpost) { if (!confirm('Delete this post for everyone?')) return; t.disabled = true; getCloud().then(c => c.deletePost(d.xpost)).then(() => { Object.values(UP).forEach(x => { x.posts = x.posts.filter(p => p.id !== d.xpost); x.tagged = x.tagged.filter(p => p.id !== d.xpost); }); delete POSTC[d.xpost]; toast('Post deleted'); if (parse().name === 'post') history.back(); else { refreshPosts(); refreshMine(); } }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
   if (d.untag) { t.disabled = true; getCloud().then(c => c.untag(d.untag, ME.uid)).then(() => { const p = POSTC[d.untag]; if (p) { p.tags = { ...p.tags }; delete p.tags[ME.uid]; } toast('Tag removed'); const el = $('#po-' + d.untag); if (el && p) el.outerHTML = postCard(p); }, () => { t.disabled = false; toast('Could not remove the tag. Try again.'); }); return; }
-  if (d.ptab2) { const [k, v] = d.ptab2.split('|'); PTAB[k] = v; buzz(6); refreshMine(); return; }
+  if (d.ptab2) { const [k, v] = d.ptab2.split('|'); PTAB[k] = v; PHOST = false; segSet(t); buzz(6); refreshMine(); return; }
+  if (d.pstat) { const k = parse().name === 'profile' ? 'me' : 'u', v = d.pstat === 'posts' ? 'posts' : 'plans'; PTAB[k] = v; PHOST = d.pstat === 'hosting'; const tb = document.querySelector(`#ptabsW [data-ptab2="${k}|${v}"]`); if (tb) segSet(tb); buzz(6); refreshMine(); $('#ptabsW').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' }); return; }
 });
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
@@ -955,7 +1025,10 @@ document.addEventListener('input', e => {
   if ('ctagq' in t.dataset) { clearTimeout(CTAGT); CTAGT = setTimeout(() => tagSearch(t.value), 250); }
   if ('pq' in t.dataset) { clearTimeout(CTAGT); CTAGT = setTimeout(() => peopleSearch(t.value), 250); }
 });
-document.addEventListener('change', e => { if ('cfile' in e.target.dataset) compAdd(e.target); if ('dmine' in e.target.dataset) { DS.mine = e.target.checked; dRefresh(); } });
+document.addEventListener('change', e => {
+  if ('pcover' in e.target.dataset && DRAFT) { const f = e.target.files[0]; if (!f) return; if (!f.type.startsWith('image/') || f.size > MAXIMG) return toast('Choose a photo under 15 MB.');
+    if (DRAFT.coverUrl) URL.revokeObjectURL(DRAFT.coverUrl); DRAFT.coverFile = f; DRAFT.coverUrl = URL.createObjectURL(f); planStep('board', true); return; }
+  if ('cfile' in e.target.dataset) compAdd(e.target); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet(); });
 
 /* ---------- accounts: everyone signs in ---------- */
@@ -1061,7 +1134,7 @@ function startAuth() {
       c.savePerson(u.uid, { name: u.name, photo: u.photo, city: MEMBER.city }).catch(() => {});
     }
     if (!MEMBER || !MEMBER.profileDone) return;
-    gate('off'); watchPlans(); render(true); loadNews();
+    gate('off'); watchPlans(); watchPosts(); render(true); loadNews();
   })).catch(() => { clearTimeout(slow); gate('err', "Can't reach goIRL right now. Check your internet connection."); });
 }
 

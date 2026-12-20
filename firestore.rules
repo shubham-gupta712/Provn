@@ -93,7 +93,7 @@ service cloud.firestore {
     function okPlan(d) {
       return d.keys().hasOnly(['sport', 'cfg', 'title', 'venue', 'area', 'date', 'time', 'tz', 'dur', 'cap', 'plays', 'kind', 'cost', 'pay',
                                'costNote', 'sponsor', 'fee', 'teams', 'teamSize', 'deadline', 'prize', 'rules', 'skill', 'booked', 'mode',
-                               'status', 'note', 'uid', 'name', 'city', 'going', 'req', 'createdAt', 'updatedAt'])
+                               'status', 'note', 'cover', 'uid', 'name', 'city', 'going', 'req', 'createdAt', 'updatedAt'])
         && d.sport in ['cricket', 'snooker', 'tt', 'pickleball', 'badminton', 'running', 'basketball', 'games', 'dining', 'movie', 'hangout', 'other']
         && d.cfg is map && d.cfg.size() <= 8
         && d.title is string && d.title.size() >= 3 && d.title.size() <= 70
@@ -117,6 +117,7 @@ service cloud.firestore {
         && (!('prize' in d) || (d.prize is string && d.prize.size() <= 120))
         && (!('rules' in d) || (d.rules is string && d.rules.size() <= 300))
         && (!('note' in d) || (d.note is string && d.note.size() <= 300))
+        && (!('cover' in d) || (d.cover is string && d.cover.size() <= 300 && d.cover.matches('https://res[.]cloudinary[.]com/.*')))
         && d.skill in ['All levels', 'Beginner', 'Intermediate', 'Advanced']
         && (!('booked' in d) || d.booked in ['yes', 'no'])
         && d.mode in ['open', 'approval']
