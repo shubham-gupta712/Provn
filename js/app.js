@@ -542,7 +542,10 @@ async function publishPlan(b) {
     const p = asPlan(DRAFT);
     if (EDIT) { await c.updatePlan(EDIT.id, p, DRAFT.link, LINKS[EDIT.id] || ''); PDONE = EDIT.id; } else PDONE = await c.addPlan(p, DRAFT.link);
     LINKS[PDONE] = DRAFT.link; PLANS = null; buzz(16); planStep('done');
-  } catch (e) { b.disabled = false; b.textContent = EDIT ? 'Save changes' : 'Publish plan'; toast('Could not publish. Check your connection and try again.'); }
+  } catch (e) {
+    console.error('publish', e); b.disabled = false; b.textContent = EDIT ? 'Save changes' : 'Publish plan';
+    toast(e && e.code === 'permission-denied' ? 'The database refused this plan (permission-denied). The Firestore rules need updating.' : e && e.message === 'cover' ? 'The cover must be a photo.' : `Could not publish (${(e && (e.code || e.message)) || 'unknown error'}). Try again.`);
+  }
 }
 function sharePlan(id) {
   const p = findPlan(id) || asPlan(DRAFT), url = location.href.split('#')[0] + '#/plan/' + id, text = `${p.title} · ${whenTxt(p)} · ${p.venue}`;
