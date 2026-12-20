@@ -25,7 +25,7 @@ const I = { overview: 'M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 7h6V4h-6z', a
   settings: 'M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4', search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4', bell: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4', x: 'M6 6l12 12M18 6L6 18', menu: 'M4 7h16M4 12h16M4 17h16',
   up: 'M7 14l5-5 5 5', down: 'M7 10l5 5 5-5', ext: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', dl: 'M12 4v11M7 10l5 5 5-5M5 20h14', check: 'M5 12l5 5 9-10', alert: 'M12 4l9 16H3zM12 10v4M12 17v.5', refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7' };
 const ic = (k, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
-function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = bad ? 'bad' : ''; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 3200); }
+function toast(m, bad) { const t = $('#toast'); t.textContent = m; t.className = bad ? 'bad' : ''; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, bad ? 9000 : 3200); }
 
 /* the app's activities and categories (defined in the app code) */
 const ACT = { cricket: 'Cricket', snooker: 'Snooker', tt: 'Table tennis', pickleball: 'Pickleball', badminton: 'Badminton', running: 'Running', basketball: 'Basketball', games: 'Games', dining: 'Dining', movie: 'Movie', hangout: 'Hangout', other: 'Something else' };
@@ -386,7 +386,7 @@ function confirmBox(title, text, okLabel, danger, needReason) {
     f.onsubmit = e => { e.preventDefault(); done(needReason ? f.r.value.trim() : true); }; m.querySelector('[data-no]').onclick = () => done(false); m.querySelector('.md-back').onclick = () => done(false);
     (f.r || f.querySelector('[type=submit]')).focus(); });
 }
-async function act(fn, ok) { try { await fn(); toast(ok); await load(); render.keep = true; render(); return true; } catch (e) { toast(e && e.code === 'permission-denied' ? 'Permission denied: publish the latest Firestore rules.' : 'Failed: ' + (e.message || e.code || 'try again'), 1); return false; } }
+async function act(fn, ok) { try { await fn(); toast(ok); await load(); render.keep = true; render(); return true; } catch (e) { toast(e && e.code === 'permission-denied' ? 'Permission denied: publish the latest Firestore rules.' : e && e.code === 'step' ? e.message : 'Failed: ' + (e.message || e.code || 'try again'), 1); return false; } }
 
 /* ---------- demo plans: one or more per state and union territory, at real public venues ---------- */
 const DEMO = [ // [state, area, venue, sport, title, lat, lng, time, cfg, cost]
@@ -477,17 +477,25 @@ function botCard() {
     : `<div class="acts"><button class="btn" data-bots>Create 3 demo accounts</button></div>`}
     <p class="note">Avatars are drawings, not photos of real people, so nobody is impersonated. Their plans count as demo plans and are left out of metrics.</p></div>`;
 }
+/* one write at a time, so a refusal names the exact record; records that already exist are skipped, so it can be re-run */
 async function addBots() {
-  const b = writeBatch(db), t0 = new Date(); t0.setHours(0, 0, 0, 0);
-  BOTS.forEach(bt => {
-    b.set(doc(db, 'people', bt.id), { name: bt.name, nameLower: bt.name.toLowerCase(), username: bt.username, photo: bt.photo, city: bt.city, bio: bt.bio, bot: true, updatedAt: serverTimestamp() });
-    b.set(doc(db, 'names', bt.username), { uid: bt.id });
-    bt.plans.forEach(([sport, title, venue, lat, lng, time, cfg, cap, cost, inDays]) => { const d = new Date(t0.getTime() + inDays * DAY), first = bt.name.split(' ')[0];
-      b.set(doc(collection(db, 'plans')), { sport, cfg, title, venue, area: 'Ahmedabad', date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, time, tz: 'Asia/Kolkata',
-        dur: sport === 'movie' ? 180 : 90, cap, plays: true, kind: cost ? 'contrib' : 'fun', ...(cost ? { cost, pay: 'venue' } : {}), skill: 'All levels', mode: 'open', status: 'open', uid: bt.id, name: first, city: 'Ahmedabad',
-        going: { [bt.id]: first }, req: {}, ppl: [bt.id], lat, lng, demo: true, createdAt: serverTimestamp() }); });
-  });
-  await b.commit(); await audit('demo_accounts_added', 'content', 'bots', '3 demo accounts, 9 plans');
+  const t0 = new Date(); t0.setHours(0, 0, 0, 0); let step = '';
+  const run = async (label, f) => { step = label; await f(); };
+  try {
+    for (const bt of BOTS) {
+      const first = bt.name.split(' ')[0];
+      if (!D.people.rows.some(p => p.id === bt.id)) await run(`profile ${bt.id}`, () => setDoc(doc(db, 'people', bt.id), { name: bt.name, nameLower: bt.name.toLowerCase(), username: bt.username, photo: bt.photo, city: bt.city, bio: bt.bio, bot: true, updatedAt: serverTimestamp() }));
+      if (!(await getDoc(doc(db, 'names', bt.username)).catch(() => null) || { exists: () => false }).exists()) await run(`username @${bt.username}`, () => setDoc(doc(db, 'names', bt.username), { uid: bt.id }));
+      for (const [sport, title, venue, lat, lng, time, cfg, cap, cost, inDays] of bt.plans) {
+        if (D.plans.rows.some(p => p.uid === bt.id && p.title === title)) continue;
+        const d = new Date(t0.getTime() + inDays * DAY);
+        await run(`plan “${title}”`, () => setDoc(doc(collection(db, 'plans')), { sport, cfg, title, venue, area: 'Ahmedabad', date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, time, tz: 'Asia/Kolkata',
+          dur: sport === 'movie' ? 180 : 90, cap, plays: true, kind: cost ? 'contrib' : 'fun', ...(cost ? { cost, pay: 'venue' } : {}), skill: 'All levels', mode: 'open', status: 'open', uid: bt.id, name: first, city: 'Ahmedabad',
+          going: { [bt.id]: first }, req: {}, ppl: [bt.id], lat, lng, demo: true, createdAt: serverTimestamp() }));
+      }
+    }
+  } catch (e) { const err = new Error(`Refused while saving ${step} (${e.code || e.message}). Anything before it was saved; tap again after fixing.`); err.code = 'step'; throw err; }
+  await audit('demo_accounts_added', 'content', 'bots', '3 demo accounts, 9 plans').catch(() => {});
 }
 async function removeBots() {
   const b = writeBatch(db);
