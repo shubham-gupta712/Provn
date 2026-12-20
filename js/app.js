@@ -271,8 +271,7 @@ V.feed = q => { const c = q.get('c'), s = q.get('s'), open = FSEARCH || FF.q;
       <label class="hsearch">${icon('search')}<input type="search" id="fq" value="${esc(FF.q)}" placeholder="Search plans, venues, areas" aria-label="Search plans" enterkeyhint="search"><button type="button" class="ib sm" data-fsearchx aria-label="Close search">${icon('x')}</button></label></header>
     ${catTiles('feed', c)}${subChips(c, s)}
     <div id="factive">${activeLine()}</div>
-    <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>
-    <button class="fab" data-newplan aria-label="Post a plan">${icon('plus')}<span>Post</span></button>`; };
+    <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`; };
 /* live plans: one listener for the whole app, so counts and "who's going" change on every screen as people join */
 let UNSUB = null, WAIT = [], JUSTIN = {};
 function watchPlans() {
@@ -958,8 +957,7 @@ const stopPosts = () => { if (typeof PUNSUB === 'function') PUNSUB(); PUNSUB = n
 V.discover = () => `<header class="thead"><div class="th-t"><h1 class="serif">Discover<span class="spark" aria-hidden="true"><i></i><i></i><i></i></span></h1><p class="th-s">People, plans and moments around you</p></div><div class="tbtns">${bellBtn()}</div></header>
   <div class="dsearch"><label class="sfield">${icon('search')}<input type="search" id="dq" placeholder="Search people, plans, interests" autocomplete="off" enterkeyhint="search" aria-label="Search people, plans and interests"></label><div class="sugbox" id="dsug" hidden></div></div>
   <div class="pad0">${seg2('dtabs', [['nearby', 'Nearby', 'pin'], ['popular', 'Popular', 'flame'], ['today', 'Today', 'cal']], DS.tab, 'data-dtab')}</div>
-  <div id="dBody"><div id="ds-acts"></div><div id="ds-because"></div><div id="ds-moments"></div><div id="ds-people"></div></div>
-  <button class="fab" data-newpost aria-label="Share a photo or video">${icon('camera')}<span>Share</span></button>`;
+  <div id="dBody"><div id="ds-acts"></div><div id="ds-because"></div><div id="ds-moments"></div><div id="ds-people"></div></div>`;
 V.discover.after = () => { watchPosts(); loadPlans().then(() => { refreshPosts(); if (!DS.people) loadPeople(); }); refreshPosts(); };
 /* search suggestions: interests (activities), plans, people */
 let DQT;
@@ -1251,6 +1249,9 @@ document.addEventListener('click', e => {
   if ('obclose' in d) { gate('off'); return; }
   /* plans */
   if ('newplan' in d) { planSheet(); return; }
+  if ('newany' in d) { if (!ME) return; sheet(`<h2 class="serif">Post</h2><div class="pnew">
+      <button class="pnew-o" data-newplan><span>${icon('cal')}</span><b>Post a plan</b><small>A game, dinner or movie people can join</small></button>
+      <button class="pnew-o" data-newpost><span>${icon('camera')}</span><b>Share a moment</b><small>Photos or videos, for everyone or just friends</small></button></div>`, 'Post'); return; }
   if ('preload' in d) { stopPlans(); refreshFeed(); loadPlans(); return; }
   if ('pcoverx' in d && DRAFT) { if (DRAFT.coverUrl) URL.revokeObjectURL(DRAFT.coverUrl); DRAFT.coverUrl = ''; DRAFT.coverFile = null; DRAFT.cover = ''; planStep('board', true); return; }
   if (t.closest('#pbody') && (d.psport || d.pgo || d.pcap || d.pset || d.pvenue || d.pwhen || 'ppreview' in d)) { boardClick(d, t); return; }

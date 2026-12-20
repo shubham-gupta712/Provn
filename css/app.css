@@ -1173,3 +1173,15 @@ body.kb #sheet .sh,body.kb .sheet{max-height:calc(var(--vvh,100dvh) - 12px)}
 .frow{min-width:0}.frow .fbtns .btn{padding:0 12px;min-width:0}.frow .fbtns .btn.ghost{width:36px;padding:0}
 .bond-s div:last-child b{font-size:15px;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
 .pc-g>.avs{flex:none}
+/* bottom bar: five equal columns, Post in the middle */
+#nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nv-post{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:var(--nav-h);padding:0;border:0;background:none;color:var(--ink);font:600 11.5px/1 var(--sans);cursor:pointer}
+.nv-post span{display:grid;place-items:center;width:44px;height:30px;border-radius:12px;background:var(--lime);color:var(--on-lime);box-shadow:0 4px 14px rgba(163,230,53,.3);transition:transform 140ms var(--ease)}
+.nv-post .i{width:20px;height:20px;stroke-width:2.4}
+.nv-post:active span{transform:scale(.9)}
+.v-feed .plans{padding-bottom:calc(var(--nav-h) + var(--sb) + 24px)!important}
+.pnew{display:grid;gap:10px;margin-top:8px}
+.pnew-o{display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:3px;align-items:center;padding:14px;border:0;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.pnew-o span{grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#1F3324;color:var(--lime)}.pnew-o span .i{width:24px;height:24px}
+.pnew-o b{font-size:16px}.pnew-o small{font-size:13px}
+.pnew-o:active{background:var(--pale)}
