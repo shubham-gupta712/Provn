@@ -356,6 +356,34 @@ function citySheet() {
     <div class="chips flat"><button class="chip${!feedCity() ? ' on' : ''}" data-fcity="">All cities</button>${opts.map(c => `<button class="chip${feedCity() === c ? ' on' : ''}" data-fcity="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <form class="pform" data-fcityf>${field('Another city or area', '<input name="city" maxlength="60" placeholder="e.g. Pune" data-suggest="cities" autocomplete="off"><div class="sugg" hidden></div>')}<button class="btn" type="submit">Show plans there</button></form>`;
 }
+/* ---------- admin only: act as a demo account (the rules let the admin write as bot_ ids, nobody else) ---------- */
+let REAL = null, ACTING = null, REAL_MEMBER = null;
+const BOTIDS = ['bot_aarav', 'bot_meera', 'bot_kabir'];
+function actBtn() {
+  let b = $('#actas'); if (!REAL || !REAL.admin) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement('button'); b.id = 'actas'; b.dataset.actas = ''; document.body.append(b); }
+  b.innerHTML = `${avatar(ME.name, ME.photo)}<span>${ACTING ? esc(ME.name.split(' ')[0]) : 'You'}</span>${icon('down')}`; b.setAttribute('aria-label', `Acting as ${ME.name}. Switch account`); b.classList.toggle('on', !!ACTING);
+}
+async function actSheet() {
+  const c = await getCloud(); await Promise.all(BOTIDS.filter(u => !PEOPLE[u]).map(u => c.person(u).then(p => { if (p) PEOPLE[u] = p; }).catch(() => {})));
+  const row = (uid, name, photo, sub) => `<button class="pnew-o${ME.uid === uid ? ' cur' : ''}" data-actto="${uid}"><span>${avatar(name, photo)}</span><b>${esc(name)}${ME.uid === uid ? ' · now' : ''}</b><small>${sub}</small></button>`;
+  const bots = BOTIDS.filter(u => PEOPLE[u]);
+  sheet(`<h2 class="serif">Act as</h2><p class="pf-sub">Only you see this. Everything you do while switched (host, join, post, chat, add friends) is done as that account.</p><div class="pnew">
+    ${row(REAL.uid, REAL.name || 'You', REAL.photo, 'Your own account')}${bots.map(u => row(u, PEOPLE[u].name, PEOPLE[u].photo, '@' + esc(PEOPLE[u].username || '') + ' · Demo account')).join('')}</div>
+    ${bots.length ? '' : '<p class="fine">No demo accounts yet. Create them in the admin console → Content & Discovery.</p>'}`, 'Act as');
+}
+async function actAs(uid, quiet) {
+  closeSheet(); if (!REAL || !REAL.admin) return;
+  if (uid === REAL.uid || !BOTIDS.includes(uid)) { if (ACTING) MEMBER = REAL_MEMBER; ACTING = null; ME = REAL; }
+  else { let p = PEOPLE[uid]; if (!p) { try { p = PEOPLE[uid] = await (await getCloud()).person(uid); } catch {} }
+    if (!p) { if (!quiet) toast('Create the demo accounts in the admin console first.'); return; }
+    if (!ACTING) REAL_MEMBER = MEMBER;
+    ACTING = { uid, by: REAL.uid, name: p.name, photo: p.photo, email: '', admin: false, bot: true }; ME = ACTING; MEMBER = { city: p.city || '', profileDone: true, interests: [] }; }
+  try { sessionStorage.setItem('goirl.as', ACTING ? uid : ''); } catch {}
+  if (typeof FUNSUB === 'function') FUNSUB(); FUNSUB = null; FR = null; HIST = null; NEWS_TAGGED = null; BAN = null; JUSTIN = {};
+  Object.keys(UP).forEach(k => delete UP[k]); stopPosts(); watchPosts(); watchFriends(); loadNews(); actBtn(); render(true);
+  if (!quiet) toast(ACTING ? `You're now ${ME.name}` : 'Back to your own account');
+}
 /* ---------- reports, suspension notice, admin announcement ---------- */
 let BAN = null, CONFIG = {};
 async function loadNotices() {
@@ -788,7 +816,7 @@ function asPlan(d) {
     sponsor: k === 'sponsored' && d.sponsor ? d.sponsor : undefined, fee: k === 'tourney' ? int(d.fee) : undefined, teams: k === 'tourney' ? d.teams : undefined,
     teamSize: k === 'tourney' && d.teams === 'teams' ? int(d.teamSize) : undefined, deadline: k === 'tourney' && d.deadline ? d.deadline : undefined,
     prize: k === 'tourney' && d.prize ? d.prize : undefined, rules: k === 'tourney' && d.rules ? d.rules : undefined,
-    city: EDIT ? EDIT.city : (MEMBER && MEMBER.city) || undefined, cover: d.cover || undefined, lat: d.lat ?? undefined, lng: d.lat != null ? d.lng : undefined };
+    city: EDIT ? EDIT.city : (MEMBER && MEMBER.city) || undefined, cover: d.cover || undefined, demo: ME.bot ? true : undefined, lat: d.lat ?? undefined, lng: d.lat != null ? d.lng : undefined };
   Object.keys(p).forEach(x => p[x] === undefined && delete p[x]);
   return p;
 }
@@ -1193,11 +1221,11 @@ V.profile = () => {
     <div class="pad0 pbody" id="profBody">${profBody(ME.uid, PTAB.me, true)}</div>`;
 };
 const settingsSheet = () => sheet(`<h2 class="serif">Settings</h2><div class="pick">
-      <button class="pick-r" data-editme><b>Your details</b><small>City, gender, date of birth, what you like doing</small></button>
+      ${ME && ME.bot ? '' : '<button class="pick-r" data-editme><b>Your details</b><small>City, gender, date of birth, what you like doing</small></button>'}
       <a class="pick-r" href="privacy.html"><b>Privacy</b><small>What the app stores and who can see it</small></a>
       ${ME && ME.admin ? '<a class="pick-r" href="admin.html"><b>Admin console</b><small>Users, plans, reports and analytics</small></a>' : ''}
       <button class="pick-r" data-usignout><b>Sign out</b></button>
-      <button class="pick-r danger" data-udelete><b>Delete account</b><small>Removes your account, profile and posts</small></button></div>`, 'Settings');
+${ME && ME.bot ? '' : `<button class="pick-r danger" data-udelete><b>Delete account</b><small>Removes your account, profile and posts</small></button>`}</div>`, 'Settings');
 const editProfSheet = () => { const me = myCard(); sheet(`<h2 class="serif">Edit profile</h2>
     <form class="pform" data-editprof>${field('About you', `<textarea name="bio" rows="3" maxlength="120" placeholder="e.g. Weekend cricketer, always up for biryani">${esc(me.bio || '')}</textarea>`, 'Up to 120 characters. Everyone signed in can see it.')}
     ${field('City', `<input name="city" maxlength="60" value="${esc(me.city || '')}" data-suggest="cities" autocomplete="off"><div class="sugg" hidden></div>`)}
@@ -1206,7 +1234,7 @@ async function saveProf(f) {
   const bio = f.elements.bio.value.trim().slice(0, 120), city = f.elements.city.value.trim().slice(0, 60), b = f.querySelector('[type=submit]');
   if (!city) { const e = $('#eperr'); e.textContent = 'Add your city.'; e.hidden = false; return; }
   b.disabled = true; b.textContent = 'Saving…';
-  try { const c = await getCloud(); await c.savePerson(ME.uid, { name: ME.name, photo: ME.photo, city, bio }); if (city !== (MEMBER && MEMBER.city)) { await c.saveMember(ME.uid, { city }, false); MEMBER = { ...MEMBER, city }; }
+  try { const c = await getCloud(); await c.savePerson(ME.uid, { name: ME.name, photo: ME.photo, city, bio }); if (!ME.bot && city !== (MEMBER && MEMBER.city)) { await c.saveMember(ME.uid, { city }, false); MEMBER = { ...MEMBER, city }; }
     PEOPLE[ME.uid] = { ...(PEOPLE[ME.uid] || {}), uid: ME.uid, name: ME.name, photo: ME.photo, city, bio }; closeSheet(); toast('Profile saved'); render(true); }
   catch (e) { b.disabled = false; b.textContent = 'Save'; const x = $('#eperr'); x.textContent = 'Could not save. Check your connection.'; x.hidden = false; }
 }
@@ -1313,6 +1341,8 @@ document.addEventListener('click', e => {
   if (d.pshare) { sharePlan(d.pshare); return; }
   if ('locate' in d) { locate(t); return; }
   if ('uname' in d) { unameSheet(); return; }
+  if ('actas' in d) { actSheet(); return; }
+  if (d.actto) { actAs(d.actto); return; }
   if (d.report) { const [type, id] = d.report.split('|'); reportSheet(type, id); return; }
   if (d.noticex) { try { localStorage.setItem('goirl.nx', d.noticex); } catch {} const n = $('.notice'); if (n) n.remove(); return; }
   if (d.fadd) { const [u, n] = d.fadd.split('|'); frAct('add', t, u, n); return; }
@@ -1413,7 +1443,7 @@ function gate(state, msg) {
          <button class="btn gbtn" data-gsignin>${G_LOGO}<span>Continue with Google</span></button>`}
     <p class="gate-s">By continuing you agree to our <a href="privacy.html">privacy policy</a>.</p></div>`;
 }
-const pushUser = () => { if (!ME) return; clearTimeout(pushT); pushT = setTimeout(() => getCloud().then(c => c.saveUser(ME.uid, store.snapshot())).catch(() => toast('Could not sync. Your saved plans are kept on this phone.')), 1200); };
+const pushUser = () => { if (!ME || ACTING) return; /* a demo account's saves stay on this phone */ clearTimeout(pushT); pushT = setTimeout(() => getCloud().then(c => c.saveUser(ME.uid, store.snapshot())).catch(() => toast('Could not sync. Your saved plans are kept on this phone.')), 1200); };
 const GENDERS = ['Female', 'Male'];
 /* three-column scroll wheel for date of birth (replaces the phone's date pop-up) */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1486,7 +1516,7 @@ function startAuth() {
   getCloud().then(c => c.onUser(async u => {
     clearTimeout(slow);
     const first = ME === undefined || (ME && u && ME.uid !== u.uid) || (!ME && u);
-    ME = u;
+    REAL = u; if (!u || (ACTING && u.uid !== ACTING.by)) ACTING = null; ME = ACTING || u;
     if (!u) { stopPlans(); stopPosts(); gate('on'); return; }
     if (first) {
       gate('wait'); MEMBER = null;
@@ -1497,7 +1527,8 @@ function startAuth() {
       c.savePerson(u.uid, { name: u.name, photo: u.photo, city: MEMBER.city }).catch(() => {});
     }
     if (!MEMBER || !MEMBER.profileDone) return;
-    gate('off'); watchPlans(); watchPosts(); watchFriends(); render(true); loadNews(); meCard(); loadNotices();
+    gate('off'); watchPlans(); watchPosts(); watchFriends(); render(true); loadNews(); meCard(); loadNotices(); actBtn();
+    let saved = ''; try { saved = sessionStorage.getItem('goirl.as') || ''; } catch {} if (u.admin && saved && !ACTING) actAs(saved, true);
   })).catch(() => { clearTimeout(slow); gate('err', "Can't reach goIRL right now. Check your internet connection."); });
 }
 

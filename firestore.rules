@@ -7,7 +7,7 @@ rules_version = '2';
 // Posts: anyone can post photos/videos as themselves and tag up to 10 people; vis says who can see it ('all', or a list of people);
 // people who can see a post can like or unlike it (only their own like); a tagged person can remove their own tag;
 // the author or the admin can delete. Suspended accounts (bans/{uid}) can't post, host, join, chat or send friend requests.
-// Demo accounts (ids starting bot_) are run by the admin: their profile, username, plans, chat replies and friend accepts.
+// Demo accounts (ids starting bot_) are run by the admin, who can act as them in the app (host, join, post, chat, add friends).
 // Reports go to the admin only. The admin console writes an append-only audit log. Everything else is admin-only, to delete.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -19,6 +19,8 @@ service cloud.firestore {
     }
     function me() { return request.auth.uid; }
     function isBot(u) { return u is string && u.matches('bot_[a-z0-9_]{2,30}'); }
+    // the signed-in person, or the admin acting as a demo account
+    function as(u) { return request.auth != null && (u == request.auth.uid || (isAdmin() && isBot(u))); }
     function active() { return !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
 
     // suspensions: set by the admin; the person can read their own so the app can tell them why
@@ -38,7 +40,7 @@ service cloud.firestore {
         && request.resource.data.owner is string && request.resource.data.owner.size() <= 60
         && request.resource.data.reason is string && request.resource.data.reason.size() <= 40
         && request.resource.data.note is string && request.resource.data.note.size() <= 500
-        && request.resource.data.by == me() && request.resource.data.status == 'new' && request.resource.data.at == request.time;
+        && as(request.resource.data.by) && request.resource.data.status == 'new' && request.resource.data.at == request.time;
       allow read, delete: if isAdmin();
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notes', 'resolution', 'handledAt'])
         && request.resource.data.status in ['new', 'review', 'resolved', 'dismissed'];
@@ -59,8 +61,8 @@ service cloud.firestore {
 
     // saved plans: users/{uid}/data/app
     match /users/{uid}/data/{docId} {
-      allow read, delete: if request.auth != null && me() == uid;
-      allow create, update: if request.auth != null && me() == uid && docId == 'app'
+      allow read, delete: if as(uid);
+      allow create, update: if as(uid) && docId == 'app'
         && request.resource.data.keys().hasOnly(['games', 'updatedAt'])
         && request.resource.data.games is list && request.resource.data.games.size() <= 200;
     }
@@ -118,18 +120,14 @@ service cloud.firestore {
         && request.resource.data.uids is list && request.resource.data.uids.size() == 2
         && request.resource.data.uids[0] < request.resource.data.uids[1]
         && id == request.resource.data.uids[0] + '_' + request.resource.data.uids[1]
-        && request.resource.data.from == me() && me() in request.resource.data.uids
-        && request.resource.data.to in request.resource.data.uids && request.resource.data.to != me()
+        && as(request.resource.data.from) && request.resource.data.from in request.resource.data.uids
+        && request.resource.data.to in request.resource.data.uids && request.resource.data.to != request.resource.data.from
         && request.resource.data.names is map && request.resource.data.names.size() <= 2
         && request.resource.data.status == 'pending' && request.resource.data.at == request.time;
-      allow update: if request.auth != null && resource.data.to == me() && resource.data.status == 'pending'
+      allow update: if as(resource.data.to) && resource.data.status == 'pending'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'since'])
         && request.resource.data.status == 'accepted' && request.resource.data.since == request.time;
-      allow delete: if request.auth != null && me() in resource.data.uids;
-      // the admin accepts requests sent to demo accounts
-      allow update: if isAdmin() && isBot(resource.data.to) && resource.data.status == 'pending'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'since'])
-        && request.resource.data.status == 'accepted' && request.resource.data.since == request.time;
+      allow delete: if request.auth != null && (me() in resource.data.uids || isAdmin());
     }
 
     // posts: photos and videos (stored on Cloudinary), caption, tagged people, optional plan they came from
@@ -149,21 +147,24 @@ service cloud.firestore {
         && (!('planTitle' in d) || (d.planTitle is string && d.planTitle.size() <= 70))
         && (!('act' in d) || (d.act is string && d.act.size() <= 20));
     }
+    function likeOk(a) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes.diff(resource.data.get('likes', {})).affectedKeys().hasOnly([a])
+        && (!(a in request.resource.data.likes) || request.resource.data.likes[a] == true);
+    }
     function canSee(p) {
       return isAdmin() || !('vis' in p) || 'all' in p.vis || me() in p.vis || p.uid == me() || me() in p.get('tagIds', []);
     }
     match /posts/{id} {
       allow read: if request.auth != null && canSee(resource.data);
       allow create: if request.auth != null && active() && okPost(request.resource.data)
-        && request.resource.data.uid == me()
-        && !(me() in request.resource.data.tags)
+        && as(request.resource.data.uid)
+        && !(request.resource.data.uid in request.resource.data.tags)
         && !('likes' in request.resource.data)
         && request.resource.data.createdAt == request.time;
       // anyone who can see it: like or unlike (their own entry in likes, value true)
       allow update: if request.auth != null && canSee(resource.data)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
-        && request.resource.data.likes.diff(resource.data.get('likes', {})).affectedKeys().hasOnly([me()])
-        && (!(me() in request.resource.data.likes) || request.resource.data.likes[me()] == true);
+        && (likeOk(request.auth.uid) || (isAdmin() && (likeOk('bot_aarav') || likeOk('bot_meera') || likeOk('bot_kabir'))));
       // a tagged person can remove their own tag, nothing else
       allow update: if request.auth != null && me() in resource.data.tags
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tags', 'tagIds'])
@@ -174,7 +175,7 @@ service cloud.firestore {
       // the author: make an old post (from before audiences) public
       allow update: if request.auth != null && resource.data.uid == me() && !('vis' in resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vis']) && request.resource.data.vis == ['all'];
-      allow delete: if request.auth != null && (resource.data.uid == me() || isAdmin());
+      allow delete: if request.auth != null && (as(resource.data.uid) || isAdmin());
     }
 
     // plans: games, dining, movies, hangouts.
@@ -224,74 +225,69 @@ service cloud.firestore {
         && d.going is map && d.going.size() <= d.cap
         && d.req is map && d.req.size() <= 100;
     }
+    function joinOk(a) {
+      return resource.data.uid != a
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['going', 'req', 'ppl'])
+        && request.resource.data.going.keys().hasAll(request.resource.data.get('ppl', []))
+        && resource.data.get('ppl', []).toSet().difference(request.resource.data.get('ppl', []).toSet()).hasOnly([a])
+        && request.resource.data.going.diff(resource.data.going).affectedKeys().hasOnly([a])
+        && request.resource.data.get('req', {}).diff(resource.data.get('req', {})).affectedKeys().hasOnly([a])
+        && (!(a in request.resource.data.going) || (
+              request.resource.data.going[a] is string && request.resource.data.going[a].size() <= 60
+              && (a in resource.data.going
+                  || (resource.data.get('mode', 'open') == 'open' && resource.data.get('status', 'open') == 'open'))))
+        && (!(a in request.resource.data.get('req', {})) || (
+              request.resource.data.req[a] is string && request.resource.data.req[a].size() <= 60
+              && !(a in request.resource.data.going)
+              && (a in resource.data.get('req', {})
+                  || (resource.data.get('mode', 'open') == 'approval' && resource.data.get('status', 'open') == 'open'))))
+        && request.resource.data.going.size() <= resource.data.get('cap', resource.data.get('max', 50));
+    }
     match /plans/{id} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && active() && okPlan(request.resource.data)
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.going.keys().hasOnly([request.auth.uid])
-        && request.resource.data.plays == (request.auth.uid in request.resource.data.going)
+        && as(request.resource.data.uid)
+        && request.resource.data.going.keys().hasOnly([request.resource.data.uid])
+        && request.resource.data.plays == (request.resource.data.uid in request.resource.data.going)
         && request.resource.data.req.size() == 0
         && !('mc' in request.resource.data) && !('last' in request.resource.data)
         && request.resource.data.status == 'open'
         && request.resource.data.createdAt == request.time;
-      // the admin posts plans as a demo account
-      allow create: if isAdmin() && isBot(request.resource.data.uid) && okPlan(request.resource.data)
-        && request.resource.data.demo == true && request.resource.data.going.keys().hasOnly([request.resource.data.uid])
-        && request.resource.data.req.size() == 0 && request.resource.data.status == 'open' && request.resource.data.createdAt == request.time;
       // the host: edit details, accept or decline requests, remove people, close joining, cancel
-      allow update: if request.auth != null && resource.data.uid == request.auth.uid
+      allow update: if as(resource.data.uid)
         && okPlan(request.resource.data)
         && request.resource.data.uid == resource.data.uid
         && request.resource.data.createdAt == resource.data.createdAt
-        && request.resource.data.going.diff(resource.data.going).addedKeys().hasOnly(resource.data.req.keys().concat([request.auth.uid]))
-        && request.resource.data.plays == (request.auth.uid in request.resource.data.going)
+        && request.resource.data.going.diff(resource.data.going).addedKeys().hasOnly(resource.data.req.keys().concat([resource.data.uid]))
+        && request.resource.data.plays == (resource.data.uid in request.resource.data.going)
         && request.resource.data.req.diff(resource.data.req).addedKeys().size() == 0;
-      // everyone else: join an open plan, ask to join an approval plan, or leave / withdraw a request
-      allow update: if request.auth != null && active() && resource.data.uid != request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['going', 'req', 'ppl'])
-        && request.resource.data.going.keys().hasAll(request.resource.data.get('ppl', []))
-        && resource.data.get('ppl', []).toSet().difference(request.resource.data.get('ppl', []).toSet()).hasOnly([request.auth.uid])
-        && request.resource.data.going.diff(resource.data.going).affectedKeys().hasOnly([request.auth.uid])
-        && request.resource.data.get('req', {}).diff(resource.data.get('req', {})).affectedKeys().hasOnly([request.auth.uid])
-        && (!(request.auth.uid in request.resource.data.going) || (
-              request.resource.data.going[request.auth.uid] is string && request.resource.data.going[request.auth.uid].size() <= 60
-              && (request.auth.uid in resource.data.going
-                  || (resource.data.get('mode', 'open') == 'open' && resource.data.get('status', 'open') == 'open'))))
-        && (!(request.auth.uid in request.resource.data.get('req', {})) || (
-              request.resource.data.req[request.auth.uid] is string && request.resource.data.req[request.auth.uid].size() <= 60
-              && !(request.auth.uid in request.resource.data.going)
-              && (request.auth.uid in resource.data.get('req', {})
-                  || (resource.data.get('mode', 'open') == 'approval' && resource.data.get('status', 'open') == 'open'))))
-        && request.resource.data.going.size() <= resource.data.get('cap', resource.data.get('max', 50));
+      // everyone else: join an open plan, ask to join an approval plan, or leave / withdraw a request (the admin can do it for a demo account)
+      allow update: if request.auth != null && active()
+        && (joinOk(request.auth.uid) || (isAdmin() && (joinOk('bot_aarav') || joinOk('bot_meera') || joinOk('bot_kabir'))));
       // anyone signed in: sending a chat message adds one to the count and sets the last line (written together with the message)
       allow update: if request.auth != null
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mc', 'last'])
         && request.resource.data.mc == resource.data.get('mc', 0) + 1
         && request.resource.data.last.keys().hasOnly(['uid', 'name', 'text', 'at'])
-        && (request.resource.data.last.uid == request.auth.uid || (isAdmin() && isBot(request.resource.data.last.uid)))
+        && as(request.resource.data.last.uid)
         && request.resource.data.last.name is string && request.resource.data.last.name.size() <= 60
         && request.resource.data.last.text is string && request.resource.data.last.text.size() <= 80
         && request.resource.data.last.at == request.time;
       // the admin: cancel or restore a plan (nothing else), from the console
       allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
         && request.resource.data.status in ['open', 'closed', 'cancelled'];
-      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin());
+      allow delete: if as(resource.data.uid) || isAdmin();
 
       // plan chat: anyone signed in can read and post as themselves; the author, the host or the admin can delete
       match /msgs/{m} {
         allow read: if request.auth != null;
         allow create: if request.auth != null && active()
           && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'at'])
-          && request.resource.data.uid == request.auth.uid
+          && as(request.resource.data.uid)
           && request.resource.data.name is string && request.resource.data.name.size() <= 60
           && request.resource.data.text is string && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
           && request.resource.data.at == request.time;
-        // the admin replies as a demo account
-        allow create: if isAdmin() && isBot(request.resource.data.uid)
-          && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'at'])
-          && request.resource.data.text is string && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
-          && request.resource.data.at == request.time;
-        allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin()
+        allow delete: if request.auth != null && (as(resource.data.uid) || isAdmin()
           || get(/databases/$(database)/documents/plans/$(id)).data.uid == request.auth.uid);
       }
 
@@ -300,7 +296,7 @@ service cloud.firestore {
           && (request.auth.uid in get(/databases/$(database)/documents/plans/$(id)).data.going
               || get(/databases/$(database)/documents/plans/$(id)).data.uid == request.auth.uid);
         allow create, update: if request.auth != null && docId == 'info'
-          && get(/databases/$(database)/documents/plans/$(id)).data.uid == request.auth.uid
+          && as(get(/databases/$(database)/documents/plans/$(id)).data.uid)
           && request.resource.data.keys().hasOnly(['link'])
           && request.resource.data.link is string && request.resource.data.link.size() <= 200
           && request.resource.data.link.matches('https://.+');
