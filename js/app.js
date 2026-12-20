@@ -8,7 +8,7 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
 const icon = (n, c = '') => `<svg class="i ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 let cloudP = null;
-const getCloud = () => cloudP || (cloudP = import('./cloud.js').then(m => m.cloud).catch(e => { cloudP = null; throw e; }));
+const getCloud = () => cloudP || (cloudP = import('./cloud.js' + new URL(import.meta.url).search).then(m => m.cloud).catch(e => { cloudP = null; throw e; }));
 document.addEventListener('invalid', e => { const f = e.target.form; if (!f || reduce()) return; f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); }, true);
 const CITIES = ['Ahmedabad', 'Bengaluru', 'Bhopal', 'Bhubaneswar', 'Chandigarh', 'Chennai', 'Coimbatore', 'Dehradun', 'Delhi', 'Goa', 'Gurugram', 'Guwahati', 'Hyderabad', 'Indore', 'Jaipur', 'Kanpur', 'Kochi', 'Kolkata', 'Lucknow', 'Ludhiana', 'Mumbai', 'Mysuru', 'Nagpur', 'Noida', 'Patna', 'Pune', 'Raipur', 'Ranchi', 'Surat', 'Thiruvananthapuram', 'Vadodara', 'Varanasi', 'Visakhapatnam'];
 
