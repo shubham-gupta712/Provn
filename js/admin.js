@@ -2,7 +2,7 @@
    (isAdmin) and is recorded in the append-only audit log. No numbers here are made up: anything not tracked says so. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, collection, query, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, addDoc, serverTimestamp, orderBy, limit, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { getFirestore, collection, query, getDocs, getDoc, doc, setDoc, updateDoc, deleteDoc, addDoc, serverTimestamp, orderBy, limit, writeBatch, increment, where } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const fb = initializeApp({ apiKey: 'AIzaSyD0RInNbKgLZiGDfL20KH9L6RVlYMI806g', authDomain: 'provn-96604.firebaseapp.com', projectId: 'provn-96604',
   storageBucket: 'provn-96604.firebasestorage.app', messagingSenderId: '160948214906', appId: '1:160948214906:web:67bfd2cca7bc15f25c2fc3' });
@@ -44,13 +44,13 @@ const chip = s => `<span class="st ${STC[s] || 'muted'}"><i></i>${esc(s[0].toUpp
 let ME = null, D = null, RANGE = 30, Q = { users: {}, plans: {}, mod: 'new', an: 'users', audit: '' };
 async function load() {
   const get = async (name, q) => { try { return { ok: true, rows: (await getDocs(q)).docs.map(d => ({ id: d.id, ...d.data() })) }; } catch (e) { return { ok: false, err: e.code || e.message, rows: [] }; } };
-  const [members, people, plans, posts, reports, audit, bans, cfg] = await Promise.all([
+  const [members, people, plans, posts, reports, audit, bans, friends, cfg] = await Promise.all([
     get('members', query(collection(db, 'members'), limit(3000))), get('people', query(collection(db, 'people'), limit(3000))),
     get('plans', query(collection(db, 'plans'), limit(3000))), get('posts', query(collection(db, 'posts'), limit(2000))),
     get('reports', query(collection(db, 'reports'), orderBy('at', 'desc'), limit(1000))), get('audit', query(collection(db, 'audit'), orderBy('at', 'desc'), limit(500))),
-    get('bans', query(collection(db, 'bans'), limit(1000))), getDoc(doc(db, 'config', 'app')).then(s => ({ ok: true, data: s.exists() ? s.data() : {} }), e => ({ ok: false, err: e.code, data: {} }))]);
+    get('bans', query(collection(db, 'bans'), limit(1000))), get('friends', query(collection(db, 'friends'), limit(3000))), getDoc(doc(db, 'config', 'app')).then(s => ({ ok: true, data: s.exists() ? s.data() : {} }), e => ({ ok: false, err: e.code, data: {} }))]);
   const pp = Object.fromEntries(people.rows.map(p => [p.id, p])), bn = Object.fromEntries(bans.rows.map(b => [b.id, b]));
-  const ids = new Set([...members.rows.map(m => m.id), ...people.rows.map(p => p.id)]), mm = Object.fromEntries(members.rows.map(m => [m.id, m]));
+  const ids = new Set([...members.rows.map(m => m.id), ...people.rows.filter(p => !p.bot).map(p => p.id)]), mm = Object.fromEntries(members.rows.map(m => [m.id, m]));
   const users = [...ids].map(id => { const m = mm[id] || {}, p = pp[id] || {};
     return { id, name: p.name || m.name || 'Unnamed', username: p.username || '', photo: p.photo || m.photo || '', city: p.city || m.city || '', bio: p.bio || '', email: m.email || '', gender: m.gender, interests: m.interests || [],
       created: ts(m.createdAt), seen: ts(m.lastSeen), opens: m.opens || 0, onboarded: !!m.profileDone, ban: bn[id] || null }; });
@@ -59,7 +59,7 @@ async function load() {
   users.forEach(u => { u.hosted = plans.rows.filter(p => p.uid === u.id && !p.demo).length; u.joined = plans.rows.filter(p => p.uid !== u.id && u.id in (p.going || {})).length;
     u.reports = reports.rows.filter(r => r.owner === u.id || (r.type === 'user' && r.target === u.id)).length;
     u.status = u.ban ? 'suspended' : u.seen && now() - u.seen < 30 * DAY ? 'active' : 'inactive'; });
-  D = { members, people, plans, posts, reports, audit, bans, cfg, users, U };
+  D = { members, people, plans, posts, reports, audit, bans, friends, cfg, users, U };
 }
 const loadedErr = k => D[k] && !D[k].ok ? `<p class="unav">${ic('alert')}Couldn't read ${k}: ${esc(D[k].err)}. Publish the latest Firestore rules.</p>` : '';
 
@@ -323,6 +323,7 @@ function content() {
       <div class="mini3"><div><b>${demo.length}</b><span>Demo plans now</span></div><div><b>${DEMO.length}</b><span>In the set</span></div><div><b>${new Set(DEMO.map(x => x[0])).size}</b><span>States & UTs</span></div></div>
       <div class="acts">${demo.length ? `<button class="btn danger" data-demox>Remove all ${demo.length} demo plans</button>` : `<button class="btn" data-demo>Add ${DEMO.length} demo plans</button>`}</div>
       <p class="note">Dates are spread over the next two weeks. People can join them like any plan, so remove them before inviting real users.</p></div></section>
+    ${botCard()}
     <div class="card"><h2>Venues</h2><p class="sub">Venues are typed by hosts, so this list is built from plans. ${venues.filter(v => !v.pin).length} have no map pin (not found on OpenStreetMap).</p>
       <table class="tb rows"><thead><tr><th>Venue</th><th>Area</th><th>Plans</th><th>Map pin</th><th>Latest</th></tr></thead><tbody>${venues.slice(0, 60).map(v => `<tr data-go="plans?q=${encodeURIComponent(v.v)}"><td data-l="Venue"><b>${esc(v.v)}</b></td><td data-l="Area">${esc(v.a || '—')}</td><td data-l="Plans">${v.n}</td><td data-l="Map pin">${v.pin ? chip('active').replace('Active', 'Yes') : chip('inactive').replace('Inactive', 'No')}</td><td data-l="Latest">${fmtD(v.last)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No venues yet.</td></tr>'}</tbody></table>
       <p class="note">Featured plans, editorial collections and discovery settings (radius, ranking) aren't supported by the app yet, so they aren't offered here.</p></div>`;
@@ -449,6 +450,61 @@ async function removeDemo() {
   await audit('demo_removed', 'content', 'demo', `${l.length} demo plans`);
 }
 
+/* ---------- demo accounts: 3 bots with profiles and plans, run from here ---------- */
+const BOTS = [
+  { id: 'bot_aarav', name: 'Aarav Mehta', username: 'aarav.hoops', photo: 'img/bots/aarav.svg', city: 'Ahmedabad', bio: 'Weekend hooper, chai after every game. Always looking for a 5th for 5v5.', plans: [
+    ['basketball', 'Evening 3v3, all levels', 'GLS University court', 23.0300, 72.5530, '18:30', { format: '3v3' }, 6, 0, 1],
+    ['badminton', 'Doubles before work', 'Sports Club of Gujarat, Navrangpura', 23.0410, 72.5600, '06:45', { format: 'Doubles' }, 4, 150, 3],
+    ['cricket', 'Sunday tennis-ball cricket', 'Gujarat University ground', 23.0390, 72.5470, '07:00', { ball: 'Tennis ball' }, 12, 0, 6]] },
+  { id: 'bot_meera', name: 'Meera Iyer', username: 'meera.eats', photo: 'img/bots/meera.svg', city: 'Ahmedabad', bio: 'Hunting the best thali in town. Board games after dinner, always.', plans: [
+    ['dining', 'Gujarati thali on the terrace', 'Agashiye, House of MG', 23.0270, 72.5860, '20:00', { kind: 'Dinner' }, 6, 900, 2],
+    ['games', 'Board games and coffee', 'Ahmedabad One Mall, Vastrapur', 23.0396, 72.5310, '17:00', {}, 6, 200, 4],
+    ['movie', 'Weekend blockbuster', 'PVR Palladium, Thaltej', 23.0490, 72.5150, '21:00', {}, 6, 350, 5]] },
+  { id: 'bot_kabir', name: 'Kabir Shah', username: 'kabir.runs', photo: 'img/bots/kabir.svg', city: 'Ahmedabad', bio: 'Sunrise runs, sunset hangouts. Pace doesn\'t matter, showing up does.', plans: [
+    ['running', 'Easy 5K by the river', 'Sabarmati Riverfront Flower Park', 23.0215, 72.5735, '06:15', {}, 15, 0, 1],
+    ['hangout', 'Law Garden night market walk', 'Law Garden', 23.0260, 72.5600, '20:30', {}, 8, 0, 3],
+    ['pickleball', 'Pickleball for beginners', 'Karnavati Club, SG Highway', 23.0050, 72.5070, '18:00', { format: 'Doubles' }, 4, 250, 5]] }];
+const isBot = u => String(u || '').startsWith('bot_');
+function botCard() {
+  const bp = D.plans.rows.filter(p => isBot(p.uid)), have = D.people.rows.filter(p => p.bot);
+  const reqs = D.friends.rows.filter(f => f.status === 'pending' && isBot(f.to));
+  return `<div class="card"><h2>Demo accounts</h2><p class="sub">Three made-up people with illustrated avatars, a “Demo account” label, and 3 plans each in Ahmedabad. People can join their plans, chat, open their profiles and send friend requests; you answer for them here.</p>
+    ${have.length ? `<ul class="bots">${BOTS.map(b => { const mine = bp.filter(p => p.uid === b.id), rq = reqs.filter(f => f.to === b.id), chats = mine.filter(p => p.mc);
+      return `<li><img class="av" src="${b.photo}" alt=""><div><b>${esc(b.name)}</b><small>@${esc(b.username)} · ${mine.length} plans · ${mine.reduce((a, p) => a + guests(p), 0)} joined</small>
+        <div class="acts tight">${rq.map(f => `<button class="btn sm" data-botacc="${f.id}">Accept ${esc((f.names || {})[f.from] || 'request')}</button>`).join('')}
+        ${mine.map(p => `<button class="btn sm ghost" data-botchat="${p.id}">${ic('comms')}${esc(p.title.slice(0, 22))}${p.mc ? ` · ${p.mc}` : ''}</button>`).join('')}</div></div></li>`; }).join('')}</ul>
+      <div class="acts"><button class="btn danger" data-botsx>Remove demo accounts</button></div>`
+    : `<div class="acts"><button class="btn" data-bots>Create 3 demo accounts</button></div>`}
+    <p class="note">Avatars are drawings, not photos of real people, so nobody is impersonated. Their plans count as demo plans and are left out of metrics.</p></div>`;
+}
+async function addBots() {
+  const b = writeBatch(db), t0 = new Date(); t0.setHours(0, 0, 0, 0);
+  BOTS.forEach(bt => {
+    b.set(doc(db, 'people', bt.id), { name: bt.name, nameLower: bt.name.toLowerCase(), username: bt.username, photo: bt.photo, city: bt.city, bio: bt.bio, bot: true, updatedAt: serverTimestamp() });
+    b.set(doc(db, 'names', bt.username), { uid: bt.id });
+    bt.plans.forEach(([sport, title, venue, lat, lng, time, cfg, cap, cost, inDays]) => { const d = new Date(t0.getTime() + inDays * DAY), first = bt.name.split(' ')[0];
+      b.set(doc(collection(db, 'plans')), { sport, cfg, title, venue, area: 'Ahmedabad', date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, time, tz: 'Asia/Kolkata',
+        dur: sport === 'movie' ? 180 : 90, cap, plays: true, kind: cost ? 'contrib' : 'fun', ...(cost ? { cost, pay: 'venue' } : {}), skill: 'All levels', mode: 'open', status: 'open', uid: bt.id, name: first, city: 'Ahmedabad',
+        going: { [bt.id]: first }, req: {}, ppl: [bt.id], lat, lng, demo: true, createdAt: serverTimestamp() }); });
+  });
+  await b.commit(); await audit('demo_accounts_added', 'content', 'bots', '3 demo accounts, 9 plans');
+}
+async function removeBots() {
+  const b = writeBatch(db);
+  D.plans.rows.filter(p => isBot(p.uid)).forEach(p => b.delete(doc(db, 'plans', p.id)));
+  D.friends.rows.filter(f => (f.uids || []).some(isBot)).forEach(f => b.delete(doc(db, 'friends', f.id)));
+  BOTS.forEach(bt => { b.delete(doc(db, 'people', bt.id)); b.delete(doc(db, 'names', bt.username)); });
+  await b.commit(); await audit('demo_accounts_removed', 'content', 'bots', '3 demo accounts and their plans');
+}
+async function botChat(id) {
+  const p = D.plans.rows.find(x => x.id === id); if (!p) return;
+  panel('<p class="empty">Loading chat…</p>');
+  let msgs = []; try { msgs = (await getDocs(query(collection(db, 'plans', id, 'msgs'), orderBy('at'), limit(200)))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { return panel(`<p class="unav">${ic('alert')}Couldn't load the chat: ${esc(e.code || e.message)}</p>`); }
+  const bot = BOTS.find(b => b.id === p.uid) || { name: p.name };
+  panel(`<div class="pn-h"><img class="av" src="${esc(bot.photo || '')}" alt=""><div><h2>${esc(p.title)}</h2><p>Replying as ${esc(bot.name)}</p></div></div>
+    <ul class="chat">${msgs.map(m => `<li class="${m.uid === p.uid ? 'mine' : ''}"><small>${esc(m.name)} · ${fmtDT(ts(m.at))}</small><p>${esc(m.text)}</p></li>`).join('') || '<li class="empty sm">No messages yet.</li>'}</ul>
+    <form id="botf" data-bplan="${id}" class="form"><label class="fld"><span>Reply as ${esc(bot.name.split(' ')[0])}</span><textarea name="t" rows="2" maxlength="500" required></textarea></label><button class="btn" type="submit">Send</button></form>`);
+}
 /* ---------- CSV ---------- */
 function csv(kind) {
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -493,10 +549,18 @@ document.addEventListener('click', async e => {
     if (why) { await act(async () => { await setDoc(doc(db, 'bans', u.id), { reason: why, by: ME.uid, at: serverTimestamp() }); await audit('user_suspended', 'user', u.id, u.name, `${why} (report ${r.id})`); }, `${u.name} suspended`); reportPanel(r.id); } return; }
   if ('demo' in d) { if (await confirmBox(`Add ${DEMO.length} demo plans?`, 'They appear in the app for everyone with a “Demo” label, at real venues in every state and union territory, over the next two weeks.', 'Add demo plans')) { t.disabled = true; await act(addDemo, 'Demo plans added'); } return; }
   if ('demox' in d) { if (await confirmBox('Remove all demo plans?', 'Every plan marked demo is deleted, including anyone who joined them.', 'Remove', true)) { t.disabled = true; await act(removeDemo, 'Demo plans removed'); } return; }
+  if ('bots' in d) { if (await confirmBox('Create 3 demo accounts?', 'Aarav, Meera and Kabir get profiles, usernames and 3 plans each in Ahmedabad, all marked Demo.', 'Create')) { t.disabled = true; await act(addBots, 'Demo accounts created'); } return; }
+  if ('botsx' in d) { if (await confirmBox('Remove the demo accounts?', 'Their profiles, usernames, plans (with anyone who joined) and friendships are deleted.', 'Remove', true)) { t.disabled = true; await act(removeBots, 'Demo accounts removed'); } return; }
+  if (d.botacc) { const f = D.friends.rows.find(x => x.id === d.botacc); await act(async () => { await updateDoc(doc(db, 'friends', f.id), { status: 'accepted', since: serverTimestamp() }); await audit('bot_friend_accepted', 'user', f.from, `${(f.names || {})[f.from] || f.from} → ${f.to}`); }, 'Friend request accepted'); return; }
+  if (d.botchat) return botChat(d.botchat);
   if ('annoff' in d) { if (await confirmBox('Turn the announcement off?', 'It disappears from everyone\'s Feed.', 'Turn off')) await act(async () => { await setDoc(doc(db, 'config', 'app'), { banner: {} }, { merge: true }); await audit('announcement_off', 'config', 'app', (D.cfg.data.banner || {}).text || ''); }, 'Announcement turned off'); return; }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#modal').hidden) return; closePanel(); } if (e.key === 'Enter' && e.target.matches('tr[tabindex]')) e.target.click(); });
 document.addEventListener('submit', async e => {
+  if (e.target.id === 'botf') { e.preventDefault(); const f = e.target, id = f.dataset.bplan, p = D.plans.rows.find(x => x.id === id), text = f.t.value.trim().slice(0, 500); if (!text) return;
+    const b = writeBatch(db), at = serverTimestamp(), nm = p.name || 'Host';
+    b.set(doc(collection(db, 'plans', id, 'msgs')), { uid: p.uid, name: nm, text, at }); b.update(doc(db, 'plans', id), { mc: increment(1), last: { uid: p.uid, name: nm, text: text.slice(0, 80), at } });
+    try { await b.commit(); toast('Sent'); await load(); botChat(id); } catch (err) { toast(err.code === 'permission-denied' ? 'Permission denied: publish the latest Firestore rules.' : 'Not sent: ' + (err.code || err.message), 1); } return; }
   if (e.target.id !== 'annf') return; e.preventDefault(); const f = e.target, text = f.text.value.trim(), link = f.link.value.trim();
   if (link && !/^(https:\/\/|#\/)/.test(link)) return toast('Links must start with https:// or #/', 1);
   if (!await confirmBox('Publish to everyone?', 'Everyone sees it at the top of their Feed the next time they open the app.', 'Publish')) return;

@@ -7,6 +7,7 @@ rules_version = '2';
 // Posts: anyone can post photos/videos as themselves and tag up to 10 people; vis says who can see it ('all', or a list of people);
 // people who can see a post can like or unlike it (only their own like); a tagged person can remove their own tag;
 // the author or the admin can delete. Suspended accounts (bans/{uid}) can't post, host, join, chat or send friend requests.
+// Demo accounts (ids starting bot_) are run by the admin: their profile, username, plans, chat replies and friend accepts.
 // Reports go to the admin only. The admin console writes an append-only audit log. Everything else is admin-only, to delete.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -17,6 +18,7 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
     function me() { return request.auth.uid; }
+    function isBot(u) { return u is string && u.matches('bot_[a-z0-9_]{2,30}'); }
     function active() { return !exists(/databases/$(database)/documents/bans/$(request.auth.uid)); }
 
     // suspensions: set by the admin; the person can read their own so the app can tell them why
@@ -92,13 +94,20 @@ service cloud.firestore {
         && (!('bio' in request.resource.data) || (request.resource.data.bio is string && request.resource.data.bio.size() <= 120));
     }
 
+    match /people/{uid} {
+      allow create, update: if isAdmin() && isBot(uid)
+        && request.resource.data.keys().hasOnly(['name', 'nameLower', 'username', 'photo', 'city', 'bio', 'bot', 'updatedAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60 && request.resource.data.bot == true;
+    }
+
     // usernames: one document per handle, owned by one person; claimed together with the people card
     match /names/{h} {
       allow read: if request.auth != null;
       allow create: if request.auth != null && h.matches('[a-z0-9_.]{3,20}')
         && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == me()
         && getAfter(/databases/$(database)/documents/people/$(me())).data.username == h;
-      allow delete: if request.auth != null && resource.data.uid == me();
+      allow delete: if request.auth != null && (resource.data.uid == me() || isAdmin());
+      allow create: if isAdmin() && isBot(request.resource.data.uid) && h.matches('[a-z0-9_.]{3,20}') && request.resource.data.keys().hasOnly(['uid']);
     }
 
     // friends/{a_b}: uids sorted; the sender creates a pending request, only the receiver accepts; either person can delete (decline, cancel, unfriend)
@@ -117,6 +126,10 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'since'])
         && request.resource.data.status == 'accepted' && request.resource.data.since == request.time;
       allow delete: if request.auth != null && me() in resource.data.uids;
+      // the admin accepts requests sent to demo accounts
+      allow update: if isAdmin() && isBot(resource.data.to) && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'since'])
+        && request.resource.data.status == 'accepted' && request.resource.data.since == request.time;
     }
 
     // posts: photos and videos (stored on Cloudinary), caption, tagged people, optional plan they came from
@@ -221,6 +234,10 @@ service cloud.firestore {
         && !('mc' in request.resource.data) && !('last' in request.resource.data)
         && request.resource.data.status == 'open'
         && request.resource.data.createdAt == request.time;
+      // the admin posts plans as a demo account
+      allow create: if isAdmin() && isBot(request.resource.data.uid) && okPlan(request.resource.data)
+        && request.resource.data.demo == true && request.resource.data.going.keys().hasOnly([request.resource.data.uid])
+        && request.resource.data.req.size() == 0 && request.resource.data.status == 'open' && request.resource.data.createdAt == request.time;
       // the host: edit details, accept or decline requests, remove people, close joining, cancel
       allow update: if request.auth != null && resource.data.uid == request.auth.uid
         && okPlan(request.resource.data)
@@ -251,7 +268,7 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mc', 'last'])
         && request.resource.data.mc == resource.data.get('mc', 0) + 1
         && request.resource.data.last.keys().hasOnly(['uid', 'name', 'text', 'at'])
-        && request.resource.data.last.uid == request.auth.uid
+        && (request.resource.data.last.uid == request.auth.uid || (isAdmin() && isBot(request.resource.data.last.uid)))
         && request.resource.data.last.name is string && request.resource.data.last.name.size() <= 60
         && request.resource.data.last.text is string && request.resource.data.last.text.size() <= 80
         && request.resource.data.last.at == request.time;
@@ -267,6 +284,11 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'at'])
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.name is string && request.resource.data.name.size() <= 60
+          && request.resource.data.text is string && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
+          && request.resource.data.at == request.time;
+        // the admin replies as a demo account
+        allow create: if isAdmin() && isBot(request.resource.data.uid)
+          && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'at'])
           && request.resource.data.text is string && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
           && request.resource.data.at == request.time;
         allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isAdmin()

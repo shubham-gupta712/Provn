@@ -192,7 +192,7 @@ const km = p => { if (!MYPOS || p.lat == null) return ''; const r = x => x * Mat
   return d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} m away` : `${d < 10 ? d.toFixed(1) : Math.round(d)} km away`; };
 function planCard(p, preview) {
   const S = SPORTS[p.sport], j = joinState(p), c = catOf(p.sport), names = Object.entries(p.going || {}), cov = planCover(p), [day, time] = whenTxt(p).split(' · '), fl = fmtLine({ ...p, skill: '' });
-  const host = p.demo ? {} : PEOPLE[p.uid] || {}, hn = preview ? (ME && ME.name) || p.name : p.demo ? 'goIRL demo' : host.name || p.name || 'Someone';
+  const solo = p.demo && !String(p.uid).startsWith('bot_'), host = solo ? {} : PEOPLE[p.uid] || {}, hn = preview ? (ME && ME.name) || p.name : solo ? 'goIRL demo' : host.name || p.name || 'Someone';
   const sub = [p.area || p.city, p.createdAt ? ago(tms(p.createdAt)) : preview ? 'just now' : ''].filter(Boolean).map(esc).join(' · ');
   const left = j.cap && ['join', 'req', 'full'].includes(j.s) ? `<span class="pc-left${j.left > 0 && j.left <= 2 ? ' hot' : ''}">${j.left > 0 ? `${j.left <= 2 ? icon('flame') : ''}${j.left} spot${j.left === 1 ? '' : 's'} left` : 'Full'}</span>` : '';
   const more = names.length - 4;
@@ -255,7 +255,7 @@ function feedList() {
   if (PLANS === null) return '<div class="pc sk"><i></i><i></i><i></i></div>'.repeat(2);
   if (PLANS === false) return emptyX('info', 'Plans could not load', 'Check your connection and try again.', '<button class="btn" data-preload>Try again</button>');
   const all = PLANS.filter(visible), list = all.filter(p => matches(p));
-  const mine = list.filter(p => ME && (p.uid === ME.uid || ME.uid in (p.going || {}) || (p.req && ME.uid in p.req)));
+  const mine = list.filter(p => ME && ((p.uid === ME.uid && !p.demo) || ME.uid in (p.going || {}) || (p.req && ME.uid in p.req))); /* demo plans the admin seeded aren't "yours" */
   const rest = list.filter(p => !mine.includes(p) && !isDone(p) && p.status !== 'cancelled'), city = feedCity();
   const filtered = FF.q || activeCount() || parse().q.get('s') || parse().q.get('c');
   if (!list.length) {
@@ -1177,7 +1177,7 @@ const statCard = uid => `<div class="pst2">${[['plans', myPlans(uid).length, 'Up
   `<button type="button" data-pstat="${k}">${icon(ic)}<b>${n}</b><span>${l}</span></button>`).join('')}</div>`;
 const meTop = (p, self) => `<div class="phd">
     <div class="phd-av">${avatar(p ? p.name : '?', p && p.photo, 'xl')}${hostCount(p ? p.uid : '') ? `<span class="me3-b" title="Hosting plans">${icon('crown')}</span>` : ''}</div>
-    <div class="phd-t"><h1 class="serif">${p ? esc(p.name) : '…'}</h1>${p && p.username ? `<p class="uname">@${esc(p.username)}</p>` : self ? `<button class="lnk uclaim" data-uname>${icon('plus')}Claim your @username</button>` : ''}${p && p.city ? `<p class="me3-c">${icon('pin')}${esc(p.city)}</p>` : ''}</div>
+    <div class="phd-t"><h1 class="serif">${p ? esc(p.name) : '…'}${p && p.bot ? '<i class="demo">Demo account</i>' : ''}</h1>${p && p.username ? `<p class="uname">@${esc(p.username)}</p>` : self ? `<button class="lnk uclaim" data-uname>${icon('plus')}Claim your @username</button>` : ''}${p && p.city ? `<p class="me3-c">${icon('pin')}${esc(p.city)}</p>` : ''}</div>
     <span class="phd-b">${self ? `<a class="btn sm ghost" href="#/friends">${icon('users')}Friends${friendIds().length ? ' ' + friendIds().length : ''}${incoming().length ? '<i class="rdot" aria-label="New requests"></i>' : ''}</a><button class="btn sm ghost" data-editprof aria-label="Edit profile">${icon('edit')}</button>` : p && p.uid ? friendBtn(p.uid, p.name) : ''}</span></div>
   ${p && p.bio ? `<p class="pbio">${esc(p.bio)}</p>` : self ? '<button class="pbio add" data-editprof>+ Add a short bio so people know what you are into</button>' : ''}
   ${!self && p && p.uid && ME && p.uid !== ME.uid ? `<button class="lnk rep" data-report="user|${p.uid}">${icon('info')}Report</button>` : ''}`;
