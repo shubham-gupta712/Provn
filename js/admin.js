@@ -386,7 +386,7 @@ function confirmBox(title, text, okLabel, danger, needReason) {
     f.onsubmit = e => { e.preventDefault(); done(needReason ? f.r.value.trim() : true); }; m.querySelector('[data-no]').onclick = () => done(false); m.querySelector('.md-back').onclick = () => done(false);
     (f.r || f.querySelector('[type=submit]')).focus(); });
 }
-async function act(fn, ok) { try { await fn(); toast(ok); await load(); render.keep = true; render(); return true; } catch (e) { toast(e && e.code === 'permission-denied' ? 'Permission denied: publish the latest Firestore rules.' : e && e.code === 'step' ? e.message : 'Failed: ' + (e.message || e.code || 'try again'), 1); return false; } }
+async function act(fn, ok) { try { await fn(); toast(ok); await load(); render.keep = true; render(); return true; } catch (e) { toast(e && e.code === 'permission-denied' ? 'Permission denied: publish the latest Firestore rules.' : e && e.code === 'step' ? e.message : 'Failed: ' + (e.message || e.code || 'try again'), 1); if (e && e.code === 'step') { await load(); render.keep = true; render(); } return false; } }
 
 /* ---------- demo plans: one or more per state and union territory, at real public venues ---------- */
 const DEMO = [ // [state, area, venue, sport, title, lat, lng, time, cfg, cost]
@@ -465,6 +465,7 @@ const BOTS = [
     ['hangout', 'Law Garden night market walk', 'Law Garden', 23.0260, 72.5600, '20:30', {}, 8, 0, 3],
     ['pickleball', 'Pickleball for beginners', 'Karnavati Club, SG Highway', 23.0050, 72.5070, '18:00', { format: 'Doubles' }, 4, 250, 5]] }];
 const isBot = u => String(u || '').startsWith('bot_');
+let BOTERR = '';
 function botCard() {
   const bp = D.plans.rows.filter(p => isBot(p.uid)), have = D.people.rows.filter(p => p.bot);
   const reqs = D.friends.rows.filter(f => f.status === 'pending' && isBot(f.to));
@@ -473,8 +474,9 @@ function botCard() {
       return `<li><img class="av" src="${b.photo}" alt=""><div><b>${esc(b.name)}</b><small>@${esc(b.username)} · ${mine.length} plans · ${mine.reduce((a, p) => a + guests(p), 0)} joined</small>
         <div class="acts tight">${rq.map(f => `<button class="btn sm" data-botacc="${f.id}">Accept ${esc((f.names || {})[f.from] || 'request')}</button>`).join('')}
         ${mine.map(p => `<button class="btn sm ghost" data-botchat="${p.id}">${ic('comms')}${esc(p.title.slice(0, 22))}${p.mc ? ` · ${p.mc}` : ''}</button>`).join('')}</div></div></li>`; }).join('')}</ul>
-      <div class="acts"><button class="btn danger" data-botsx>Remove demo accounts</button></div>`
+      <div class="acts">${have.length < BOTS.length || bp.length < 9 ? `<button class="btn" data-bots>Finish setup (${have.length}/3 accounts, ${bp.length}/9 plans)</button>` : ''}<button class="btn danger" data-botsx>Remove demo accounts</button></div>`
     : `<div class="acts"><button class="btn" data-bots>Create 3 demo accounts</button></div>`}
+    ${BOTERR ? `<p class="unav bad">${ic('alert')}${esc(BOTERR)}</p>` : ''}
     <p class="note">Avatars are drawings, not photos of real people, so nobody is impersonated. Their plans count as demo plans and are left out of metrics.</p></div>`;
 }
 /* one write at a time, so a refusal names the exact record; records that already exist are skipped, so it can be re-run */
@@ -494,7 +496,8 @@ async function addBots() {
           going: { [bt.id]: first }, req: {}, ppl: [bt.id], lat, lng, demo: true, createdAt: serverTimestamp() }));
       }
     }
-  } catch (e) { const err = new Error(`Refused while saving ${step} (${e.code || e.message}). Anything before it was saved; tap again after fixing.`); err.code = 'step'; throw err; }
+  } catch (e) { BOTERR = `Stopped at ${step}: ${e.code || e.message}. Everything before it was saved. Send this message to your developer, or tap Finish setup to retry.`; const err = new Error(BOTERR); err.code = 'step'; throw err; }
+  BOTERR = '';
   await audit('demo_accounts_added', 'content', 'bots', '3 demo accounts, 9 plans').catch(() => {});
 }
 async function removeBots() {
@@ -557,7 +560,7 @@ document.addEventListener('click', async e => {
     if (why) { await act(async () => { await setDoc(doc(db, 'bans', u.id), { reason: why, by: ME.uid, at: serverTimestamp() }); await audit('user_suspended', 'user', u.id, u.name, `${why} (report ${r.id})`); }, `${u.name} suspended`); reportPanel(r.id); } return; }
   if ('demo' in d) { if (await confirmBox(`Add ${DEMO.length} demo plans?`, 'They appear in the app for everyone with a “Demo” label, at real venues in every state and union territory, over the next two weeks.', 'Add demo plans')) { t.disabled = true; await act(addDemo, 'Demo plans added'); } return; }
   if ('demox' in d) { if (await confirmBox('Remove all demo plans?', 'Every plan marked demo is deleted, including anyone who joined them.', 'Remove', true)) { t.disabled = true; await act(removeDemo, 'Demo plans removed'); } return; }
-  if ('bots' in d) { if (await confirmBox('Create 3 demo accounts?', 'Aarav, Meera and Kabir get profiles, usernames and 3 plans each in Ahmedabad, all marked Demo.', 'Create')) { t.disabled = true; await act(addBots, 'Demo accounts created'); } return; }
+  if ('bots' in d) { if (await confirmBox('Create or finish the 3 demo accounts?', 'Aarav, Meera and Kabir get profiles, usernames and 3 plans each in Ahmedabad, all marked Demo.', 'Create')) { t.disabled = true; await act(addBots, 'Demo accounts created'); } return; }
   if ('botsx' in d) { if (await confirmBox('Remove the demo accounts?', 'Their profiles, usernames, plans (with anyone who joined) and friendships are deleted.', 'Remove', true)) { t.disabled = true; await act(removeBots, 'Demo accounts removed'); } return; }
   if (d.botacc) { const f = D.friends.rows.find(x => x.id === d.botacc); await act(async () => { await updateDoc(doc(db, 'friends', f.id), { status: 'accepted', since: serverTimestamp() }); await audit('bot_friend_accepted', 'user', f.from, `${(f.names || {})[f.from] || f.from} → ${f.to}`); }, 'Friend request accepted'); return; }
   if (d.botchat) return botChat(d.botchat);
