@@ -187,7 +187,7 @@ function planCard(p, preview) {
       <h3>${esc(p.title)}</h3>
       <p class="pc-w">${icon('clock')}${esc(day)}${time ? ' · ' + esc(time) : ''}</p>
       <p class="pc-w">${icon('pin')}<span class="tr">${esc(p.venue)}${p.area ? ', ' + esc(p.area) : ''}</span>${left}</p>
-      <div class="pc-g">${avs(names, p.uid)}<span>${!j.n ? 'Be the first to join' : more > 0 ? `+${more} other${more === 1 ? '' : 's'}` : `${j.n}${j.cap ? '/' + j.cap : ''} going`}</span>
+      <div class="pc-g">${avs(names, p.uid)}<span>${fgo(names) || (!j.n ? 'Be the first to join' : more > 0 ? `+${more} other${more === 1 ? '' : 's'}` : `${j.n}${j.cap ? '/' + j.cap : ''} going`)}</span>
         ${preview ? `<span class="btn sm" aria-hidden="true">${p.mode === 'approval' ? 'Request' : 'Join'}</span>` : joinBtn(p, j)}</div>
       ${preview ? '' : `<div class="pc-f"><a class="ib cm" href="#/chat/${p.id}" aria-label="Chat about this plan${p.mc ? ', ' + p.mc + ' messages' : ''}">${icon('chat')}${p.mc ? `<span>${p.mc}</span>` : ''}</a><button class="ib" data-pshare="${p.id}" aria-label="Share">${icon('share')}</button>${gameSaveBtn(p.id)}</div>`}
     </div></article>`;
@@ -335,6 +335,133 @@ function citySheet() {
     <button class="btn ghost wide" data-locate>${icon('locate')}${MYPOS ? 'Update my location for distances' : 'Use my location to show distances'}</button>
     <div class="chips flat"><button class="chip${!feedCity() ? ' on' : ''}" data-fcity="">All cities</button>${opts.map(c => `<button class="chip${feedCity() === c ? ' on' : ''}" data-fcity="${esc(c)}">${esc(c)}</button>`).join('')}</div>
     <form class="pform" data-fcityf>${field('Another city or area', '<input name="city" maxlength="60" placeholder="e.g. Pune" data-suggest="cities" autocomplete="off"><div class="sugg" hidden></div>')}<button class="btn" type="submit">Show plans there</button></form>`;
+}
+/* ---------- Friends: requests by @username, approval, and what you've done together ---------- */
+let FR = null, FUNSUB = null, HIST = null;
+const frDoc = u => ME && (FR || []).find(f => f.uids.includes(u) && f.uids.includes(ME.uid));
+const frState = u => { const f = frDoc(u); return !f ? 'none' : f.status === 'accepted' ? 'friends' : f.from === ME.uid ? 'sent' : 'got'; };
+const friendIds = () => ME ? (FR || []).filter(f => f.status === 'accepted').map(f => f.uids.find(x => x !== ME.uid)) : [];
+const incoming = () => ME ? (FR || []).filter(f => f.status === 'pending' && f.to === ME.uid) : [];
+const otherName = f => (f.names || {})[f.uids.find(x => x !== ME.uid)] || 'Someone';
+const fName = u => (PEOPLE[u] && PEOPLE[u].name) || ((frDoc(u) || {}).names || {})[u] || 'Friend';
+const sinceTxt = f => f.since && f.since.seconds ? new Date(f.since.seconds * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'today';
+const fgo = names => { if (!ME) return ''; const ids = friendIds(), f = names.filter(([u]) => ids.includes(u)); return f.length ? `<b class="fgo">${icon('heart', 'fill')}${esc(f[0][1])}${f.length > 1 ? ` + ${f.length - 1} friend${f.length > 2 ? 's' : ''}` : ''} going</b>` : ''; };
+function watchFriends() {
+  if (FUNSUB || !ME) return; FUNSUB = 1;
+  getCloud().then(c => { FUNSUB = c.watchFriends(ME.uid, l => { FR = l; onFriends(); }, () => { FUNSUB = null; if (!FR) FR = []; onFriends(); }); }).catch(() => { FUNSUB = null; });
+}
+function onFriends() {
+  bellDot(); const r = parse().name;
+  if (r === 'friends') drawFriends(); if (r === 'profile' || r === 'u') refreshMine(); if (r === 'feed') refreshFeed();
+  const ss = $('#sheet #cbody'); if (ss && COMP) compDraw();
+}
+function friendBtn(uid, name) {
+  const st = ME && uid !== ME.uid ? frState(uid) : '', f = frDoc(uid);
+  return { none: `<button class="btn sm" data-fadd="${uid}|${esc(name || '')}">${icon('plus')}Add friend</button>`, sent: `<button class="btn sm ghost" data-fcan="${f && f.id}">Requested</button>`,
+    got: `<span class="fbtns"><button class="btn sm" data-facc="${f && f.id}">Accept</button><button class="btn sm ghost" data-fdec="${f && f.id}" aria-label="Decline">${icon('x')}</button></span>`,
+    friends: `<button class="btn sm ghost" data-fmenu="${f && f.id}">${icon('check')}Friends</button>` }[st] || '';
+}
+async function frAct(act, btn, a, b, msg) {
+  btn.disabled = true;
+  try { const c = await getCloud();
+    if (act === 'add') { const f = frDoc(a); if (f && f.to === ME.uid && f.status === 'pending') { await c.acceptFriend(f.id); toast(`You and ${b || 'them'} are now friends`); } else { await c.addFriend(ME.uid, (ME.name || firstName()).slice(0, 60), a, (b || 'Someone').slice(0, 60)); toast('Friend request sent'); } }
+    else if (act === 'acc') { await c.acceptFriend(a); toast('You are now friends'); buzz(16); }
+    else { await c.dropFriend(a); if (msg) toast(msg); }
+  } catch (e) { btn.disabled = false; toast(e && e.code === 'permission-denied' ? 'The database refused this. Publish the latest Firestore rules.' : 'Could not do that. Check your connection.'); }
+}
+/* every plan you've been in: past ones from the database, upcoming ones live */
+async function loadHist(force) {
+  if (!ME || (HIST && !force)) return;
+  try { HIST = await (await getCloud()).history(ME.uid); } catch { HIST = HIST || []; }
+  const r = parse().name; if (r === 'profile' || r === 'u') refreshMine(); if (r === 'friends') drawFriends();
+}
+function together(uid) {
+  const m = new Map(); [...(HIST || []), ...(PLANS || [])].forEach(p => m.set(p.id, p));
+  return [...m.values()].filter(p => p.status !== 'cancelled' && SPORTS[p.sport] && ((p.ppl || []).includes(ME.uid) || ME.uid in (p.going || {})) && ((p.ppl || []).includes(uid) || uid in (p.going || {})));
+}
+const myDone = () => { const m = new Map(); [...(HIST || []), ...(PLANS || [])].forEach(p => m.set(p.id, p)); return [...m.values()].filter(p => p.status !== 'cancelled' && isDone(p) && ME && ((p.ppl || []).includes(ME.uid) || ME.uid in (p.going || {}))); };
+const weekNo = t => Math.floor((t / 864e5 - 4) / 7); /* weeks starting Monday */
+function streak() { const w = new Set(myDone().map(p => weekNo(startAt(p).getTime()))); let k = weekNo(Date.now()), n = 0; if (!w.has(k)) k--; while (w.has(k)) { n++; k--; } return n; }
+function funStrip() {
+  if (!ME) return ''; const st = streak(), done = myDone().length, fr = friendIds().length;
+  return `<div class="pfun"><span class="${st ? 'hot' : ''}">${icon('flame')}<b>${st ? `${st}-week streak` : 'No streak yet'}</b><small>${st ? 'A plan every week' : 'Do a plan this week'}</small></span>
+    <span>${icon('check')}<b>${done} done</b><small>Plans you went to</small></span><a href="#/friends">${icon('users')}<b>${fr} friend${fr === 1 ? '' : 's'}</b><small>${incoming().length ? `${incoming().length} new request${incoming().length === 1 ? '' : 's'}` : 'Find more'}</small></a></div>`;
+}
+function bond(uid) {
+  if (!ME || frState(uid) !== 'friends') return '';
+  const f = frDoc(uid), days = f.since && f.since.seconds ? Math.floor((Date.now() - f.since.seconds * 1000) / 864e5) : 0;
+  const tog = together(uid), done = tog.filter(isDone).sort((a, b) => startAt(b) - startAt(a)), next = tog.filter(p => !isDone(p)).sort((a, b) => startAt(a) - startAt(b))[0];
+  const cnt = {}; tog.forEach(p => { cnt[p.sport] = (cnt[p.sport] || 0) + 1; }); const top = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
+  const lvl = done.length >= 10 ? ['Crew', 'crown'] : done.length >= 3 ? ['Regulars', 'flame'] : ['New friends', 'sparkle'];
+  return `<section class="bond"><div class="bond-h"><span class="bond-l">${icon(lvl[1])}${lvl[0]}</span><small>${days ? `Friends for ${days} day${days === 1 ? '' : 's'}` : 'Friends since today'}</small></div>
+    <div class="bond-s"><div><b>${tog.length}</b><span>plans together</span></div><div><b>${done.length}</b><span>done together</span></div><div><b>${top ? esc(SPORTS[top].label) : '–'}</b><span>your thing</span></div></div>
+    ${next ? `<a class="bond-n" href="#/plan/${next.id}">${icon('cal')}<span>Next together: <b>${esc(next.title)}</b> · ${esc(whenTxt(next))}</span></a>`
+      : done[0] ? `<p class="bond-n">${icon('clock')}<span>Last hangout: <b>${esc(done[0].title)}</b> · ${startAt(done[0]).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}</span></p>`
+      : `<p class="bond-n">${icon('sparkle')}<span>Nothing together yet. Host something and invite them.</span></p>`}
+    ${done.length >= 10 ? '' : `<p class="bond-p"><i style="width:${Math.round((done.length >= 3 ? (done.length - 3) / 7 : done.length / 3) * 100)}%"></i></p><small class="bond-x">${done.length >= 3 ? `${10 - done.length} more to become Crew` : `${3 - done.length} more to become Regulars`}</small>`}</section>`;
+}
+/* the Friends page: search by @username, requests, your friends */
+V.friends = () => `${head('Friends', true)}<div class="pad0 frw">
+  <label class="sfield">${icon('search')}<input type="search" id="frq" placeholder="Search @username or name" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Search people"></label>
+  <div id="frRes" aria-live="polite"></div><div id="frBody">${friendsBody()}</div></div>`;
+V.friends.after = () => { loadPlans(); loadHist(); };
+const drawFriends = () => { const b = $('#frBody'); if (b) b.innerHTML = friendsBody(); const q = $('#frq'); if (q && q.value.trim()) frSearch(q.value); };
+const prow = (u, name, right, sub = '') => `<li class="frow"><a href="#/u/${u}">${avatar(name, PEOPLE[u] && PEOPLE[u].photo)}</a><a class="frow-b" href="#/u/${u}"><b>${esc(name)}</b>${sub ? `<small>${sub}</small>` : ''}</a>${right}</li>`;
+function friendsBody() {
+  if (FR === null) return '<p class="fine mload">Loading…</p>';
+  const me = PEOPLE[ME.uid] || {}, inc = incoming(), out = FR.filter(f => f.status === 'pending' && f.from === ME.uid), ids = friendIds();
+  const card = me.username ? `<div class="mycode"><span><small>Your username</small><b>@${esc(me.username)}</b></span><button class="btn sm" data-myshare>${icon('share')}Share</button></div>`
+    : `<div class="mycode"><span><small>No username yet</small><b>Pick one so friends can add you</b></span><button class="btn sm" data-uname>Pick</button></div>`;
+  return `${card}
+    ${inc.length ? `<h2 class="sec-h">Requests<span>${inc.length}</span></h2><ul class="flist">${inc.map(f => { const u = f.uids.find(x => x !== ME.uid); return prow(u, otherName(f), `<span class="fbtns"><button class="btn sm" data-facc="${f.id}">Accept</button><button class="btn sm ghost" data-fdec="${f.id}" aria-label="Decline">${icon('x')}</button></span>`, 'Wants to be friends'); }).join('')}</ul>` : ''}
+    <h2 class="sec-h">Your friends${ids.length ? `<span>${ids.length}</span>` : ''}</h2>
+    ${ids.length ? `<ul class="flist">${FR.filter(f => f.status === 'accepted').sort((a, b) => together(b.uids.find(x => x !== ME.uid)).length - together(a.uids.find(x => x !== ME.uid)).length).map(f => { const u = f.uids.find(x => x !== ME.uid), n = together(u).length;
+        return prow(u, otherName(f), `<a class="ib" href="#/u/${u}" aria-label="Open">${icon('right')}</a>`, `${n ? `${n} plan${n === 1 ? '' : 's'} together · ` : ''}since ${esc(sinceTxt(f))}`); }).join('')}</ul>`
+      : emptyX('users', 'No friends yet', 'Search for people by their @username, or share yours so they can add you.')}
+    ${out.length ? `<h2 class="sec-h">Sent<span>${out.length}</span></h2><ul class="flist">${out.map(f => prow(f.to, otherName(f), `<button class="btn sm ghost" data-fcan="${f.id}">Cancel</button>`, 'Waiting for them to accept')).join('')}</ul>` : ''}`;
+}
+let FRT; document.addEventListener('input', e => { if (e.target.id !== 'frq') return; clearTimeout(FRT); FRT = setTimeout(() => frSearch(e.target.value), 220); });
+async function frSearch(q) {
+  const box = $('#frRes'); if (!box) return; const t = q.trim().replace(/^@/, '');
+  if (t.length < 2) { box.innerHTML = ''; return; }
+  let l = []; try { l = await (await getCloud()).findPeople(q); } catch { box.innerHTML = '<p class="fine">Search is not available right now.</p>'; return; }
+  l = l.filter(p => p.uid !== ME.uid); l.forEach(p => { PEOPLE[p.uid] = { ...(PEOPLE[p.uid] || {}), ...p }; });
+  box.innerHTML = `<ul class="flist res">${l.map(p => prow(p.uid, p.name, friendBtn(p.uid, p.name), [p.username && '@' + esc(p.username), p.city && esc(p.city)].filter(Boolean).join(' · '))).join('') || `<li class="fine">Nobody called “${esc(q.trim())}” yet.</li>`}</ul>`;
+}
+/* #/add/username: a shareable link that opens that person's profile */
+V.add = (q, h) => `${head('', true)}<p class="fine mload">Finding @${esc(h)}…</p>`;
+V.add.after = async (q, h) => { let u = null; try { u = await (await getCloud()).nameOwner(String(h).toLowerCase()); } catch {} if (parse().name !== 'add') return;
+  if (u) location.replace('#/u/' + u); else $('#view').innerHTML = head('', true) + empty('search', `No one is @${esc(h)}`, 'Check the spelling, or search on the Friends page.', '<a class="btn" href="#/friends">Find friends</a>'); };
+/* usernames */
+async function meCard() {
+  try { const p = await (await getCloud()).person(ME.uid); if (p) PEOPLE[ME.uid] = p; } catch { return; }
+  const r = parse().name; if (r === 'profile' || r === 'friends') render(true);
+  let last = 0; try { last = +localStorage.getItem('goirl.unp') || 0; } catch {}
+  if (!(PEOPLE[ME.uid] || {}).username && Date.now() - last > 3 * 864e5 && !document.body.classList.contains('gated')) setTimeout(() => { if ($('#sheet').hidden && parse().name !== 'chat') { try { localStorage.setItem('goirl.unp', Date.now()); } catch {} unameSheet(); } }, 1500);
+}
+const UNRE = /^[a-z0-9_.]{3,20}$/;
+function unameSheet() {
+  const cur = (PEOPLE[ME.uid] || {}).username || '';
+  sheet(`<form class="pform" data-unamef><h2 class="serif">${cur ? 'Change' : 'Pick'} your username</h2><p class="pf-sub">Friends find and add you with it.</p>
+    <label class="fld"><span>Username</span><span class="at"><b>@</b><input name="u" value="${esc(cur)}" maxlength="20" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" inputmode="email" data-unameq aria-describedby="unameS"></span><small id="unameS">3–20 characters: a–z, 0–9, _ or .</small></label>
+    <button class="btn" type="submit">Save</button></form>`, 'Username');
+  setTimeout(() => { const i = $('#sheet [data-unameq]'); if (i) i.focus(); }, 280);
+}
+let UNT; document.addEventListener('input', e => { const i = e.target; if (!i.matches('[data-unameq]')) return;
+  const v = i.value.toLowerCase().replace(/[^a-z0-9_.]/g, ''); if (v !== i.value) i.value = v;
+  const s = $('#unameS'), mine = (PEOPLE[ME.uid] || {}).username; clearTimeout(UNT);
+  if (!UNRE.test(v)) { s.textContent = '3–20 characters: a–z, 0–9, _ or .'; s.className = ''; return; }
+  if (v === mine) { s.textContent = "That's your username now."; s.className = 'ok'; return; }
+  s.textContent = 'Checking…'; s.className = '';
+  UNT = setTimeout(async () => { let o = null; try { o = await (await getCloud()).nameOwner(v); } catch { s.textContent = ''; return; } if (i.value !== v) return; s.textContent = o ? `@${v} is taken` : `@${v} is free`; s.className = o ? 'bad' : 'ok'; }, 300); });
+async function saveUname(f) {
+  const v = f.elements.u.value.trim().toLowerCase(), s = $('#unameS'), b = f.querySelector('[type=submit]'), cur = (PEOPLE[ME.uid] || {}).username || '';
+  if (!UNRE.test(v)) { s.textContent = 'Use 3–20 characters: a–z, 0–9, _ or .'; s.className = 'bad'; return; }
+  if (v === cur) { closeSheet(); return; }
+  b.disabled = true; b.textContent = 'Saving…';
+  try { const c = await getCloud(); if (await c.nameOwner(v)) throw { taken: 1 }; await c.setUsername(ME.uid, v, cur, ME.name);
+    PEOPLE[ME.uid] = { ...(PEOPLE[ME.uid] || {}), uid: ME.uid, name: ME.name, username: v }; closeSheet(); toast(`You're @${v}`); buzz(16); const r = parse().name; if (r === 'profile' || r === 'friends') render(true); }
+  catch (e) { b.disabled = false; b.textContent = 'Save'; s.textContent = e && e.taken ? `@${v} is taken` : e && e.code === 'permission-denied' ? 'Taken, or the database rules need publishing.' : 'Could not save. Check your connection.'; s.className = 'bad'; }
 }
 /* ---------- Map: plans that have a map point (found from the venue when posting, or the host's own location) ---------- */
 let LMAP = null, LMK = null, LME = null;
@@ -824,7 +951,7 @@ async function loadPeople() {
 }
 function watchPosts() {
   if (PUNSUB || !ME) return; PUNSUB = 1;
-  getCloud().then(c => { PUNSUB = c.watchPosts(list => { POSTS = list; list.forEach(p => { POSTC[p.id] = p; }); refreshPosts(); if (parse().name === 'feed') refreshFeed(); }, () => { PUNSUB = null; if (!POSTS) POSTS = false; refreshPosts(); }); })
+  getCloud().then(c => { PUNSUB = c.watchPosts(ME.uid, list => { POSTS = list; list.forEach(p => { POSTC[p.id] = p; }); refreshPosts(); if (parse().name === 'feed') refreshFeed(); }, () => { PUNSUB = null; if (!POSTS) POSTS = false; refreshPosts(); }); })
     .catch(() => { PUNSUB = null; if (!POSTS) POSTS = false; refreshPosts(); });
 }
 const stopPosts = () => { if (typeof PUNSUB === 'function') PUNSUB(); PUNSUB = null; POSTS = null; };
@@ -856,13 +983,13 @@ V.post = (q, id) => head('Post', true) + `<div class="posts one" id="onePost">${
 V.post.after = async (q, id) => {
   if (POSTC[id]) return;
   let p = null; try { p = await (await getCloud()).post(id); } catch {}
-  if (p) POSTC[id] = p; const b = $('#onePost'); if (b && parse().id === id) b.innerHTML = p ? postCard(p) : empty('search', 'Post not found', 'It may have been deleted.', '<a class="btn" href="#/discover">Back to Discover</a>');
+  if (p) POSTC[id] = p; const b = $('#onePost'); if (b && parse().id === id) b.innerHTML = p ? postCard(p) : empty('search', 'Post not found', 'It may have been deleted.', '<a class="btn" href="#/feed">Back to the feed</a>');
 };
 
 /* new post: photos/videos + caption + tags (+ the plan it came from) */
 let COMP = null, CTAGT;
 const MAXIMG = 15e6, MAXVID = 60e6, MAXSEC = 60;
-function postSheet() { COMP = { files: [], text: '', tags: {}, planId: '', busy: false }; sheet('<div id="cbody"></div>', 'New post'); compDraw(); }
+function postSheet() { COMP = { files: [], text: '', tags: {}, planId: '', busy: false, aud: store.aud || 'all', see: {} }; sheet('<div id="cbody"></div>', 'New post'); compDraw(); }
 function friends() { /* people from your plans, so tagging is usually one tap */
   const m = new Map(); (PLANS || []).filter(p => ME && (p.uid === ME.uid || ME.uid in (p.going || {}))).forEach(p => Object.entries(p.going || {}).forEach(([u, n]) => u !== ME.uid && m.set(u, n)));
   return [...m].slice(0, 8);
@@ -879,6 +1006,10 @@ function compDraw() {
       ${Object.keys(c.tags).length < 10 ? `${fr.length ? `<div class="ctags sug">${fr.map(([u, n]) => `<button type="button" class="chip" data-ctag="${u}|${esc(n)}">${icon('plus')}${esc(n)}</button>`).join('')}</div>` : ''}
         <input type="search" data-ctagq placeholder="Search people by name" autocomplete="off" enterkeyhint="search"><div class="cres" id="cres"></div>` : '<small>You can tag up to 10 people.</small>'}</div>
     ${mine.length ? `<div class="fld"><span>From a plan? <i class="opt">optional</i></span><div class="seg">${mine.map(p => `<button type="button" class="${c.planId === p.id ? 'on' : ''}" data-cplan="${p.id}">${esc(p.title)}</button>`).join('')}</div></div>` : ''}
+    <div class="fld"><span>Who can see this?</span>${seg2('caud', [['all', 'Everyone', 'users'], ['friends', 'Friends', 'heart'], ['some', 'Choose', 'check']], c.aud, 'data-caud')}
+      <small>${c.aud === 'all' ? 'Anyone on goIRL.' : c.aud === 'friends' ? `Your ${friendIds().length} friend${friendIds().length === 1 ? '' : 's'} and anyone you tag.` : 'Only the friends you pick, and anyone you tag.'}</small>
+      ${c.aud === 'some' ? (friendIds().length ? `<div class="ctags">${friendIds().map(u => { const on = u in c.see; return `<button type="button" class="chip${on ? ' on' : ''}" data-csee="${u}" aria-pressed="${on}">${on ? icon('check') : ''}${esc(fName(u))}</button>`; }).join('')}</div>` : '') : ''}
+      ${c.aud !== 'all' && !friendIds().length ? '<small class="warn">You have no friends on goIRL yet, so only people you tag will see it. <a class="lnk" href="#/friends">Find friends</a></small>' : ''}</div>
     <p class="ferr" id="cerr" hidden></p>
     <div class="pb-go"><button type="button" class="btn" data-cpost ${c.busy ? 'disabled' : ''}>${c.busy ? esc(c.busy) : 'Post'}</button></div>`;
 }
@@ -900,6 +1031,7 @@ async function compPost() {
   const c = COMP, e = $('#cerr'), fail = m => { c.busy = false; compDraw(); const x = $('#cerr'); x.textContent = m; x.hidden = false; };
   if (!c || c.busy) return; c.text = c.text.trim();
   if (!c.files.length && !c.text) { e.textContent = 'Add a photo, a video or a caption.'; e.hidden = false; return; }
+  if (c.aud === 'some' && !Object.keys(c.see).length && !Object.keys(c.tags).length) { e.textContent = 'Pick at least one friend who can see it.'; e.hidden = false; return; }
   const cl = await getCloud().catch(() => null); if (!cl) return fail('Could not reach goIRL. Check your connection.');
   const media = [];
   try {
@@ -911,10 +1043,12 @@ async function compPost() {
     c.busy = 'Posting…'; compDraw();
     const plan = c.planId && findPlan(c.planId), tags = Object.fromEntries(Object.entries(c.tags).slice(0, 10));
     const id = await cl.addPost({ uid: ME.uid, name: ME.name ? ME.name.slice(0, 60) : firstName(), photo: ME.photo || undefined, city: (MEMBER && MEMBER.city) || undefined,
+      vis: c.aud === 'all' ? ['all'] : [...new Set([ME.uid, ...(c.aud === 'friends' ? friendIds() : Object.keys(c.see)), ...Object.keys(tags)])].slice(0, 300),
       text: c.text.slice(0, 500), media, tags, tagIds: Object.keys(tags), planId: plan ? plan.id : undefined, planTitle: plan ? plan.title : undefined, act: plan ? plan.sport : undefined });
     c.files.forEach(f => URL.revokeObjectURL(f.url)); COMP = null; closeSheet(); buzz(16);
     toast(Object.keys(tags).length ? `Posted. ${Object.keys(tags).length} ${Object.keys(tags).length === 1 ? 'person' : 'people'} tagged.` : 'Posted');
-    if (parse().name !== 'discover') location.hash = '#/discover'; else refreshPosts();
+    store.aud = c.aud; PTAB.me = 'posts'; UP[ME.uid] = null;
+    if (parse().name !== 'profile') location.hash = '#/profile'; else render(true);
     void id;
   } catch (err) { fail('Could not post. ' + (err.message || 'Try again.')); }
 }
@@ -936,11 +1070,11 @@ async function peopleSearch(q) {
 /* ---------- activity (the bell): join requests on your plans, people going, posts you're tagged in ---------- */
 let NEWS_TAGGED = null;
 const seenAt = () => { try { return +localStorage.getItem('goirl.seen') || 0; } catch { return 0; } };
-function hasNews() { if (!ME) return false; return (PLANS || []).some(p => p.uid === ME.uid && Object.keys(p.req || {}).length) || (NEWS_TAGGED || []).some(p => tms(p.createdAt) > seenAt()); }
+function hasNews() { if (!ME) return false; return incoming().length > 0 || (PLANS || []).some(p => p.uid === ME.uid && Object.keys(p.req || {}).length) || (NEWS_TAGGED || []).some(p => tms(p.createdAt) > seenAt()); }
 function bellDot() { document.querySelectorAll('[data-bell]').forEach(b => b.classList.toggle('dot', hasNews())); }
 async function loadNews() { try { NEWS_TAGGED = await (await getCloud()).taggedPosts(ME.uid); } catch { NEWS_TAGGED = NEWS_TAGGED || []; } bellDot(); }
 function newsSheet() {
-  const items = [];
+  const items = incoming().map(f => ({ t: Date.now(), hot: 1, ic: 'users', href: '#/friends', html: `<b>${esc(otherName(f))}</b> wants to be friends` }));
   (PLANS || []).filter(p => SPORTS[p.sport] && p.uid === ME.uid && p.status !== 'cancelled').forEach(p => {
     Object.values(p.req || {}).forEach(n => items.push({ t: Date.now(), hot: 1, ic: 'users', href: `#/plan/${p.id}`, html: `<b>${esc(n)}</b> asked to join <b>${esc(p.title)}</b>` }));
     const g = Object.keys(p.going || {}).filter(u => u !== ME.uid).length;
@@ -961,8 +1095,16 @@ const myPlans = uid => (PLANS || []).filter(p => SPORTS[p.sport] && (p.uid === u
 const UP = {}; /* posts and tagged posts per person, loaded when their profile opens */
 async function loadUP(uid, force) {
   if (UP[uid] && !force) return UP[uid];
-  const c = await getCloud(); const [posts, tagged] = await Promise.all([c.userPosts(uid), c.taggedPosts(uid)]);
-  return UP[uid] = { posts, tagged };
+  const c = await getCloud();
+  if (ME && uid === ME.uid) {
+    const [posts, tagged] = await Promise.all([c.userPosts(uid), c.taggedPosts(uid)]);
+    const old = posts.filter(p => !p.vis).map(p => p.id); if (old.length) c.fixVis(old).then(() => old.forEach(id => { const p = posts.find(x => x.id === id); if (p) p.vis = ['all']; })).catch(() => {});
+    return UP[uid] = { posts, tagged };
+  }
+  /* someone else: only posts you're allowed to see, which the live posts list already holds */
+  watchPosts(); for (let i = 0; POSTS === null && i < 50; i++) await new Promise(r => setTimeout(r, 200));
+  const all = POSTS || [];
+  return UP[uid] = { posts: all.filter(p => p.uid === uid), tagged: all.filter(p => (p.tagIds || []).includes(uid)) };
 }
 let PHOST = false;
 function profBody(uid, tab, self) {
@@ -986,16 +1128,17 @@ const statCard = uid => `<div class="pst2">${[['plans', myPlans(uid).length, 'Up
   `<button type="button" data-pstat="${k}">${icon(ic)}<b>${n}</b><span>${l}</span></button>`).join('')}</div>`;
 const meTop = (p, self) => `<div class="phd">
     <div class="phd-av">${avatar(p ? p.name : '?', p && p.photo, 'xl')}${hostCount(p ? p.uid : '') ? `<span class="me3-b" title="Hosting plans">${icon('crown')}</span>` : ''}</div>
-    <div class="phd-t"><h1 class="serif">${p ? esc(p.name) : '…'}</h1>${p && p.city ? `<p class="me3-c">${icon('pin')}${esc(p.city)}</p>` : ''}</div>
-    ${self ? `<button class="btn sm ghost" data-editprof>${icon('edit')}Edit</button>` : ''}</div>
+    <div class="phd-t"><h1 class="serif">${p ? esc(p.name) : '…'}</h1>${p && p.username ? `<p class="uname">@${esc(p.username)}</p>` : self ? `<button class="lnk uclaim" data-uname>${icon('plus')}Claim your @username</button>` : ''}${p && p.city ? `<p class="me3-c">${icon('pin')}${esc(p.city)}</p>` : ''}</div>
+    <span class="phd-b">${self ? `<a class="btn sm ghost" href="#/friends">${icon('users')}Friends${friendIds().length ? ' ' + friendIds().length : ''}${incoming().length ? '<i class="rdot" aria-label="New requests"></i>' : ''}</a><button class="btn sm ghost" data-editprof aria-label="Edit profile">${icon('edit')}</button>` : p && p.uid ? friendBtn(p.uid, p.name) : ''}</span></div>
   ${p && p.bio ? `<p class="pbio">${esc(p.bio)}</p>` : self ? '<button class="pbio add" data-editprof>+ Add a short bio so people know what you are into</button>' : ''}`;
-const myCard = () => ({ uid: ME.uid, name: ME.name || 'You', photo: ME.photo, bio: (PEOPLE[ME.uid] || {}).bio, city: MEMBER && MEMBER.city });
+const myCard = () => ({ uid: ME.uid, name: ME.name || 'You', photo: ME.photo, bio: (PEOPLE[ME.uid] || {}).bio, username: (PEOPLE[ME.uid] || {}).username, city: MEMBER && MEMBER.city });
 const cover = (btns, back) => `<div class="pcov"><span class="pcov-p" aria-hidden="true">${icon('s-games')}${icon('s-dining')}${icon('s-movie')}${icon('s-sports')}</span><div class="pcov-b">${back ? `<button class="ib sq" data-back aria-label="Back">${icon('left')}</button>` : '<span></span>'}<span class="tbtns">${btns}</span></div></div>`;
 V.profile = () => {
   if (!ME) return head('Profile', false);
   return `${cover(`<button class="ib sq" data-newpost aria-label="Share a photo or video">${icon('camera')}</button>${bellBtn()}<button class="ib sq" data-settings aria-label="Settings">${icon('gear')}</button>`)}
     <div class="pad0 ptop" id="meTop">${meTop(myCard(), true)}</div>
     <div class="pad0" id="pstat">${statCard(ME.uid)}</div>
+    <div class="pad0" id="pfun">${funStrip()}</div>
     <div class="pad0" id="ptabsW">${ptabs('me', PTAB.me)}</div>
     <div class="pad0 pbody" id="profBody">${profBody(ME.uid, PTAB.me, true)}</div>`;
 };
@@ -1016,8 +1159,8 @@ async function saveProf(f) {
     PEOPLE[ME.uid] = { ...(PEOPLE[ME.uid] || {}), uid: ME.uid, name: ME.name, photo: ME.photo, city, bio }; closeSheet(); toast('Profile saved'); render(true); }
   catch (e) { b.disabled = false; b.textContent = 'Save'; const x = $('#eperr'); x.textContent = 'Could not save. Check your connection.'; x.hidden = false; }
 }
-V.profile.after = () => { if (!ME) return; loadPlans(); if (!PEOPLE[ME.uid]) getCloud().then(c => c.person(ME.uid)).then(p => { if (p) { PEOPLE[ME.uid] = p; const t = $('#meTop'); if (t) t.innerHTML = meTop(myCard(), true); } }).catch(() => {}); loadUP(ME.uid, true).then(() => refreshMine()).catch(() => { const b = $('#profBody'); if (b && PTAB.me !== 'plans') b.innerHTML = empty('info', 'Could not load posts', 'Check your connection and try again.'); }); };
-const uTop = p => `<div class="pad0 ptop" id="uTop">${meTop(p, false)}</div><div class="pad0" id="pstat">${p ? statCard(p.uid) : ''}</div>`;
+V.profile.after = () => { if (!ME) return; loadPlans(); loadHist(); if (!PEOPLE[ME.uid]) getCloud().then(c => c.person(ME.uid)).then(p => { if (p) { PEOPLE[ME.uid] = p; const t = $('#meTop'); if (t) t.innerHTML = meTop(myCard(), true); } }).catch(() => {}); loadUP(ME.uid, true).then(() => refreshMine()).catch(() => { const b = $('#profBody'); if (b && PTAB.me !== 'plans') b.innerHTML = empty('info', 'Could not load posts', 'Check your connection and try again.'); }); };
+const uTop = p => `<div class="pad0 ptop" id="uTop">${meTop(p, false)}</div><div class="pad0" id="pstat">${p ? statCard(p.uid) : ''}</div><div class="pad0" id="bondW">${p && p.uid ? bond(p.uid) : ''}</div>`;
 V.u = (q, uid) => {
   if (ME && uid === ME.uid) { history.replaceState(null, '', '#/profile'); return V.profile(); }
   const tab = PTAB.u;
@@ -1026,23 +1169,25 @@ V.u = (q, uid) => {
 };
 V.u.after = async (q, uid) => {
   if (ME && uid === ME.uid) return V.profile.after();
-  loadPlans();
+  loadPlans(); loadHist();
   try { const c = await getCloud(); if (!PEOPLE[uid]) PEOPLE[uid] = await c.person(uid); await loadUP(uid, true); } catch {}
   const r = parse(); if (r.name !== 'u' || r.id !== uid) return;
-  if (!PEOPLE[uid]) { $('#view').innerHTML = head('', true) + empty('search', 'Person not found', 'They may have deleted their account.', '<a class="btn" href="#/discover">Back to Discover</a>'); return; }
+  if (!PEOPLE[uid]) { $('#view').innerHTML = head('', true) + empty('search', 'Person not found', 'They may have deleted their account.', '<a class="btn" href="#/feed">Back to the feed</a>'); return; }
   const t = $('#uTop'); if (t) t.innerHTML = meTop(PEOPLE[uid], false); const st = $('#pstat'); if (st) st.innerHTML = statCard(uid); document.title = PEOPLE[uid].name + ' · goIRL'; refreshMine();
 };
 function refreshMine() {
   const r = parse(), self = r.name === 'profile', uid = self ? ME && ME.uid : r.id; if (!uid) return;
   const k = self ? 'me' : 'u', b = $('#profBody'), st = $('#pstat');
   if (b) b.innerHTML = profBody(uid, PTAB[k], self); if (st) st.innerHTML = statCard(uid);
+  const fu = $('#pfun'); if (fu) fu.innerHTML = funStrip(); const bw = $('#bondW'); if (bw) bw.innerHTML = bond(uid);
+  const t = self ? $('#meTop') : $('#uTop'); if (t) t.innerHTML = meTop(self ? myCard() : PEOPLE[uid] || { uid }, self);
 }
 
 /* ---------- router ---------- */
 const scrollMem = {};
 let cur = '';
 function parse() { const h = location.hash.slice(1) || '/feed'; const [path, qs] = h.split('?'); const parts = path.split('/').filter(Boolean); return { name: parts[0] || 'feed', id: parts[1] ? decodeURIComponent(parts[1]) : '', q: new URLSearchParams(qs || ''), key: h }; }
-const NAV = { feed: 'feed', plan: 'feed', discover: 'feed', map: 'map', chats: 'chats', chat: 'chats', post: 'profile', u: 'profile', profile: 'profile' };
+const NAV = { feed: 'feed', plan: 'feed', discover: 'feed', map: 'map', chats: 'chats', chat: 'chats', post: 'profile', u: 'profile', profile: 'profile', friends: 'profile', add: 'profile' };
 function render(keepScroll) {
   let r = parse();
   if (!V[r.name]) { history.replaceState(null, '', '#/feed'); r = parse(); } /* old travel links and typos land on the Feed */
@@ -1066,6 +1211,23 @@ function render(keepScroll) {
   cur = r.key;
 }
 addEventListener('hashchange', () => render());
+/* keyboard: hide the tab bar and Post button while typing, keep the chat bar and sheets above the keyboard,
+   Enter moves to the next field (or sends / searches), and the focused field scrolls into view */
+if (window.visualViewport) {
+  const vv = visualViewport; let tall = vv.height;
+  const kb = () => { tall = Math.max(tall, vv.height); const open = vv.height < tall - 150 && /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '');
+    document.documentElement.style.setProperty('--kb', Math.max(0, innerHeight - vv.height - vv.offsetTop) + 'px'); document.documentElement.style.setProperty('--vvh', vv.height + 'px'); document.body.classList.toggle('kb', open); };
+  vv.addEventListener('resize', kb); vv.addEventListener('scroll', kb); addEventListener('orientationchange', () => { tall = 0; setTimeout(kb, 400); });
+  document.addEventListener('focusout', () => setTimeout(kb, 120));
+}
+document.addEventListener('focusin', e => { const t = e.target; if (!t.matches('input:not([type=checkbox]):not([type=radio]),textarea')) return; setTimeout(() => { if (document.activeElement === t) t.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' }); }, 320); });
+document.addEventListener('keydown', e => {
+  const t = e.target; if (e.key !== 'Enter' || e.isComposing || !t.matches('input')) return;
+  const hint = t.getAttribute('enterkeyhint');
+  if (hint === 'search' || hint === 'done') { if (!t.form || hint === 'search') { e.preventDefault(); t.blur(); } return; }
+  if (hint === 'next') { const box = t.closest('form, #sheet, .view'), all = box ? [...box.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]),textarea,select')].filter(x => !x.disabled && x.offsetParent) : [], n = all[all.indexOf(t) + 1];
+    e.preventDefault(); n ? n.focus() : t.blur(); }
+});
 
 /* ---------- taps ---------- */
 document.addEventListener('click', e => {
@@ -1096,6 +1258,17 @@ document.addEventListener('click', e => {
   if ('ppublish' in d) { publishPlan(t); return; }
   if (d.pshare) { sharePlan(d.pshare); return; }
   if ('locate' in d) { locate(t); return; }
+  if ('uname' in d) { unameSheet(); return; }
+  if (d.fadd) { const [u, n] = d.fadd.split('|'); frAct('add', t, u, n); return; }
+  if (d.facc) { frAct('acc', t, d.facc); return; }
+  if (d.fdec) { frAct('drop', t, d.fdec, '', 'Request declined'); return; }
+  if (d.fcan) { frAct('drop', t, d.fcan, '', 'Request cancelled'); return; }
+  if (d.fmenu) { const f = (FR || []).find(x => x.id === d.fmenu); if (f) sheet(`<h2 class="serif">${esc(otherName(f))}</h2><p class="pf-sub">Friends since ${esc(sinceTxt(f))}.</p><div class="pf-acts"><button class="btn ghost" data-close>Keep</button><button class="btn danger" data-funf="${f.id}">Remove friend</button></div>`, 'Friend'); return; }
+  if (d.funf) { closeSheet(); frAct('drop', t, d.funf, '', 'Removed from friends'); return; }
+  if ('myshare' in d) { const h = (PEOPLE[ME.uid] || {}).username, url = location.href.split('#')[0] + '#/add/' + h, text = `Add me on goIRL: @${h}`;
+    navigator.share ? navigator.share({ title: 'goIRL', text, url }).catch(() => {}) : navigator.clipboard.writeText(`${text}\n${url}`).then(() => toast('Link copied'), () => toast(url)); return; }
+  if (d.caud) { COMP.aud = d.caud; compDraw(); return; }
+  if (d.csee) { COMP.see[d.csee] ? delete COMP.see[d.csee] : (COMP.see[d.csee] = 1); compDraw(); return; }
   if ('retry' in d) { render(true); return; }
   if ('pmyloc' in d) { pickMyLoc(t); return; }
   if (d.pview) { closeSheet(); EDIT = null; location.hash = '#/plan/' + d.pview; return; }
@@ -1146,6 +1319,7 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => {
   const f = e.target; e.preventDefault();
   if (f.dataset.onboard) { saveOnboard(f); return; }
+  if ('unamef' in f.dataset) { saveUname(f); return; }
   if (f.dataset.chatf) { const i = f.t, t = i.value.trim(), id = f.dataset.chatf; if (!t || !ME) return; i.value = '';
     getCloud().then(c => c.send(id, ME.uid, (ME.name || firstName()).slice(0, 60), t)).catch(err => { if (!i.value) i.value = t; toast(err && err.code === 'permission-denied' ? 'The database refused the message. Publish the latest Firestore rules.' : 'Message not sent. Check your connection and try again.'); }); return; }
   if ('editprof' in f.dataset) { saveProf(f); return; }
@@ -1266,7 +1440,7 @@ function startAuth() {
       c.savePerson(u.uid, { name: u.name, photo: u.photo, city: MEMBER.city }).catch(() => {});
     }
     if (!MEMBER || !MEMBER.profileDone) return;
-    gate('off'); watchPlans(); watchPosts(); render(true); loadNews();
+    gate('off'); watchPlans(); watchPosts(); watchFriends(); render(true); loadNews(); meCard();
   })).catch(() => { clearTimeout(slow); gate('err', "Can't reach goIRL right now. Check your internet connection."); });
 }
 
