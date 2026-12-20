@@ -168,6 +168,24 @@ function planCover(p) {
   return m ? cld(m.url, 'w_900,h_520,c_fill,f_auto,q_auto') : '';
 }
 const dateBlock = p => { const d = new Date(p.date + 'T00:00:00'); return `<span class="db"><small>${d.toLocaleDateString('en-IN', { month: 'short' })}</small><b>${d.getDate()}</b></span>`; };
+/* illustrated cover when there's no photo: a soft drawing of the court, table or scene for the activity (never a made-up photo) */
+const COURT = {
+  basketball: '<rect x="20" y="22" width="280" height="150" rx="6"/><line x1="160" y1="22" x2="160" y2="172"/><circle cx="160" cy="97" r="26"/><rect x="20" y="67" width="56" height="60"/><path d="M76 67a30 30 0 0 1 0 60"/><rect x="244" y="67" width="56" height="60"/><path d="M244 67a30 30 0 0 0 0 60"/>',
+  badminton: '<rect x="40" y="22" width="240" height="150" rx="4"/><line x1="160" y1="22" x2="160" y2="172"/><line x1="40" y1="40" x2="280" y2="40"/><line x1="40" y1="154" x2="280" y2="154"/><line x1="120" y1="22" x2="120" y2="172"/><line x1="200" y1="22" x2="200" y2="172"/><line x1="40" y1="97" x2="120" y2="97"/><line x1="200" y1="97" x2="280" y2="97"/>',
+  tt: '<rect x="50" y="36" width="220" height="122" rx="6"/><line x1="160" y1="30" x2="160" y2="164"/><line x1="50" y1="97" x2="270" y2="97"/><circle cx="232" cy="62" r="5"/>',
+  pickleball: '<rect x="40" y="22" width="240" height="150" rx="4"/><line x1="160" y1="22" x2="160" y2="172"/><line x1="130" y1="22" x2="130" y2="172"/><line x1="190" y1="22" x2="190" y2="172"/><line x1="40" y1="97" x2="130" y2="97"/><line x1="190" y1="97" x2="280" y2="97"/>',
+  cricket: '<ellipse cx="160" cy="97" rx="150" ry="84"/><ellipse cx="160" cy="97" rx="80" ry="44"/><rect x="144" y="52" width="32" height="90" rx="2"/><line x1="138" y1="62" x2="182" y2="62"/><line x1="138" y1="132" x2="182" y2="132"/>',
+  running: '<rect x="20" y="22" width="280" height="150" rx="75"/><rect x="40" y="42" width="240" height="110" rx="55"/><rect x="60" y="62" width="200" height="70" rx="35"/><line x1="160" y1="22" x2="160" y2="62"/>',
+  snooker: '<rect x="30" y="30" width="260" height="134" rx="12"/><circle cx="34" cy="34" r="7"/><circle cx="286" cy="34" r="7"/><circle cx="34" cy="160" r="7"/><circle cx="286" cy="160" r="7"/><circle cx="160" cy="30" r="6"/><circle cx="160" cy="164" r="6"/><circle cx="214" cy="97" r="5"/><circle cx="224" cy="91" r="5"/><circle cx="224" cy="103" r="5"/><circle cx="234" cy="85" r="5"/><circle cx="234" cy="97" r="5"/><circle cx="234" cy="109" r="5"/><circle cx="96" cy="97" r="5"/>',
+  dining: '<circle cx="70" cy="70" r="34"/><circle cx="70" cy="70" r="22"/><circle cx="190" cy="130" r="40"/><circle cx="190" cy="130" r="26"/><circle cx="270" cy="50" r="24"/><circle cx="270" cy="50" r="14"/><path d="M118 40v40M128 40v40M123 80v40"/>',
+  movie: '<rect x="10" y="40" width="300" height="46"/><rect x="10" y="112" width="300" height="46"/>' + [...Array(12)].map((_, i) => `<rect x="${18 + i * 25}" y="46" width="12" height="8"/><rect x="${18 + i * 25}" y="144" width="12" height="8"/>`).join(''),
+  games: '<rect x="40" y="40" width="54" height="54" rx="10"/><circle cx="56" cy="56" r="3"/><circle cx="67" cy="67" r="3"/><circle cx="78" cy="78" r="3"/><rect x="150" y="96" width="54" height="54" rx="10" transform="rotate(14 177 123)"/><circle cx="166" cy="112" r="3"/><circle cx="188" cy="134" r="3"/><circle cx="166" cy="134" r="3"/><circle cx="188" cy="112" r="3"/><path d="M230 40h40v40h-40zM250 30v60M220 60h60"/>',
+  hangout: '<path d="M0 40q80 50 160 10t160 20"/>' + [20, 60, 100, 140, 180, 220, 260, 300].map((x, i) => `<circle cx="${x}" cy="${[48, 62, 66, 54, 44, 52, 62, 66][i]}" r="5"/>`).join('') + '<path d="M40 172l40-60 40 60M200 172l50-80 50 80"/>',
+};
+COURT.other = COURT.hangout;
+const coverArt = p => { const c = catOf(p.sport), warm = c === 'dining' || c === 'more';
+  return `<svg class="pc-ill" viewBox="0 0 320 194" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="${warm ? 'rgba(240,168,120,.22)' : 'rgba(182,243,74,.18)'}" stroke-width="1.6">${COURT[p.sport] || COURT.hangout}</g>
+    <svg x="196" y="40" width="112" height="112" viewBox="0 0 24 24" class="pc-big"><use href="#i-s-${p.sport}"/></svg></svg>`; };
 /* distance: only when the plan has a map point and you've shared your location */
 let MYPOS = null; try { MYPOS = JSON.parse(localStorage.getItem('goirl.pos')); } catch {}
 const km = p => { if (!MYPOS || p.lat == null) return ''; const r = x => x * Math.PI / 180, a = Math.sin(r(p.lat - MYPOS.lat) / 2) ** 2 + Math.cos(r(MYPOS.lat)) * Math.cos(r(p.lat)) * Math.sin(r(p.lng - MYPOS.lng) / 2) ** 2, d = 12742 * Math.asin(Math.sqrt(a));
@@ -175,18 +193,21 @@ const km = p => { if (!MYPOS || p.lat == null) return ''; const r = x => x * Mat
 function planCard(p, preview) {
   const S = SPORTS[p.sport], j = joinState(p), c = catOf(p.sport), names = Object.entries(p.going || {}), cov = planCover(p), [day, time] = whenTxt(p).split(' · '), fl = fmtLine({ ...p, skill: '' });
   const host = PEOPLE[p.uid] || {}, hn = preview ? (ME && ME.name) || p.name : host.name || p.name || 'Someone';
-  const sub = [p.area || p.city, km(p), p.createdAt ? ago(tms(p.createdAt)) : preview ? 'just now' : ''].filter(Boolean).map(esc).join(' · ');
+  const sub = [p.area || p.city, p.createdAt ? ago(tms(p.createdAt)) : preview ? 'just now' : ''].filter(Boolean).map(esc).join(' · ');
   const left = j.cap && ['join', 'req', 'full'].includes(j.s) ? `<span class="pc-left${j.left > 0 && j.left <= 2 ? ' hot' : ''}">${j.left > 0 ? `${j.left <= 2 ? icon('flame') : ''}${j.left} spot${j.left === 1 ? '' : 's'} left` : 'Full'}</span>` : '';
   const more = names.length - 4;
   return `<article class="pc rv${j.s === 'cancelled' || j.s === 'done' ? ' dim' : ''}${preview ? ' pv' : ''}" id="pl-${p.id || 'preview'}">
     ${preview ? '' : `<a class="gc-a" href="#/plan/${p.id}" aria-label="${esc(p.title)}: ${esc(whenTxt(p))}, ${esc(p.venue)}"></a>`}
     <header class="pc-h">${preview ? avatar(hn, ME && ME.photo, 'md') : `<a class="pc-hav" href="#/u/${p.uid}" aria-label="${esc(hn)}'s profile">${avatar(hn, host.photo, 'md')}</a>`}<span class="pc-hn"><b>${esc(hn)}</b><small>${sub}</small></span></header>
-    <div class="pc-m c-${c}${cov ? ' ph' : ''}">${cov ? `<img src="${esc(cov)}" alt="" loading="lazy">` : `<span class="pc-art" aria-hidden="true">${icon('s-' + p.sport)}</span>`}
-      <span class="pc-cat">${icon('s-' + p.sport)}${esc(S.label)}${fl ? ` · ${esc(fl)}` : ''}</span><span class="pc-pr${payNow(p) ? '' : ' free'}">${esc(payNow(p) ? shortCost(p) : 'Free')}</span></div>
+    <div class="pc-m c-${c} ph">${cov ? `<img src="${esc(cov)}" alt="" loading="lazy">` : coverArt(p)}
+      <span class="pc-cat">${icon('s-' + p.sport)}${esc(S.label)}${fl ? ` · ${esc(fl)}` : ''}</span></div>
     <div class="pc-b">
       <h3>${esc(p.title)}</h3>
-      <p class="pc-w">${icon('clock')}${esc(day)}${time ? ' · ' + esc(time) : ''}</p>
-      <p class="pc-w">${icon('pin')}<span class="tr">${esc(p.venue)}${p.area ? ', ' + esc(p.area) : ''}</span>${left}</p>
+      <ul class="pc-meta">
+        <li>${icon('clock')}<span>${esc(day)}${time ? ' · ' + esc(time) : ''}</span></li>
+        <li>${icon('pin')}<span class="tr">${esc(p.venue)}${p.area ? ', ' + esc(p.area) : ''}</span>${km(p) ? `<em>${esc(km(p))}</em>` : ''}</li>
+        <li>${icon('ticket')}<span>${esc(payNow(p) ? shortCost(p) : 'Free')}</span>${left}</li>
+      </ul>
       <div class="pc-g">${avs(names, p.uid)}<span>${fgo(names) || (!j.n ? 'Be the first to join' : more > 0 ? `+${more} other${more === 1 ? '' : 's'}` : `${j.n}${j.cap ? '/' + j.cap : ''} going`)}</span>
         ${preview ? `<span class="btn sm" aria-hidden="true">${p.mode === 'approval' ? 'Request' : 'Join'}</span>` : joinBtn(p, j)}</div>
       ${preview ? '' : `<div class="pc-f"><a class="ib cm" href="#/chat/${p.id}" aria-label="Chat about this plan${p.mc ? ', ' + p.mc + ' messages' : ''}">${icon('chat')}${p.mc ? `<span>${p.mc}</span>` : ''}</a><button class="ib" data-pshare="${p.id}" aria-label="Share">${icon('share')}</button>${gameSaveBtn(p.id)}</div>`}
@@ -266,7 +287,7 @@ const catTiles = (base, c) => `<nav class="ctiles" aria-label="Categories">${[['
 const subChips = (c, s) => CATS[c] && CATS[c].acts.length > 1 ? `<div class="chips subc">${[['', 'All ' + CATS[c].label.toLowerCase()], ...CATS[c].acts.map(k => [k, SPORTS[k].label])].map(([k, l]) => `<a class="chip sm${(s || '') === k ? ' on' : ''}" href="#/feed?c=${c}${k ? '&s=' + k : ''}">${k ? icon('s-' + k) : ''}${l}</a>`).join('')}</div>` : '';
 const bellBtn = () => `<button class="ib sq${hasNews() ? ' dot' : ''}" data-bell aria-label="Activity">${icon('bell')}</button>`;
 V.feed = q => { const c = q.get('c'), s = q.get('s'), open = FSEARCH || FF.q;
-  return `<header class="thead${open ? ' srch' : ''}" id="fhead"><div class="th-t"><h1 class="serif">Feed</h1><button class="cityb" data-fcitysheet>${icon('pin')}<span id="cityL">${esc(feedCity() || 'All cities')}</span>${icon('down')}</button></div>
+  return `<header class="thead fh2${open ? ' srch' : ''}" id="fhead"><div class="th-t"><h1 class="serif">Feed</h1></div><button class="cityb" data-fcitysheet>${icon('pin')}<span id="cityL">${esc(feedCity() || 'All cities')}</span>${icon('down')}</button>
       <div class="tbtns"><button class="ib sq" data-fsearch aria-label="Search plans">${icon('search')}</button><button class="ib sq fbtn" data-ffilter aria-label="Filters">${icon('filter')}<b id="fbadge" ${activeCount() ? '' : 'hidden'}>${activeCount()}</b></button>${bellBtn()}</div>
       <label class="hsearch">${icon('search')}<input type="search" id="fq" value="${esc(FF.q)}" placeholder="Search plans, venues, areas" aria-label="Search plans" enterkeyhint="search"><button type="button" class="ib sm" data-fsearchx aria-label="Close search">${icon('x')}</button></label></header>
     ${catTiles('feed', c)}${subChips(c, s)}
