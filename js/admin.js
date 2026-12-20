@@ -314,7 +314,7 @@ function reportPanel(id) {
 
 /* ---------- 6. Content & Discovery ---------- */
 function content() {
-  const real = D.plans.rows.filter(p => !p.demo), demo = D.plans.rows.filter(p => p.demo), up = real.filter(p => !isDone(p) && p.status !== 'cancelled');
+  const real = D.plans.rows.filter(p => !p.demo), demo = D.plans.rows.filter(p => p.demo && !isBot(p.uid)), up = real.filter(p => !isDone(p) && p.status !== 'cancelled');
   const venues = Object.values(real.reduce((m, p) => { const k = (p.venue + '|' + (p.area || '')).toLowerCase(); (m[k] = m[k] || { v: p.venue, a: p.area || '', n: 0, pin: false, last: 0 }).n++; if (p.lat != null) m[k].pin = true; m[k].last = Math.max(m[k].last, startAt(p)); return m; }, {})).sort((a, b) => b.n - a.n);
   return head('Content & Discovery', 'What people see in the app: categories, demo content and venues.') + `
     <section class="g2"><div class="card"><h2>Categories</h2><p class="sub">Defined in the app code, so they're read-only here. Changing them needs an app update.</p>
@@ -446,7 +446,7 @@ async function addDemo() {
   await b.commit(); await audit('demo_added', 'content', 'demo', `${DEMO.length} demo plans`);
 }
 async function removeDemo() {
-  const l = D.plans.rows.filter(p => p.demo); for (let i = 0; i < l.length; i += 400) { const b = writeBatch(db); l.slice(i, i + 400).forEach(p => b.delete(doc(db, 'plans', p.id))); await b.commit(); }
+  const l = D.plans.rows.filter(p => p.demo && !isBot(p.uid)); /* the demo accounts' own plans stay */ for (let i = 0; i < l.length; i += 400) { const b = writeBatch(db); l.slice(i, i + 400).forEach(p => b.delete(doc(db, 'plans', p.id))); await b.commit(); }
   await audit('demo_removed', 'content', 'demo', `${l.length} demo plans`);
 }
 
