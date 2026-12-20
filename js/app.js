@@ -267,9 +267,12 @@ function feedList() {
   return `${OFFLINE ? `<p class="offl">${icon('info')}You're offline. Showing plans from your last visit.</p>` : ''}
     <section class="sec"><h2 class="sec-h">Happening nearby${rest.length ? `<span>${rest.length} plan${rest.length === 1 ? '' : 's'} nearby</span>` : ''}</h2>
     ${rest.map(p => planCard(p)).join('') || `<div class="fcta">${icon('sparkle')}<p>No other plans nearby right now.</p>${hostCta}</div>`}</section>
-    ${mine.length ? `<section class="sec"><h2 class="sec-h">Your plans<span>${mine.length}</span></h2><div class="rail r3">${mine.map(planRow).join('')}</div></section>` : ''}`;
+`;
 }
 const hostCta = `<button class="btn" data-newplan>${icon('plus')}Host the first plan nearby</button>`;
+/* every upcoming plan you host, are going to or asked to join (ignores the city and category filters) */
+const myPlansAll = () => ME ? (PLANS || []).filter(visible).filter(p => !isDone(p) && ((p.uid === ME.uid && (!p.demo || ME.bot)) || ME.uid in (p.going || {}) || (p.req && ME.uid in p.req)))
+  .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)) : [];
 /* empty states: a small illustration, one line of help, the next step */
 const emptyX = (ic, title, text, cta = '') => `<div class="fempty">${ic === 'art' ? feedArt() : `<span class="fe-ic">${icon(ic)}</span>`}<h3>${title}</h3><p>${text}</p>${cta ? `<div class="fe-a">${cta}</div>` : ''}</div>`;
 const FLBL = { date: { today: 'Today', tomorrow: 'Tomorrow', weekend: 'This weekend', week: 'Next 7 days' }, price: { free: 'Free', paid: 'Paid' }, kind: KINDS, skill: { Beginner: 'Beginner-friendly', Intermediate: 'Intermediate', Advanced: 'Advanced' } };
@@ -278,7 +281,7 @@ const activeLine = () => { const on = [...['date', 'price', 'kind', 'skill'].fil
 function refreshFeed() {
   const l = $('#feedL'); if (!l) return; l.innerHTML = feedList();
   const a = $('#factive'); if (a) a.innerHTML = activeLine();
-  const b = $('#fbadge'), n = activeCount(); if (b) { b.textContent = n; b.hidden = !n; }
+  const b = $('#fbadge'), n = myPlansAll().length; if (b) { b.textContent = n; b.hidden = !n; }
   const c = $('#cityL'); if (c) c.textContent = feedCity() || 'All cities';
   bellDot();
 }
@@ -287,8 +290,9 @@ const catTiles = (base, c) => `<nav class="ctiles" aria-label="Categories">${[['
 const subChips = (c, s) => CATS[c] && CATS[c].acts.length > 1 ? `<div class="chips subc">${[['', 'All ' + CATS[c].label.toLowerCase()], ...CATS[c].acts.map(k => [k, SPORTS[k].label])].map(([k, l]) => `<a class="chip sm${(s || '') === k ? ' on' : ''}" href="#/feed?c=${c}${k ? '&s=' + k : ''}">${k ? icon('s-' + k) : ''}${l}</a>`).join('')}</div>` : '';
 const bellBtn = () => `<button class="ib sq${hasNews() ? ' dot' : ''}" data-bell aria-label="Activity">${icon('bell')}</button>`;
 V.feed = q => { const c = q.get('c'), s = q.get('s'), open = FSEARCH || FF.q;
-  return `<header class="thead fh2${open ? ' srch' : ''}" id="fhead"><div class="th-t"><h1 class="serif">Feed</h1></div><button class="cityb" data-fcitysheet>${icon('pin')}<span id="cityL">${esc(feedCity() || 'All cities')}</span>${icon('down')}</button>
-      <div class="tbtns"><button class="ib sq" data-fsearch aria-label="Search plans">${icon('search')}</button><button class="ib sq fbtn" data-ffilter aria-label="Filters">${icon('filter')}<b id="fbadge" ${activeCount() ? '' : 'hidden'}>${activeCount()}</b></button>${bellBtn()}</div>
+  const nm = myPlansAll().length;
+  return `<header class="thead fh3${open ? ' srch' : ''}" id="fhead"><div class="th-t"><h1>Feed</h1><button class="cityb" data-fcitysheet>${icon('pin')}<span id="cityL">${esc(feedCity() || 'All cities')}</span>${icon('down')}</button></div>
+      <div class="tbtns"><button class="ib sq" data-fsearch aria-label="Search plans">${icon('search')}</button><button class="ib sq fbtn" data-myplans aria-label="Your plans">${icon('cal')}<b id="fbadge" ${nm ? '' : 'hidden'}>${nm}</b></button>${bellBtn()}</div>
       <label class="hsearch">${icon('search')}<input type="search" id="fq" value="${esc(FF.q)}" placeholder="Search plans, venues, areas" aria-label="Search plans" enterkeyhint="search"><button type="button" class="ib sm" data-fsearchx aria-label="Close search">${icon('x')}</button></label></header>
     ${noticeBar()}${catTiles('feed', c)}${subChips(c, s)}
     <div id="factive">${activeLine()}</div>
@@ -1365,7 +1369,7 @@ document.addEventListener('click', e => {
   if ('fsearch' in d) { FSEARCH = true; $('#fhead').classList.add('srch'); setTimeout(() => $('#fq').focus(), 60); return; }
   if ('fsearchx' in d) { FSEARCH = false; FF.q = ''; $('#fq').value = ''; $('#fhead').classList.remove('srch'); refreshFeed(); return; }
   if (d.ffx) { if (d.ffx === 'spots' || d.ffx === 'saved') FF[d.ffx] = false; else FF[d.ffx] = ''; if (d.ffx === 'q') { const q = $('#fq'); if (q) q.value = ''; } buzz(6); refreshFeed(); return; }
-  if ('ffilter' in d) { sheet(filterSheet(), 'Filters'); return; }
+  if ('myplans' in d) { const l = myPlansAll(); sheet(`<h2 class="serif">Your plans</h2><p class="pf-sub">Plans you're hosting, going to or have asked to join.</p>${l.length ? `<div class="mlist">${l.map(planRow).join('')}</div>` : emptyX('cal', 'No plans yet', 'Join something nearby or host your own.', '<button class="btn" data-newplan>Host a plan</button>')}`, 'Your plans'); return; }
   if (d.fq) { if (d.fq === 'today' || d.fq === 'weekend') FF.date = FF.date === d.fq ? '' : d.fq; else FF[d.fq] = !FF[d.fq]; buzz(8); refreshFeed(); return; }
   if (d.ff) { const [k, v] = d.ff.split('|'); FF[k] = v; const sh = $('#sheet .sh'); if (sh) { const g = sh.querySelector('.sh-grip'), top = sh.scrollTop; sh.innerHTML = ''; sh.append(g); sh.insertAdjacentHTML('beforeend', filterSheet()); sh.scrollTop = top; } refreshFeed(); return; }
   if ('freset' in d) { Object.assign(FF, { q: '', date: '', price: '', kind: '', skill: '', spots: false, saved: false }); FSEARCH = false; closeSheet(); if (parse().q.get('s') || parse().q.get('c')) { location.hash = '#/feed'; } else render(true); return; }

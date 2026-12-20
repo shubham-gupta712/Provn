@@ -1294,3 +1294,22 @@ body.kb #actas,body.gated #actas{display:none}
 #actas{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 6px 18px rgba(2,6,23,.55),0 0 0 2px #22324A}#actas>span:not(.av),#actas>.i{display:none}#actas .av{width:40px;height:40px}
 #actas.on{box-shadow:0 6px 18px rgba(2,6,23,.55),0 0 0 3px var(--apricot)}
 #actas:after{content:"";position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7h11l-3-3M17 17H6l3 3'/%3E%3C/svg%3E") center/11px no-repeat;box-shadow:0 0 0 2px var(--bg)}
+/* ===== v13: compact Feed header, pill categories, no sideways scrolling ===== */
+html,body{overflow-x:clip}
+.fh3{display:flex;align-items:center;gap:12px;padding:calc(var(--st) + 14px) var(--pad) 10px}
+.fh3 .th-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.fh3 h1{margin:0;font:800 24px/1.1 var(--sans)!important;letter-spacing:-.02em;color:var(--ink)}
+.fh3 .cityb{margin:0;padding:2px 0;gap:3px;font:500 13px/1.2 var(--sans);color:var(--ink2)}.fh3 .cityb .i{width:14px;height:14px}
+.fh3 .tbtns{gap:6px}
+.fh3 .ib.sq{width:38px;height:38px;border-radius:12px}.fh3 .ib.sq .i{width:18px;height:18px}
+.fh3 .hsearch{top:calc(var(--st) + 10px);bottom:auto;height:44px}
+.fh3.srch .th-t,.fh3.srch .tbtns{opacity:0;pointer-events:none}
+/* categories as compact pills */
+.v-feed .ctiles{gap:8px;padding:2px var(--pad) 12px}
+.v-feed .ctile{flex-direction:row;width:auto;height:36px;gap:6px;padding:0 14px 0 10px;border-radius:999px;background:var(--surface);box-shadow:var(--elev);font:600 13.5px/1 var(--sans);color:var(--ink2)}
+.v-feed .ctile:after{content:none}
+.v-feed .ct-i{width:auto;height:auto;border-radius:0;background:none!important;box-shadow:none!important}
+.v-feed .ctile .i{width:17px;height:17px;color:var(--ink2)}
+.v-feed .ctile.on{background:#243449;color:var(--lime);box-shadow:var(--elev),inset 0 0 0 1px rgba(182,243,74,.45)}
+.v-feed .ctile.on .ct-i .i{color:var(--lime)!important}
+.v-feed .sec:first-child .sec-h{margin-top:4px}
