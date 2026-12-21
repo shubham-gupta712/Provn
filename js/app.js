@@ -1528,12 +1528,11 @@ function onboardHTML(m, editing) {
     <h1>${editing ? 'Your details' : `Welcome${ME && ME.name ? ', ' + esc(ME.name.split(' ')[0]) : ''}!`}</h1>
     <p class="gate-p">${editing ? 'Update anything that has changed.' : 'A few quick questions so we can show plans near you. Takes about 20 seconds.'}</p>
     <label class="obf"><span>Which city do you live in?</span><input name="city" maxlength="60" autocomplete="off" value="${esc(m.city || '')}" placeholder="e.g. Pune" data-suggest="cities"><div class="sugg" hidden></div></label>
-    <fieldset class="obf"><legend>Gender</legend><div class="chips flat">${GENDERS.map(g => r('gender', g, m.gender)).join('')}</div></fieldset>
+    <fieldset class="obf"><legend>Gender</legend><div class="chips flat ob-seg">${GENDERS.map(g => r('gender', g, m.gender)).join('')}</div></fieldset>
     <div class="obf"><span id="dobl">Date of birth</span>${wheelDOB(m.dob)}</div>
     <fieldset class="obf"><legend>What do you like doing? <small>Pick any</small></legend><div class="chips flat">${Object.entries(SPORTS).map(([k, S]) => `<label class="chk"><input type="checkbox" name="oint" value="${k}" ${(m.interests || []).includes(k) ? 'checked' : ''}><span>${S.label}</span></label>`).join('')}</div></fieldset>
     <p class="gate-err" id="oberr" hidden></p>
-    <button class="btn gbtn" type="submit">${editing ? 'Save' : "Let's go"}</button>
-    ${editing ? '<button class="btn ghostw obx" type="button" data-obclose>Cancel</button>' : ''}
+    <div class="ob-acts">${editing ? '<button class="btn ghostw obx" type="button" data-obclose>Cancel</button>' : ''}<button class="btn gbtn" type="submit">${editing ? 'Save' : "Let's go"}</button></div>
   </form>`;
 }
 async function saveOnboard(f) {
