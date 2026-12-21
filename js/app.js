@@ -349,6 +349,12 @@ function onLive() {
   const m = $('#sheet [data-mgr]'); if (m) { const p = findPlan(m.dataset.mgr); if (p) m.innerHTML = manageHTML(p); }
 }
 V.feed.after = () => loadPlans();
+/* the phone can't show some photos (HEIC from Samsung or iPhone cameras): upload it now and preview Cloudinary's converted copy */
+document.addEventListener('error', e => {
+  const im = e.target; if (!im.matches || !im.matches('img[data-cmi]') || !COMP) return; const f = COMP.files[+im.dataset.cmi]; if (!f || f.conv) return;
+  f.conv = true; f.up = getCloud().then(c => c.upload(f.file)); compDraw();
+  f.up.then(r => { f.prev = cld(r.url, 'w_600,h_600,c_fill,f_jpg,q_auto'); compDraw(); }, () => { f.up = null; f.conv = false; const x = $('#cerr'); if (x) { x.textContent = "This photo can't be previewed or uploaded. Try a JPEG, or turn off High efficiency pictures in the camera settings."; x.hidden = false; } });
+}, true);
 let FQT; document.addEventListener('input', e => { if (e.target.id !== 'fq') return; clearTimeout(FQT); FQT = setTimeout(() => frSearch(e.target.value, '#fsr'), 220); });
 document.addEventListener('change', e => { if (!e.target.matches('[data-ffspots],[data-ffsaved]')) return; FF[e.target.matches('[data-ffspots]') ? 'spots' : 'saved'] = e.target.checked; refreshFeed(); const b = $('#sheet [data-close].btn:not(.ghost)'); if (b) { const n = PLANS.filter(visible).filter(p => matches(p) && !isDone(p)).length; b.textContent = `Show ${n} plan${n === 1 ? '' : 's'}`; } });
 function filterSheet() {
@@ -1090,7 +1096,7 @@ function compDraw() {
   const c = COMP, b = $('#cbody'); if (!b || !c) return;
   const mine = (PLANS || []).filter(p => SPORTS[p.sport] && ME && (p.uid === ME.uid || ME.uid in (p.going || {}))).slice(0, 6), fr = friends().filter(([u]) => !(u in c.tags));
   b.innerHTML = `<div class="pb-h"><div><h2 class="serif">New post</h2><p>Share a moment. Tag who was there.</p></div><button type="button" class="ib sm" data-close aria-label="Close">${icon('x')}</button></div>
-    <div class="cmedia">${c.files.map((f, i) => `<div class="cm">${f.type === 'video' ? `<video src="${f.url}" muted playsinline preload="metadata"></video><span class="cm-v">${icon('play')}${f.dur ? Math.round(f.dur) + 's' : ''}</span>` : `<img src="${f.url}" alt="">`}<button type="button" class="cm-x" data-cmrm="${i}" aria-label="Remove">${icon('x')}</button></div>`).join('')}
+    <div class="cmedia">${c.files.map((f, i) => `<div class="cm">${f.type === 'video' ? `<video src="${f.url}" muted playsinline preload="metadata"></video><span class="cm-v">${icon('play')}${f.dur ? Math.round(f.dur) + 's' : ''}</span>` : `<img src="${f.prev || f.url}" alt="" data-cmi="${i}">${f.conv ? `<span class="cm-v">${f.prev ? 'Converted' : 'Preparing preview…'}</span>` : ''}`}<button type="button" class="cm-x" data-cmrm="${i}" aria-label="Remove">${icon('x')}</button></div>`).join('')}
       ${c.files.length < 4 ? `<label class="cm add">${icon('camera')}<span>${c.files.length ? 'Add more' : 'Add photos or videos'}</span><small>Up to 4 · videos up to ${MAXSEC}s</small><input type="file" accept="image/*,video/*" multiple data-cfile hidden></label>` : ''}</div>
     <label class="fld"><span>Caption</span><textarea data-ctext rows="3" maxlength="500" placeholder="What happened?">${esc(c.text)}</textarea></label>
     <div class="fld"><span>Tag people</span>
@@ -1129,7 +1135,7 @@ async function compPost() {
   try {
     for (let i = 0; i < c.files.length; i++) {
       const f = c.files[i]; c.busy = `Uploading ${i + 1} of ${c.files.length}…`; compDraw();
-      const r = await cl.upload(f.file, x => { const b = $('#cbody [data-cpost]'); if (b) b.textContent = `Uploading ${i + 1} of ${c.files.length} · ${Math.round(x * 100)}%`; });
+      const r = f.up ? await f.up : await cl.upload(f.file, x => { const b = $('#cbody [data-cpost]'); if (b) b.textContent = `Uploading ${i + 1} of ${c.files.length} · ${Math.round(x * 100)}%`; }); /* already uploaded for the preview */
       media.push({ url: r.url, type: r.type, w: r.w, h: r.h });
     }
     c.busy = 'Posting…'; compDraw();
