@@ -355,6 +355,19 @@ document.addEventListener('error', e => {
   f.conv = true; f.up = getCloud().then(c => c.upload(f.file)); compDraw();
   f.up.then(r => { f.prev = cld(r.url, 'w_600,h_600,c_fill,f_jpg,q_auto'); compDraw(); }, () => { f.up = null; f.conv = false; const x = $('#cerr'); if (x) { x.textContent = "This photo can't be previewed or uploaded. Try a JPEG, or turn off High efficiency pictures in the camera settings."; x.hidden = false; } });
 }, true);
+/* themed replacement for confirm(): resolves true on OK */
+function ask(msg, ok = 'OK') {
+  return new Promise(res => {
+    const d = document.createElement('div'); d.className = 'dlg'; d.setAttribute('role', 'alertdialog'); d.setAttribute('aria-modal', 'true');
+    const bad = /delete|remove|leave|cancel/i.test(ok);
+    d.innerHTML = `<div class="dlg-b"><p></p><div class="dlg-a"><button type="button" class="btn ghost" data-no>Not now</button><button type="button" class="btn ${bad ? 'danger' : 'primary'}" data-yes>${ok}</button></div></div>`;
+    d.querySelector('p').textContent = msg;
+    const done = v => { d.classList.remove('on'); setTimeout(() => d.remove(), 180); document.removeEventListener('keydown', k); res(v); };
+    const k = e => { if (e.key === 'Escape') done(false); };
+    d.addEventListener('click', e => { e.stopPropagation(); if (e.target === d || e.target.closest('[data-no]')) done(false); else if (e.target.closest('[data-yes]')) done(true); });
+    document.addEventListener('keydown', k); document.body.append(d); requestAnimationFrame(() => d.classList.add('on')); d.querySelector('[data-yes]').focus();
+  });
+}
 let FQT; document.addEventListener('input', e => { if (e.target.id !== 'fq') return; clearTimeout(FQT); FQT = setTimeout(() => frSearch(e.target.value, '#fsr'), 220); });
 document.addEventListener('change', e => { if (!e.target.matches('[data-ffspots],[data-ffsaved]')) return; FF[e.target.matches('[data-ffspots]') ? 'spots' : 'saved'] = e.target.checked; refreshFeed(); const b = $('#sheet [data-close].btn:not(.ghost)'); if (b) { const n = PLANS.filter(visible).filter(p => matches(p) && !isDone(p)).length; b.textContent = `Show ${n} plan${n === 1 ? '' : 's'}`; } });
 function filterSheet() {
@@ -929,13 +942,13 @@ function manageHTML(p) {
 }
 async function hostAct(kind, arg, btn) {
   const [id, u] = arg.split('|'), p = findPlan(id); if (!p) return;
-  if (kind === 'status' && u === 'cancelled' && !confirm('Cancel this plan? Everyone who joined will see it as cancelled.')) return;
+  if (kind === 'status' && u === 'cancelled' && !await ask('Cancel this plan? Everyone who joined will see it as cancelled.', 'Cancel plan')) return;
   btn.disabled = true;
   try {
     const c = await getCloud();
     if (kind === 'acc') { await c.accept(id, u, p.req[u]); p.going = { ...p.going, [u]: p.req[u] }; p.req = { ...p.req }; delete p.req[u]; }
     if (kind === 'dec') { await c.decline(id, u); p.req = { ...p.req }; delete p.req[u]; }
-    if (kind === 'rem') { if (!confirm(`Remove ${p.going[u]} from this plan?`)) { btn.disabled = false; return; } await c.removeFrom(id, u); p.going = { ...p.going }; delete p.going[u]; }
+    if (kind === 'rem') { if (!await ask(`Remove ${p.going[u]} from this plan?`, 'Remove')) { btn.disabled = false; return; } await c.removeFrom(id, u); p.going = { ...p.going }; delete p.going[u]; }
     if (kind === 'status') { await c.setPlanStatus(id, u); p.status = u; }
     buzz(12);
   } catch (e) { btn.disabled = false; return toast(kind === 'acc' ? 'Could not accept. The plan may be full.' : 'Could not update. Try again.'); }
@@ -1330,7 +1343,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- taps ---------- */
-document.addEventListener('click', e => {
+document.addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
   /* Android: hand Google Maps links to the Maps app (Chrome intent), falling back to the website if the app is missing */
   if (t.href && t.href.startsWith('https://www.google.com/maps') && /Android/i.test(navigator.userAgent)) { e.preventDefault(); location.href = `intent://${t.href.slice(8)}#Intent;scheme=https;package=com.google.android.apps.maps;S.browser_fallback_url=${encodeURIComponent(t.href)};end`; return; }
@@ -1392,14 +1405,14 @@ document.addEventListener('click', e => {
   if ('freset' in d) { Object.assign(FF, { q: '', date: '', price: '', kind: '', skill: '', spots: false, saved: false }); FSEARCH = false; closeSheet(); if (parse().q.get('s') || parse().q.get('c')) { location.hash = '#/feed'; } else render(true); return; }
   if ('fcitysheet' in d) { sheet(citySheet(), 'Choose city'); return; }
   if ('fcity' in d) { FF.city = d.fcity; closeSheet(); refreshFeed(); return; }
-  if (d.pleave) { const p = findPlan(d.pleave); if (p && ME.uid in (p.going || {}) && !confirm('Leave this plan? Your spot will open up for someone else.')) return; planGo(d.pleave, 'leave', t); return; }
+  if (d.pleave) { const p = findPlan(d.pleave); if (p && ME.uid in (p.going || {}) && !await ask('Leave this plan? Your spot will open up for someone else.', 'Leave')) return; planGo(d.pleave, 'leave', t); return; }
   if (d.pmanage) { const p = findPlan(d.pmanage); if (p) sheet(`<div data-mgr="${p.id}">${manageHTML(p)}</div>`, 'Manage plan'); return; }
   if (d.pedit) { const p = findPlan(d.pedit); if (p) { closeSheet(); setTimeout(() => planSheet(p), reduce() ? 0 : 230); } return; }
   if (d.pacc) { hostAct('acc', d.pacc, t); return; }
   if (d.pdec) { hostAct('dec', d.pdec, t); return; }
   if (d.prem) { hostAct('rem', d.prem, t); return; }
   if (d.pstatus) { hostAct('status', d.pstatus, t); return; }
-  if (d.pdel) { if (!confirm('Delete this plan for everyone? This cannot be undone.')) return; t.disabled = true; getCloud().then(c => c.deletePlan(d.pdel)).then(() => { closeSheet(); PLANS = (PLANS || []).filter(x => x.id !== d.pdel); delete EXTRA[d.pdel]; if (parse().name === 'plan') location.hash = '#/feed'; else refreshFeed(); toast('Plan deleted'); }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
+  if (d.pdel) { if (!await ask('Delete this plan for everyone? This cannot be undone.', 'Delete')) return; t.disabled = true; getCloud().then(c => c.deletePlan(d.pdel)).then(() => { closeSheet(); PLANS = (PLANS || []).filter(x => x.id !== d.pdel); delete EXTRA[d.pdel]; if (parse().name === 'plan') location.hash = '#/feed'; else refreshFeed(); toast('Plan deleted'); }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
   /* posts */
   if ('newpost' in d) { postSheet(); return; }
   if ('bell' in d) { newsSheet(); return; }
@@ -1418,7 +1431,7 @@ document.addEventListener('click', e => {
   if (d.ctagrm) { delete COMP.tags[d.ctagrm]; compDraw(); return; }
   if (d.cplan) { COMP.planId = COMP.planId === d.cplan ? '' : d.cplan; compDraw(); return; }
   if ('cpost' in d) { compPost(); return; }
-  if (d.xpost) { if (!confirm('Delete this post for everyone?')) return; t.disabled = true; getCloud().then(c => c.deletePost(d.xpost)).then(() => { Object.values(UP).forEach(x => { x.posts = x.posts.filter(p => p.id !== d.xpost); x.tagged = x.tagged.filter(p => p.id !== d.xpost); }); delete POSTC[d.xpost]; toast('Post deleted'); if (parse().name === 'post') history.back(); else { refreshPosts(); refreshMine(); } }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
+  if (d.xpost) { if (!await ask('Delete this post for everyone?', 'Delete')) return; t.disabled = true; getCloud().then(c => c.deletePost(d.xpost)).then(() => { Object.values(UP).forEach(x => { x.posts = x.posts.filter(p => p.id !== d.xpost); x.tagged = x.tagged.filter(p => p.id !== d.xpost); }); delete POSTC[d.xpost]; toast('Post deleted'); if (parse().name === 'post') history.back(); else { refreshPosts(); refreshMine(); } }, () => { t.disabled = false; toast('Could not delete. Try again.'); }); return; }
   if (d.untag) { t.disabled = true; getCloud().then(c => c.untag(d.untag, ME.uid)).then(() => { const p = POSTC[d.untag]; if (p) { p.tags = { ...p.tags }; delete p.tags[ME.uid]; } toast('Tag removed'); const el = $('#po-' + d.untag); if (el && p) el.outerHTML = postCard(p); }, () => { t.disabled = false; toast('Could not remove the tag. Try again.'); }); return; }
   if (d.ptab2) { const [k, v] = d.ptab2.split('|'); PTAB[k] = v; PHOST = false; segSet(t); buzz(6); refreshMine(); return; }
   if (d.pstat) { const k = parse().name === 'profile' ? 'me' : 'u', v = d.pstat === 'posts' ? 'posts' : 'plans'; PTAB[k] = v; PHOST = d.pstat === 'hosting'; const tb = document.querySelector(`#ptabsW [data-ptab2="${k}|${v}"]`); if (tb) segSet(tb); buzz(6); refreshMine(); $('#ptabsW').scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' }); return; }

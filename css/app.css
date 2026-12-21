@@ -1319,3 +1319,11 @@ html,body{overflow-x:clip}
 .plans .po{margin-bottom:16px;border-radius:20px;background:var(--surface);box-shadow:var(--elev)!important}
 .plans .po-h b{color:var(--ink)}.plans .po-h small{color:var(--ink2)}
 #fq::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+/* themed confirm dialog */
+.dlg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(6,10,20,.6);opacity:0;transition:opacity .18s}
+.dlg.on{opacity:1}
+.dlg-b{width:100%;max-width:340px;background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:scale(.94);transition:transform .18s}
+.dlg.on .dlg-b{transform:none}
+.dlg-b p{margin:0 0 18px;font-size:16px;line-height:1.45;font-weight:600}
+.dlg-a{display:flex;gap:10px}.dlg-a .btn{flex:1;min-height:44px;border-radius:14px}
+.dlg .btn.danger{background:#F87171;color:#0F172A}
