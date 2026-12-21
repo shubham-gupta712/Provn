@@ -1313,3 +1313,9 @@ html,body{overflow-x:clip}
 .v-feed .ctile.on{background:#243449;color:var(--lime);box-shadow:var(--elev),inset 0 0 0 1px rgba(182,243,74,.45)}
 .v-feed .ctile.on .ct-i .i{color:var(--lime)!important}
 .v-feed .sec:first-child .sec-h{margin-top:4px}
+/* feed: people search results under the header */
+.fsr{padding:0 var(--pad) 8px}.fsr .flist{margin:0}.fsr-h{margin:0 0 8px}
+/* posts inside the feed, matching the plan cards */
+.plans .po{margin-bottom:16px;border-radius:20px;background:var(--surface);box-shadow:var(--elev)!important}
+.plans .po-h b{color:var(--ink)}.plans .po-h small{color:var(--ink2)}
+#fq::-webkit-search-cancel-button{-webkit-appearance:none;display:none}

@@ -266,8 +266,19 @@ function feedList() {
   }
   return `${OFFLINE ? `<p class="offl">${icon('info')}You're offline. Showing plans from your last visit.</p>` : ''}
     <section class="sec"><h2 class="sec-h">Happening nearby${rest.length ? `<span>${rest.length} plan${rest.length === 1 ? '' : 's'} nearby</span>` : ''}</h2>
-    ${rest.map(p => planCard(p)).join('') || `<div class="fcta">${icon('sparkle')}<p>No other plans nearby right now.</p>${hostCta}</div>`}</section>
+    ${mixed(rest) || `<div class="fcta">${icon('sparkle')}<p>No other plans nearby right now.</p>${hostCta}</div>`}</section>
 `;
+}
+/* posts from other people, filtered like the plans (city, category), one after every two plans */
+function feedPosts() {
+  const cg = parse().q.get('c'), sp = parse().q.get('s'), city = feedCity().toLowerCase();
+  return (POSTS || []).filter(p => ME && p.uid !== ME.uid && (!sp || p.act === sp) && (!cg || (p.act && catOf(p.act) === cg)) && (!city || !p.city || p.city.toLowerCase().includes(city))).slice(0, 20);
+}
+function mixed(plans) {
+  const posts = feedPosts(), out = []; let k = 0;
+  plans.forEach((p, i) => { out.push(planCard(p)); if (i % 2 === 1 && k < posts.length) out.push(postCard(posts[k++])); });
+  while (k < posts.length && k < 6) out.push(postCard(posts[k++]));
+  return out.join('');
 }
 const hostCta = `<button class="btn" data-newplan>${icon('plus')}Host the first plan nearby</button>`;
 /* every upcoming plan you host, are going to or asked to join (ignores the city and category filters) */
@@ -289,12 +300,12 @@ const catTiles = (base, c) => `<nav class="ctiles" aria-label="Categories">${[['
   `<a class="ctile${(c || '') === k ? ' on' : ''}" href="#/${base}${k ? '?c=' + k : ''}" ${(c || '') === k ? 'aria-current="true"' : ''}><span class="ct-i">${icon(ic)}</span><span>${l}</span></a>`).join('')}</nav>`;
 const subChips = (c, s) => CATS[c] && CATS[c].acts.length > 1 ? `<div class="chips subc">${[['', 'All ' + CATS[c].label.toLowerCase()], ...CATS[c].acts.map(k => [k, SPORTS[k].label])].map(([k, l]) => `<a class="chip sm${(s || '') === k ? ' on' : ''}" href="#/feed?c=${c}${k ? '&s=' + k : ''}">${k ? icon('s-' + k) : ''}${l}</a>`).join('')}</div>` : '';
 const bellBtn = () => `<button class="ib sq${hasNews() ? ' dot' : ''}" data-bell aria-label="Activity">${icon('bell')}</button>`;
-V.feed = q => { const c = q.get('c'), s = q.get('s'), open = FSEARCH || FF.q;
+V.feed = q => { const c = q.get('c'), s = q.get('s'), open = FSEARCH;
   const nm = myPlansAll().length;
   return `<header class="thead fh3${open ? ' srch' : ''}" id="fhead"><div class="th-t"><h1>Feed</h1><button class="cityb" data-fcitysheet>${icon('pin')}<span id="cityL">${esc(feedCity() || 'All cities')}</span>${icon('down')}</button></div>
-      <div class="tbtns"><button class="ib sq" data-fsearch aria-label="Search plans">${icon('search')}</button><button class="ib sq fbtn" data-myplans aria-label="Your plans">${icon('cal')}<b id="fbadge" ${nm ? '' : 'hidden'}>${nm}</b></button>${bellBtn()}</div>
-      <label class="hsearch">${icon('search')}<input type="search" id="fq" value="${esc(FF.q)}" placeholder="Search plans, venues, areas" aria-label="Search plans" enterkeyhint="search"><button type="button" class="ib sm" data-fsearchx aria-label="Close search">${icon('x')}</button></label></header>
-    ${noticeBar()}${catTiles('feed', c)}${subChips(c, s)}
+      <div class="tbtns"><button class="ib sq" data-fsearch aria-label="Search people">${icon('search')}</button><button class="ib sq fbtn" data-myplans aria-label="Your plans">${icon('cal')}<b id="fbadge" ${nm ? '' : 'hidden'}>${nm}</b></button>${bellBtn()}</div>
+      <label class="hsearch">${icon('search')}<input type="search" id="fq" placeholder="Search people by name or @username" aria-label="Search people" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" class="ib sm" data-fsearchx aria-label="Close search">${icon('x')}</button></label></header>
+    <div id="fsr" class="fsr" ${open ? '' : 'hidden'} aria-live="polite"></div>${noticeBar()}${catTiles('feed', c)}${subChips(c, s)}
     <div id="factive">${activeLine()}</div>
     <div class="plans" id="feedL" aria-live="polite">${feedList()}</div>`; };
 /* live plans: one listener for the whole app, so counts and "who's going" change on every screen as people join */
@@ -338,7 +349,7 @@ function onLive() {
   const m = $('#sheet [data-mgr]'); if (m) { const p = findPlan(m.dataset.mgr); if (p) m.innerHTML = manageHTML(p); }
 }
 V.feed.after = () => loadPlans();
-let FQT; document.addEventListener('input', e => { if (e.target.id !== 'fq') return; clearTimeout(FQT); FQT = setTimeout(() => { FF.q = e.target.value; refreshFeed(); }, 150); });
+let FQT; document.addEventListener('input', e => { if (e.target.id !== 'fq') return; clearTimeout(FQT); FQT = setTimeout(() => frSearch(e.target.value, '#fsr'), 220); });
 document.addEventListener('change', e => { if (!e.target.matches('[data-ffspots],[data-ffsaved]')) return; FF[e.target.matches('[data-ffspots]') ? 'spots' : 'saved'] = e.target.checked; refreshFeed(); const b = $('#sheet [data-close].btn:not(.ghost)'); if (b) { const n = PLANS.filter(visible).filter(p => matches(p) && !isDone(p)).length; b.textContent = `Show ${n} plan${n === 1 ? '' : 's'}`; } });
 function filterSheet() {
   const g = (k, opts) => `<div class="chips flat">${opts.map(([v, l]) => `<button type="button" class="chip${FF[k] === v ? ' on' : ''}" data-ff="${k}|${v}" aria-pressed="${FF[k] === v}">${l}</button>`).join('')}</div>`;
@@ -502,9 +513,9 @@ function friendsBody() {
     ${out.length ? `<h2 class="sec-h">Sent<span>${out.length}</span></h2><ul class="flist">${out.map(f => prow(f.to, otherName(f), `<button class="btn sm ghost" data-fcan="${f.id}">Cancel</button>`, 'Waiting for them to accept')).join('')}</ul>` : ''}`;
 }
 let FRT; document.addEventListener('input', e => { if (e.target.id !== 'frq') return; clearTimeout(FRT); FRT = setTimeout(() => frSearch(e.target.value), 220); });
-async function frSearch(q) {
-  const box = $('#frRes'); if (!box) return; const t = q.trim().replace(/^@/, '');
-  if (t.length < 2) { box.innerHTML = ''; return; }
+async function frSearch(q, sel = '#frRes') {
+  const box = $(sel); if (!box) return; const t = q.trim().replace(/^@/, '');
+  if (t.length < 2) { box.innerHTML = sel === '#fsr' ? '<p class="fine fsr-h">Type 2 or more letters. Start with @ to search usernames only.</p>' : ''; return; }
   let l = []; try { l = await (await getCloud()).findPeople(q); } catch { box.innerHTML = '<p class="fine">Search is not available right now.</p>'; return; }
   l = l.filter(p => p.uid !== ME.uid); l.forEach(p => { PEOPLE[p.uid] = { ...(PEOPLE[p.uid] || {}), ...p }; });
   box.innerHTML = `<ul class="flist res">${l.map(p => prow(p.uid, p.name, friendBtn(p.uid, p.name), [p.username && '@' + esc(p.username), p.city && esc(p.city)].filter(Boolean).join(' · '))).join('') || `<li class="fine">Nobody called “${esc(q.trim())}” yet.</li>`}</ul>`;
@@ -1366,8 +1377,8 @@ document.addEventListener('click', e => {
   if (d.pjoinc) { const [id, a] = d.pjoinc.split('|'); closeSheet(); planGo(id, a, t); return; }
   if (d.gsave) { const on = store.toggleGame(d.gsave); buzz(10); document.querySelectorAll(`[data-gsave="${d.gsave}"]`).forEach(b => { b.outerHTML = gameSaveBtn(d.gsave); });
     document.querySelectorAll(`[data-gsave="${d.gsave}"]`).forEach(b => { b.classList.add('pop'); }); toast(on ? 'Saved. Find it under Saved in the Feed.' : 'Removed from saved plans'); if (FF.saved) refreshFeed(); return; }
-  if ('fsearch' in d) { FSEARCH = true; $('#fhead').classList.add('srch'); setTimeout(() => $('#fq').focus(), 60); return; }
-  if ('fsearchx' in d) { FSEARCH = false; FF.q = ''; $('#fq').value = ''; $('#fhead').classList.remove('srch'); refreshFeed(); return; }
+  if ('fsearch' in d) { FSEARCH = true; $('#fhead').classList.add('srch'); $('#fsr').hidden = false; setTimeout(() => $('#fq').focus(), 60); return; }
+  if ('fsearchx' in d) { FSEARCH = false; $('#fq').value = ''; $('#fhead').classList.remove('srch'); const r = $('#fsr'); r.innerHTML = ''; r.hidden = true; return; }
   if (d.ffx) { if (d.ffx === 'spots' || d.ffx === 'saved') FF[d.ffx] = false; else FF[d.ffx] = ''; if (d.ffx === 'q') { const q = $('#fq'); if (q) q.value = ''; } buzz(6); refreshFeed(); return; }
   if ('myplans' in d) { const l = myPlansAll(); sheet(`<h2 class="serif">Your plans</h2><p class="pf-sub">Plans you're hosting, going to or have asked to join.</p>${l.length ? `<div class="mlist">${l.map(planRow).join('')}</div>` : emptyX('cal', 'No plans yet', 'Join something nearby or host your own.', '<button class="btn" data-newplan>Host a plan</button>')}`, 'Your plans'); return; }
   if (d.fq) { if (d.fq === 'today' || d.fq === 'weekend') FF.date = FF.date === d.fq ? '' : d.fq; else FF[d.fq] = !FF[d.fq]; buzz(8); refreshFeed(); return; }
