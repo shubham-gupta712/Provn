@@ -1532,7 +1532,7 @@ function onboardHTML(m, editing) {
     <div class="obf"><span id="dobl">Date of birth</span>${wheelDOB(m.dob)}</div>
     <fieldset class="obf"><legend>What do you like doing? <small>Pick any</small></legend><div class="chips flat">${Object.entries(SPORTS).map(([k, S]) => `<label class="chk"><input type="checkbox" name="oint" value="${k}" ${(m.interests || []).includes(k) ? 'checked' : ''}><span>${S.label}</span></label>`).join('')}</div></fieldset>
     <p class="gate-err" id="oberr" hidden></p>
-    <div class="ob-acts">${editing ? '<button class="btn ghostw obx" type="button" data-obclose>Cancel</button>' : ''}<button class="btn gbtn" type="submit">${editing ? 'Save' : "Let's go"}</button></div>
+    <div class="ob-acts">${editing ? '<button class="btn ghost obx" type="button" data-obclose>Cancel</button>' : ''}<button class="btn gbtn" type="submit">${editing ? 'Save' : "Let's go"}</button></div>
   </form>`;
 }
 async function saveOnboard(f) {
