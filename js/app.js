@@ -1238,16 +1238,26 @@ const ptabs = (k, tab) => seg2(k === 'me' ? 'ptabsMe' : 'ptabsU', [['posts', 'Po
 const statCard = uid => `<div class="pst2">${[['plans', myPlans(uid).length, 'Upcoming', 'cal'], ['hosting', hostCount(uid), 'Hosting', 'users'], ['posts', counts(uid) ? counts(uid).posts : '–', 'Posts', 'image']].map(([k, n, l, ic]) =>
   `<button type="button" data-pstat="${k}">${icon(ic)}<b>${n}</b><span>${l}</span></button>`).join('')}</div>`;
 const meTop = (p, self) => `<div class="phd">
-    <div class="phd-av">${avatar(p ? p.name : '?', p && p.photo, 'xl')}${hostCount(p ? p.uid : '') ? `<span class="me3-b" title="Hosting plans">${icon('crown')}</span>` : ''}</div>
+    <div class="phd-av">${self ? `<label class="avup" aria-label="Change profile photo">${avatar(p ? p.name : '?', p && p.photo, 'xl')}<span class="avup-i">${icon('camera')}</span><input type="file" accept="image/*" data-avup hidden></label>` : avatar(p ? p.name : '?', p && p.photo, 'xl')}${hostCount(p ? p.uid : '') ? `<span class="me3-b" title="Hosting plans">${icon('crown')}</span>` : ''}</div>
     <div class="phd-t"><h1 class="serif">${p ? esc(p.name) : '…'}${p && p.bot ? '<i class="demo">Demo account</i>' : ''}</h1>${p && p.username ? `<p class="uname">@${esc(p.username)}</p>` : self ? `<button class="lnk uclaim" data-uname>${icon('plus')}Claim your @username</button>` : ''}${p && p.city ? `<p class="me3-c">${icon('pin')}${esc(p.city)}</p>` : ''}</div>
-    <span class="phd-b">${self ? `<a class="btn sm ghost" href="#/friends">${icon('users')}Friends${friendIds().length ? ' ' + friendIds().length : ''}${incoming().length ? '<i class="rdot" aria-label="New requests"></i>' : ''}</a><button class="btn sm ghost" data-editprof aria-label="Edit profile">${icon('edit')}</button>` : p && p.uid ? friendBtn(p.uid, p.name) : ''}</span></div>
+    <span class="phd-b">${self ? `<button class="btn sm ghost" data-editprof aria-label="Edit profile">${icon('edit')}</button>` : p && p.uid ? friendBtn(p.uid, p.name) : ''}</span></div>
   ${p && p.bio ? `<p class="pbio">${esc(p.bio)}</p>` : self ? '<button class="pbio add" data-editprof>+ Add a short bio so people know what you are into</button>' : ''}
   ${!self && p && p.uid && ME && p.uid !== ME.uid ? `<button class="lnk rep" data-report="user|${p.uid}">${icon('info')}Report</button>` : ''}`;
+async function setAvatar(f) {
+  if (!f.type.startsWith('image/') || f.size > MAXIMG) return toast('Choose a photo under 15 MB.');
+  const box = $('.avup'); if (box) box.classList.add('busy'); toast('Uploading photo…');
+  try {
+    const c = await getCloud(), r = await c.upload(f); if (r.type !== 'image') throw 0;
+    const url = cld(r.url, 'w_400,h_400,c_fill,g_face,f_auto,q_auto'), me = PEOPLE[ME.uid] || {};
+    await c.savePerson(ME.uid, { name: ME.name, photo: url, city: MEMBER && MEMBER.city, bio: me.bio });
+    ME.photo = url; PEOPLE[ME.uid] = { ...me, uid: ME.uid, name: ME.name, photo: url }; toast('Profile photo updated'); render(true);
+  } catch { if (box) box.classList.remove('busy'); toast("Couldn't upload that photo. Try another one."); }
+}
 const myCard = () => ({ uid: ME.uid, name: ME.name || 'You', photo: ME.photo, bio: (PEOPLE[ME.uid] || {}).bio, username: (PEOPLE[ME.uid] || {}).username, city: MEMBER && MEMBER.city });
 const cover = (btns, back) => `<div class="pcov"><span class="pcov-p" aria-hidden="true">${icon('s-games')}${icon('s-dining')}${icon('s-movie')}${icon('s-sports')}</span><div class="pcov-b">${back ? `<button class="ib sq" data-back aria-label="Back">${icon('left')}</button>` : '<span></span>'}<span class="tbtns">${btns}</span></div></div>`;
 V.profile = () => {
   if (!ME) return head('Profile', false);
-  return `${cover(`<button class="ib sq" data-newpost aria-label="Share a photo or video">${icon('camera')}</button>${bellBtn()}<button class="ib sq" data-settings aria-label="Settings">${icon('gear')}</button>`)}
+  return `${cover(`<button class="ib sq" data-settings aria-label="Settings">${icon('gear')}</button>`)}
     <div class="pad0 ptop" id="meTop">${meTop(myCard(), true)}</div>
     <div class="pad0" id="pstat">${statCard(ME.uid)}</div>
     <div class="pad0" id="pfun">${funStrip()}</div>
@@ -1453,6 +1463,7 @@ document.addEventListener('input', e => {
   if ('pq' in t.dataset) { clearTimeout(CTAGT); CTAGT = setTimeout(() => peopleSearch(t.value), 250); }
 });
 document.addEventListener('change', e => {
+  if ('avup' in e.target.dataset) { const f = e.target.files[0]; e.target.value = ''; if (f) setAvatar(f); return; }
   if ('pcover' in e.target.dataset && DRAFT) { const f = e.target.files[0]; if (!f) return; if (!f.type.startsWith('image/') || f.size > MAXIMG) return toast('Choose a photo under 15 MB.');
     if (DRAFT.coverUrl) URL.revokeObjectURL(DRAFT.coverUrl); DRAFT.coverFile = f; DRAFT.coverUrl = URL.createObjectURL(f); planStep('board', true); return; }
   if ('cfile' in e.target.dataset) compAdd(e.target); });
@@ -1558,6 +1569,7 @@ function startAuth() {
       try { MEMBER = await c.member(u.uid); } catch {}
       if (!MEMBER || !MEMBER.profileDone) { gate('onboard', MEMBER || {}); return; }
       c.touch(u.uid, { name: u.name || '', email: u.email || '', photo: u.photo || '' }).catch(() => {});
+      const pp = await c.person(u.uid).catch(() => null); if (pp && /res\.cloudinary\.com/.test(pp.photo || '')) u.photo = pp.photo; /* own uploaded photo wins over Google's */
       c.savePerson(u.uid, { name: u.name, photo: u.photo, city: MEMBER.city }).catch(() => {});
     }
     if (!MEMBER || !MEMBER.profileDone) return;

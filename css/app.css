@@ -1327,3 +1327,7 @@ html,body{overflow-x:clip}
 .dlg-b p{margin:0 0 18px;font-size:16px;line-height:1.45;font-weight:600}
 .dlg-a{display:flex;gap:10px}.dlg-a .btn{flex:1;min-height:44px;border-radius:14px}
 .dlg .btn.danger{background:#F87171;color:#0F172A}
+.avup{position:relative;display:block;cursor:pointer;border-radius:50%}
+.avup-i{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(15,23,42,.75);color:#F3F5F7}
+.avup-i .i{width:16px;height:16px}
+.avup.busy{opacity:.55;pointer-events:none}
